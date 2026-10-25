@@ -1,0 +1,127 @@
+import AppKit
+import SwiftUI
+#if DEBUG
+import ScreenCaptureKit
+#endif
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) { NSApp.activate(ignoringOtherApps: true) }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+}
+
+@main
+struct RecursosApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    @StateObject private var store = ResourceStore()
+    var body: some Scene {
+        Window("Recursos", id: "main") {
+            MainView().environmentObject(store)
+        }
+        .defaultSize(width: 1200, height: 800)
+        .windowToolbarStyle(.unifiedCompact)
+        .commands {
+            CommandGroup(replacing: .newItem) { }
+            CommandMenu("Recursos") {
+                Button("Actualizar") { Task { await store.refresh(force: true) } }.keyboardShortcut("r")
+                Toggle("Pausar lecturas", isOn: $store.paused).keyboardShortcut("p", modifiers: [.command, .shift])
+                Toggle("Mostrar inspector", isOn: $store.showInspector).keyboardShortcut("i", modifiers: [.command, .option])
+                Divider()
+                Button("Abrir panel web") { store.openWebPanel() }
+                Button("Copiar comando test-safe") { store.copy("test-safe") }
+            }
+        }
+        MenuBarExtra("Recursos", systemImage: "waveform.path.ecg") {
+            MenuView().environmentObject(store)
+        }.menuBarExtraStyle(.window)
+    }
+}
+
+struct MenuView: View {
+    @EnvironmentObject var store: ResourceStore
+    @Environment(\.openWindow) var openWindow
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack { Label("Recursos", systemImage: "waveform.path.ecg").font(.headline); Spacer(); if store.refreshing { ProgressView().controlSize(.small) } }
+            if let state = store.snapshot {
+                DetailLine(title: "CPU total", value: state.system.cpu_percent.map(Format.percent) ?? "—")
+                DetailLine(title: "Swap", value: Format.memory(state.system.swap_bytes))
+                DetailLine(title: "Pruebas en curso", value: String(store.activeTests))
+                DetailLine(title: "Sesiones de agentes", value: String(state.agents?.count ?? state.claude.count))
+                Text("Última lectura: \(Date(timeIntervalSince1970: state.timestamp).formatted(date: .omitted, time: .shortened))")
+                    .font(.system(size: 12)).foregroundStyle(.secondary)
+            } else { Text("Conectando con el motor…").foregroundStyle(.secondary) }
+            if let error = store.error { Text(error).font(.system(size: 12)).foregroundStyle(.orange) }
+            Divider()
+            Button { openWindow(id: "main"); NSApp.activate(ignoringOtherApps: true) } label: { Text("Abrir Recursos").frame(maxWidth: .infinity) }.buttonStyle(.borderedProminent)
+            HStack {
+                Button("Actualizar") { Task { await store.refresh(force: true) } }.disabled(store.refreshing)
+                Spacer()
+                Button("Salir") { NSApp.terminate(nil) }.foregroundStyle(.secondary)
+            }.font(.system(size: 12))
+        }
+        .padding(20).frame(width: 290)
+        .onAppear { store.menuVisible = true; Task { await store.refresh(force: true) } }
+        .onDisappear { store.menuVisible = false }
+    }
+}
+
+#if DEBUG
+@MainActor
+enum CaptureCoordinator {
+    static var captured = false
+    static func run(store: ResourceStore) async {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard !captured, let index = arguments.firstIndex(of: "--capture-directory"), arguments.indices.contains(index + 1), store.snapshot != nil else { return }
+        captured = true
+        let directory = URL(fileURLWithPath: arguments[index + 1])
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try? await Task.sleep(nanoseconds: 6_000_000_000)
+        await store.refresh(force: true)
+        store.paused = true
+        let targets: [(Section, String, NSAppearance.Name)] = [(.overview, "overview-light", .aqua), (.claude, "claude-light", .aqua), (.diagnostics, "diagnostics-dark", .darkAqua), (.tests, "tests-light", .aqua), (.agents, "agents-dark", .darkAqua), (.hardware, "hardware-light", .aqua), (.overview, "optimization-light", .aqua)]
+        for (section, filename, appearance) in targets {
+            store.section = section
+            store.showOptimization = filename == "optimization-light"
+            store.captureScheme = appearance == .aqua ? .light : .dark
+            store.showInspector = section != .overview
+            try? await Task.sleep(nanoseconds: 200_000_000)
+            store.selectedID = section == .overview ? nil : store.rows.first?.id
+            await store.loadDetail()
+            guard let window = NSApp.windows.first(where: { $0.title == "Recursos" || $0.contentView != nil && $0.isVisible && $0.frame.width > 900 }) else { continue }
+            window.appearance = NSAppearance(named: appearance)
+            window.setContentSize(NSSize(width: 1200, height: 800))
+            window.center()
+            window.makeKeyAndOrderFront(nil)
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            let destination = directory.appendingPathComponent(filename + ".png")
+            var method = "view-cache"
+            if #available(macOS 14.4, *) {
+                do {
+                    let ownContent = try await SCShareableContent.currentProcess
+                    if let ownWindow = ownContent.windows.first(where: { $0.windowID == UInt32(window.windowNumber) }) {
+                        let filter = SCContentFilter(desktopIndependentWindow: ownWindow)
+                        let config = SCStreamConfiguration()
+                        config.width = Int(window.frame.width * 2); config.height = Int(window.frame.height * 2)
+                        config.showsCursor = false
+                        let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+                        let bitmap = NSBitmapImageRep(cgImage: image)
+                        try bitmap.representation(using: .png, properties: [:])?.write(to: destination)
+                        method = "current-process-window"
+                    }
+                } catch { method = "capture-error: \(error.localizedDescription)" }
+            }
+            if method != "current-process-window", let view = window.contentView, let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+                view.cacheDisplay(in: view.bounds, to: bitmap)
+                if let data = bitmap.representation(using: .png, properties: [:]) { try? data.write(to: destination) }
+            }
+            let info = "window \(window.frame); min \(window.minSize); content \(String(describing: window.contentView?.frame)); bounds \(String(describing: window.contentView?.bounds)); \(method)"
+            try? info.write(to: directory.appendingPathComponent(filename + ".txt"), atomically: true, encoding: .utf8)
+        }
+        let summary = "Native captures; Claude \(store.snapshot?.claude.count ?? 0); diagnostics \(store.snapshot?.diagnostics?.count ?? 0)"
+        try? summary.write(to: directory.appendingPathComponent("result.txt"), atomically: true, encoding: .utf8)
+        store.showOptimization = false
+        try? await Task.sleep(nanoseconds: 300_000_000)
+        NSApp.terminate(nil)
+    }
+}
+#endif

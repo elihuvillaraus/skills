@@ -1,0 +1,53 @@
+Building for debugging...
+[1 / 11]
+[3 / 13] Recursos-product
+[6 / 21] Recursos-product
+[8 / 21] Recursos-product
+[9 / 25] Recursos-product
+[11 / 25] Recursos-product
+[13 / 27] Recursos-product
+[16 / 27] Recursos
+[19 / 31] Recursos
+[21 / 33] Recursos
+[21 / 33] Recursos-product
+[22 / 33]
+[24 / 33] Recursos
+[27 / 32] RecursosTests-product
+[29 / 34] RecursosTests-product
+[33 / 34] RecursosTests-product
+Build complete! (7.61 s)
+Test Suite 'All tests' started at 2026-10-25 13:40:44.291.
+Test Suite 'RecursosTests.xctest' started at 2026-10-25 13:40:44.293.
+Test Suite 'ModelTests' started at 2026-10-25 13:40:44.293.
+Test Case '-[RecursosTests.ModelTests testActiveMaestroBlocksSimulatorAndDiagnosticShutdown]' started.
+Test Case '-[RecursosTests.ModelTests testActiveMaestroBlocksSimulatorAndDiagnosticShutdown]' passed (0.002 seconds).
+Test Case '-[RecursosTests.ModelTests testAgentChildActionKeepsBothIdentities]' started.
+Test Case '-[RecursosTests.ModelTests testAgentChildActionKeepsBothIdentities]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testAgentOwnAndChildCPUAreIndependent]' started.
+Test Case '-[RecursosTests.ModelTests testAgentOwnAndChildCPUAreIndependent]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testCapacityUsesLiveCoreCountWithoutClampingProcessCPU]' started.
+Test Case '-[RecursosTests.ModelTests testCapacityUsesLiveCoreCountWithoutClampingProcessCPU]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testExternalTestCancellationPreservesPIDAndIdentity]' started.
+Test Case '-[RecursosTests.ModelTests testExternalTestCancellationPreservesPIDAndIdentity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testFinishedJobsCannotBeCancelledAndFailedResultsStayFailed]' started.
+Test Case '-[RecursosTests.ModelTests testFinishedJobsCannotBeCancelledAndFailedResultsStayFailed]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testIdleSimulatorDiagnosticTargetsDeviceRatherThanServicePID]' started.
+Test Case '-[RecursosTests.ModelTests testIdleSimulatorDiagnosticTargetsDeviceRatherThanServicePID]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testPIDReuseChangesSelectionIdentity]' started.
+Test Case '-[RecursosTests.ModelTests testPIDReuseChangesSelectionIdentity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testSearchMatchesProjectCommandAndPID]' started.
+Test Case '-[RecursosTests.ModelTests testSearchMatchesProjectCommandAndPID]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testUnavailableGPUIsDistinctFromMeasuredZero]' started.
+Test Case '-[RecursosTests.ModelTests testUnavailableGPUIsDistinctFromMeasuredZero]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testUnidentifiedProcessAndSystemDiagnosticsHaveNoDestructiveAction]' started.
+Test Case '-[RecursosTests.ModelTests testUnidentifiedProcessAndSystemDiagnosticsHaveNoDestructiveAction]' passed (0.000 seconds).
+Test Suite 'ModelTests' passed at 2026-10-25 13:40:44.297.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'RecursosTests.xctest' passed at 2026-10-25 13:40:44.297.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'All tests' passed at 2026-10-25 13:40:44.297.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.003 (0.006) seconds
+􀟈  Test run started.
+􀄵  Testing Library Version: 2084
+􀄵  Target Platform: arm64e-apple-macos14.0
+􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.

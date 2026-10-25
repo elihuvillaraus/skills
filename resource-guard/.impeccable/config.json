@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "em-dash-overuse",
+        "value": "*",
+        "files": [
+          "assets/panel.html"
+        ],
+        "createdAt": "2026-10-25T07:18:28.512Z",
+        "reason": "Las tablas usan guiones para mediciones no disponibles; no son puntuación de prosa."
+      }
+    ]
+  }
+}

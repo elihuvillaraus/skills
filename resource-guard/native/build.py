@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Build a local SwiftUI app using Xcode, with no downloaded packages."""
+import argparse
+from pathlib import Path
+import plistlib
+import shutil
+import subprocess
+import sys
+import tempfile
+
+
+def build(output, debug=False):
+    native = Path(__file__).resolve().parent
+    skill = native.parent
+    cache = Path.home() / "Library/Caches/resource-guard/swift-build"
+    configuration = "debug" if debug else "release"
+    args = ["xcrun", "swift", "build", "--package-path", str(native), "--scratch-path", str(cache),
+            "--configuration", configuration, "--jobs", "2"]
+    subprocess.run(["nice", "-n", "10", *args], check=True)
+    binary_path = subprocess.check_output([*args, "--show-bin-path"], text=True).strip()
+    if output.exists():
+        raise SystemExit(f"El destino ya existe: {output}. Compilar a otra ruta y revisar antes de reemplazarlo.")
+    staging = Path(tempfile.mkdtemp(prefix="recursos-app-")) / "Recursos.app"
+    macos = staging / "Contents/MacOS"
+    resources = staging / "Contents/Resources"
+    macos.mkdir(parents=True)
+    (resources / "engine/scripts").mkdir(parents=True)
+    (resources / "engine/assets").mkdir(parents=True)
+    shutil.copy2(Path(binary_path) / "Recursos", macos / "Recursos")
+    shutil.copy2(skill / "scripts/recursos.py", resources / "engine/scripts/recursos.py")
+    shutil.copy2(skill / "assets/panel.html", resources / "engine/assets/panel.html")
+    info = {"CFBundleName":"Recursos", "CFBundleDisplayName":"Recursos", "CFBundleExecutable":"Recursos",
+            "CFBundleIdentifier":"mx.marketinc.recursos", "CFBundlePackageType":"APPL",
+            "CFBundleShortVersionString":"0.3.0", "CFBundleVersion":"3", "LSMinimumSystemVersion":"14.0",
+            "NSHighResolutionCapable":True, "NSPrincipalClass":"NSApplication",
+            "ResourceGuardPython":sys.executable, "CFBundleIconFile":"AppIcon",
+            "NSAppTransportSecurity":{"NSAllowsLocalNetworking":True}}
+    with (staging / "Contents/Info.plist").open("wb") as stream:
+        plistlib.dump(info, stream)
+    iconset = staging.parent / "Recursos.iconset"
+    subprocess.run(["xcrun", "swift", str(native / "Support/Icon.swift"), str(iconset)], check=True)
+    subprocess.run(["iconutil", "-c", "icns", "-o", str(resources / "AppIcon.icns"), str(iconset)], check=True)
+    subprocess.run(["codesign", "--force", "--sign", "-", str(staging)], check=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(staging, output)
+    print("App creada:", output)
+    return output
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--debug", action="store_true")
+    parser.add_argument("--output", type=Path, default=Path.home() / "Applications/Recursos.app")
+    args = parser.parse_args()
+    build(args.output.expanduser().resolve(), args.debug)

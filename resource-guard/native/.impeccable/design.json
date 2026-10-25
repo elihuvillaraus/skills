@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-25T07:36:23.262490+00:00",
+  "title": "Design System: Recursos · macOS",
+  "extensions": {
+    "native": {
+      "platform": "macOS",
+      "frameworks": [
+        "SwiftUI",
+        "AppKit",
+        "Charts"
+      ],
+      "units": "SwiftUI layout points",
+      "semanticColors": {
+        "accent": "Color.accentColor",
+        "warning": "Color.orange",
+        "success": "Color.green",
+        "window": "NSColor.windowBackgroundColor",
+        "control": "NSColor.controlBackgroundColor",
+        "text": [
+          "primary",
+          "secondary",
+          "tertiary",
+          "quaternary"
+        ],
+        "separator": "separator",
+        "footerMaterial": "bar",
+        "destructive": "ButtonRole.destructive"
+      },
+      "window": {
+        "defaultSize": [
+          1200,
+          800
+        ],
+        "minimumSize": [
+          980,
+          640
+        ],
+        "sidebarWidths": [
+          180,
+          200,
+          230
+        ],
+        "inspectorWidths": [
+          265,
+          290,
+          350
+        ]
+      },
+      "components": [
+        "NavigationSplitView",
+        "List(.sidebar)",
+        "Table(.inset, alternatesRowBackgrounds: true)",
+        "inspector",
+        "Chart",
+        "ProgressView",
+        "DisclosureGroup",
+        "MenuBarExtra(.window)"
+      ],
+      "previewPolicy": "Native controls require native rendering. No HTML/CSS substitute, fixed hex approximation or synthetic tonal ramp.",
+      "evidence": {
+        "source": [
+          "Sources/Views.swift",
+          "Sources/RecursosApp.swift"
+        ],
+        "screenshots": [
+          "/tmp/recursos-layout-fixed/overview-light.png",
+          "/tmp/recursos-layout-fixed/claude-light.png",
+          "/tmp/recursos-layout-fixed/diagnostics-dark.png",
+          "/tmp/recursos-layout-fixed/tests-light.png"
+        ],
+        "reviewScope": "Prior overflow fix only; all four real-window captures contain content and footer. Not whole-app certification."
+      }
+    },
+    "typographyMeta": {
+      "section-title": {
+        "displayName": "Título de sección",
+        "purpose": "Título principal del contenido."
+      },
+      "metric": {
+        "displayName": "Métrica",
+        "purpose": "Lecturas con cifras monoespaciadas."
+      }
+    },
+    "motion": [
+      {
+        "name": "continuous-animation",
+        "value": "none",
+        "purpose": "No ejecutar animaciones continuas."
+      }
+    ]
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "Lenguaje visual de macOS",
+    "overview": "Herramienta nativa de macOS para reconocer el origen y alcance del consumo antes de actuar. La autoridad visual es el lenguaje del sistema elegido por el usuario: controles SwiftUI y AppKit, sin una identidad web superpuesta.\n\nLa densidad favorece la lectura de tareas y mediciones. La selección en la tabla conecta con un inspector; las superficies, estados y símbolos pertenecen a macOS. La implementación es dirigida por código nativo, sin composición raster de referencia.",
+    "keyCharacteristics": [
+      "Barra lateral, toolbar compacta, tabla e inspector nativos.",
+      "Tipografía de sistema y SF Symbols.",
+      "Colores semánticos adaptables a apariencia clara y oscura.",
+      "Sin animaciones continuas."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Color Rule",
+        "body": "Conservar identidades del sistema y permitir que macOS resuelva apariencia, contraste y estado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Native Type Rule",
+        "body": "Usar el sistema tipográfico de macOS y reservar la monoespaciada para datos técnicos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Containment Rule",
+        "body": "Tabla, inspector y pie deben permanecer dentro del espacio de la ventana; las listas desplazan su propio contenido.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do conservar controles, selección y foco nativos.",
+      "Do mantener el contenido dentro de los límites disponibles de la ventana.",
+      "Do mostrar mediciones reales y estados de carga, error y vacío explícitos.",
+      "Do usar cifras monoespaciadas para mediciones, PID y tiempos; fuente monoespaciada para comandos e identificadores."
+    ],
+    "donts": [
+      "Don't sustituir colores semánticos por hexadecimales fijos.",
+      "Don't convertir la app en una WebView ni tomar el panel HTML como implementación nativa.",
+      "Don't añadir animaciones continuas o datos ficticios.",
+      "Don't interpretar varias instancias de diagnosticd como duplicados por sí mismas."
+    ]
+  }
+}
