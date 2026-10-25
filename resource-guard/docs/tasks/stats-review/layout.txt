@@ -1,0 +1,12 @@
+Recursos                           [Revisar acciones…]
+[! Presión de memoria elevada]     lectura hace 2 s
+CPU 21.35%   GPU 45%   Memoria [Atención]   Agentes 33
+historial     historial   presión + desglose
+Mayor consumo                        [Ver procesos]
+Blender       21.35% del Mac · 3.843 núcleos
+Claude / fitai CPU propia + hijos · estado de lectura
+Inspector: origen, ventana, servicios, acciones concretas
+
+Positivo: verde+check. Atención: naranja+triángulo.
+Crítico confirmado: rojo+octágono. Información: azul.
+Neutral/pausa/sin datos: gris+texto; nunca0% ficticio.

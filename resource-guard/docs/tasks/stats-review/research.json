@@ -1,0 +1,112 @@
+{
+  "source": "https://github.com/exelban/stats",
+  "commit": "5cf09a8cb0561ff24c28be4e5374d579d0601818",
+  "version": "v3.0.23",
+  "reviewed": "2026-10-25",
+  "links": {
+    "license": "https://github.com/exelban/stats/blob/5cf09a8cb0561ff24c28be4e5374d579d0601818/LICENSE",
+    "colors": "https://github.com/exelban/stats/blob/5cf09a8cb0561ff24c28be4e5374d579d0601818/Kit/extensions.swift#L259-L283",
+    "pressure": "https://github.com/exelban/stats/blob/5cf09a8cb0561ff24c28be4e5374d579d0601818/Kit/types.swift#L439-L453",
+    "ram": "https://github.com/exelban/stats/blob/5cf09a8cb0561ff24c28be4e5374d579d0601818/Modules/RAM/readers.swift#L37-L103",
+    "cpu": "https://github.com/exelban/stats/blob/5cf09a8cb0561ff24c28be4e5374d579d0601818/Modules/CPU/popup.swift#L199-L281",
+    "gpu": "https://github.com/exelban/stats/blob/5cf09a8cb0561ff24c28be4e5374d579d0601818/Modules/GPU/reader.swift#L102-L253",
+    "cores": "https://github.com/exelban/stats/blob/5cf09a8cb0561ff24c28be4e5374d579d0601818/Kit/plugins/SystemKit.swift#L371-L473",
+    "charts": "https://github.com/exelban/stats/blob/5cf09a8cb0561ff24c28be4e5374d579d0601818/Kit/plugins/Charts.swift",
+    "apple": "https://developer.apple.com/design/human-interface-guidelines/color"
+  },
+  "scope": "Read-only source/UI review and interactive proposal. Installed app unchanged.",
+  "local_probe": [
+    {
+      "name": "cpu0",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu1",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu2",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu3",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu4",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu5",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu6",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu7",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu8",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu9",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu10",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu11",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu12",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu13",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu14",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu15",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu16",
+      "cluster-type": null
+    },
+    {
+      "name": "cpu17",
+      "cluster-type": null
+    }
+  ],
+  "findings": [
+    "usageColor uses blue/orange/red default zones0.6/0.8; this is utilization, not universal health.",
+    "RAMPressure maps normal/warning/critical to systemGreen/systemOrange/systemRed.",
+    "RAM UsageReader reads kernel pressure and separates cache/compression/wired/app. Check sysctl return before classifying unknown as normal.",
+    "CPU popup is AppKit+Kit with charts and processes; adapt hierarchy in existing SwiftUI. Charts.swift has1586lines and internal types.",
+    "GPU reader uses optional driver PerformanceStatistics; global only, not evidence for per-process GPU.",
+    "getCPUCores uses registry cluster-type and generation-dependent M/P/E mapping; property absent on18CPU entries in this local probe; do not assume this reader solves our mapping."
+  ],
+  "validation": {
+    "javascript": "node --check passed",
+    "html": "self-contained, unique IDs",
+    "browser": "Safari actual native interaction",
+    "observed": [
+      "positive state updates text and symbol",
+      "dark appearance visually inspected",
+      "unavailable state remains explicitly unknown",
+      "monochrome toggle aria-pressed works"
+    ],
+    "app_implementation_changed": false
+  }
+}
