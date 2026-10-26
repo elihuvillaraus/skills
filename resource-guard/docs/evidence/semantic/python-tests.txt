@@ -1,0 +1,53 @@
+test_action_capabilities_reflect_server_protection (test_recursos.AttributionTests.test_action_capabilities_reflect_server_protection) ... ok
+test_actions_validate_and_only_signal_selected_target (test_recursos.AttributionTests.test_actions_validate_and_only_signal_selected_target) ... ok
+test_active_detail_updates_activity_history_without_advancing_baseline (test_recursos.AttributionTests.test_active_detail_updates_activity_history_without_advancing_baseline) ... ok
+test_agent_cwd_lookup_is_one_bounded_batch_and_caches_missing (test_recursos.AttributionTests.test_agent_cwd_lookup_is_one_bounded_batch_and_caches_missing) ... ok
+test_candidates_have_explicit_identity_and_no_selected_defaults (test_recursos.AttributionTests.test_candidates_have_explicit_identity_and_no_selected_defaults) ... ok
+test_cpu_activity_history_retains_only_live_identity (test_recursos.AttributionTests.test_cpu_activity_history_retains_only_live_identity) ... ok
+test_descendants_cannot_cross_nested_agent_or_unrelated_tree (test_recursos.AttributionTests.test_descendants_cannot_cross_nested_agent_or_unrelated_tree) ... ok
+test_detail_sanitizes_prompts_and_ports_are_on_demand (test_recursos.AttributionTests.test_detail_sanitizes_prompts_and_ports_are_on_demand) ... ok
+test_each_protected_target_independently (test_recursos.AttributionTests.test_each_protected_target_independently) ... ok
+test_interval_baseline_reuse_and_live_pruning (test_recursos.AttributionTests.test_interval_baseline_reuse_and_live_pruning) ... ok
+test_normalization_and_mixed_tree (test_recursos.AttributionTests.test_normalization_and_mixed_tree) ... ok
+test_ports_queries_only_tcp_listeners (test_recursos.AttributionTests.test_ports_queries_only_tcp_listeners) ... ok
+test_priority_never_raises_existing_nice (test_recursos.AttributionTests.test_priority_never_raises_existing_nice) ... ok
+test_protected_boundaries (test_recursos.AttributionTests.test_protected_boundaries) ... ok
+test_provider_detection_and_wrapper_deduplication (test_recursos.AttributionTests.test_provider_detection_and_wrapper_deduplication) ... ok
+test_real_busy_child_cumulative_cpu_matches_its_own_accounting (test_recursos.AttributionTests.test_real_busy_child_cumulative_cpu_matches_its_own_accounting) ... ok
+test_workload_labels_are_fixed_and_private_arguments_not_exposed (test_recursos.AttributionTests.test_workload_labels_are_fixed_and_private_arguments_not_exposed) ... ok
+test_services_are_attributed_to_their_simulator_or_macos (test_recursos.DiagnosticTests.test_services_are_attributed_to_their_simulator_or_macos) ... ok
+test_inspection_commands_pin_locale_without_mutating_child_environment (test_recursos.IdentityReadTests.test_inspection_commands_pin_locale_without_mutating_child_environment) ... ok
+test_legacy_job_identity_is_not_marked_abandoned_for_locale (test_recursos.IdentityReadTests.test_legacy_job_identity_is_not_marked_abandoned_for_locale) ... ok
+test_selected_identity_does_not_inventory_all_processes (test_recursos.IdentityReadTests.test_selected_identity_does_not_inventory_all_processes) ... ok
+test_browser_classification_does_not_count_helpers (test_recursos.QueueTests.test_browser_classification_does_not_count_helpers) ... ok
+test_cancel_running_and_waiting_jobs (test_recursos.QueueTests.test_cancel_running_and_waiting_jobs) ... ok
+test_explicit_cancel_escalates_if_owned_fixture_ignores_term (test_recursos.QueueTests.test_explicit_cancel_escalates_if_owned_fixture_ignores_term) ... ok
+test_fifo_non_overlap_and_failure_exit_code (test_recursos.QueueTests.test_fifo_non_overlap_and_failure_exit_code) ... ok
+test_panel_rejects_unauthenticated_and_cross_origin_requests (test_recursos.QueueTests.test_panel_rejects_unauthenticated_and_cross_origin_requests) ... /opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_process_identity_rejects_unrelated_target (test_recursos.QueueTests.test_process_identity_rejects_unrelated_target) ... ok
+test_stale_owner_does_not_block_next_job (test_recursos.QueueTests.test_stale_owner_does_not_block_next_job) ... ok
+test_timeout_kills_descendants_and_releases_slot (test_recursos.QueueTests.test_timeout_kills_descendants_and_releases_slot) ... ok
+test_vitest_command_uses_local_install_and_forces_single_worker (test_recursos.QueueTests.test_vitest_command_uses_local_install_and_forces_single_worker) ... ok
+test_actual_browser_virtualization_and_compiler_families (test_recursos.SemanticEngineTests.test_actual_browser_virtualization_and_compiler_families) ... ok
+test_coverage_excludes_fallback_and_counts_families_once (test_recursos.SemanticEngineTests.test_coverage_excludes_fallback_and_counts_families_once) ... ok
+test_cpu_breakdown_shared_delta_and_failure_reset (test_recursos.SemanticEngineTests.test_cpu_breakdown_shared_delta_and_failure_reset) ... ok
+test_detail_below_top16_only_reads_bounded_selection (test_recursos.SemanticEngineTests.test_detail_below_top16_only_reads_bounded_selection) ... ok
+test_generic_action_and_protection (test_recursos.SemanticEngineTests.test_generic_action_and_protection) ... ok
+test_generic_control_hosts_and_nested_targets_are_protected (test_recursos.SemanticEngineTests.test_generic_control_hosts_and_nested_targets_are_protected) ... ok
+test_generic_denies_spoofed_or_unreadable_executable (test_recursos.SemanticEngineTests.test_generic_denies_spoofed_or_unreadable_executable) ... ok
+test_generic_revalidates_owner_and_never_raises_priority (test_recursos.SemanticEngineTests.test_generic_revalidates_owner_and_never_raises_priority) ... ok
+test_host_counter_wrap_is_unsigned_and_zero_delta_unavailable (test_recursos.SemanticEngineTests.test_host_counter_wrap_is_unsigned_and_zero_delta_unavailable) ... ok
+test_memory_16k_invalid_categories_and_optional_swap (test_recursos.SemanticEngineTests.test_memory_16k_invalid_categories_and_optional_swap) ... ok
+test_memory_partition_and_missing_counter (test_recursos.SemanticEngineTests.test_memory_partition_and_missing_counter) ... ok
+test_pressure_checked_unknown_and_failure (test_recursos.SemanticEngineTests.test_pressure_checked_unknown_and_failure) ... ok
+test_process_observations_emit_exact_status_and_intervals (test_recursos.SemanticEngineTests.test_process_observations_emit_exact_status_and_intervals) ... ok
+test_snapshot_returns_all_allowlisted_records (test_recursos.SemanticEngineTests.test_snapshot_returns_all_allowlisted_records) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 85.809s
+
+OK

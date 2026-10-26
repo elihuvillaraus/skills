@@ -58,6 +58,9 @@ struct SystemState: Decodable {
     let core_groups: [CoreGroup]?
     let gpu: GPUMetric?
     let measurement: String?
+    var memory_pressure: MemoryPressure? = nil
+    var memory: MemoryMetric? = nil
+    var cpu_breakdown: CPUBreakdown? = nil
 }
 struct CoreGroup: Decodable { let name: String; let cores: Int }
 struct GPUMetric: Decodable { let percent: Double?; let status: String }
@@ -98,8 +101,16 @@ struct ProcessRecord: Decodable, Hashable {
     let activity: String?
     let descendants: [ProcessChild]?
     let ports: [String]?
+    var descendants_truncated: Bool? = nil
+    var descendant_count: Int? = nil
     let can_stop: Bool?
     let action_blocked_reason: String?
+    var family: String? = nil
+    var cpu_status: String? = nil
+    var cpu_reason: String? = nil
+    var interval_start: Double? = nil
+    var interval_end: Double? = nil
+    var uid: Int? = nil
 }
 struct ProcessChild: Decodable, Hashable, Identifiable {
     var id: String { "\(pid)-\(start)" }
@@ -174,6 +185,7 @@ struct Snapshot: Decodable {
     let processes: [ProcessRecord]
     let agents: [ProcessRecord]?
     let optimization: [OptimizationCandidate]?
+    var process_coverage: ProcessCoverage? = nil
 
     func count(_ section: Section) -> Int {
         switch section {
@@ -289,6 +301,7 @@ struct ResourceRow: Identifiable, Hashable {
 struct CPUSample: Identifiable {
     let date: Date
     let value: Double
+    var segment: Int = 0
     var id: Date { date }
 }
 
@@ -310,4 +323,64 @@ enum Format {
         if n < 3600 { return "\(n / 60) min" }
         return "\(n / 3600) h \((n % 3600) / 60) min"
     }
+}
+
+struct MemoryPressure: Decodable {
+    var status: String? = nil
+    var source: String? = nil
+    var measured_at: Double? = nil
+    var reason: String? = nil
+    var raw_value: Int? = nil
+    var level: String? = nil
+}
+struct MemoryMetric: Decodable {
+    var status: String? = nil
+    var source: String? = nil
+    var measured_at: Double? = nil
+    var reason: String? = nil
+    var total_bytes: Int64? = nil
+    var app_bytes: Int64? = nil
+    var wired_bytes: Int64? = nil
+    var compressed_bytes: Int64? = nil
+    var cache_bytes: Int64? = nil
+    var used_bytes: Int64? = nil
+    var occupied_including_cache_bytes: Int64? = nil
+    var swap_bytes: Int64? = nil
+}
+struct CPUBreakdown: Decodable {
+    var status: String? = nil
+    var source: String? = nil
+    var measured_at: Double? = nil
+    var reason: String? = nil
+    var user_percent: Double? = nil
+    var system_percent: Double? = nil
+    var idle_percent: Double? = nil
+    var interval_start: Double? = nil
+    var interval_end: Double? = nil
+    var duration_seconds: Double? = nil
+}
+struct ProcessCoverage: Decodable {
+    var inventory_count: Int? = nil
+    var returned_count: Int? = nil
+    var measured_count: Int? = nil
+    var fallback_count: Int? = nil
+    var unavailable_count: Int? = nil
+    var own_cpu_sum: Double? = nil
+    var capacity_percent: Double? = nil
+    var cores: Int? = nil
+    var inventory_started_at: Double? = nil
+    var inventory_finished_at: Double? = nil
+    var source: String? = nil
+    var interval_start: Double? = nil
+    var interval_end: Double? = nil
+    var intervals_match_host: Bool? = nil
+    var limitations: [String]? = nil
+    var families: [ProcessFamilyCoverage]? = nil
+}
+struct ProcessFamilyCoverage: Decodable {
+    let id: String
+    var process_count: Int? = nil
+    var measured_count: Int? = nil
+    var own_cpu_sum: Double? = nil
+    var capacity_percent: Double? = nil
 }

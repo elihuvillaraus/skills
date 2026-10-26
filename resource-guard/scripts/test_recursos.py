@@ -28,6 +28,36 @@ sys.exit(m.run_job([sys.executable,'-c',sys.argv[2]],Path.cwd(),int(sys.argv[3])
 """
 
 
+class IdentityReadTests(unittest.TestCase):
+    def test_inspection_commands_pin_locale_without_mutating_child_environment(self):
+        from unittest.mock import patch
+        original=os.environ.get('LC_ALL')
+        with patch.object(subprocess,'check_output',return_value='value\n') as run:
+            self.assertEqual(rg.command(['ps','-p','123']),'value')
+        self.assertEqual(run.call_args.kwargs['env']['LC_ALL'],'C')
+        self.assertEqual(os.environ.get('LC_ALL'),original)
+
+    def test_selected_identity_does_not_inventory_all_processes(self):
+        from unittest.mock import patch
+        output='123 1 123 0.0 12 00:20 Sun Oct 25 19:30:53 2026 ?? S 501 /opt/bin/python worker.py'
+        with patch.object(rg,'command',return_value=output) as command:
+            self.assertTrue(rg.same_process(123,'dom. 25 oct 19:30:53 2026','/opt/bin/python worker.py'))
+        self.assertIn('-p',command.call_args.args[0])
+        self.assertNotIn('-axo',command.call_args.args[0])
+        with patch.object(rg,'command',return_value=output):
+            self.assertFalse(rg.same_process(123,'dom. 25 oct 19:30:54 2026'))
+            self.assertFalse(rg.same_process(123,'lun. 25 oct 19:30:53 2026'))
+            self.assertFalse(rg.same_process(123,'dom. 25 oct 19:30:53 2026','another command'))
+
+    def test_legacy_job_identity_is_not_marked_abandoned_for_locale(self):
+        from unittest.mock import patch
+        job=dict(id='abcdef123456',owner_pid=123,owner_start='dom. 25 oct 19:30:53 2026',status='running')
+        rows=[dict(pid=123,start='Sun Oct 25 19:30:53 2026')]
+        with patch.object(rg,'jobs',return_value=[job]),patch.object(rg,'write_json') as write:
+            rg.reap_jobs(rows)
+        write.assert_not_called()
+
+
 class DiagnosticTests(unittest.TestCase):
     def test_services_are_attributed_to_their_simulator_or_macos(self):
         device_id = "8AD926A5-5F39-4C80-BEBF-1EA8FF10537F"
@@ -86,10 +116,13 @@ class QueueTests(unittest.TestCase):
         return next((j for j in self.jobs() if j["status"] == "running" and "child_pid" in j), None)
 
     def test_fifo_non_overlap_and_failure_exit_code(self):
-        code = "import time,os;print(os.environ['NODE_OPTIONS'],flush=True);time.sleep(.7)"
+        release=self.root / 'release-first'
+        code = "import time,os,pathlib;print(os.environ['NODE_OPTIONS'],flush=True);p=pathlib.Path("+repr(str(release))+");\nwhile not p.exists(): time.sleep(.01)"
         a = self.start(code)
         first = self.wait_for(self.running)
         b = self.start("import sys;sys.exit(7)")
+        self.wait_for(lambda: any(j["owner_pid"]==b.pid for j in self.jobs()))
+        release.touch()
         self.assertEqual(a.wait(timeout=20), 0)
         self.assertEqual(b.wait(timeout=20), 7)
         result = sorted(self.jobs(), key=lambda j: j["created_ns"])
@@ -387,6 +420,179 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(rg._process_history[key]['last_cpu_activity'],101.)
         self.assertEqual(rg._process_previous[key],(10.,1.))
 
+
+class SemanticEngineTests(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import patch
+        self.identity=patch.object(rg,'process_executable_path',return_value='/opt/bin/clang',create=True)
+        self.identity.start()
+        self.addCleanup(self.identity.stop)
+
+    def test_generic_denies_spoofed_or_unreadable_executable(self):
+        from unittest.mock import patch
+        row=AttributionTests().row(cmd='/opt/clang -c x')
+        for path in [None,'/usr/bin/python3','/System/clang']:
+            with patch.object(rg,'process_executable_path',return_value=path):
+                with self.assertRaises(ValueError): rg.checked_process_target(dict(pid=row['pid'],start=row['start']),[row])
+
+    def test_coverage_excludes_fallback_and_counts_families_once(self):
+        rows=[dict(pid=i,start='s',command='/usr/bin/clang -c x',cpu=2.,cpu_method='intervalo libproc',cpu_interval_start=1.,cpu_interval_end=2.) for i in range(40)]
+        rows.append(dict(pid=41,start='s',command='node arbitrary',cpu=90.,cpu_method='ps suavizado: sin línea base'))
+        result=rg.process_coverage(rows,4,1.,2.)
+        self.assertEqual(result['inventory_count'],41)
+        self.assertEqual(result['measured_count'],40)
+        self.assertEqual(result['own_cpu_sum'],80.)
+        self.assertEqual(result['capacity_percent'],20.)
+        self.assertFalse(result['intervals_match_host'])
+        self.assertEqual(sum(f['own_cpu_sum'] or 0 for f in result['families']),80.)
+
+    def test_pressure_checked_unknown_and_failure(self):
+        from unittest.mock import patch
+        for raw,level in [('1','normal'),('2','warning'),('4','critical'),('0',None),('3',None),('6',None),('8',None),('-1',None),('2147483648',None),('true',None),('',None),(True,None)]:
+            with patch.object(rg,'command',return_value=raw):
+                result=rg.read_memory_pressure()
+            self.assertEqual(result['level'],level)
+            if level is None: self.assertNotEqual(result['status'],'ok')
+        with patch.object(rg,'command',side_effect=OSError('unavailable')):
+            self.assertEqual(rg.read_memory_pressure()['status'],'unavailable')
+
+    def test_generic_action_and_protection(self):
+        from unittest.mock import patch
+        row=dict(pid=900091,ppid=1,start='s',uid=os.getuid(),command='/opt/bin/clang -c x')
+        payload=dict(kind='process',pid=row['pid'],start='s')
+        with patch.object(rg,'process_rows',return_value=[row]),patch.object(os,'kill') as kill:
+            rg.action(payload)
+            kill.assert_called_once_with(row['pid'],signal.SIGTERM)
+        for command in ['python arbitrary.py','node arbitrary.js','/Applications/Orca.app/Contents/MacOS/Orca','zsh','/System/tool/clang']:
+            row['command']=command;row.pop('_tokens',None)
+            with self.assertRaises(ValueError): rg.checked_process_target(payload,[row])
+        with self.assertRaises(ValueError): rg.process_detail(True,'s')
+
+    def test_detail_below_top16_only_reads_bounded_selection(self):
+        from unittest.mock import patch
+        factory=AttributionTests().row
+        rows=[factory(900000+i,1,'/opt/clang -c x') for i in range(160)]
+        target=rows[-1]
+        with patch.object(rg,'process_rows',return_value=rows),patch.object(rg,'process_cpu_seconds',return_value=1.) as counter,patch.object(rg,'cwd_for',return_value='Desconocido'),patch.object(rg,'process_ports',return_value={}):
+            result=rg.process_detail(target['pid'],target['start'])
+        self.assertEqual(result['pid'],target['pid'])
+        self.assertEqual(counter.call_count,1)
+        with patch.object(rg,'process_rows',return_value=rows):
+            with self.assertRaises(ValueError): rg.process_detail(target['pid'],'stale')
+
+    def test_generic_revalidates_owner_and_never_raises_priority(self):
+        from unittest.mock import patch
+        factory=AttributionTests().row
+        row=factory(cmd='/opt/clang -c x');foreign=dict(row,uid=os.getuid()+1)
+        payload=dict(kind='process',pid=row['pid'],start=row['start'],can_stop=True)
+        with patch.object(rg,'process_rows',side_effect=[[row],[foreign]]),patch.object(os,'kill') as kill:
+            with self.assertRaises(ValueError): rg.action(payload)
+            kill.assert_not_called()
+        for nice,expected in [(0,10),(15,15)]:
+            with patch.object(rg,'process_rows',return_value=[row]),patch.object(os,'getpriority',return_value=nice),patch.object(os,'setpriority') as change:
+                rg.action(dict(payload,kind='process-priority'))
+                change.assert_called_once_with(os.PRIO_PROCESS,row['pid'],expected)
+        root=factory(900090,1,'codex');child=factory(900091,root['pid'],'/opt/clang -c x')
+        with self.assertRaises(ValueError): rg.checked_process_target(dict(pid=child['pid'],start=child['start']),[root,child])
+
+    def test_cpu_breakdown_shared_delta_and_failure_reset(self):
+        from unittest.mock import patch
+        rg._cpu_previous=None
+        with patch.object(rg,'memory_metrics',return_value={k:None for k in ['total_bytes','occupied_including_cache_bytes','compressed_bytes','swap_bytes']}),patch.object(rg,'read_memory_pressure',return_value={}),patch.object(rg,'hardware_metrics',return_value={}),patch.object(rg,'cpu_ticks',side_effect=[(1,2,3,4),(11,12,33,14),None,(21,22,43,24)]),patch.object(time,'time',side_effect=range(100,200)):
+            self.assertIsNone(rg.system_metrics()['cpu_percent'])
+            value=rg.system_metrics()
+            b=value['cpu_breakdown']
+            self.assertAlmostEqual(sum(b[k] for k in ['user_percent','system_percent','idle_percent']),100.)
+            self.assertEqual(value['cpu_percent'],50.)
+            self.assertEqual(rg.system_metrics()['cpu_breakdown']['status'],'error')
+            self.assertIsNone(rg.system_metrics()['cpu_percent'])
+
+    def test_generic_control_hosts_and_nested_targets_are_protected(self):
+        from unittest.mock import patch
+        factory=AttributionTests().row
+        for name in ['cmux','Orca','orca','launchd','Terminal','iTerm2','-zsh']:
+            row=factory(cmd='/opt/'+name)
+            with patch.object(rg,'process_executable_path',return_value='/opt/'+name):
+                self.assertFalse(rg.process_capability(row,[row])['can_stop'])
+        for command,path in [('node /opt/vite/bin/vite.js','/opt/node'),('node arbitrary.js','/opt/node'),('node arbitrary.js /vitest','/opt/node'),('bun /opt/tsc','/opt/bun')]:
+            row=factory(cmd=command)
+            with patch.object(rg,'process_executable_path',return_value=path):
+                self.assertEqual(rg.process_capability(row,[row])['can_stop'],'arbitrary' not in command)
+
+    def test_process_observations_emit_exact_status_and_intervals(self):
+        row=AttributionTests().row(cmd='/opt/clang')
+        rg._process_previous={}
+        rg.measure_processes([row],{row['pid']:1.},now=10.)
+        self.assertEqual(row['cpu_status'],'fallback')
+        self.assertIsNone(row['interval_start'])
+        rg.measure_processes([row],{row['pid']:2.},now=11.)
+        self.assertEqual(row['cpu_status'],'measured')
+        self.assertAlmostEqual(row['interval_end']-row['interval_start'],1.)
+        self.assertIsNone(row['cpu_reason'])
+        self.assertIsNotNone(row['measured_at'])
+
+    def test_actual_browser_virtualization_and_compiler_families(self):
+        cases=[('/opt/chrome-headless-shell --type=renderer','browser'),('/System/Library/com.apple.Virtualization.VirtualMachine','virtualization'),('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome Helper (Renderer) --type=renderer','browser'),('node /opt/typescript/bin/tsc','compiler')]
+        for command,family in cases:
+            self.assertEqual(rg.process_family(dict(command=command)),family)
+
+    def test_snapshot_returns_all_allowlisted_records(self):
+        from unittest.mock import patch
+        factory=AttributionTests().row
+        rows=[factory(900000+i,1,'/opt/clang -c private-source') for i in range(40)]
+        rg._process_previous={}
+        with patch.object(rg,'process_rows',return_value=rows),patch.object(rg,'process_cpu_seconds',return_value=1.),patch.object(rg,'cache_working_directories'),patch.object(rg,'queue_guard',return_value=__import__('contextlib').nullcontext()),patch.object(rg,'reap_jobs'),patch.object(rg,'jobs',return_value=[]),patch.object(rg,'system_metrics',return_value={}),patch.object(rg,'simulators',return_value=[]),patch.object(rg,'agent_sessions',return_value=[]),patch.object(rg,'browser_sessions',return_value=[]),patch.object(rg,'external_tests',return_value=[]),patch.object(rg,'optimization_candidates',return_value=[]):
+            result=rg.snapshot()
+        self.assertEqual(len(result['processes']),40)
+        self.assertEqual(result['process_coverage']['returned_count'],40)
+        for row in result['processes']:
+            self.assertNotIn('command',row)
+            self.assertNotIn('_tokens',row)
+            self.assertEqual(row['name'],'clang')
+
+    def test_memory_16k_invalid_categories_and_optional_swap(self):
+        from unittest.mock import patch
+        counters={'Pages free':10,'Pages active':30,'Pages inactive':20,'Pages speculative':5,'Pages wired down':10,'Pages occupied by compressor':5,'Pages purgeable':3,'File-backed pages':12}
+        def read(args,**kw):
+            if args[0]=='vm_stat': return 'Mach Virtual Memory Statistics: (page size of 16384 bytes)\n'+'\n'.join(f'{k}: {v}.' for k,v in counters.items())
+            if args[-1]=='hw.memsize': return str(100*16384)
+            raise OSError('swap source missing')
+        with patch.object(rg,'command',side_effect=read): result=rg.memory_metrics()
+        self.assertEqual(result['status'],'ok')
+        self.assertEqual(result['app_bytes'],40*16384)
+        self.assertIsNone(result['swap_bytes'])
+        for value in [-1,100000]:
+            counters['Pages active']=value
+            with patch.object(rg,'command',side_effect=read): result=rg.memory_metrics()
+            self.assertEqual(result['status'],'error')
+            self.assertIsNone(result['app_bytes'])
+        with patch.object(rg,'command',side_effect=subprocess.CalledProcessError(1,['sysctl'])):
+            self.assertEqual(rg.read_memory_pressure()['status'],'error')
+
+    def test_host_counter_wrap_is_unsigned_and_zero_delta_unavailable(self):
+        from unittest.mock import patch
+        memory={k:None for k in ['total_bytes','occupied_including_cache_bytes','compressed_bytes','swap_bytes']}
+        rg._cpu_previous=(99.,(2**32-2,0,0,0))
+        with patch.object(rg,'memory_metrics',return_value=memory),patch.object(rg,'read_memory_pressure',return_value={}),patch.object(rg,'hardware_metrics',return_value={}),patch.object(rg,'cpu_ticks',return_value=(2,2,2,0)),patch.object(time,'time',return_value=100.):
+            result=rg.system_metrics()['cpu_breakdown']
+            self.assertEqual(result['status'],'ok')
+            self.assertEqual(result['user_percent'],50.)
+            rg._cpu_previous=(99.,(2,2,2,0))
+            self.assertIsNone(rg.system_metrics()['cpu_percent'])
+
+    def test_memory_partition_and_missing_counter(self):
+        from unittest.mock import patch
+        vm='Mach Virtual Memory Statistics: (page size of 4096 bytes)\n'+ '\n'.join(f'{k}: {v}.' for k,v in {'Pages free':10,'Pages active':30,'Pages inactive':20,'Pages speculative':5,'Pages wired down':10,'Pages occupied by compressor':5,'Pages purgeable':3,'File-backed pages':12}.items())
+        def read(args,**kw):
+            return vm if args[0]=='vm_stat' else ('409600' if args[-1]=='hw.memsize' else 'total = 1G used = 0.5G free = 0.5G')
+        with patch.object(rg,'command',side_effect=read): result=rg.memory_metrics()
+        self.assertEqual(result['app_bytes'],40*4096)
+        self.assertEqual(result['used_bytes'],55*4096)
+        self.assertEqual(result['swap_bytes'],512*1024**2)
+        vm=vm.replace('Pages active: 30.','')
+        with patch.object(rg,'command',side_effect=read): result=rg.memory_metrics()
+        self.assertNotEqual(result['status'],'ok')
+        self.assertIsNone(result['app_bytes'])
 
 if __name__ == "__main__":
     unittest.main()

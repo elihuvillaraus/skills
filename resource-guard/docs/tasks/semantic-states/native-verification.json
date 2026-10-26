@@ -1,0 +1,30 @@
+{
+  "smoke": {
+    "passed": false,
+    "failed": true,
+    "classification": "environment_blocked",
+    "reason": "macOS session locked; remaining native menu, accessibility settings and recovery controls cannot be exercised"
+  },
+  "verified": [
+    "inventory beyond16",
+    "cfprefsd search and protectedPID4959 detail",
+    "nativeRAMsort",
+    "pause historical memory warning",
+    "distincttable/detailtimestamps",
+    "ownwindowlight/dark/hardware/agent/optimizationscreenshots",
+    "noncolorsemantics"
+  ],
+  "remaining": [
+    "unlockedmenu/popover and openmain",
+    "genuineIncreaseContrast",
+    "remainingkeyboardunavailable/recoveryflows"
+  ],
+  "tests": {
+    "python": 44,
+    "swift": 20
+  },
+  "screenshots": "docs/evidence/semantic/",
+  "code_review": "approved",
+  "beta_completion": "pending",
+  "default_app_replaced": false
+}

@@ -1,0 +1,72 @@
+{
+  "recorded_at": "2026-10-26T06:10:56.537061+00:00",
+  "method": "Two sequential full snapshot calls in one imported module per engine; first cold, second warm. Each call has an independent 45-second parent deadline. No engine command timeout is changed.",
+  "environment": {
+    "LC_ALL": "C",
+    "RESOURCE_GUARD_STATE": "separate empty temporary directory per engine",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "caveats": [
+    "The machine workload is nondeterministic and snapshots run sequentially; this is bounded local evidence, not a controlled machine-independent performance threshold.",
+    "Cold and warm calls share each engine module baseline and working-directory caches, but engines do not share state.",
+    "process_time measures only Python process CPU, excluding CPU consumed by external helper commands. Wall time includes helper waits.",
+    "The installed engine returns only its top 16 processes. measured_baseline_inventory counts retained readable libproc baseline identities, not every inventory row; the old response does not expose a total inventory count. New coverage_inventory_count reports the full returned inventory.",
+    "Temporary state isolates reap_jobs and queue bookkeeping from the real user queue. No actions or tests were invoked."
+  ],
+  "engines": [
+    {
+      "label": "installed_0.3",
+      "source_path": "/Users/elihuvillaraus/Applications/Recursos.app/Contents/Resources/engine/scripts/recursos.py",
+      "sha256": "f27350bb0d930dcb15c7de95ac78d423db085e741ff736497adc8c4ef9dd153d",
+      "calls": [
+        {
+          "phase": "cold",
+          "success": true,
+          "wall_seconds": 9.078723417129368,
+          "process_cpu_seconds": 4.641591,
+          "returned_processes": 16,
+          "measured_baseline_inventory": 1639,
+          "coverage_inventory_count": null
+        },
+        {
+          "phase": "warm",
+          "success": true,
+          "wall_seconds": 8.943072124850005,
+          "process_cpu_seconds": 4.634367,
+          "returned_processes": 16,
+          "measured_baseline_inventory": 1649,
+          "coverage_inventory_count": null
+        }
+      ],
+      "worker_exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "label": "canonical_new",
+      "source_path": "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/recursos.py",
+      "sha256": "ecd14f343678c06fb7b129dedc1cc83003b0561e44d58dadf3fea09676977a46",
+      "calls": [
+        {
+          "phase": "cold",
+          "success": true,
+          "wall_seconds": 3.008404750144109,
+          "process_cpu_seconds": 0.44041199999999997,
+          "returned_processes": 1871,
+          "measured_baseline_inventory": 1626,
+          "coverage_inventory_count": 1871
+        },
+        {
+          "phase": "warm",
+          "success": true,
+          "wall_seconds": 2.3783253750298172,
+          "process_cpu_seconds": 0.43588399999999994,
+          "returned_processes": 1870,
+          "measured_baseline_inventory": 1625,
+          "coverage_inventory_count": 1870
+        }
+      ],
+      "worker_exit_code": 0,
+      "stderr": ""
+    }
+  ]
+}

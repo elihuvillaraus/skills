@@ -23,15 +23,17 @@ def build(output, debug=False):
     staging = Path(tempfile.mkdtemp(prefix="recursos-app-")) / "Recursos.app"
     macos = staging / "Contents/MacOS"
     resources = staging / "Contents/Resources"
+    executable_name = "RecursosReview" if debug else "Recursos"
+    app_name = "Recursos Review" if debug else "Recursos"
     macos.mkdir(parents=True)
     (resources / "engine/scripts").mkdir(parents=True)
     (resources / "engine/assets").mkdir(parents=True)
-    shutil.copy2(Path(binary_path) / "Recursos", macos / "Recursos")
+    shutil.copy2(Path(binary_path) / "Recursos", macos / executable_name)
     shutil.copy2(skill / "scripts/recursos.py", resources / "engine/scripts/recursos.py")
     shutil.copy2(skill / "assets/panel.html", resources / "engine/assets/panel.html")
-    info = {"CFBundleName":"Recursos", "CFBundleDisplayName":"Recursos", "CFBundleExecutable":"Recursos",
-            "CFBundleIdentifier":"mx.marketinc.recursos", "CFBundlePackageType":"APPL",
-            "CFBundleShortVersionString":"0.3.0", "CFBundleVersion":"3", "LSMinimumSystemVersion":"14.0",
+    info = {"CFBundleName":app_name, "CFBundleDisplayName":app_name, "CFBundleExecutable":executable_name,
+            "CFBundleIdentifier":"mx.marketinc.recursos.review" if debug else "mx.marketinc.recursos", "CFBundlePackageType":"APPL",
+            "CFBundleShortVersionString":"0.4.0", "CFBundleVersion":"4", "LSMinimumSystemVersion":"14.0",
             "NSHighResolutionCapable":True, "NSPrincipalClass":"NSApplication",
             "ResourceGuardPython":sys.executable, "CFBundleIconFile":"AppIcon",
             "NSAppTransportSecurity":{"NSAllowsLocalNetworking":True}}

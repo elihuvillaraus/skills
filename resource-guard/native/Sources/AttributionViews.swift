@@ -21,6 +21,7 @@ struct HardwareView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 MetricsStrip(system: system)
+                MemoryBreakdownView(memory: system.memory)
                 HStack(alignment: .firstTextBaseline) {
                     Text("Actividad por núcleo").font(.headline)
                     Spacer()
@@ -60,6 +61,7 @@ struct AgentDetailView: View {
     @State private var pending: ActionPayload?
     @State private var outcome: String?
     var record: ProcessRecord? { store.detail ?? row.process }
+    var isPriority: Bool { pending?.kind == "priority" || pending?.kind == "process-priority" }
     var body: some View {
         VStack(alignment: .leading, spacing: 13) {
             Divider()
@@ -77,10 +79,13 @@ struct AgentDetailView: View {
             if store.detailLoading { ProgressView().controlSize(.small) }
             if let record {
                 DetailLine(title: "CPU propia", value: Format.percent(record.own_cpu ?? record.cpu))
-                DetailLine(title: "CPU de hijos", value: record.children_cpu.map(Format.percent) ?? "Sin lectura")
+                DetailLine(title: record.descendants_truncated == true ? "CPU de hijos (parcial)" : "CPU de hijos", value: record.children_cpu.map(Format.percent) ?? "Sin lectura")
                 DetailLine(title: "RAM propia", value: Format.residentMemory(record.rss_bytes))
-                DetailLine(title: "RAM con hijos", value: record.tree_rss_bytes.map(Format.residentMemory) ?? "Sin lectura")
+                DetailLine(title: record.descendants_truncated == true ? "RAM con hijos (parcial)" : "RAM con hijos", value: record.tree_rss_bytes.map(Format.residentMemory) ?? "Sin lectura")
                 if let seconds = record.cpu_seconds { DetailLine(title: "CPU acumulada", value: Format.duration(seconds)) }
+                if record.descendants_truncated == true {
+                    Text("Total parcial: se midieron hasta 128 de \(record.descendant_count ?? 128) descendientes. El resto no está incluido.").font(.system(size: 12)).foregroundStyle(.secondary)
+                }
                 Text(record.cpu_method ?? "Lectura suavizada de ps; espera otra observación.").font(.system(size: 12)).foregroundStyle(.secondary)
                 if let seconds = record.observed_seconds { Text("Ventana observada: \(Format.duration(seconds))").font(.system(size: 12)).foregroundStyle(.secondary) }
                 if let last = record.last_cpu_activity {
@@ -94,13 +99,17 @@ struct AgentDetailView: View {
                     Text("Puertos en escucha").font(.system(size: 12, weight: .semibold))
                     Text(ports.joined(separator: "\n")).font(.system(size: 11, design: .monospaced)).textSelection(.enabled)
                 }
-                if record.provider != nil {
-                Button("Reducir prioridad…") { pending = ActionPayload(kind: "priority", pid: row.pid, start: row.start) }
-                    .disabled(store.actionRunning || record.can_stop == false)
+                if record.can_stop == true {
+                    Button("Reducir prioridad…") { pending = ActionPayload(kind: record.provider != nil ? "priority" : "process-priority", pid: row.pid, start: row.start) }
+                        .disabled(store.actionRunning)
+                    if record.provider == nil {
+                        Button("Detener este proceso…", role: .destructive) { pending = ActionPayload(kind: "process", pid: row.pid, start: row.start) }
+                            .disabled(store.actionRunning)
+                    }
                 }
                 if let reason = record.action_blocked_reason { Text(reason).font(.system(size: 12)).foregroundStyle(.secondary) }
                 if let descendants = record.descendants {
-                    Text("Procesos hijos mostrados · \(descendants.count) (hasta 128)").font(.system(size: 12, weight: .semibold))
+                    Text("Procesos hijos mostrados · \(descendants.count) de \(record.descendant_count ?? descendants.count)").font(.system(size: 12, weight: .semibold))
                     if descendants.isEmpty { Text("Sin descendientes vivos en esta lectura.").font(.system(size: 12)).foregroundStyle(.secondary) }
                     ForEach(descendants) { child in
                         VStack(alignment: .leading, spacing: 6) {
@@ -113,7 +122,7 @@ struct AgentDetailView: View {
                                 Button("Copiar PID") { store.copy(String(child.pid)) }
                                 Spacer()
                                 Button("Detener…", role: .destructive) {
-                                    pending = ActionPayload(kind: "agent-child", pid: child.pid, start: child.start, owner_pid: row.pid, owner_start: row.start)
+                                    pending = record.provider != nil ? ActionPayload(kind: "agent-child", pid: child.pid, start: child.start, owner_pid: row.pid, owner_start: row.start) : ActionPayload(kind: "process", pid: child.pid, start: child.start)
                                 }.disabled(store.actionRunning || child.can_stop != true)
                             }.font(.system(size: 11))
                             if let reason = child.action_blocked_reason { Text(reason).font(.system(size: 11)).foregroundStyle(.secondary) }
@@ -125,9 +134,9 @@ struct AgentDetailView: View {
             if let error = store.detailError { Text(error).font(.system(size: 12)).foregroundStyle(.orange) }
             if let outcome { Text(outcome).font(.system(size: 12)).textSelection(.enabled) }
         }
-        .alert(pending?.kind == "priority" ? "Reducir prioridad" : "Detener proceso hijo", isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } })) {
+        .alert(isPriority ? "Reducir prioridad" : "Detener proceso seleccionado", isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } })) {
             Button("Volver", role: .cancel) { pending = nil }
-            Button("Aplicar", role: pending?.kind == "priority" ? nil : .destructive) {
+            Button("Aplicar", role: isPriority ? nil : .destructive) {
                 if let payload = pending {
                     Task {
                         store.actionRunning = true
@@ -140,7 +149,7 @@ struct AgentDetailView: View {
                 pending = nil
             }
         } message: {
-            Text(pending?.kind == "priority" ? "Se reducirá la prioridad de esta sesión para favorecer otras tareas. No es un límite de CPU." : "Se enviará SIGTERM únicamente al PID seleccionado. Puede interrumpir trabajo sin guardar. El motor comprobará identidad y pertenencia a esta sesión.")
+            Text(isPriority ? "Se reducirá la prioridad de esta sesión para favorecer otras tareas. No es un límite de CPU." : "Se enviará SIGTERM únicamente al PID seleccionado. Puede interrumpir trabajo sin guardar. El motor comprobará identidad, usuario y protecciones. No cerrará otros procesos automáticamente.")
         }
     }
 }

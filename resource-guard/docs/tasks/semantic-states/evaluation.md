@@ -1,0 +1,67 @@
+# Independent implementation evaluation
+
+Date: 2026-10-26. Rigor: Beta. Current verdict: EVALUATOR_REJECTED, pending correction and final evidence.
+
+This review read the approved PRD, specifications, judgment and native model report, then inspected the engine and native consumers. Code discovery used the indexed resource-guard graph first; the index did not contain current telemetry definitions, so current files were read directly. No builds, tests, process actions or user-session shutdowns were initiated by this evaluator.
+
+## Concrete implementation findings
+
+1. Automatic UI events bypass pause. `MenuView.onAppear` and `MainView`'s `NSApplication.didBecomeActiveNotification` observer call `refresh(force: true)`. Opening the menu or activating the app therefore initiates a snapshot request while paused. The specification permits an explicit manual update during pause, not automatic updates caused by visibility changes. These event paths should use the ordinary refresh guard; the explicit Update controls can remain forced.
+
+2. The collapsed inactive menu retains a live presentation until the 24-second age threshold. Its label directly uses `memoryPresentation` and `observationPresentation`, which do not incorporate inactive/collapsed state. Immediately hiding the main app leaves the retained observation represented as live. The accepted contract explicitly requires collapsed inactive indicators to identify retained observations as historical. Add a presentation-only visibility distinction without another poller.
+
+3. Bounded detail attribution is presented as complete. `process_detail` measures the selected root and the first 128 descendants, then calls `enrich(row, selected)`. Its child CPU and tree RSS totals consequently cover only that subset. Although the endpoint emits `descendants_truncated` and `descendant_count`, the native model does not decode them and the inspector labels the totals simply “CPU de hijos” and “RAM con hijos”. Saying the list shows “hasta 128” does not establish whether this particular tree is truncated or qualify the displayed aggregate. Decode the fields and label partial totals explicitly when truncated.
+
+4. The process table's fallback marker is unreachable for current snapshots. Its numeric CPU cell checks `cpu_status == "fallback"` to add the approximate sign. Snapshot process records allowlist `cpu_method`, but never emit `cpu_status`; fallback values therefore look exact. Use the actual method as a compatibility fallback or emit the status consistently. The semantic state correctly becomes unavailable when the method is not interval libproc, but the adjacent numerical value still needs a visible fallback distinction.
+
+5. Child CPU totals can combine valid intervals and ps fallback. `enrich` sums every child's numeric CPU, and detail labels that aggregate as “CPU de hijos”; only the root/overall method text describes the mixed tree. The inspector should identify the aggregate as mixed/estimated when any included child is fallback, or return a measured-only aggregate with explicit missing coverage. Do not claim a valid interval sum for unlike sources.
+
+These findings were sent promptly to the coordinator for correction. The engine workload identity guards were still being amended by their owner, so this report does not certify an intermediate revision as final action-safety approval.
+
+## Evidence verified so far
+
+The shared semantic classifier keeps severity separate from freshness, applies the exact 24-second inclusive boundary and retains historical critical pressure. High CPU remains informational. ResourceStore owns one polling task; chart rendering does not issue requests. Histories append strictly newer dated values, remain bounded at 90 and split segments after pause, failed refresh or long gaps. Old telemetry keys are optional in native decoding. Coverage sums own libproc CPU once per inventory row and excludes ps fallback; families partition the inventory instead of summing overlapping trees. All-process records use a scalar allowlist and omit full command arguments, cwd and listeners. Detail counter and listener collection is bounded to selected root and descendants.
+
+The coordinator's `/tmp/recursos-semantic-full-swift.log` records 19 passing Swift tests and zero failures. At inspection time `/tmp/resource-guard-semantic-backend-final.log` was still in progress; it was not treated as a successful suite. The real busy-child accounting regression had already recorded a passing line in that ongoing log.
+
+## Required evidence before approval
+
+The final backend suite result, correction checks for the findings above, and final native interaction evidence remain necessary. Native verification must cover search beyond 16, sorting and selection, inspector/detail timestamps and listeners, hardware and all prior sections, optimization effects, menu open-main, pause/resume, unavailable state, light/dark/increased contrast, keyboard operation and noncolor meanings. Screenshots must be actual own-window ScreenCaptureKit evidence; debug state-setting alone does not prove accessibility/control interactions.
+
+Bounded before/after monitor overhead measurements are also not yet available in the reviewed task directory. Record inventory size, snapshot wall time and engine CPU over a fixed observation interval on a comparable workload, and investigate material changes. Native tests and static inspection cannot replace that measurement.
+
+Local installation, recoverable backup, mirror synchronization, package creation and local commit are delivery gates after implementation approval; no push or external release is authorized.
+
+## Follow-up inspection of corrections
+
+The coordinator's follow-up revision resolves findings 1–4 in source. Both automatic visibility paths now call `visibilityChanged`, which updates visibility state and calls nonforced `refresh`; pause is respected by the existing central guard. The new VisibilityTests regression verifies those event calls do not connect while paused. `retainedWhenHidden` wraps otherwise-live presentations as historical when app and menu are inactive, without changing the measurement timestamp. The detail model now decodes descendant count/truncation and the inspector explicitly labels partial child CPU/tree RAM totals with the number excluded from the bounded measurement. Snapshot and detail rows now emit CPU status, reason, observation timestamp and interval fields, making the existing fallback marker reachable.
+
+The mixed-source detail aggregate remains accompanied immediately by its `mixto/respaldo: árbol vivo` method text, which is adequate qualification for finding 5 when combined with the new partial labels; it must not be described elsewhere as a measured-only aggregate. Static review of these corrections found no new blocker. `/tmp/recursos-semantic-swift-final.log` records 20 passing Swift tests and zero failures.
+
+A separate local engine lifecycle issue involving locale-dependent `ps lstart` identity was discovered during final deployment preparation. Its canonical-locale and legacy-identity correction is still owned by the backend author and is not yet certified by this evaluator. Final backend results, native interaction/screenshots and measured overhead remain outstanding. The provisional verdict remains EVALUATOR_REJECTED because those required gates are not yet evidenced, rather than because findings 1–4 remain open.
+
+## Final backend evidence review
+
+`/tmp/recursos-semantic-python-verified.log` records the complete final backend suite: 44 tests, 85.809 seconds, OK. This supersedes the earlier evidence-pending suite status without concealing the intermediate failed runs documented by the backend author. The final locale changes use a copied command environment, explicit English/Spanish calendar parsing with weekday validation, and selected-PID reads through the same parser. The evaluator found no safety regression in those inspected changes. Test-only FIFO synchronization waits for an explicit release file rather than depending on an easily missed brief running phase; existing behavioral assertions and timeout limits remain.
+
+The backend report provides live snapshot and classification cost measurements. The classification comparison improved from 17.198 wall/1.7766 CPU seconds for 1,589 rows to 0.805 wall/0.0839 CPU seconds for 1,599 rows. The new snapshot measured 7.960 wall/0.358 CPU seconds for 1,559 processes. These measurements support reduced parsing cost and disclose sequential workloads; they do not yet supply the specification's literal before/after full snapshot and engine CPU fixed-interval comparison. That narrower remaining measurement requirement was reported to the coordinator.
+
+The coordinator reports actual native control interactions reaching 1,923 inventory rows, a search with six cfprefsd matches beyond the old top sixteen, selected protected same-user PID 4959, RAM sorting, historical warning while paused, and distinct table/detail times of 02:03:56 and 02:04:32. These are useful interaction observations; at this checkpoint the screenshot directory `/tmp/recursos-semantic-captures` was empty and optimization/menu interaction evidence was still pending. The evaluator has not converted those incomplete gates into approval.
+
+## Native image and complete overhead review
+
+The evaluator inspected actual own-window images for overview light/dark, Claude detail, hardware and optimization under `/tmp/recursos-semantic-captures`. Their capture metadata identifies `current-process-window`. The complete all-process count and source distinctions are visible, including approximate fallback CPU, host user/system/idle percentages and measured family coverage. Claude detail separates table and detail times and retains own/child attribution. Hardware preserves explicit denominator/core explanations. The optimization sheet has unchecked choices, concrete selected-PID effects and disabled “Aplicar selección (0)”; no automatic effect is implied. No additional functional layout blocker was found in these images. Table status text is truncated at this window size, while footer and inspector still identify historical observation.
+
+The first light capture exposes weak contrast in green/blue semantic text, which the coordinator has corrected by retaining semantic glyph color and using primary text. The first increased-contrast image is byte-identical to the first dark image and is not accepted as proof of increased contrast. Corrected light/contrast/monochrome captures and actual menu interaction remain pending; state-setting captures establish rendering, not native control interaction.
+
+`overhead.json` now supplies the missing full-snapshot comparison with bounded deadlines, separate isolated engine state, source hashes and explicit caveats. Installed cold/warm wall times were 9.079/8.943 seconds with 4.642/4.634 Python CPU seconds; new cold/warm times were 3.008/2.378 seconds with 0.440/0.436 Python CPU seconds. The new engine returned 1,871/1,870 processes versus the old response's sixteen, while measured baseline inventories were of comparable order. CPU excludes helper-command CPU and sequential live workloads vary; these are disclosed limits, not an observed overhead regression. This evidence satisfies the practical bounded before/after monitor-overhead gate.
+
+## Final scoped verdict
+
+Code review: APPROVED for the inspected implementation. The concrete findings from this review are resolved, the final backend suite has 44 passing tests, and `/tmp/recursos-semantic-swift-verified.log` confirms 20 passing Swift tests. Bounded full-snapshot measurement shows lower observed overhead. No new implementation blocker was identified.
+
+The evaluator inspected the corrected `/tmp/recursos-semantic-captures-accessible/overview-light.png` and `overview-monochrome.png`. Semantic labels now use primary text while symbols retain state color; warning, historical status and approximate/unavailable process readings remain understandable without color. The monochrome capture crops part of the heading into the toolbar, so it establishes noncolor semantics but is not a normal-layout reference. Existing normal light/dark captures remain the layout evidence.
+
+Overall Beta completion: EVALUATOR_REJECTED, validation incomplete. This is a validation gate, not an unresolved code defect. The coordinator confirmed the macOS session is locked (`IOConsoleUsers.CGSSessionScreenIsLocked=true`), blocking reliable native control automation. Required outstanding evidence is actual unlocked menu/popover interaction and opening the main window, genuine system Increase Contrast behavior, and completion of the remaining required keyboard/unavailable/recovery controls recorded in the native verification checklist. The requested AppKit appearance is not genuine Increase Contrast evidence: on this OS the requested high-contrast Aqua appearance resolves to Aqua, and SwiftUI's effective scheme may remain DarkAqua. Do not claim those controls or OS accessibility settings passed from a requested-appearance filename or programmatically selected view alone.
+
+Verified work may be saved and retained for review. Do not mark the PRD complete or treat the local delivery as finally certified until the remaining Beta native gates are observed and this verdict is updated. No additional tests or rebuilds are needed merely to repeat already-green evidence; resume the outstanding native checks after the user unlocks the session.

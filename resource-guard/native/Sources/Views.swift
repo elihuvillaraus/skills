@@ -6,7 +6,6 @@ import SwiftUI
 struct MainView: View {
     @EnvironmentObject var store: ResourceStore
     @State private var confirmAction: ResourceRow?
-    private let timer = Timer.publish(every: 8, on: .main, in: .common).autoconnect()
 
     var body: some View {
         GeometryReader { bounds in
@@ -15,7 +14,7 @@ struct MainView: View {
                 .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 230)
         } detail: {
             VStack(spacing: 0) {
-                content
+                content(availableHeight: bounds.size.height)
                 footer
             }
             .frame(height: bounds.size.height, alignment: .top)
@@ -52,6 +51,7 @@ struct MainView: View {
         .frame(minWidth: 980, minHeight: 640)
         #if DEBUG
         .preferredColorScheme(store.captureScheme)
+        .saturation(store.captureMonochrome ? 0 : 1)
         #endif
         .sheet(isPresented: $store.showOptimization) { OptimizationView().environmentObject(store) }
         .task(id: store.selectedID) { await store.loadDetail() }
@@ -62,9 +62,11 @@ struct MainView: View {
             await CaptureCoordinator.run(store: store)
             #endif
         }
-        .onReceive(timer) { _ in Task { await store.refresh() } }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            Task { await store.refresh(force: true) }
+            Task { await store.visibilityChanged(active: true) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            Task { await store.visibilityChanged(active: false) }
         }
         .alert(confirmAction?.actionTitle ?? "Confirmar acción", isPresented: Binding(
             get: { confirmAction != nil }, set: { if !$0 { confirmAction = nil } }
@@ -81,8 +83,8 @@ struct MainView: View {
         }
     }
 
-    private var content: some View {
-        VStack(alignment: .leading, spacing: 20) {
+    private func content(availableHeight: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
             if let error = store.error {
                 MessageBanner(text: error, isError: true) { Task { await store.refresh(force: true) } }
             } else if let message = store.message {
@@ -98,8 +100,19 @@ struct MainView: View {
             }
             if let snapshot = store.snapshot {
                 if store.section == .overview {
-                    MetricsStrip(system: snapshot.system)
-                    ActivityView(snapshot: snapshot, samples: store.history)
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 16) {
+                            MemoryConditionView()
+                            MetricsStrip(system: snapshot.system)
+                            CPUCoverageView(snapshot: snapshot)
+                            ActivityView(snapshot: snapshot, samples: store.history)
+                            MemoryBreakdownView(memory: snapshot.system.memory)
+                            HStack(spacing: 24) {
+                                MiniHistoryView(title: "GPU global", samples: store.gpuHistory)
+                                MiniHistoryView(title: "Presión de memoria · 1 normal / 2 advertencia / 3 crítica", samples: store.memoryHistory, pressure: true)
+                            }
+                        }.padding(.trailing, 6)
+                    }.frame(height: min(360, max(200, availableHeight - 420)))
                 }
                 if store.section == .hardware {
                     HardwareView(system: snapshot.system)
@@ -107,7 +120,7 @@ struct MainView: View {
                 HStack {
                     Text(store.section == .overview ? "Mayor consumo" : store.section.rawValue).font(.headline)
                     Spacer()
-                    Text("\(store.rows.count) \(store.rows.count == 1 ? "tarea" : "tareas")").font(.system(size: 12)).foregroundStyle(.secondary)
+                    Text("\(store.rows.count) visibles de \(snapshot.count(store.section)) tareas").font(.system(size: 12)).foregroundStyle(.secondary)
                 }
                 ResourceTable(rows: store.rows)
                     .overlay { if store.rows.isEmpty { EmptySectionView(section: store.section, searching: !store.search.isEmpty) } }
@@ -121,15 +134,14 @@ struct MainView: View {
                 Spacer()
             } else { Spacer() }
         }
-        .padding(24)
+        .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Color(nsColor: .windowBackgroundColor))
     }
 
     private var footer: some View {
         HStack(spacing: 7) {
-            Circle().fill(store.error != nil ? Color.orange : store.paused ? Color.secondary : Color.green).frame(width: 6, height: 6)
-            Text(store.error != nil ? "Sin conexión" : store.paused ? "En pausa" : "Lectura local")
+            StateLabel(presentation: store.observationPresentation)
             if let timestamp = store.snapshot?.timestamp {
                 Text("·")
                 Text(Date(timeIntervalSince1970: timestamp), style: .time).monospacedDigit()
@@ -191,9 +203,9 @@ struct MetricsStrip: View {
     let system: SystemState
     var body: some View {
         HStack(alignment: .top, spacing: 18) {
-            MetricView(title: "CPU total", value: system.cpu_percent.map(Format.percent) ?? "—", detail: "\(system.cores) núcleos", tint: (system.cpu_percent ?? 0) > 90 ? .orange : .primary)
-            MetricView(title: "Memoria ocupada", value: Format.memory(system.used_bytes), detail: "De \(Format.memory(system.total_bytes)) · incluye caché")
-            MetricView(title: "Swap usado", value: Format.memory(system.swap_bytes), detail: "\(Format.memory(system.compressed_bytes)) comprimidos")
+            MetricView(title: "CPU total", value: system.cpu_percent.map(Format.percent) ?? "—", detail: "\(system.cores) núcleos", tint: .accentColor)
+            MetricView(title: "Memoria ocupada", value: system.memory == nil ? Format.memory(system.used_bytes) : system.memory?.occupied_including_cache_bytes.map(Format.memory) ?? "—", detail: "De \(Format.memory(system.total_bytes)) · incluye caché")
+            MetricView(title: "Swap usado", value: system.memory == nil ? Format.memory(system.swap_bytes) : system.memory?.swap_bytes.map(Format.memory) ?? "—", detail: (system.memory == nil ? Format.memory(system.compressed_bytes) : system.memory?.compressed_bytes.map(Format.memory) ?? "—") + " comprimidos")
             MetricView(title: "Carga de 1 minuto", value: Format.number(system.load.first ?? 0), detail: "Referencia: \(system.cores) núcleos")
         }.padding(.bottom, 19).overlay(alignment: .bottom) { Divider() }
     }
@@ -213,8 +225,8 @@ struct ActivityView: View {
                 }
                 if samples.count > 1 {
                     Chart(samples.suffix(45)) { sample in
-                        AreaMark(x: .value("Hora", sample.date), y: .value("CPU", sample.value)).foregroundStyle(Color.accentColor.opacity(0.09))
-                        LineMark(x: .value("Hora", sample.date), y: .value("CPU", sample.value)).foregroundStyle(Color.accentColor).lineStyle(StrokeStyle(lineWidth: 1.8))
+                        AreaMark(x: .value("Hora", sample.date), y: .value("CPU", sample.value), series: .value("Tramo", sample.segment)).foregroundStyle(Color.accentColor.opacity(0.09))
+                        LineMark(x: .value("Hora", sample.date), y: .value("CPU", sample.value), series: .value("Tramo", sample.segment)).foregroundStyle(Color.accentColor).lineStyle(StrokeStyle(lineWidth: 1.8))
                     }
                     .chartYScale(domain: 0...100)
                     .chartYAxis { AxisMarks(values: [0, 50, 100]) { AxisGridLine().foregroundStyle(.secondary.opacity(0.12)); AxisValueLabel().font(.system(size: 11)) } }
@@ -252,7 +264,7 @@ struct ResourceTable: View {
             TableColumn("Tarea / origen", value: \.title) { row in
                 HStack(spacing: 10) {
                     Image(systemName: row.section == .overview || row.section == .processes ? "app" : row.section.symbol)
-                        .font(.system(size: 16)).foregroundStyle(row.section == .diagnostics ? Color.orange : Color.accentColor).frame(width: 22)
+                        .font(.system(size: 16)).foregroundStyle(Color.accentColor).frame(width: 22)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(row.title).font(.system(size: 13, weight: .medium)).lineLimit(1)
                         if !row.subtitle.isEmpty { Text(row.subtitle).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1) }
@@ -266,11 +278,11 @@ struct ResourceTable: View {
                 }
             }.width(min: 130, ideal: 240)
             TableColumn("Estado", value: \.status) { row in
-                Text(row.status).font(.system(size: 12)).foregroundStyle(row.status == "Externa" ? Color.orange : Color.secondary).lineLimit(1)
+                StateLabel(presentation: store.rowPresentation(row)).font(.system(size: 11)).lineLimit(1)
             }.width(min: 78, ideal: 95, max: 115)
             TableColumn("CPU equipo", value: \.cpu) { row in
                 VStack(alignment: .trailing, spacing: 3) {
-                    Text(row.hasProcessMetrics ? Format.number(CPUCapacity.percent(row.cpu, cores: store.snapshot?.system.cores ?? 1), decimals: 2) + "%" : "—").font(.system(size: 13)).monospacedDigit()
+                    Text(row.hasProcessMetrics ? (row.process?.cpu_status == "fallback" ? "≈ " : "") + Format.number(CPUCapacity.percent(row.cpu, cores: store.snapshot?.system.cores ?? 1), decimals: 2) + "%" : "—").font(.system(size: 13)).monospacedDigit()
                     if row.hasProcessMetrics { Text(Format.number(CPUCapacity.equivalents(row.cpu), decimals: 2) + " núcl.").font(.system(size: 10)).foregroundStyle(.secondary) }
                 }.help("\(Format.percent(row.cpu)) al sumar núcleos; 100% equivale a un núcleo. En agentes incluye hijos.").frame(maxWidth: .infinity, alignment: .trailing)
             }.width(min: 78, ideal: 85, max: 100)
@@ -306,7 +318,8 @@ struct InspectorView: View {
                 }
                 Divider()
                 VStack(spacing: 13) {
-                    DetailLine(title: "Estado", value: row.status)
+                    StateLabel(presentation: store.rowPresentation(row))
+                        .font(.system(size: 12)).frame(maxWidth: .infinity, alignment: .leading)
                     if row.hasPID { DetailLine(title: "PID", value: String(row.pid)) }
                     DetailLine(title: "CPU", value: row.hasProcessMetrics ? Format.percent(displayedCPU) : "—")
                     DetailLine(title: "RAM residente", value: row.hasProcessMetrics ? Format.residentMemory(displayedMemory) : "—")

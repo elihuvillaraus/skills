@@ -10,3 +10,13 @@ Inspector: origen, ventana, servicios, acciones concretas
 Positivo: verde+check. Atención: naranja+triángulo.
 Crítico confirmado: rojo+octágono. Información: azul.
 Neutral/pausa/sin datos: gris+texto; nunca0% ficticio.
+
+Saturation attribution, added 2026-10-26 (illustrative layout)
+[Memory pressure: warning] [Observed at / paused / stale] [Review actions…]
+CPU99% | User56% · System43% · Idle1% | Memory pressure warning
+CPU actual history — gaps during pause/failure
+Workload families (own CPU once): compilation, browsers, agents, VMs, other
+Coverage: measured M / N processes · fallback F · scan duration and interval
+All N processes searchable/sortable (no top16 cap) → selected-only detail/actions
+Memory: app / wired / physical compressed / cache / swap (unknown if unavailable)
+Paused after critical: critical remains historical + timestamp + pause label

@@ -30,8 +30,15 @@ struct RecursosApp: App {
                 Button("Copiar comando test-safe") { store.copy("test-safe") }
             }
         }
-        MenuBarExtra("Recursos", systemImage: "waveform.path.ecg") {
+        MenuBarExtra {
             MenuView().environmentObject(store)
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: store.memoryPresentation.symbol)
+                Text(store.snapshot?.system.cpu_percent.map { "CPU " + Format.percent($0) } ?? "CPU —")
+                if store.paused { Image(systemName: "pause") }
+                else if store.observationPresentation.freshness != .live { Image(systemName: "clock") }
+            }.accessibilityLabel("Recursos · " + store.memoryPresentation.label + " · " + store.observationPresentation.label)
         }.menuBarExtraStyle(.window)
     }
 }
@@ -43,7 +50,14 @@ struct MenuView: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack { Label("Recursos", systemImage: "waveform.path.ecg").font(.headline); Spacer(); if store.refreshing { ProgressView().controlSize(.small) } }
             if let state = store.snapshot {
+                StateLabel(presentation: store.memoryPresentation).font(.system(size: 12, weight: .medium))
+                Text(store.memoryPresentation.reason).font(.system(size: 11)).foregroundStyle(.secondary)
+                StateLabel(presentation: store.observationPresentation).font(.system(size: 11))
                 DetailLine(title: "CPU total", value: state.system.cpu_percent.map(Format.percent) ?? "—")
+                HStack(spacing: 14) {
+                    MiniHistoryView(title: "CPU", samples: store.history)
+                    MiniHistoryView(title: "Presión 1 / 2 / 3", samples: store.memoryHistory, pressure: true)
+                }
                 DetailLine(title: "Swap", value: Format.memory(state.system.swap_bytes))
                 DetailLine(title: "Pruebas en curso", value: String(store.activeTests))
                 DetailLine(title: "Sesiones de agentes", value: String(state.agents?.count ?? state.claude.count))
@@ -53,6 +67,9 @@ struct MenuView: View {
             if let error = store.error { Text(error).font(.system(size: 12)).foregroundStyle(.orange) }
             Divider()
             Button { openWindow(id: "main"); NSApp.activate(ignoringOtherApps: true) } label: { Text("Abrir Recursos").frame(maxWidth: .infinity) }.buttonStyle(.borderedProminent)
+            Button("Revisar optimización…") {
+                store.showOptimization = true; openWindow(id: "main"); NSApp.activate(ignoringOtherApps: true)
+            }.disabled(store.snapshot == nil || store.actionRunning)
             HStack {
                 Button("Actualizar") { Task { await store.refresh(force: true) } }.disabled(store.refreshing)
                 Spacer()
@@ -60,8 +77,8 @@ struct MenuView: View {
             }.font(.system(size: 12))
         }
         .padding(20).frame(width: 290)
-        .onAppear { store.menuVisible = true; Task { await store.refresh(force: true) } }
-        .onDisappear { store.menuVisible = false }
+        .onAppear { Task { await store.visibilityChanged(menu: true) } }
+        .onDisappear { Task { await store.visibilityChanged(menu: false) } }
     }
 }
 
@@ -78,11 +95,12 @@ enum CaptureCoordinator {
         try? await Task.sleep(nanoseconds: 6_000_000_000)
         await store.refresh(force: true)
         store.paused = true
-        let targets: [(Section, String, NSAppearance.Name)] = [(.overview, "overview-light", .aqua), (.claude, "claude-light", .aqua), (.diagnostics, "diagnostics-dark", .darkAqua), (.tests, "tests-light", .aqua), (.agents, "agents-dark", .darkAqua), (.hardware, "hardware-light", .aqua), (.overview, "optimization-light", .aqua)]
+        let targets: [(Section, String, NSAppearance.Name)] = [(.overview, "overview-light", .aqua), (.overview, "overview-dark", .darkAqua), (.overview, "overview-contrast", .accessibilityHighContrastAqua), (.overview, "overview-monochrome", .aqua), (.claude, "claude-light", .aqua), (.diagnostics, "diagnostics-dark", .darkAqua), (.tests, "tests-light", .aqua), (.agents, "agents-dark", .darkAqua), (.hardware, "hardware-light", .aqua), (.overview, "optimization-light", .aqua)]
         for (section, filename, appearance) in targets {
             store.section = section
             store.showOptimization = filename == "optimization-light"
-            store.captureScheme = appearance == .aqua ? .light : .dark
+            store.captureScheme = appearance == .accessibilityHighContrastAqua ? nil : appearance == .darkAqua ? .dark : .light
+            store.captureMonochrome = filename == "overview-monochrome"
             store.showInspector = section != .overview
             try? await Task.sleep(nanoseconds: 200_000_000)
             store.selectedID = section == .overview ? nil : store.rows.first?.id
@@ -114,7 +132,7 @@ enum CaptureCoordinator {
                 view.cacheDisplay(in: view.bounds, to: bitmap)
                 if let data = bitmap.representation(using: .png, properties: [:]) { try? data.write(to: destination) }
             }
-            let info = "window \(window.frame); min \(window.minSize); content \(String(describing: window.contentView?.frame)); bounds \(String(describing: window.contentView?.bounds)); \(method)"
+            let info = "appearance \(window.effectiveAppearance.name.rawValue); monochrome \(store.captureMonochrome); window \(window.frame); min \(window.minSize); content \(String(describing: window.contentView?.frame)); bounds \(String(describing: window.contentView?.bounds)); \(method)"
             try? info.write(to: directory.appendingPathComponent(filename + ".txt"), atomically: true, encoding: .utf8)
         }
         let summary = "Native captures; Claude \(store.snapshot?.claude.count ?? 0); diagnostics \(store.snapshot?.diagnostics?.count ?? 0)"

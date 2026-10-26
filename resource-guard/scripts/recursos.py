@@ -4,6 +4,7 @@ import argparse
 import concurrent.futures
 import contextlib
 import ctypes
+import datetime
 import fcntl
 import functools
 import http.server
@@ -35,7 +36,7 @@ _process_lock = threading.Lock()
 
 
 def command(args, timeout=10):
-    return subprocess.check_output(args, text=True, stderr=subprocess.DEVNULL, timeout=timeout).strip()
+    return subprocess.check_output(args, text=True, stderr=subprocess.DEVNULL, timeout=timeout, env={**os.environ,'LC_ALL':'C'}).strip()
 
 
 def initialize():
@@ -80,9 +81,11 @@ def elapsed_seconds(value):
     return seconds + (int(days) * 86400 if days else 0)
 
 
-def process_rows():
+PROCESS_FIELDS="pid=,ppid=,pgid=,%cpu=,rss=,etime=,lstart=,tty=,stat=,uid=,command="
+
+
+def parse_process_rows(output):
     rows = []
-    output = command(["ps", "-axo", "pid=,ppid=,pgid=,%cpu=,rss=,etime=,lstart=,tty=,stat=,uid=,command="])
     for line in output.splitlines():
         p = line.split(None, 14)
         if len(p) != 15 or p[12].startswith("Z"):
@@ -93,6 +96,41 @@ def process_rows():
                      "start": " ".join(p[6:11]), "tty": p[11], "state": p[12], "uid": int(p[13]), "command": p[14]})
     return rows
 
+
+
+def process_rows():
+    return parse_process_rows(command(['ps','-axo',PROCESS_FIELDS]))
+
+
+def process_row(pid):
+    if isinstance(pid,bool) or not isinstance(pid,int) or pid<=0:
+        return None
+    rows=parse_process_rows(command(['ps','-p',str(pid),'-o',PROCESS_FIELDS]))
+    return next((row for row in rows if row['pid']==pid),None)
+
+
+def normalized_start(value):
+    if not isinstance(value,str): return None
+    tokens=value.lower().split()
+    if len(tokens)!=5: return None
+    weekdays={'mon':0,'tue':1,'wed':2,'thu':3,'fri':4,'sat':5,'sun':6,'lun.':0,'mar.':1,'mié.':2,'jue.':3,'vie.':4,'sáb.':5,'dom.':6}
+    months={name:index+1 for index,name in enumerate(['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'])}
+    months.update(ene=1,abr=4,ago=8,sept=9,dic=12)
+    weekday,second,third,clock,year=tokens
+    month,day=(third,second) if second.isdigit() else (second,third)
+    try:
+        hour,minute,sec=map(int,clock.split(':'))
+        date=datetime.datetime(int(year),months[month],int(day),hour,minute,sec)
+        if weekdays.get(weekday)!=date.weekday(): return None
+        return date
+    except (ValueError,KeyError):
+        return None
+
+
+def same_start(first,second):
+    if isinstance(first,str) and first and first==second: return True
+    parsed=normalized_start(first)
+    return parsed is not None and parsed==normalized_start(second)
 
 @functools.cache
 def mach_seconds_per_tick():
@@ -122,6 +160,7 @@ def process_cpu_seconds(pid):
 def measure_processes(rows, cumulative=None, now=None):
     global _process_previous
     now = time.monotonic() if now is None else now
+    measured_at=time.time()
     with _process_lock:
         previous = _process_previous
         current = {}
@@ -129,11 +168,11 @@ def measure_processes(rows, cumulative=None, now=None):
             seconds = process_cpu_seconds(row['pid']) if cumulative is None else cumulative.get(row['pid'])
             key = (row['pid'], row['start'])
             old = previous.get(key)
-            row.update(cpu_seconds=seconds, observed_seconds=None, cpu_method='ps suavizado: sin línea base')
+            row.update(cpu_seconds=seconds, observed_seconds=None, cpu_method='ps suavizado: sin línea base',cpu_status='fallback',cpu_reason='Sin línea base legible; estimación ps suavizada',interval_start=None,interval_end=None,measured_at=measured_at)
             if seconds is not None:
                 current[key] = (now, seconds)
                 if old and now > old[0] and seconds >= old[1]:
-                    row.update(cpu=100 * (seconds-old[1])/(now-old[0]), observed_seconds=now-old[0], cpu_method='intervalo libproc')
+                    row.update(cpu=100 * (seconds-old[1])/(now-old[0]), observed_seconds=now-old[0], cpu_method='intervalo libproc', interval_start=measured_at-(now-old[0]), interval_end=measured_at,cpu_status='measured',cpu_reason=None)
             history=_process_history.setdefault(key,{'observed_since':time.time(),'last_cpu_activity':None})
             if row['cpu_method']=='intervalo libproc' and row['cpu']>.1:
                 history['last_cpu_activity']=time.time()
@@ -150,11 +189,32 @@ def measure_processes(rows, cumulative=None, now=None):
     return rows
 
 
-def executable(row):
+def command_tokens(row):
+    cached=row.get('_tokens')
+    if cached is not None and row.get('_tokens_command') is row['command']:
+        return cached
     try:
-        return Path(shlex.split(row['command'])[0]).name
-    except (ValueError, IndexError):
-        return 'Proceso'
+        lexer=shlex.shlex(row['command'][:4096],posix=True)
+        lexer.whitespace_split=True
+        lexer.commenters=''
+        tokens=[]
+        for _ in range(8):
+            token=lexer.get_token()
+            if token is None: break
+            tokens.append(token)
+    except ValueError:
+        tokens=[]
+    row['_tokens']=tokens
+    row['_tokens_command']=row['command']
+    return tokens
+
+
+def executable(row):
+    if row.get('_executable_name'): return row['_executable_name']
+    args=command_tokens(row)
+    if '/Contents/MacOS/' in row['command'][:1024]:
+        return row['command'].split('/Contents/MacOS/',1)[1].split(' --',1)[0][:128]
+    return Path(args[0]).name if args else 'Proceso'
 
 
 def workload_name(row):
@@ -181,7 +241,7 @@ def workload_name(row):
 
 def agent_provider(row):
     try:
-        args = shlex.split(row['command'])
+        args = command_tokens(row)
     except ValueError:
         return None
     if not args:
@@ -235,8 +295,8 @@ def agent_sessions(rows):
 
 def same_process(pid, start, expected_command=None):
     try:
-        p = next((r for r in process_rows() if r["pid"] == pid), None)
-        return bool(p and p["start"] == start and
+        p = process_row(pid)
+        return bool(p and same_start(p["start"],start) and
                     (expected_command is None or p["command"] == expected_command))
     except (subprocess.SubprocessError, OSError):
         return False
@@ -259,7 +319,7 @@ def children(rows, pid):
 
 def is_claude(row):
     try:
-        binary = shlex.split(row["command"])[0]
+        binary = command_tokens(row)[0]
     except (ValueError, IndexError):
         return False
     return Path(binary).name == "claude" or "/claude/versions/" in binary
@@ -268,7 +328,7 @@ def is_claude(row):
 def is_test(row):
     c = row["command"]
     try:
-        binary = Path(shlex.split(c)[0]).name
+        binary = executable(row)
     except (ValueError, IndexError):
         return False
     return binary in {"node", "bun", "vitest"} and bool(
@@ -283,7 +343,7 @@ def is_browser(row):
 
 def is_maestro_test(row):
     c = row["command"]
-    return "maestro.cli.AppKt" in c and bool(re.search(r"\s+test(?:\s|$)", c)) and "java" in c.split()[0]
+    return "maestro.cli.AppKt" in c and bool(re.search(r"\s+test(?:\s|$)", c)) and "java" in executable(row)
 
 
 def cache_working_directories(rows):
@@ -329,7 +389,7 @@ def project_name(cwd):
 
 
 def enrich(row, rows):
-    out = dict(row)
+    out = {k:v for k,v in row.items() if not k.startswith("_")}
     out["cwd"] = cwd_for(row)
     out["project"] = project_name(out["cwd"])
     tree = [row] + children(rows, row["pid"])
@@ -391,7 +451,7 @@ def diagnostic_services(rows, devices):
     for row in rows:
         if not row["command"].endswith("/usr/libexec/diagnosticd"):
             continue
-        item = dict(row)
+        item = {k:v for k,v in row.items() if not k.startswith("_")}
         parent = by_id.get(row["ppid"], {})
         match = re.search(r"/Devices/([A-Fa-f0-9-]{36})/", parent.get("command", ""))
         device = by_device.get(match[1]) if match else None
@@ -411,7 +471,7 @@ def reap_jobs(rows):
     by_id = {r["pid"]: r for r in rows}
     for job in jobs():
         owner = by_id.get(job["owner_pid"])
-        if job["status"] in ACTIVE and (not owner or owner["start"] != job["owner_start"]):
+        if job["status"] in ACTIVE and (not owner or not same_start(owner["start"],job["owner_start"])):
             job.update(status="abandoned", finished=time.time())
             write_json(job_path(job["id"]), job)
 
@@ -437,7 +497,7 @@ def cpu_ticks():
     lib.host_statistics.argtypes = [ctypes.c_uint, ctypes.c_int, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint)]
     lib.host_statistics.restype = ctypes.c_int
     ticks, count = (ctypes.c_uint32 * 4)(), ctypes.c_uint(4)
-    if lib.host_statistics(lib.mach_host_self(), 3, ticks, ctypes.byref(count)):
+    if lib.host_statistics(lib.mach_host_self(), 3, ticks, ctypes.byref(count)) or count.value != 4:
         return None
     return tuple(ticks)
 
@@ -487,57 +547,117 @@ def hardware_metrics():
     return dict(per_core=per_core,core_groups=groups,gpu=gpu,measurement='CPU: deltas Mach; GPU: propiedad opcional del controlador. RAM ocupada incluye caché; RSS no es memoria exclusiva. Sin atribución de proceso a tipo de núcleo.')
 
 
+def measurement(source, status='ok', reason=None):
+    return dict(status=status,source=source,measured_at=time.time(),reason=reason)
+
+
+def read_memory_pressure():
+    result=dict(measurement('sysctl.kern.memorystatus_vm_pressure_level'),raw_value=None,level=None)
+    try:
+        raw=command(['sysctl','-n','kern.memorystatus_vm_pressure_level'],timeout=2)
+        if not re.fullmatch(r'-?\d+',raw): raise ValueError('Invalid integer pressure')
+        value=int(raw)
+        if not -(2**31)<=value<2**31: raise ValueError('Invalid pressure width')
+        result.update(raw_value=value,level={1:'normal',2:'warning',4:'critical'}.get(value))
+        if result['level'] is None: result.update(status='unavailable',reason='Unknown pressure value')
+    except OSError as exc:
+        result.update(status='unavailable',reason=str(exc))
+    except (ValueError,TypeError,subprocess.SubprocessError) as exc:
+        result.update(status='error',reason=str(exc))
+    return result
+
+
+def memory_metrics():
+    fields=['total_bytes','app_bytes','wired_bytes','compressed_bytes','cache_bytes','used_bytes','occupied_including_cache_bytes','swap_bytes']
+    result=dict(measurement('vm_stat; sysctl.hw.memsize; sysctl.vm.swapusage'),**dict.fromkeys(fields))
+    try:
+        total=int(command(['sysctl','-n','hw.memsize']))
+        if total<=0: raise ValueError('Invalid physical memory')
+        result['total_bytes']=total
+        vm=command(['vm_stat'])
+        match=re.search(r'page size of (\d+) bytes',vm)
+        if not match or int(match[1]) not in {4096,16384}: raise ValueError('Invalid VM page size')
+        size=int(match[1])
+        stats={k:int(v) for k,v in re.findall(r'^([^:\n]+):\s+(\d+)\.?$',vm,re.M)}
+        active,inactive,speculative,wired,compressed,purgeable,external,free=[stats[k] for k in ['Pages active','Pages inactive','Pages speculative','Pages wired down','Pages occupied by compressor','Pages purgeable','File-backed pages','Pages free']]
+        app=active+inactive+speculative-purgeable-external
+        values=dict(app_bytes=app*size,wired_bytes=wired*size,compressed_bytes=compressed*size,cache_bytes=(purgeable+external)*size,used_bytes=(app+wired+compressed)*size,occupied_including_cache_bytes=total-(free+speculative)*size)
+        if any(v<0 or v>total for v in values.values()): raise ValueError('Impossible memory partition')
+        result.update(values)
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:
+        result.update(status='error',reason=str(exc))
+    try:
+        swap=command(['sysctl','-n','vm.swapusage'])
+        match=re.search(r'used\s*=\s*([\d.]+)([KMGT])(?:\s|$)',swap)
+        if not match: raise ValueError('Invalid swap usage')
+        result['swap_bytes']=int(float(match[1])*1024**('KMGT'.index(match[2])+1))
+    except (OSError,ValueError,subprocess.SubprocessError) as exc:
+        result['reason']='; '.join(filter(None,[result['reason'],'Swap unavailable: '+str(exc)]))
+    return result
+
+
 def system_metrics():
     global _cpu_previous
-    current = cpu_ticks()
-    percent = None
-    if current and _cpu_previous is None:
-        _cpu_previous = current
-        time.sleep(.2)
-        current = cpu_ticks()
-    if current and _cpu_previous:
-        delta = [(a - b) % 2**32 for a, b in zip(current, _cpu_previous)]
-        if sum(delta):
-            percent = round(100 * (sum(delta) - delta[2]) / sum(delta), 1)
-    _cpu_previous = current
-    vm = command(["vm_stat"])
-    page_size = int(re.search(r"page size of (\d+)", vm)[1])
-    stats = {k: int(v) for k, v in re.findall(r"^([^:\n]+):\s+(\d+)", vm, re.M)}
-    total = int(command(["sysctl", "-n", "hw.memsize"]))
-    swap = command(["sysctl", "-n", "vm.swapusage"])
-    used_swap = re.search(r"used = ([\d.]+)M", swap)
-    return {"cpu_percent": percent, "cores": os.cpu_count(), "load": os.getloadavg(),
-            "total_bytes": total, "used_bytes": max(0, total - (stats.get("Pages free", 0) + stats.get("Pages speculative", 0)) * page_size),
-            "compressed_bytes": stats.get("Pages occupied by compressor", 0) * page_size,
-            "swap_bytes": int(float(used_swap[1]) * 1024**2) if used_swap else 0, **hardware_metrics()}
+    now=time.time()
+    breakdown=dict(measurement('host_statistics.HOST_CPU_LOAD_INFO','unavailable','No valid baseline'),**dict.fromkeys(['user_percent','system_percent','idle_percent','interval_start','interval_end','duration_seconds']))
+    try:
+        current=cpu_ticks()
+    except (OSError,AttributeError):
+        current=None
+    previous=_cpu_previous
+    _cpu_previous=(now,current) if current and len(current)==4 else None
+    if _cpu_previous and previous:
+        old_time,old=previous
+        delta=[(a-b)%2**32 for a,b in zip(current,old)]
+        duration=now-old_time
+        if duration>0 and sum(delta):
+            breakdown.update(status='ok',reason=None,user_percent=100*(delta[0]+delta[3])/sum(delta),system_percent=100*delta[1]/sum(delta),idle_percent=100*delta[2]/sum(delta),interval_start=old_time,interval_end=now,duration_seconds=duration)
+    if current is None: breakdown.update(status='error',reason='Host counters unavailable')
+    memory=memory_metrics()
+    return {'cpu_percent':None if breakdown['status']!='ok' else breakdown['user_percent']+breakdown['system_percent'],'cpu_breakdown':breakdown,'cores':os.cpu_count(),'load':os.getloadavg(),'memory_pressure':read_memory_pressure(),'memory':memory,'total_bytes':memory['total_bytes'] or 0,'used_bytes':memory['occupied_including_cache_bytes'] or 0,'compressed_bytes':memory['compressed_bytes'] or 0,'swap_bytes':memory['swap_bytes'] or 0,**hardware_metrics()}
+
+
+def process_family(row):
+    binary=executable(row)
+    if binary in {'clang','clang++','cc','cc1','swift-frontend','swiftc','rustc','tsc'} or (binary in {'node','bun'} and len(command_tokens(row))>1 and Path(command_tokens(row)[1]).name=='tsc'): return 'compiler'
+    if is_browser(row) or binary in {'Google Chrome','Google Chrome Helper','Google Chrome Helper (Renderer)','Google Chrome Helper (GPU)','Google Chrome Helper (Plugin)','Safari','firefox','chromium','chrome-headless-shell','playwright'}: return 'browser'
+    if agent_provider(row): return 'agent'
+    if binary in {'Simulator','emulator','qemu-system-aarch64','qemu-system-x86_64','Virtualization.VirtualMachine','com.apple.Virtualization.VirtualMachine'}: return 'virtualization'
+    return 'other'
+
+
+def process_coverage(rows,cores,started_at,finished_at):
+    measured=[r for r in rows if r.get('cpu_method')=='intervalo libproc']
+    fallback=sum(r.get('cpu_method','').startswith('ps') for r in rows)
+    def totals(items):
+        selected=[r for r in items if r.get('cpu_method')=='intervalo libproc']
+        cpu=sum(r['cpu'] for r in selected) if selected else None
+        return dict(process_count=len(items),measured_count=len(selected),own_cpu_sum=cpu,capacity_percent=cpu/cores if cpu is not None and cores>0 else None)
+    families=[dict(id=name,**totals([r for r in rows if process_family(r)==name])) for name in ['compiler','browser','agent','virtualization','other']]
+    intervals=[r for r in measured if r.get('interval_start',r.get('cpu_interval_start')) is not None]
+    result=totals(rows);result.pop('process_count')
+    return dict(result,inventory_count=len(rows),returned_count=len(rows),fallback_count=fallback,unavailable_count=len(rows)-len(measured)-fallback,cores=cores,inventory_started_at=started_at,inventory_finished_at=finished_at,source='libproc own CPU deltas; ps fallback excluded',interval_start=min((r.get('interval_start',r.get('cpu_interval_start')) for r in intervals),default=None),interval_end=max((r.get('interval_end',r.get('cpu_interval_end')) for r in intervals),default=None),intervals_match_host=False,limitations=['Host and process windows differ; no exact residual attribution','Unreadable baselines or permissions exclude CPU; short-lived processes may be missed','Kernel accounting differs from process accounting'],families=families)
 
 
 def snapshot():
+    started=time.time()
     rows = measure_processes(process_rows())
+    try:
+        names={int(parts[0]):Path(parts[1]).name[:128] for line in command(['ps','-axo','pid=,comm=']).splitlines() if len(parts:=line.split(None,1))==2}
+    except (OSError,ValueError,subprocess.SubprocessError):
+        names={}
+    for row in rows:
+        if row['pid'] in names: row['_executable_name']=names[row['pid']]
+    finished=time.time()
     cache_working_directories([r for r in rows if agent_provider(r) or is_browser(r) or is_test(r)])
     with queue_guard():
         reap_jobs(rows)
         all_jobs = jobs()
-    top = []
-    top_rows = sorted(rows, key=lambda r: -r["cpu"])[:16]
-    try:
-        names = {int(p[0]): Path(p[1]).name for line in command(["ps", "-p", ",".join(str(r["pid"]) for r in top_rows), "-o", "pid=,comm="]).splitlines() if len(p := line.split(None, 1)) == 2}
-    except subprocess.SubprocessError:
-        names = {}
-    for r in top_rows:
-        r = dict(r)
-        try:
-            c = r["command"]
-            r["name"] = (c.split("/Contents/MacOS/", 1)[1].split(" --", 1)[0]
-                         if "/Contents/MacOS/" in c else Path(shlex.split(c)[0]).name)
-            r["name"] = names.get(r["pid"], r["name"])
-        except (ValueError, IndexError):
-            r["name"] = "Proceso"
-        r.pop("command")
-        top.append(r)
+    allowed={'pid','ppid','pgid','cpu','rss_bytes','age','age_seconds','start','tty','state','uid','cpu_seconds','observed_seconds','cpu_method','observed_since','last_cpu_activity','activity','cpu_status','cpu_reason','interval_start','interval_end','measured_at'}
+    top=[dict({k:v for k,v in r.items() if k in allowed},name=executable(r),family=process_family(r)) for r in sorted(rows,key=lambda r:-r['cpu'])]
     devices = simulators(rows)
     agents = agent_sessions(rows)
-    return {"timestamp": time.time(), "system": system_metrics(), "jobs": all_jobs[:100],
+    return {"timestamp": time.time(), "system": system_metrics(), "process_coverage": process_coverage(rows,os.cpu_count() or 1,started,finished), "jobs": all_jobs[:100],
             "agents": agents, "optimization": optimization_candidates(rows, agents, devices, all_jobs),
             "claude": [r for r in agents if r["provider"]=="Claude"], "browsers": browser_sessions(rows),
             "tests": external_tests(rows, all_jobs), "simulators": devices, "processes": top,
@@ -590,7 +710,7 @@ def stop_group(child, grace=5):
 def run_job(argv, cwd, timeout=1800, heap_mb=4096):
     """One machine-wide FIFO slot, released on success, failure, signal or timeout."""
     initialize()
-    owner = next(r for r in process_rows() if r["pid"] == os.getpid())
+    owner = process_row(os.getpid())
     job_id = uuid.uuid4().hex[:12]
     job = {"id": job_id, "owner_pid": os.getpid(), "owner_start": owner["start"],
            "owner_command": owner["command"], "cwd": str(cwd), "project": project_name(str(cwd)),
@@ -643,7 +763,7 @@ def run_job(argv, cwd, timeout=1800, heap_mb=4096):
                                          start_new_session=True, pass_fds=(slot.fileno(),))
                 # Lower scheduling priority; this is not a CPU percentage cap.
                 subprocess.run(["renice", "10", "-p", str(child.pid)], capture_output=True)
-                child_row = next((r for r in process_rows() if r["pid"] == child.pid), None)
+                child_row = process_row(child.pid)
                 job.update(child_pid=child.pid, child_start=child_row["start"] if child_row else None, log=str(log_path))
                 write_json(path, job)
                 print(f"Tarea {job_id}: ejecutando · PID {child.pid} · log {log_path}", flush=True)
@@ -774,6 +894,59 @@ def agent_action(data):
     return f"SIGTERM solicitado solo para PID {target['pid']}; puede haber trabajo sin guardar. Verificar en la próxima actualización."
 
 
+def process_executable_path(pid):
+    try:
+        lib=ctypes.CDLL('/usr/lib/libproc.dylib')
+        lib.proc_pidpath.argtypes=[ctypes.c_int,ctypes.c_void_p,ctypes.c_uint32]
+        lib.proc_pidpath.restype=ctypes.c_int
+        buf=ctypes.create_string_buffer(4096)
+        if lib.proc_pidpath(pid,buf,len(buf))<=0: return None
+        return os.fsdecode(buf.value)
+    except (OSError,AttributeError):
+        return None
+
+
+def checked_process_target(data,rows):
+    pid=data.get('pid');start=data.get('start')
+    if isinstance(pid,bool) or not isinstance(pid,int) or pid<=1 or not isinstance(start,str) or not start or len(start)>128:
+        raise ValueError('Identidad inválida.')
+    by_id={r['pid']:r for r in rows}
+    target=by_id.get(pid)
+    if not target or target['start']!=start or target.get('uid')!=os.getuid():
+        raise ValueError('El proceso cambió o pertenece a otro usuario.')
+    args=command_tokens(target);binary=executable(target)
+    actual=process_executable_path(pid)
+    if not actual or Path(actual).name!=binary or actual.startswith(('/System/','/usr/libexec/','/usr/sbin/')):
+        raise ValueError('Identidad ejecutable no verificable o protegida.')
+    protected=set();cursor=os.getpid()
+    while cursor and cursor not in protected:
+        protected.add(cursor);cursor=by_id.get(cursor,{}).get('ppid',0)
+    if not args or pid in protected or binary.lstrip('-') in {'sh','bash','zsh','fish','login','sshd','Terminal','iTerm2','launchd','cmux','Orca','orca','Recursos'} or args[0].startswith(('/System/','/usr/libexec/','/usr/sbin/')):
+        raise ValueError('Proceso protegido o identidad no disponible.')
+    cursor=target['ppid'];seen=set()
+    while cursor and cursor not in seen:
+        seen.add(cursor)
+        parent=by_id.get(cursor)
+        if not parent: break
+        if agent_provider(parent):
+            raise ValueError('El proceso pertenece a un agente independiente; usar su control de sesión.')
+        cursor=parent['ppid']
+    allowed={'clang','clang++','cc','cc1','swift-frontend','swiftc','rustc','tsc','vite','next','qemu-system-aarch64','qemu-system-x86_64','emulator','Simulator'}
+    entry=Path(args[1]).name if len(args)>1 else ''
+    runtime=binary in {'node','bun'} and (entry in {'tsc','vitest','vitest.mjs','playwright','vite','next'} or bool(re.search(r'/(?:typescript/bin/tsc|vitest/vitest\.mjs|playwright/cli\.js|vite/bin/vite\.js|next/dist/bin/next)$',args[1] if len(args)>1 else '')))
+    if binary not in allowed and not runtime and not (binary not in {'node','bun'} and is_test(target)) and not is_browser(target) and not agent_provider(target):
+        raise ValueError('Carga de trabajo desconocida; cierre protegido.')
+    return target
+
+
+def process_capability(row,rows):
+    try:
+        checked_process_target(dict(pid=row['pid'],start=row['start']),rows)
+        return dict(can_stop=True,action_blocked_reason=None)
+    except ValueError as exc:
+        return dict(can_stop=False,action_blocked_reason=str(exc))
+
+
 def process_ports(pids):
     result={pid:[] for pid in pids}
     try:
@@ -790,25 +963,27 @@ def process_ports(pids):
 
 
 def process_detail(pid,start):
-    if not isinstance(pid,int) or pid<=1 or not isinstance(start,str) or not start or len(start)>128:
+    if isinstance(pid,bool) or not isinstance(pid,int) or pid<=1 or not isinstance(start,str) or not start or len(start)>128:
         raise ValueError('Identidad inválida.')
     rows=process_rows()
     row=next((r for r in rows if r['pid']==pid and r['start']==start),None)
-    allowed={r['pid'] for r in agent_roots(rows)} | {r['pid'] for r in sorted(rows,key=lambda r:-r['cpu'])[:16]}
-    if not row or pid not in allowed:
+    if not row:
         raise ValueError('El proceso cambió o no está disponible para inspección.')
+    all_descendants=children(rows,pid)
+    descendants=all_descendants[:128]
+    selected=[row]+descendants
     # Read-only details reuse the current overview baseline without advancing it.
     with _process_lock:
         baseline=dict(_process_previous)
         history={key:dict(value) for key,value in _process_history.items()}
     now=time.monotonic()
     measured_at=time.time()
-    for item in rows:
+    for item in selected:
         seconds=process_cpu_seconds(item['pid']); old=baseline.get((item['pid'],item['start']))
         item.update(history.get((item['pid'],item['start']),{}))
-        item.update(cpu_seconds=seconds,cpu_method='ps suavizado: sin línea base',observed_seconds=None,activity='Actividad no determinada: lectura ps suavizada')
+        item.update(cpu_seconds=seconds,cpu_method='ps suavizado: sin línea base',cpu_status='fallback',cpu_reason='Sin línea base legible; estimación ps suavizada',interval_start=None,interval_end=None,measured_at=measured_at,observed_seconds=None,activity='Actividad no determinada: lectura ps suavizada')
         if old and seconds is not None and seconds>=old[1] and now>old[0]:
-            item.update(cpu=100*(seconds-old[1])/(now-old[0]),cpu_method='intervalo libproc',observed_seconds=now-old[0])
+            item.update(cpu=100*(seconds-old[1])/(now-old[0]),cpu_method='intervalo libproc',observed_seconds=now-old[0],cpu_status='measured',cpu_reason=None,interval_start=measured_at-(now-old[0]),interval_end=measured_at)
             item['activity']='CPU observada' if item['cpu']>.1 else 'Sin CPU significativa en la observación'
     observed_at=time.time()
     live={(item['pid'],item['start']) for item in rows}
@@ -816,24 +991,24 @@ def process_detail(pid,start):
         for key in list(_process_history):
             if key not in live and _process_history[key]['observed_since']<=observed_at:
                 _process_history.pop(key,None)
-        for item in rows:
+        for item in selected:
             key=(item['pid'],item['start'])
             if item['cpu_method']=='intervalo libproc' and item['cpu']>.1:
                 entry=_process_history.setdefault(key,{'observed_since':observed_at,'last_cpu_activity':None})
                 entry['last_cpu_activity']=max(entry.get('last_cpu_activity') or observed_at,observed_at)
             if key in _process_history:
                 item.update(_process_history[key])
-    descendants=children(rows,pid)[:128]
     ports=process_ports([pid]+[r['pid'] for r in descendants])
-    result=enrich(row,rows)
+    result=enrich(row,selected)
     result.pop('cwd',None)
-    result.update(measured_at=measured_at,provider=agent_provider(row),name=executable(row),command=executable(row),ports=ports.get(pid,[]))
-    result.update(action_capability(row,rows))
+    result.update(measured_at=measured_at,family=process_family(row),provider=agent_provider(row),name=executable(row),command=executable(row),ports=ports.get(pid,[]))
+    result.update(action_capability(row,rows) if agent_provider(row) else process_capability(row,rows))
+    result.update(descendants_truncated=len(all_descendants)>len(descendants),descendant_count=len(all_descendants))
     result['descendants']=[]
     for child in descendants:
-        item={k:child.get(k) for k in ['pid','ppid','start','cpu','rss_bytes','age','state','cpu_method','observed_seconds','cpu_seconds','observed_since','last_cpu_activity']}
-        item.update(name=workload_name(child),command=executable(child),ports=ports.get(child['pid'],[]))
-        item.update(action_capability(child,rows,row))
+        item={k:child.get(k) for k in ['pid','ppid','start','cpu','rss_bytes','age','state','cpu_method','observed_seconds','cpu_seconds','observed_since','last_cpu_activity','cpu_status','cpu_reason','interval_start','interval_end','measured_at']}
+        item.update(family=process_family(child),name=workload_name(child),command=executable(child),ports=ports.get(child['pid'],[]))
+        item.update(action_capability(child,rows,row) if agent_provider(row) else process_capability(child,rows))
         result['descendants'].append(item)
     result['activity'] += '; GPU y tipo de núcleo por proceso no disponibles.'
     return result
@@ -866,6 +1041,16 @@ def optimization_candidates(rows,agents,devices,all_jobs):
 
 def action(data):
     kind = data.get("kind")
+    if kind in {'process','process-priority'}:
+        target=checked_process_target(data,process_rows())
+        if kind=='process-priority':
+            target=checked_process_target(data,process_rows())
+            nice=os.getpriority(os.PRIO_PROCESS,target['pid'])
+            os.setpriority(os.PRIO_PROCESS,target['pid'],max(nice,10))
+            return f"Prioridad reducida o conservada para PID {target['pid']}."
+        target=checked_process_target(data,process_rows())
+        os.kill(target['pid'],signal.SIGTERM)
+        return f"SIGTERM solicitado solo para PID {target['pid']}; puede haber trabajo sin guardar. Verificar en la próxima actualización."
     if kind in {"agent", "agent-child", "priority"}:
         return agent_action(data)
     if kind == "job":
@@ -959,7 +1144,7 @@ def serve_panel(port, open_browser=False):
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
     url = f"http://127.0.0.1:{server.server_port}/#{token}"
-    owner = next(r for r in process_rows() if r["pid"] == os.getpid())
+    owner = process_row(os.getpid())
     write_json(STATE / "panel.json", {"pid": os.getpid(), "start": owner["start"], "url": url})
     cpu_ticks()  # Prime the first reading without sampling a process-heavy command.
     system_metrics()

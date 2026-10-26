@@ -32,6 +32,20 @@ Inspeccionar CPU propia frente a hijos, CPU acumulada, ventana observada, últim
 
 «Optimizar» presenta objetivos y efectos, sin selecciones predeterminadas. Elegir acciones concretas; no ejecutar automáticamente por CPU, edad o memoria. Reducir prioridad conserva nice >=10. Las nuevas acciones de agente envían SIGTERM solo a la raíz o hijo seleccionado, sin SIGKILL automático; los hijos pueden seguir vivos. Verificar el resultado al actualizar. El servidor vuelve a validar identidad, usuario, pertenencia y procesos protegidos, incluidos shells de login y agentes anidados independientes.
 
+## Estados y cobertura de CPU (0.4, revisión local)
+
+El inventario de procesos ya no se limita a dieciséis filas: devuelve todos los registros obtenidos, con búsqueda y ordenación nativas. Distinguir cantidad inventariada de cantidad visible tras filtrar. Los registros generales contienen metadatos mínimos; argumentos completos, puertos y enriquecimiento sensible quedan limitados a la inspección seleccionada. El detalle mide la raíz y hasta 128 descendientes; si hay más, los totales de hijos y RAM del árbol son parciales y se identifican como tales.
+
+CPU de usuario (incluye nice), sistema e inactividad procede de un mismo delta del host. La cobertura de procesos suma CPU propia medida con libproc una sola vez por PID y la divide por los núcleos lógicos para expresar capacidad total. Las familias compilador, navegador, agente, virtualización y otros no se solapan. Los valores de respaldo de ps se marcan como estimados y no entran en la suma medida. Host, tabla y detalle tienen ventanas distintas: permisos, procesos breves y contabilidad del kernel impiden atribuir su diferencia a un supuesto proceso faltante. No sumar árboles superpuestos ni presentar una reconciliación exacta.
+
+Clasificar memoria solo con una consulta válida de presión del kernel: 1 normal, 2 advertencia, 4 crítica. Un fallo o valor desconocido queda no disponible, nunca normal ni cero. Separar aplicación, wired, compresión física y caché; usada excluye caché, mientras la antigua ocupada incluida caché conserva su definición y etiqueta. Swap y porcentaje ocupado aportan contexto, no sustituyen presión. CPU/GPU altas indican trabajo; por sí solas no prueban fallo.
+
+La app comparte un modelo semántico entre resumen, tabla, inspector y menú compacto: etiqueta, símbolo, motivo, severidad y frescura. A partir de 24 segundos la observación queda histórica. Pausa, fallo y retención con app/menú inactivos no convierten una presión crítica anterior en una lectura actual ni borran su severidad. Actualizar manualmente durante la pausa no reanuda el sondeo. Hay un único dueño del sondeo; cada historial conserva sus observaciones reales y corta por separado ante pausas, fallos o huecos mayores de 24 segundos, sin inventar puntos. El menú muestra datos compactos, pequeños historiales reales y acceso a la ventana principal.
+
+Inspeccionar cualquier PID no autoriza cerrarlo. Las acciones genéricas requieren selección y confirmación del efecto concreto; solo admiten cargas reconocidas del usuario actual y vuelven a verificar PID, inicio, ejecutable y ascendencia. Procesos desconocidos, ajenos, del sistema, infraestructura de sesión/control, motor y ancestros permanecen protegidos. SIGTERM afecta solo al PID seleccionado; bajar prioridad nunca eleva la prioridad existente. Conservar las restricciones independientes de agentes y las selecciones explícitas de Optimizar.
+
+La implementación usa componentes nativos y conceptos estudiados de Stats; no incorpora código fuente ni dependencias de Stats. La dependencia local de Python no cambia. Consultar el [informe de revisión](docs/tasks/semantic-states/delivery.html) y la [procedencia](docs/tasks/semantic-states/source-provenance.md). Las pruebas automatizadas no equivalen a aprobación visual, instalación o entrega final.
+
 ## Ejecutar Vitest
 
 Usar `test-safe` en lugar de ejecuciones directas de Vitest **cuando el proyecto use Vitest**. Mantener el runner propio de proyectos que usen otro framework.

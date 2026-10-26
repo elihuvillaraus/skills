@@ -19,14 +19,23 @@ final class ResourceStore: ObservableObject {
     @Published var section: Section = .overview
     @Published var search = ""
     @Published var selectedID: String?
-    @Published var paused = false
+    @Published var paused = false { didSet { if paused != oldValue { historyInterrupted = true } } }
     @Published var refreshing = false
     @Published var showInspector = true
     @Published var message: String?
     @Published var error: String?
     @Published var actionRunning = false
     @Published var history: [CPUSample] = []
+    @Published var gpuHistory: [CPUSample] = []
+    @Published var memoryHistory: [CPUSample] = []
+    @Published var now = Date()
+    @Published var lastValidPressure: MemoryPressure?
+    private var historyInterrupted = false
+    private var gpuInterrupted = false
+    private var memoryInterrupted = false
+    private var pollingTask: Task<Void, Never>?
     @Published var menuVisible = false
+    @Published var appActive = true
     @Published var showOptimization = false
     @Published var detail: ProcessRecord?
     @Published var detailLoading = false
@@ -35,6 +44,7 @@ final class ResourceStore: ObservableObject {
     @Published var optimizationResults: [String] = []
     #if DEBUG
     @Published var captureScheme: ColorScheme?
+    @Published var captureMonochrome = false
     #endif
     private var panel: PanelInfo?
     private var started = false
@@ -49,6 +59,39 @@ final class ResourceStore: ObservableObject {
         session = URLSession(configuration: config)
     }
 
+    var memoryPresentation: ResourcePresentation {
+        let pressure = snapshot?.system.memory_pressure
+        let valid = pressure?.status == "ok" && ["normal", "warning", "critical"].contains(pressure?.level ?? "")
+        let retained = valid ? pressure : lastValidPressure
+        return retainedWhenHidden(ResourceSemantics.memory(pressure: retained, observedAt: retained?.measured_at.map { Date(timeIntervalSince1970: $0) }, now: now, paused: paused, refreshFailed: error != nil || !valid))
+    }
+
+    var observationPresentation: ResourcePresentation {
+        retainedWhenHidden(ResourceSemantics.workload(value: snapshot?.system.cpu_percent, observedAt: snapshot.map { Date(timeIntervalSince1970: $0.system.cpu_breakdown?.measured_at ?? $0.timestamp) }, now: now, paused: paused, refreshFailed: error != nil))
+    }
+
+    private func retainedWhenHidden(_ state: ResourcePresentation) -> ResourcePresentation {
+        guard !appActive, !menuVisible, state.freshness == .live else { return state }
+        return ResourcePresentation(severity: state.severity, freshness: .stale, label: state.label + " · histórica", symbol: state.symbol, reason: state.reason + " Lectura retenida mientras la app está inactiva.", observedAt: state.observedAt)
+    }
+
+    func visibilityChanged(active: Bool? = nil, menu: Bool? = nil) async {
+        if let active { appActive = active }
+        if let menu { menuVisible = menu }
+        now = Date()
+        if active == true || menu == true { await refresh() }
+    }
+
+    func rowPresentation(_ row: ResourceRow) -> ResourcePresentation {
+        if !row.jobID.isEmpty, let job = snapshot?.jobs.first(where: { $0.id == row.jobID }) {
+            return ResourceSemantics.job(status: job.status)
+        }
+        let sampleDate = row.process?.measured_at ?? snapshot?.timestamp
+        let measured = row.process?.cpu_status.map { $0 == "measured" } ?? (row.process?.cpu_method == "intervalo libproc")
+        let value = measured ? row.process?.cpu : nil
+        return ResourceSemantics.workload(value: value, observedAt: sampleDate.map { Date(timeIntervalSince1970: $0) }, now: now, paused: paused, refreshFailed: error != nil)
+    }
+
     var rows: [ResourceRow] {
         (snapshot?.rows(for: section) ?? []).filter { $0.matches(search) }
     }
@@ -58,6 +101,15 @@ final class ResourceStore: ObservableObject {
     func start() async {
         guard !started else { return }
         started = true
+        appActive = NSApp.isActive
+        pollingTask = Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(nanoseconds: 8_000_000_000) } catch { break }
+                guard let self else { break }
+                self.now = Date()
+                await self.refresh()
+            }
+        }
         await refresh(force: true)
     }
 
@@ -130,9 +182,17 @@ final class ResourceStore: ObservableObject {
                 data = try await checkedData(request(path: "/api/state"))
             }
             let next = try JSONDecoder().decode(Snapshot.self, from: data)
-            if let value = next.system.cpu_percent, snapshot?.timestamp != next.timestamp {
-                history.append(CPUSample(date: Date(timeIntervalSince1970: next.timestamp), value: value))
-                if history.count > 90 { history.removeFirst(history.count - 90) }
+            now = Date()
+            if snapshot?.timestamp != next.timestamp {
+                ResourceHistory.append(value: next.system.cpu_percent, timestamp: next.system.cpu_breakdown?.measured_at ?? next.timestamp, to: &history, breakBefore: historyInterrupted)
+                ResourceHistory.append(value: next.system.gpu?.percent, timestamp: next.timestamp, to: &gpuHistory, breakBefore: historyInterrupted || gpuInterrupted)
+                let pressure = next.system.memory_pressure
+                let level: Double? = pressure?.status == "ok" ? ["normal": 1.0, "warning": 2.0, "critical": 3.0][pressure?.level ?? ""] : nil
+                ResourceHistory.append(value: level, timestamp: pressure?.measured_at ?? next.timestamp, to: &memoryHistory, breakBefore: historyInterrupted || memoryInterrupted)
+                historyInterrupted = next.system.cpu_percent == nil
+                gpuInterrupted = next.system.gpu?.percent == nil
+                memoryInterrupted = level == nil
+                if level != nil { lastValidPressure = pressure }
             }
             snapshot = next
             error = nil
@@ -140,6 +200,7 @@ final class ResourceStore: ObservableObject {
             if selected != nil { await loadDetail() }
         } catch {
             self.error = error.localizedDescription
+            historyInterrupted = true
         }
     }
 
@@ -161,6 +222,7 @@ final class ResourceStore: ObservableObject {
         let generation = detailGeneration
         detail = nil; detailTimestamp = nil; detailError = nil; detailLoading = false
         guard let row = selected, row.process?.provider != nil || row.section == .overview || row.section == .processes else { return }
+        guard row.pid > 1 else { detailError = "Proceso protegido del sistema. Su CPU figura en la lectura del equipo; no se detiene desde Recursos."; return }
         detailLoading = true
         defer { if generation == detailGeneration { detailLoading = false } }
         do {
