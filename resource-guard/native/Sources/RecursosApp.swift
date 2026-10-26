@@ -34,11 +34,10 @@ struct RecursosApp: App {
             MenuView().environmentObject(store)
         } label: {
             HStack(spacing: 4) {
-                Image(systemName: store.memoryPresentation.symbol)
-                Text(store.snapshot?.system.cpu_percent.map { "CPU " + Format.percent($0) } ?? "CPU —")
-                if store.paused { Image(systemName: "pause") }
-                else if store.observationPresentation.freshness != .live { Image(systemName: "clock") }
-            }.accessibilityLabel("Recursos · " + store.memoryPresentation.label + " · " + store.observationPresentation.label)
+                Image(systemName: "cpu")
+                Text(store.cpuBarLabel)
+                if !store.paused, store.currentCPU == nil { Image(systemName: "clock") }
+            }.accessibilityLabel("Recursos · " + store.cpuBarLabel + " · " + store.observationPresentation.label)
         }.menuBarExtraStyle(.window)
     }
 }
@@ -53,7 +52,11 @@ struct MenuView: View {
                 StateLabel(presentation: store.memoryPresentation).font(.system(size: 12, weight: .medium))
                 Text(store.memoryPresentation.reason).font(.system(size: 11)).foregroundStyle(.secondary)
                 StateLabel(presentation: store.observationPresentation).font(.system(size: 11))
-                DetailLine(title: "CPU total", value: state.system.cpu_percent.map(Format.percent) ?? "—")
+                DetailLine(title: "CPU total", value: store.currentCPU.map(Format.percent) ?? "—")
+                if let cpu = store.liveCPU?.cpu_breakdown {
+                    Text("CPU: " + (cpu.measured_at.map { Date(timeIntervalSince1970: $0).formatted(date: .omitted, time: .standard) } ?? "sin lectura") + " · ventana " + (cpu.duration_seconds.map { Format.number($0) + " s" } ?? "—"))
+                        .font(.system(size: 11)).foregroundStyle(.secondary)
+                }
                 HStack(spacing: 14) {
                     MiniHistoryView(title: "CPU", samples: store.history)
                     MiniHistoryView(title: "Presión 1 / 2 / 3", samples: store.memoryHistory, pressure: true)
@@ -77,6 +80,7 @@ struct MenuView: View {
             }.font(.system(size: 12))
         }
         .padding(20).frame(width: 290)
+        .background(Color(nsColor: .windowBackgroundColor))
         .onAppear { Task { await store.visibilityChanged(menu: true) } }
         .onDisappear { Task { await store.visibilityChanged(menu: false) } }
     }
@@ -95,17 +99,19 @@ enum CaptureCoordinator {
         try? await Task.sleep(nanoseconds: 6_000_000_000)
         await store.refresh(force: true)
         store.paused = true
-        let targets: [(Section, String, NSAppearance.Name)] = [(.overview, "overview-light", .aqua), (.overview, "overview-dark", .darkAqua), (.overview, "overview-contrast", .accessibilityHighContrastAqua), (.overview, "overview-monochrome", .aqua), (.claude, "claude-light", .aqua), (.diagnostics, "diagnostics-dark", .darkAqua), (.tests, "tests-light", .aqua), (.agents, "agents-dark", .darkAqua), (.hardware, "hardware-light", .aqua), (.overview, "optimization-light", .aqua)]
+        let allTargets: [(Section, String, NSAppearance.Name)] = [(.overview, "overview-light", .aqua), (.overview, "overview-dark", .darkAqua), (.overview, "overview-contrast", .accessibilityHighContrastAqua), (.overview, "overview-monochrome", .aqua), (.claude, "claude-light", .aqua), (.diagnostics, "diagnostics-dark", .darkAqua), (.tests, "tests-light", .aqua), (.agents, "agents-dark", .darkAqua), (.hardware, "hardware-light", .aqua), (.overview, "optimization-light", .aqua)]
+        let targets = arguments.contains("--capture-dark-only") ? allTargets.filter { $0.2 == .darkAqua } : allTargets
         for (section, filename, appearance) in targets {
             store.section = section
             store.showOptimization = filename == "optimization-light"
-            store.captureScheme = appearance == .accessibilityHighContrastAqua ? nil : appearance == .darkAqua ? .dark : .light
             store.captureMonochrome = filename == "overview-monochrome"
             store.showInspector = section != .overview
             try? await Task.sleep(nanoseconds: 200_000_000)
             store.selectedID = section == .overview ? nil : store.rows.first?.id
             await store.loadDetail()
             guard let window = NSApp.windows.first(where: { $0.title == "Recursos" || $0.contentView != nil && $0.isVisible && $0.frame.width > 900 }) else { continue }
+            let originalAppearance = window.appearance
+            defer { window.appearance = originalAppearance; store.captureMonochrome = false }
             window.appearance = NSAppearance(named: appearance)
             window.setContentSize(NSSize(width: 1200, height: 800))
             window.center()
@@ -119,7 +125,7 @@ enum CaptureCoordinator {
                     if let ownWindow = ownContent.windows.first(where: { $0.windowID == UInt32(window.windowNumber) }) {
                         let filter = SCContentFilter(desktopIndependentWindow: ownWindow)
                         let config = SCStreamConfiguration()
-                        config.width = Int(window.frame.width * 2); config.height = Int(window.frame.height * 2)
+                        config.width = Int(window.frame.width * window.backingScaleFactor); config.height = Int(window.frame.height * window.backingScaleFactor)
                         config.showsCursor = false
                         let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
                         let bitmap = NSBitmapImageRep(cgImage: image)
@@ -132,7 +138,7 @@ enum CaptureCoordinator {
                 view.cacheDisplay(in: view.bounds, to: bitmap)
                 if let data = bitmap.representation(using: .png, properties: [:]) { try? data.write(to: destination) }
             }
-            let info = "appearance \(window.effectiveAppearance.name.rawValue); monochrome \(store.captureMonochrome); window \(window.frame); min \(window.minSize); content \(String(describing: window.contentView?.frame)); bounds \(String(describing: window.contentView?.bounds)); \(method)"
+            let info = "scale \(window.backingScaleFactor); appearance \(window.effectiveAppearance.name.rawValue); monochrome \(store.captureMonochrome); window \(window.frame); min \(window.minSize); content \(String(describing: window.contentView?.frame)); bounds \(String(describing: window.contentView?.bounds)); \(method)"
             try? info.write(to: directory.appendingPathComponent(filename + ".txt"), atomically: true, encoding: .utf8)
         }
         let summary = "Native captures; Claude \(store.snapshot?.claude.count ?? 0); diagnostics \(store.snapshot?.diagnostics?.count ?? 0)"

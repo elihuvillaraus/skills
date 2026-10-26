@@ -19,7 +19,12 @@ final class ResourceStore: ObservableObject {
     @Published var section: Section = .overview
     @Published var search = ""
     @Published var selectedID: String?
-    @Published var paused = false { didSet { if paused != oldValue { historyInterrupted = true } } }
+    @Published var paused = false {
+        didSet {
+            guard paused != oldValue else { return }
+            invalidateCPU(clear: !paused)
+        }
+    }
     @Published var refreshing = false
     @Published var showInspector = true
     @Published var message: String?
@@ -34,6 +39,12 @@ final class ResourceStore: ObservableObject {
     private var gpuInterrupted = false
     private var memoryInterrupted = false
     private var pollingTask: Task<Void, Never>?
+    @Published var liveCPU: LiveCPURecord?
+    @Published var cpuError: String?
+    @Published var cpuRefreshing = false
+    private var cpuGeneration = 0
+    private var cpuMinimumStart: Double = 0
+    private var lastInventoryRequest = Date.distantPast
     @Published var menuVisible = false
     @Published var appActive = true
     @Published var showOptimization = false
@@ -43,7 +54,6 @@ final class ResourceStore: ObservableObject {
     @Published var detailError: String?
     @Published var optimizationResults: [String] = []
     #if DEBUG
-    @Published var captureScheme: ColorScheme?
     @Published var captureMonochrome = false
     #endif
     private var panel: PanelInfo?
@@ -66,12 +76,60 @@ final class ResourceStore: ObservableObject {
         return retainedWhenHidden(ResourceSemantics.memory(pressure: retained, observedAt: retained?.measured_at.map { Date(timeIntervalSince1970: $0) }, now: now, paused: paused, refreshFailed: error != nil || !valid))
     }
 
+    var currentCPU: Double? { liveCPU?.value(now: now, notBefore: cpuMinimumStart) }
+    var currentGPU: Double? {
+        guard let snapshot else { return nil }
+        let value = snapshot.system.gpu?.percent
+        let state = ResourceSemantics.workload(value: value, observedAt: Date(timeIntervalSince1970: snapshot.timestamp), now: now, paused: paused, refreshFailed: error != nil)
+        return state.freshness == .live ? value : nil
+    }
+    var cpuBarLabel: String { liveCPU?.barLabel(now: now, paused: paused, notBefore: cpuMinimumStart) ?? (paused ? "CPU · pausa" : "CPU —") }
+    var displaySystem: SystemState? {
+        guard var system = snapshot?.system else { return nil }
+        system.cpu_percent = currentCPU
+        system.cpu_breakdown = currentCPU == nil ? nil : liveCPU?.cpu_breakdown
+        return system
+    }
     var observationPresentation: ResourcePresentation {
-        retainedWhenHidden(ResourceSemantics.workload(value: snapshot?.system.cpu_percent, observedAt: snapshot.map { Date(timeIntervalSince1970: $0.system.cpu_breakdown?.measured_at ?? $0.timestamp) }, now: now, paused: paused, refreshFailed: error != nil))
+        ResourceSemantics.workload(value: currentCPU, observedAt: liveCPU?.cpu_breakdown.measured_at.map { Date(timeIntervalSince1970: $0) }, now: now, paused: paused, refreshFailed: cpuError != nil)
+    }
+
+    func invalidateCPU(clear: Bool = true) {
+        cpuGeneration += 1
+        historyInterrupted = true; gpuInterrupted = true; memoryInterrupted = true
+        if clear { liveCPU = nil; cpuMinimumStart = Date().timeIntervalSince1970 }
+        now = Date()
+    }
+
+    func refreshCPU(force: Bool = false) async {
+        guard !cpuRefreshing, force || !paused else { return }
+        cpuRefreshing = true
+        let generation = cpuGeneration
+        defer { cpuRefreshing = false }
+        do {
+            panel = try loadPanelInfo()
+            var query = try request(path: "/api/cpu")
+            query.timeoutInterval = 4
+            let record = try JSONDecoder().decode(LiveCPURecord.self, from: await checkedData(query))
+            guard generation == cpuGeneration else { return }
+            now = Date()
+            if let previous = liveCPU?.cpu_breakdown.measured_at, let next = record.cpu_breakdown.measured_at, next < previous { return }
+            liveCPU = record; cpuError = nil
+            ResourceHistory.append(value: record.value(now: now, notBefore: cpuMinimumStart), timestamp: record.cpu_breakdown.measured_at ?? now.timeIntervalSince1970, to: &history, breakBefore: historyInterrupted)
+            historyInterrupted = record.value(now: now, notBefore: cpuMinimumStart) == nil
+        } catch {
+            guard generation == cpuGeneration else { return }
+            cpuError = "No se pudo obtener una lectura actual de CPU."
+            liveCPU = nil; historyInterrupted = true
+        }
+    }
+
+    private var visibleInventoryWindow: Bool {
+        NSApp?.windows.contains { $0.isVisible && !$0.isMiniaturized && $0.occlusionState.contains(.visible) && $0.frame.width >= 900 } ?? false
     }
 
     private func retainedWhenHidden(_ state: ResourcePresentation) -> ResourcePresentation {
-        guard !appActive, !menuVisible, state.freshness == .live else { return state }
+        guard !appActive, !menuVisible, !visibleInventoryWindow, state.freshness == .live else { return state }
         return ResourcePresentation(severity: state.severity, freshness: .stale, label: state.label + " · histórica", symbol: state.symbol, reason: state.reason + " Lectura retenida mientras la app está inactiva.", observedAt: state.observedAt)
     }
 
@@ -104,10 +162,14 @@ final class ResourceStore: ObservableObject {
         appActive = NSApp.isActive
         pollingTask = Task { [weak self] in
             while !Task.isCancelled {
-                do { try await Task.sleep(nanoseconds: 8_000_000_000) } catch { break }
+                do { try await Task.sleep(nanoseconds: 2_000_000_000) } catch { break }
                 guard let self else { break }
                 self.now = Date()
-                await self.refresh()
+                Task { await self.refreshCPU() }
+                if self.now.timeIntervalSince(self.lastInventoryRequest) >= 8 {
+                    self.lastInventoryRequest = self.now
+                    Task { await self.refresh() }
+                }
             }
         }
         await refresh(force: true)
@@ -168,8 +230,14 @@ final class ResourceStore: ObservableObject {
         return data
     }
 
+    nonisolated static func inventoryRefreshAllowed(force: Bool, paused: Bool, active: Bool, menu: Bool, window: Bool) -> Bool {
+        force || (!paused && (active || menu || window))
+    }
+
     func refresh(force: Bool = false) async {
-        guard !refreshing, force || (!paused && (NSApp.isActive || menuVisible)) else { return }
+        let visibleWindow = !paused && visibleInventoryWindow
+        guard !refreshing, Self.inventoryRefreshAllowed(force: force, paused: paused, active: !paused && NSApp.isActive, menu: menuVisible, window: visibleWindow) else { return }
+        if force { Task { await self.refreshCPU(force: true) } }
         refreshing = true
         defer { refreshing = false }
         do {
@@ -184,12 +252,10 @@ final class ResourceStore: ObservableObject {
             let next = try JSONDecoder().decode(Snapshot.self, from: data)
             now = Date()
             if snapshot?.timestamp != next.timestamp {
-                ResourceHistory.append(value: next.system.cpu_percent, timestamp: next.system.cpu_breakdown?.measured_at ?? next.timestamp, to: &history, breakBefore: historyInterrupted)
                 ResourceHistory.append(value: next.system.gpu?.percent, timestamp: next.timestamp, to: &gpuHistory, breakBefore: historyInterrupted || gpuInterrupted)
                 let pressure = next.system.memory_pressure
                 let level: Double? = pressure?.status == "ok" ? ["normal": 1.0, "warning": 2.0, "critical": 3.0][pressure?.level ?? ""] : nil
                 ResourceHistory.append(value: level, timestamp: pressure?.measured_at ?? next.timestamp, to: &memoryHistory, breakBefore: historyInterrupted || memoryInterrupted)
-                historyInterrupted = next.system.cpu_percent == nil
                 gpuInterrupted = next.system.gpu?.percent == nil
                 memoryInterrupted = level == nil
                 if level != nil { lastValidPressure = pressure }
@@ -200,7 +266,7 @@ final class ResourceStore: ObservableObject {
             if selected != nil { await loadDetail() }
         } catch {
             self.error = error.localizedDescription
-            historyInterrupted = true
+            gpuInterrupted = true; memoryInterrupted = true
         }
     }
 

@@ -42,25 +42,94 @@ struct MemoryConditionView: View {
     }
 }
 
+struct UsageHistoryChart: View {
+    let title: String
+    let value: String
+    let samples: [CPUSample]
+    let now: Date
+    var tint: Color = .accentColor
+    var pressure = false
+    var compact = false
+    var caption: String? = nil
+    var visible: [CPUSample] { ResourceHistory.recent(samples, now: now) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(title).font(.system(size: compact ? 11 : 12, weight: .semibold))
+                Spacer()
+                if !value.isEmpty { Text(value).font(.system(size: compact ? 12 : 16, weight: .medium)).monospacedDigit() }
+            }
+            if visible.isEmpty {
+                Text("Sin lecturas en los últimos 2 min").font(.system(size: 11)).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity).frame(height: compact ? 52 : 92)
+                    .background(.quaternary.opacity(0.2), in: RoundedRectangle(cornerRadius: 6))
+            } else {
+                Chart(visible) { point in
+                    if !pressure {
+                        AreaMark(x: .value("Hora", point.date), y: .value(title, point.value), series: .value("Tramo", point.segment))
+                            .foregroundStyle(tint.opacity(0.1))
+                    }
+                    LineMark(x: .value("Hora", point.date), y: .value(title, point.value), series: .value("Tramo", point.segment))
+                        .foregroundStyle(tint).lineStyle(StrokeStyle(lineWidth: 1.7))
+                        .interpolationMethod(pressure ? .stepEnd : .linear)
+                    if visible.count == 1 { PointMark(x: .value("Hora", point.date), y: .value(title, point.value)).foregroundStyle(tint).symbolSize(18) }
+                }
+                .chartXScale(domain: now.addingTimeInterval(-120)...now)
+                .chartYScale(domain: pressure ? 1...3 : 0...100)
+                .chartXAxis {
+                    AxisMarks(values: [now.addingTimeInterval(-120), now.addingTimeInterval(-60), now]) {
+                        AxisValueLabel(format: .dateTime.hour().minute()).font(.system(size: 9))
+                    }
+                }
+                .chartYAxis {
+                    AxisMarks(values: pressure ? [1, 2, 3] : [0, 50, 100]) { value in
+                        AxisGridLine().foregroundStyle(.secondary.opacity(0.13))
+                        AxisValueLabel {
+                            Text(pressure ? ([1: "Normal", 2: "Alta", 3: "Crítica"][value.as(Int.self) ?? 0] ?? "") : "\(value.as(Int.self) ?? 0)%")
+                                .font(.system(size: 9))
+                        }
+                    }
+                }
+                .frame(height: compact ? 52 : 92)
+                .accessibilityLabel(title + ". Historial real de los últimos dos minutos. Los huecos no se unen.")
+            }
+            if !compact { Text(caption ?? (pressure ? "Presión observada · últimos 2 min" : "0–100% · últimos 2 min")).font(.system(size: 10)).foregroundStyle(.secondary) }
+        }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 struct MiniHistoryView: View {
+    @EnvironmentObject var store: ResourceStore
     let title: String
     let samples: [CPUSample]
     var pressure = false
     var body: some View {
+        UsageHistoryChart(title: title, value: "", samples: samples, now: store.now, pressure: pressure, compact: true)
+    }
+}
+
+struct CPUSplitView: View {
+    let cpu: CPUBreakdown?
+    var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.system(size: 11, weight: .medium)).foregroundStyle(.secondary)
-            if samples.count > 1 {
-                Chart(samples.suffix(45)) { point in
-                    LineMark(x: .value("Hora", point.date), y: .value(title, point.value), series: .value("Tramo", point.segment))
-                        .foregroundStyle(Color.accentColor)
-                        .symbol(.circle).symbolSize(6)
-                }
-                .chartYScale(domain: pressure ? 1...3 : 0...100)
-                .chartXAxis(.hidden).chartYAxis(.hidden)
-                .accessibilityLabel(pressure ? "Historial de presión: 1 normal, 2 advertencia, 3 crítica. Los huecos no se unen." : "Historial real de \(title), de 0 a 100 por ciento. Los huecos no se unen.")
-                .frame(height: 32)
+            if let user = cpu?.user_percent, let system = cpu?.system_percent, let idle = cpu?.idle_percent {
+                GeometryReader { bounds in
+                    HStack(spacing: 0) {
+                        Rectangle().fill(Color.accentColor).frame(width: bounds.size.width * max(0, min(100, user)) / 100)
+                        Rectangle().fill(Color.purple).frame(width: bounds.size.width * max(0, min(100, system)) / 100)
+                        Rectangle().fill(.quaternary)
+                    }.clipShape(Capsule())
+                }.frame(height: 6)
+                HStack(spacing: 14) {
+                    Label("Usuario " + Format.percent(user), systemImage: "person")
+                    Label("Sistema " + Format.percent(system), systemImage: "gearshape")
+                    Label("Libre " + Format.percent(idle), systemImage: "circle.dotted")
+                    Spacer()
+                    Text("Ventana " + (cpu?.duration_seconds.map { Format.number($0) + " s" } ?? "—"))
+                }.font(.system(size: 11)).foregroundStyle(.secondary)
             } else {
-                Text("Esperando más lecturas").font(.system(size: 11)).foregroundStyle(.secondary).frame(height: 32)
+                Text("CPU: esperando una ventana actual de medición…").font(.system(size: 11)).foregroundStyle(.secondary)
             }
         }
     }
@@ -70,13 +139,6 @@ struct CPUCoverageView: View {
     let snapshot: Snapshot
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if let cpu = snapshot.system.cpu_breakdown {
-                HStack(spacing: 16) {
-                    Label("Usuario " + (cpu.user_percent.map(Format.percent) ?? "—"), systemImage: "person")
-                    Label("Sistema " + (cpu.system_percent.map(Format.percent) ?? "—"), systemImage: "gearshape")
-                    Label("Libre " + (cpu.idle_percent.map(Format.percent) ?? "—"), systemImage: "circle.dotted")
-                }.font(.system(size: 12)).foregroundStyle(.secondary)
-            }
             if let coverage = snapshot.process_coverage {
                 HStack {
                     Text("Carga acumulada por tipo de trabajo").font(.system(size: 12, weight: .semibold))

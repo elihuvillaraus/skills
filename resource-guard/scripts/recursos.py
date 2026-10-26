@@ -596,23 +596,48 @@ def memory_metrics():
     return result
 
 
-def system_metrics():
-    global _cpu_previous
-    now=time.time()
-    breakdown=dict(measurement('host_statistics.HOST_CPU_LOAD_INFO','unavailable','No valid baseline'),**dict.fromkeys(['user_percent','system_percent','idle_percent','interval_start','interval_end','duration_seconds']))
+def sample_cpu(previous, now=None):
+    if now is None: now=time.time()
+    breakdown=dict(status='unavailable',source='host_statistics.HOST_CPU_LOAD_INFO',measured_at=now,reason='No valid baseline',**dict.fromkeys(['user_percent','system_percent','idle_percent','interval_start','interval_end','duration_seconds']))
     try:
         current=cpu_ticks()
     except (OSError,AttributeError):
         current=None
-    previous=_cpu_previous
-    _cpu_previous=(now,current) if current and len(current)==4 else None
-    if _cpu_previous and previous:
+    valid=current is not None and len(current)==4 and all(isinstance(v,int) and 0<=v<2**32 for v in current)
+    baseline=(now,current) if valid else None
+    if baseline and previous:
         old_time,old=previous
         delta=[(a-b)%2**32 for a,b in zip(current,old)]
         duration=now-old_time
-        if duration>0 and sum(delta):
+        if 0<duration<=24 and sum(delta) and all(d<2**31 for d in delta):
             breakdown.update(status='ok',reason=None,user_percent=100*(delta[0]+delta[3])/sum(delta),system_percent=100*delta[1]/sum(delta),idle_percent=100*delta[2]/sum(delta),interval_start=old_time,interval_end=now,duration_seconds=duration)
-    if current is None: breakdown.update(status='error',reason='Host counters unavailable')
+        else:
+            breakdown['reason']='Invalid or stale counter interval'
+            # A fresh counter after a long gap starts a new observation window.
+            if duration<=0 or not sum(delta) or any(d>=2**31 for d in delta): baseline=None
+    if not valid: breakdown.update(status='error',reason='Host counters unavailable')
+    return {'cpu_percent':None if breakdown['status']!='ok' else breakdown['user_percent']+breakdown['system_percent'],'cpu_breakdown':breakdown},baseline
+
+
+class CPUReader:
+    def __init__(self):
+        self.previous=None
+        self.cached=None
+        self.lock=threading.Lock()
+
+    def read(self):
+        with self.lock:
+            now=time.time()
+            if self.cached is not None and 0<=now-self.cached['cpu_breakdown']['measured_at']<1:
+                return self.cached
+            self.cached,self.previous=sample_cpu(self.previous,now)
+            return self.cached
+
+
+def system_metrics():
+    global _cpu_previous
+    cpu,_cpu_previous=sample_cpu(_cpu_previous)
+    breakdown=cpu['cpu_breakdown']
     memory=memory_metrics()
     return {'cpu_percent':None if breakdown['status']!='ok' else breakdown['user_percent']+breakdown['system_percent'],'cpu_breakdown':breakdown,'cores':os.cpu_count(),'load':os.getloadavg(),'memory_pressure':read_memory_pressure(),'memory':memory,'total_bytes':memory['total_bytes'] or 0,'used_bytes':memory['occupied_including_cache_bytes'] or 0,'compressed_bytes':memory['compressed_bytes'] or 0,'swap_bytes':memory['swap_bytes'] or 0,**hardware_metrics()}
 
@@ -1029,7 +1054,7 @@ def optimization_candidates(rows,agents,devices,all_jobs):
         label=f"{agent['provider']} · {agent.get('project','Desconocido')} · {agent.get('tty','?')} · PID {agent['pid']}"
         if agent.get('own_cpu',0)>.1:
             add(f"Cerrar {label}",f"CPU propia observada {agent['own_cpu']:.1f}% ({agent.get('cpu_method')}); la edad no prueba abandono",'Solicita SIGTERM solo a la raíz; puede perder trabajo sin guardar. No garantiza RAM recuperada.',payload)
-            add(f"Reducir prioridad {label}",'Proceso de agente con consumo CPU','Conserva nice actual si es mayor que 10; no termina procesos.',dict(payload,kind='priority'))
+            add(f"Reducir prioridad {label}",'Proceso de agente con consumo CPU','Solo la raíz; los hijos existentes conservan su prioridad. No impone un límite de CPU ni termina procesos.',dict(payload,kind='priority'))
     for kind,selected in [('browser',[r for r in rows if is_browser(r)]),('test',external_tests(rows,all_jobs))]:
         for row in selected:
             add(f"Revisar {kind} · {row.get('project') or project_name(cwd_for(row))} · {row.get('tty','?')} · PID {row['pid']}",'Proceso detectado; requiere selección explícita, edad no prueba abandono','Cierra el árbol mediante el control existente; puede terminar trabajo sin guardar.',dict(kind=kind,pid=row['pid'],start=row['start']))
@@ -1074,6 +1099,7 @@ def serve_panel(port, open_browser=False):
     token = secrets.token_urlsafe(32)
     cache = {"at": 0, "state": None}
     cache_lock = threading.Lock()
+    cpu_reader = CPUReader()
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -1111,6 +1137,10 @@ def serve_panel(port, open_browser=False):
                     self.reply(200,process_detail(int(query['pid'][0]),query['start'][0]))
                 except (ValueError,TypeError,OSError,subprocess.SubprocessError) as exc:
                     self.reply(400,{'error':str(exc)})
+            elif self.path == "/api/cpu":
+                if not self.authorized():
+                    return self.reply(403, {"error": "Acceso local no válido."})
+                self.reply(200, cpu_reader.read())
             elif self.path == "/api/state":
                 if not self.authorized():
                     return self.reply(403, {"error": "Abrir el panel desde recursos panel; falta la clave local."})

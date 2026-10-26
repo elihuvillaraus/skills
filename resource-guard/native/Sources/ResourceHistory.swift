@@ -1,6 +1,9 @@
 import Foundation
 
 enum ResourceHistory {
+    static func recent(_ samples: [CPUSample], now: Date, seconds: TimeInterval = 120) -> [CPUSample] {
+        samples.filter { $0.date >= now.addingTimeInterval(-seconds) && $0.date <= now && $0.value.isFinite }
+    }
     static func append(value: Double?, timestamp: Double, to samples: inout [CPUSample], breakBefore: Bool = false) {
         guard let value, value.isFinite, timestamp.isFinite else { return }
         let date = Date(timeIntervalSince1970: timestamp)

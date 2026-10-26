@@ -1,0 +1,13 @@
+{
+  "window_seconds": 4.004399749916047,
+  "processes": {
+    "native_app": {
+      "pid": 1824,
+      "percent_one_core": 6.354
+    },
+    "engine": {
+      "pid": 96269,
+      "percent_one_core": 0.035
+    }
+  }
+}

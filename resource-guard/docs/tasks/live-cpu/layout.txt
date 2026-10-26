@@ -1,0 +1,12 @@
+Recursos · oscuro según macOS                       [Gestionar carga…]
+CPU 26% · 4.68 de18 núcleos · EN VIVO · hace2s
+[Usuario 14% | Sistema12% | Libre74%] escala0–100% fija
+[CPU — últimos2min, 0–100%, huecos visibles] [GPU — 0–100%]
+[Memoria: presión + apps/cableada/comprimida/caché, swap separado]
+[Familias: barras del porcentaje medido del equipo, sin residuo inventado]
+[Todos los procesos · CPU del equipo / núcleos / estimado / RAM / PID]
+
+Menú: iconoCPU + CPU26%; jamás checkdeRAMjuntoaCPU.
+Sin dato actual: CPU —. Pausa: CPU · pausa. Conexión vieja: CPU · sin datos.
+Historial usa ventana temporal real; una noche sin muestras no comprime el gráfico.
+Tema del sistema por defecto. Capturas no dejan un tema forzado al terminar.

@@ -217,10 +217,19 @@ class QueueTests(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as cm:
                 urllib.request.urlopen(req)
             self.assertEqual(cm.exception.code, 403)
+            req = urllib.request.Request(base + "api/cpu", headers=headers)
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                urllib.request.urlopen(req)
+            self.assertEqual(cm.exception.code, 403)
             req = urllib.request.Request(base + "api/state", headers=headers)
             with self.assertRaises(urllib.error.HTTPError) as cm:
                 urllib.request.urlopen(req)
             self.assertEqual(cm.exception.code, 403)
+        req = urllib.request.Request(base + "api/cpu", headers={"X-Recursos-Token": token})
+        with urllib.request.urlopen(req) as response:
+            cpu=json.load(response)
+        self.assertEqual(set(cpu), {"cpu_percent", "cpu_breakdown"})
+        self.assertIsNone(cpu["cpu_percent"])
         req = urllib.request.Request(base + "api/detail?pid=1&start=invalid", headers={"X-Recursos-Token": token})
         with self.assertRaises(urllib.error.HTTPError) as cm:
             urllib.request.urlopen(req)
@@ -494,6 +503,63 @@ class SemanticEngineTests(unittest.TestCase):
                 change.assert_called_once_with(os.PRIO_PROCESS,row['pid'],expected)
         root=factory(900090,1,'codex');child=factory(900091,root['pid'],'/opt/clang -c x')
         with self.assertRaises(ValueError): rg.checked_process_target(dict(pid=child['pid'],start=child['start']),[root,child])
+
+    def test_live_cpu_has_independent_short_windows_and_resets(self):
+        from unittest.mock import patch
+        reader=rg.CPUReader()
+        ticks=[(1,2,3,4),(11,12,33,14),(21,22,43,24),None,(31,32,53,34),(31,32,53,34),(41,42,63,44)]
+        with patch.object(rg,'cpu_ticks',side_effect=ticks),patch.object(time,'time',side_effect=[100,102,130,132,134,136,138]),patch.object(rg,'command',side_effect=AssertionError('heavy command')):
+            self.assertIsNone(reader.read()['cpu_percent'])
+            value=reader.read()
+            self.assertEqual(value['cpu_percent'],50.)
+            self.assertEqual(value['cpu_breakdown']['duration_seconds'],2.)
+            for _ in range(5): self.assertIsNone(reader.read()['cpu_percent'])
+
+    def test_system_cpu_rejects_long_gap_and_nonpositive_window(self):
+        from unittest.mock import patch
+        memory={k:None for k in ['total_bytes','occupied_including_cache_bytes','compressed_bytes','swap_bytes']}
+        with patch.object(rg,'memory_metrics',return_value=memory),patch.object(rg,'read_memory_pressure',return_value={}),patch.object(rg,'hardware_metrics',return_value={}),patch.object(rg,'cpu_ticks',return_value=(20,20,20,20)),patch.object(time,'time',return_value=100.):
+            for baseline in [(1.,(1,1,1,1)),(100.,(1,1,1,1)),(101.,(1,1,1,1))]:
+                rg._cpu_previous=baseline
+                self.assertIsNone(rg.system_metrics()['cpu_percent'])
+        reader=rg.CPUReader()
+        with patch.object(rg,'cpu_ticks',side_effect=OSError('counter failed')):
+            self.assertEqual(reader.read()['cpu_breakdown']['status'],'error')
+            self.assertIsNone(reader.previous)
+
+    def test_live_cpu_clients_share_minimum_window_without_advancing_baseline(self):
+        from unittest.mock import patch
+        reader=rg.CPUReader()
+        with patch.object(rg,'cpu_ticks',side_effect=[(1,2,3,4),(11,12,33,14),(21,22,43,24)]) as counters,patch.object(time,'time',side_effect=[100.,100.1,102.,102.1,104.]):
+            first=reader.read()
+            self.assertIsNone(first['cpu_percent'])
+            self.assertEqual(reader.read(),first)
+            second=reader.read()
+            self.assertEqual(second['cpu_breakdown']['duration_seconds'],2.)
+            self.assertEqual(reader.read(),second)
+            third=reader.read()
+            self.assertEqual(third['cpu_breakdown']['duration_seconds'],2.)
+            self.assertEqual(counters.call_count,3)
+
+    def test_live_cpu_simultaneous_clients_sample_once(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from unittest.mock import patch
+        reader=rg.CPUReader()
+        with patch.object(rg,'cpu_ticks',return_value=(1,2,3,4)) as counters,patch.object(time,'time',return_value=100.):
+            with ThreadPoolExecutor(max_workers=4) as clients:
+                values=list(clients.map(lambda _: reader.read(),range(8)))
+            self.assertEqual(counters.call_count,1)
+            self.assertTrue(all(v==values[0] for v in values))
+            self.assertIsNone(values[0]['cpu_percent'])
+            self.assertEqual(reader.previous[0],100.)
+
+    def test_live_cpu_wrap_and_counter_reset(self):
+        from unittest.mock import patch
+        reader=rg.CPUReader()
+        with patch.object(rg,'cpu_ticks',side_effect=[(2**32-2,0,0,0),(2,2,2,0),(1,1,1,0)]),patch.object(time,'time',side_effect=[100,102,104]):
+            reader.read()
+            self.assertEqual(reader.read()['cpu_percent'],75.)
+            self.assertIsNone(reader.read()['cpu_percent'])
 
     def test_cpu_breakdown_shared_delta_and_failure_reset(self):
         from unittest.mock import patch

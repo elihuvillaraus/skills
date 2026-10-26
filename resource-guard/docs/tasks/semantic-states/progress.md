@@ -28,3 +28,6 @@ The user explicitly requested guardado and compact BEFORE implementation. Resume
 - OS physical blocker confirmed via IOConsoleUsers.CGSSessionScreenIsLocked=true. Userasync unlock request pending. This caused CUA cgWindowNotFound; do not debug or refactor product code around that error.
 - Actual Increase Contrast is unverified: AppKit requested high-contrast names resolve to base appearance on this OS. Requested-appearance screenshot is not proof. Monochrome capture verifies redundant meanings only; header crop is debug capture artifact.
 - No Claude, shell, browser, VM or simulator session was closed by this run. Only own monitor/review processes were restarted/closed with identity checks.
+
+## Superseded by0.4.1installed fix
+Default app is now0.4.1with recoverable backup. Dark restored and CPU freshness/graph delta approved;49Python/26Swift passed. macOS unlocked. Real menupopoverandOpenMainverified after useropenedindicator. Earlier OSlocked/default0.3 notes are historical. Broad genuine IncreaseContrast/accessibility QA remains pending; this does not erase the verified installed bugfix. See ../live-cpu/.

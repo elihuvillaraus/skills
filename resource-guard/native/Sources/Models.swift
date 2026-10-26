@@ -47,7 +47,7 @@ enum Section: String, CaseIterable, Identifiable {
 }
 
 struct SystemState: Decodable {
-    let cpu_percent: Double?
+    var cpu_percent: Double?
     let cores: Int
     let load: [Double]
     let total_bytes: Int64

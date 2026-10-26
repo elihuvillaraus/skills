@@ -1,0 +1,18 @@
+{
+  "menu_opened_by_user": true,
+  "popover_observed": true,
+  "observed_cpu_percent": 33.1,
+  "observed_cpu_time": "12:18:55",
+  "observed_window_seconds": 2.1,
+  "real_histories_observed": true,
+  "open_main_button_clicked": true,
+  "main_window_after_click": "Resumen",
+  "pause_resume_keyboard_verified": true,
+  "resume_waited_for_new_sample": true,
+  "system_theme": "Dark",
+  "global_theme_changed": false,
+  "agent_actions_executed": false,
+  "native_tests": 26,
+  "backend_tests": 49,
+  "broader_increase_contrast_certification": "pending"
+}

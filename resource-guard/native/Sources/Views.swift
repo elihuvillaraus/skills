@@ -50,7 +50,6 @@ struct MainView: View {
         .inspectorColumnWidth(min: 265, ideal: 290, max: 350)
         .frame(minWidth: 980, minHeight: 640)
         #if DEBUG
-        .preferredColorScheme(store.captureScheme)
         .saturation(store.captureMonochrome ? 0 : 1)
         #endif
         .sheet(isPresented: $store.showOptimization) { OptimizationView().environmentObject(store) }
@@ -64,6 +63,10 @@ struct MainView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             Task { await store.visibilityChanged(active: true) }
+        }
+        .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didWakeNotification)) { _ in
+            store.invalidateCPU()
+            Task { await store.refreshCPU() }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
             Task { await store.visibilityChanged(active: false) }
@@ -101,21 +104,38 @@ struct MainView: View {
             if let snapshot = store.snapshot {
                 if store.section == .overview {
                     ScrollView {
-                        VStack(alignment: .leading, spacing: 16) {
-                            MemoryConditionView()
-                            MetricsStrip(system: snapshot.system)
-                            CPUCoverageView(snapshot: snapshot)
-                            ActivityView(snapshot: snapshot, samples: store.history)
-                            MemoryBreakdownView(memory: snapshot.system.memory)
-                            HStack(spacing: 24) {
-                                MiniHistoryView(title: "GPU global", samples: store.gpuHistory)
-                                MiniHistoryView(title: "Presión de memoria · 1 normal / 2 advertencia / 3 crítica", samples: store.memoryHistory, pressure: true)
+                        VStack(alignment: .leading, spacing: 12) {
+                            HStack {
+                                StateLabel(presentation: store.memoryPresentation).font(.system(size: 12))
+                                Spacer()
+                                Button("Revisar acciones…") { store.showOptimization = true }.disabled(store.actionRunning)
                             }
+                            MetricsStrip(system: store.displaySystem ?? snapshot.system)
+                            Text("RAM y procesos: tabla " + Date(timeIntervalSince1970: snapshot.timestamp).formatted(date: .omitted, time: .standard) + (store.now.timeIntervalSince1970 - snapshot.timestamp >= 24 ? " · datos retenidos" : ""))
+                                .font(.system(size: 10)).foregroundStyle(.secondary)
+                            CPUSplitView(cpu: store.displaySystem?.cpu_breakdown)
+                            HStack(alignment: .top, spacing: 22) {
+                                UsageHistoryChart(title: "CPU · equipo", value: store.currentCPU.map(Format.percent) ?? "—", samples: store.history, now: store.now)
+                                UsageHistoryChart(title: "GPU · global", value: store.currentGPU.map(Format.percent) ?? "—", samples: store.gpuHistory, now: store.now, tint: .teal, caption: "0–100% · GPU de tabla " + Date(timeIntervalSince1970: snapshot.timestamp).formatted(date: .omitted, time: .standard))
+                            }
+                            DisclosureGroup("Memoria, cobertura y sesiones") {
+                                VStack(alignment: .leading, spacing: 16) {
+                                    MemoryConditionView()
+                                    CPUCoverageView(snapshot: snapshot)
+                                    MemoryBreakdownView(memory: snapshot.system.memory)
+                                    MiniHistoryView(title: "Presión de memoria", samples: store.memoryHistory, pressure: true)
+                                    HStack {
+                                        CountLine(title: "Agentes", count: snapshot.agents?.count ?? snapshot.claude.count)
+                                        CountLine(title: "Pruebas", count: store.activeTests)
+                                        Button("Núcleos y GPU") { store.section = .hardware }.buttonStyle(.link)
+                                    }
+                                }.padding(.top, 10)
+                            }.font(.system(size: 12))
                         }.padding(.trailing, 6)
-                    }.frame(height: min(360, max(200, availableHeight - 420)))
+                    }.frame(height: min(370, max(220, availableHeight - 420)))
                 }
                 if store.section == .hardware {
-                    HardwareView(system: snapshot.system)
+                    HardwareView(system: store.displaySystem ?? snapshot.system)
                 } else {
                 HStack {
                     Text(store.section == .overview ? "Mayor consumo" : store.section.rawValue).font(.headline)
@@ -142,9 +162,8 @@ struct MainView: View {
     private var footer: some View {
         HStack(spacing: 7) {
             StateLabel(presentation: store.observationPresentation)
-            if let timestamp = store.snapshot?.timestamp {
-                Text("·")
-                Text(Date(timeIntervalSince1970: timestamp), style: .time).monospacedDigit()
+            if let timestamp = store.liveCPU?.cpu_breakdown.measured_at {
+                Text("· CPU " + Date(timeIntervalSince1970: timestamp).formatted(date: .omitted, time: .standard)).monospacedDigit()
             }
             Spacer()
             Text("CPU equipo: 100% = toda la capacidad")
@@ -203,46 +222,10 @@ struct MetricsStrip: View {
     let system: SystemState
     var body: some View {
         HStack(alignment: .top, spacing: 18) {
-            MetricView(title: "CPU total", value: system.cpu_percent.map(Format.percent) ?? "—", detail: "\(system.cores) núcleos", tint: .accentColor)
+            MetricView(title: "CPU total", value: system.cpu_percent.map(Format.percent) ?? "—", detail: system.cpu_percent.map { Format.number($0 * Double(system.cores) / 100, decimals: 2) + " de \(system.cores) núcleos eq." } ?? "\(system.cores) núcleos", tint: .accentColor)
             MetricView(title: "Memoria ocupada", value: system.memory == nil ? Format.memory(system.used_bytes) : system.memory?.occupied_including_cache_bytes.map(Format.memory) ?? "—", detail: "De \(Format.memory(system.total_bytes)) · incluye caché")
             MetricView(title: "Swap usado", value: system.memory == nil ? Format.memory(system.swap_bytes) : system.memory?.swap_bytes.map(Format.memory) ?? "—", detail: (system.memory == nil ? Format.memory(system.compressed_bytes) : system.memory?.compressed_bytes.map(Format.memory) ?? "—") + " comprimidos")
             MetricView(title: "Carga de 1 minuto", value: Format.number(system.load.first ?? 0), detail: "Referencia: \(system.cores) núcleos")
-        }.padding(.bottom, 19).overlay(alignment: .bottom) { Divider() }
-    }
-}
-
-struct ActivityView: View {
-    @EnvironmentObject var store: ResourceStore
-    let snapshot: Snapshot
-    let samples: [CPUSample]
-    var body: some View {
-        HStack(alignment: .top, spacing: 25) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text("Actividad de CPU").font(.system(size: 13, weight: .semibold))
-                    Spacer()
-                    Text("0–100% del equipo").font(.system(size: 12)).foregroundStyle(.secondary)
-                }
-                if samples.count > 1 {
-                    Chart(samples.suffix(45)) { sample in
-                        AreaMark(x: .value("Hora", sample.date), y: .value("CPU", sample.value), series: .value("Tramo", sample.segment)).foregroundStyle(Color.accentColor.opacity(0.09))
-                        LineMark(x: .value("Hora", sample.date), y: .value("CPU", sample.value), series: .value("Tramo", sample.segment)).foregroundStyle(Color.accentColor).lineStyle(StrokeStyle(lineWidth: 1.8))
-                    }
-                    .chartYScale(domain: 0...100)
-                    .chartYAxis { AxisMarks(values: [0, 50, 100]) { AxisGridLine().foregroundStyle(.secondary.opacity(0.12)); AxisValueLabel().font(.system(size: 11)) } }
-                    .chartXAxis { AxisMarks(values: .automatic(desiredCount: 3)) { AxisValueLabel(format: .dateTime.hour().minute()).font(.system(size: 11)) } }
-                    .frame(height: 116)
-                } else {
-                    Text("El historial se forma con nuevas mediciones.").font(.system(size: 12)).foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity).frame(height: 116).background(.quaternary.opacity(0.3), in: RoundedRectangle(cornerRadius: 7))
-                }
-            }
-            VStack(spacing: 16) {
-                CountLine(title: "Sesiones de agentes", count: snapshot.agents?.count ?? snapshot.claude.count)
-                Button("Ver núcleos y GPU") { store.section = .hardware }.buttonStyle(.link).font(.system(size: 12))
-                CountLine(title: "Pruebas en curso", count: snapshot.jobs.filter { $0.status == "running" }.count + snapshot.tests.count)
-                CountLine(title: "Simuladores", count: snapshot.simulators.count)
-            }.frame(width: 175).padding(.top, 25)
         }.padding(.bottom, 19).overlay(alignment: .bottom) { Divider() }
     }
 }

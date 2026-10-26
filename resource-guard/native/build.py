@@ -33,7 +33,7 @@ def build(output, debug=False):
     shutil.copy2(skill / "assets/panel.html", resources / "engine/assets/panel.html")
     info = {"CFBundleName":app_name, "CFBundleDisplayName":app_name, "CFBundleExecutable":executable_name,
             "CFBundleIdentifier":"mx.marketinc.recursos.review" if debug else "mx.marketinc.recursos", "CFBundlePackageType":"APPL",
-            "CFBundleShortVersionString":"0.4.0", "CFBundleVersion":"4", "LSMinimumSystemVersion":"14.0",
+            "CFBundleShortVersionString":"0.4.1", "CFBundleVersion":"5", "LSMinimumSystemVersion":"14.0",
             "NSHighResolutionCapable":True, "NSPrincipalClass":"NSApplication",
             "ResourceGuardPython":sys.executable, "CFBundleIconFile":"AppIcon",
             "NSAppTransportSecurity":{"NSAllowsLocalNetworking":True}}

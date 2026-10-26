@@ -1,0 +1,9 @@
+{
+  "installed": "/Users/elihuvillaraus/Applications/Recursos.app",
+  "version": "0.4.1",
+  "backup": "/Users/elihuvillaraus/Library/Application Support/resource-guard/backups/Recursos-20261026-120526.app",
+  "engine_sha256": "0a833064adffb0ee77a330d84b2c44a4cbb5fa81181991cc06f904e8a1147f1e",
+  "final_revision_backup": "/Users/elihuvillaraus/Library/Application Support/resource-guard/backups/Recursos-0.4.1-20261026-122634.app",
+  "final_code_review": "Live CPU delta approved; visibility guard approved",
+  "native_test_count": 26
+}

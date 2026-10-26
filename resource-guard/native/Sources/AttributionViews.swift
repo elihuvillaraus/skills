@@ -100,7 +100,7 @@ struct AgentDetailView: View {
                     Text(ports.joined(separator: "\n")).font(.system(size: 11, design: .monospaced)).textSelection(.enabled)
                 }
                 if record.can_stop == true {
-                    Button("Reducir prioridad…") { pending = ActionPayload(kind: record.provider != nil ? "priority" : "process-priority", pid: row.pid, start: row.start) }
+                    Button(record.provider != nil ? "Reducir prioridad de la raíz…" : "Reducir prioridad…") { pending = ActionPayload(kind: record.provider != nil ? "priority" : "process-priority", pid: row.pid, start: row.start) }
                         .disabled(store.actionRunning)
                     if record.provider == nil {
                         Button("Detener este proceso…", role: .destructive) { pending = ActionPayload(kind: "process", pid: row.pid, start: row.start) }
@@ -149,7 +149,7 @@ struct AgentDetailView: View {
                 pending = nil
             }
         } message: {
-            Text(isPriority ? "Se reducirá la prioridad de esta sesión para favorecer otras tareas. No es un límite de CPU." : "Se enviará SIGTERM únicamente al PID seleccionado. Puede interrumpir trabajo sin guardar. El motor comprobará identidad, usuario y protecciones. No cerrará otros procesos automáticamente.")
+            Text(isPriority ? "Se reducirá la prioridad solo del PID seleccionado para favorecer otras tareas. Los hijos existentes conservan su prioridad. No es un límite de CPU." : "Se enviará SIGTERM únicamente al PID seleccionado. Puede interrumpir trabajo sin guardar. El motor comprobará identidad, usuario y protecciones. No cerrará otros procesos automáticamente.")
         }
     }
 }
