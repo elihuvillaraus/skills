@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-10-27T19:24:35.023295+00:00",
+  "chrome_clone_copies": 219,
+  "nominal_allocated_kib": 319947504,
+  "not_exclusive_or_guaranteed_reclaimable": true,
+  "source_links": [
+    "https://github.com/openai/codex/issues/32700",
+    "https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/mac/code_sign_clone_manager.mm"
+  ],
+  "interpretation": "Local count and du are verified. Similar automation-related retention is reported upstream; causality for this machine is not proven. APFS shared extents can strongly inflate summed directory accounting. No clone cleanup performed."
+}

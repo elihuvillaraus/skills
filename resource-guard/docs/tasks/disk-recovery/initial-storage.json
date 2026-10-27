@@ -1,0 +1,212 @@
+[
+  {
+    "root": "/Users/elihuvillaraus/Library",
+    "seconds": 65.00781445810571,
+    "status": "timeout",
+    "partial_stdout": ""
+  },
+  {
+    "root": "/private/var",
+    "seconds": 22.951291791861877,
+    "exit": 1,
+    "largest": [
+      {
+        "path": "/private/var",
+        "allocated_kib": 352581732
+      },
+      {
+        "path": "/private/var/folders",
+        "allocated_kib": 342667540
+      },
+      {
+        "path": "/private/var/db",
+        "allocated_kib": 7346488
+      },
+      {
+        "path": "/private/var/vm",
+        "allocated_kib": 2097152
+      },
+      {
+        "path": "/private/var/tmp",
+        "allocated_kib": 265836
+      },
+      {
+        "path": "/private/var/log",
+        "allocated_kib": 168268
+      },
+      {
+        "path": "/private/var/protected",
+        "allocated_kib": 28856
+      },
+      {
+        "path": "/private/var/logs",
+        "allocated_kib": 7264
+      },
+      {
+        "path": "/private/var/MobileSoftwareUpdate",
+        "allocated_kib": 212
+      },
+      {
+        "path": "/private/var/run",
+        "allocated_kib": 112
+      },
+      {
+        "path": "/private/var/sntpd",
+        "allocated_kib": 4
+      },
+      {
+        "path": "/private/var/yp",
+        "allocated_kib": 0
+      },
+      {
+        "path": "/private/var/personalized_factory",
+        "allocated_kib": 0
+      },
+      {
+        "path": "/private/var/dextcores",
+        "allocated_kib": 0
+      },
+      {
+        "path": "/private/var/networkd",
+        "allocated_kib": 0
+      }
+    ],
+    "error_lines": 271
+  },
+  {
+    "root": "/private/tmp",
+    "seconds": 41.348320208024234,
+    "exit": 0,
+    "largest": [
+      {
+        "path": "/private/tmp",
+        "allocated_kib": 96091644
+      },
+      {
+        "path": "/private/tmp/claude-501",
+        "allocated_kib": 94445492
+      },
+      {
+        "path": "/private/tmp/node-compile-cache",
+        "allocated_kib": 603264
+      },
+      {
+        "path": "/private/tmp/bunx-501-wrangler@latest",
+        "allocated_kib": 206660
+      },
+      {
+        "path": "/private/tmp/op",
+        "allocated_kib": 196916
+      },
+      {
+        "path": "/private/tmp/bunx-501-eas-cli@latest",
+        "allocated_kib": 161660
+      },
+      {
+        "path": "/private/tmp/bunx-501-jest@latest",
+        "allocated_kib": 50308
+      },
+      {
+        "path": "/private/tmp/skills-report-push",
+        "allocated_kib": 42476
+      },
+      {
+        "path": "/private/tmp/bunx-501-vitest@latest",
+        "allocated_kib": 35004
+      },
+      {
+        "path": "/private/tmp/prd58h2",
+        "allocated_kib": 26368
+      },
+      {
+        "path": "/private/tmp/prd58h4",
+        "allocated_kib": 26360
+      },
+      {
+        "path": "/private/tmp/prd58h3",
+        "allocated_kib": 26360
+      },
+      {
+        "path": "/private/tmp/bunx-501-biome@latest",
+        "allocated_kib": 23628
+      },
+      {
+        "path": "/private/tmp/bunx-501-impeccable@latest",
+        "allocated_kib": 16664
+      },
+      {
+        "path": "/private/tmp/recursos-stats-reference",
+        "allocated_kib": 10400
+      }
+    ],
+    "error_lines": 0
+  },
+  {
+    "root": "/Users/elihuvillaraus/Downloads",
+    "seconds": 0.38925320794805884,
+    "exit": 0,
+    "largest": [
+      {
+        "path": "/Users/elihuvillaraus/Downloads",
+        "allocated_kib": 13254896
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/videos-peru",
+        "allocated_kib": 1344220
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/demic",
+        "allocated_kib": 411432
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/pitch-ginos-neve",
+        "allocated_kib": 343628
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/oceana-tiktok-video-pitch",
+        "allocated_kib": 240556
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/human-body-3d",
+        "allocated_kib": 113232
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/nutria brand",
+        "allocated_kib": 78936
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/claro-poc",
+        "allocated_kib": 58772
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/shipnotes-components-main",
+        "allocated_kib": 42492
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/BooonesWeb",
+        "allocated_kib": 34828
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/seo-agency-for-keynote-2026-01-20-00-43-11-utc",
+        "allocated_kib": 29016
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/excel-creator",
+        "allocated_kib": 26848
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/3d-icon-business-paper-board-clip-with-statistics",
+        "allocated_kib": 23720
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/Chatterbox-TTS-Server-main",
+        "allocated_kib": 21364
+      },
+      {
+        "path": "/Users/elihuvillaraus/Downloads/portadas plataformas agency",
+        "allocated_kib": 20916
+      }
+    ],
+    "error_lines": 0
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "resulting_path": "/Users/elihuvillaraus/.Trash/fixture",
+  "identity": {
+    "status": "succeeded",
+    "resulting_path": "/Users/elihuvillaraus/.Trash/fixture",
+    "device": 16777232,
+    "inode": 422759948,
+    "version": 1,
+    "request_id": "56yTrWnE5wd5-qCcwNVB7E7LcQQ89x8A"
+  },
+  "attempts": [
+    {
+      "error": "[Errno 1] Operation not permitted: '/Users/elihuvillaraus/.Trash'"
+    }
+  ],
+  "restored": true
+}

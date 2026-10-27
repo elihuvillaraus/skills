@@ -1,0 +1,29 @@
+{
+  "method": "Production in-process libproc reader; SDK byte sizes checked before decoding; no collector subprocesses",
+  "rounds": [
+    {
+      "milliseconds": 5.848834058269858,
+      "enumeration": "complete",
+      "processes": 746,
+      "resolved": 746,
+      "collector_children": 0,
+      "reasons": []
+    },
+    {
+      "milliseconds": 4.537540953606367,
+      "enumeration": "complete",
+      "processes": 746,
+      "resolved": 746,
+      "collector_children": 0,
+      "reasons": []
+    },
+    {
+      "milliseconds": 4.6415000688284636,
+      "enumeration": "complete",
+      "processes": 746,
+      "resolved": 746,
+      "collector_children": 0,
+      "reasons": []
+    }
+  ]
+}

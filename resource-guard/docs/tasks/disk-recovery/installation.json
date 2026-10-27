@@ -1,0 +1,20 @@
+{
+  "installed_at": "2026-10-27T21:11:06.685453+00:00",
+  "app": "/Users/elihuvillaraus/Applications/Recursos.app",
+  "version": "0.6.0",
+  "build": "7",
+  "backup": "/Users/elihuvillaraus/Backups/Recursos/Recursos-0.5.0-20261027.app",
+  "codesign": "verified ad-hoc",
+  "engine_modules_match": [
+    "resource_storage.py",
+    "recursos.py",
+    "resource_docker.py"
+  ],
+  "storage_sha256": "4e1a529e3bc6b8f1c261125c5361f88df9c0fa0d5c1c1b1c88c1b1763dafb5f2",
+  "helper": "/Users/elihuvillaraus/Applications/Recursos.app/Contents/Helpers/RecursosFileHelper",
+  "helper_sha256": "fa08a1109faa62adcfa6b1bcacee5c68cfa4b889911efc26b2da4cd93ca6bf2f",
+  "inspector_fix_backup": "/Users/elihuvillaraus/Backups/Recursos/Recursos-0.6.0-before-inspector-fix-20261027.app",
+  "native_storage_view_sha256": "6113d537148f27d85839ea7a82706ef4345ea2576ae2cce688c50ce924275854",
+  "native_binary_sha256": "461f8525c25aa057ec4b7ffc34e2069312c14fd7d51974d834faecdc900a26a3",
+  "inspector_fix": "Borderless existing inspection button with explicit accessibility label; actual DEBUG CUA activation verified."
+}

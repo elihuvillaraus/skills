@@ -1,0 +1,270 @@
+[
+  {
+    "root": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T",
+    "status": "partial",
+    "seconds": 9.330084291053936,
+    "largest": [
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T",
+        "allocated_kib": 24302600
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/node-compile-cache",
+        "allocated_kib": 765640
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/DockerDesktopUpdates",
+        "allocated_kib": 356508
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/jest_dx",
+        "allocated_kib": 232180
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/maestro_xctestrunner_xcodebuild_output14401478121146030371",
+        "allocated_kib": 105900
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/gradio",
+        "allocated_kib": 93200
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-cache",
+        "allocated_kib": 68948
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/maestro_xctestrunner_xcodebuild_output14937634630386221625",
+        "allocated_kib": 63300
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/maestro_xctestrunner_xcodebuild_output13802847173100416036",
+        "allocated_kib": 59172
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/maestro_xctestrunner_xcodebuild_output10141852915293056451",
+        "allocated_kib": 57712
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/maestro_xctestrunner_xcodebuild_output17158020098480024425",
+        "allocated_kib": 56164
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/maestro_xctestrunner_xcodebuild_output15076563069848189271",
+        "allocated_kib": 54664
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/maestro_xctestrunner_xcodebuild_output5806608026962945975",
+        "allocated_kib": 53920
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/maestro_xctestrunner_xcodebuild_output8534436610204775067",
+        "allocated_kib": 53128
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/maestro_xctestrunner_xcodebuild_output10608669947276837410",
+        "allocated_kib": 52396
+      }
+    ]
+  },
+  {
+    "root": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C",
+    "status": "partial",
+    "seconds": 0.03763008280657232,
+    "largest": [
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C",
+        "allocated_kib": 175640
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/org.blenderfoundation.blender",
+        "allocated_kib": 50868
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.apple.Safari.SafeBrowsing",
+        "allocated_kib": 18928
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.pais.handy",
+        "allocated_kib": 12104
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.apple.FontRegistry",
+        "allocated_kib": 10172
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.apple.metalfe",
+        "allocated_kib": 8100
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.stablyai.orca.helper",
+        "allocated_kib": 7184
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/us.zoom.xos",
+        "allocated_kib": 6940
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.epicgames.UnrealEditor",
+        "allocated_kib": 5608
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.apple.iconservicesagent",
+        "allocated_kib": 4512
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.openai.codex.helper",
+        "allocated_kib": 3892
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.anthropic.claudefordesktop.helper",
+        "allocated_kib": 3380
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.apple.metal",
+        "allocated_kib": 2680
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.apple.iconservices",
+        "allocated_kib": 1892
+      },
+      {
+        "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C/com.apple.replayd",
+        "allocated_kib": 1836
+      }
+    ]
+  },
+  {
+    "root": "/Users/elihuvillaraus/Library/Application Support",
+    "status": "partial",
+    "seconds": 13.086955457925797,
+    "largest": [
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support",
+        "allocated_kib": 96914704
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Epic",
+        "allocated_kib": 23023688
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Steam",
+        "allocated_kib": 22942092
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Claude",
+        "allocated_kib": 12210816
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Code",
+        "allocated_kib": 6709436
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Kiro",
+        "allocated_kib": 4605976
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Arc",
+        "allocated_kib": 4379644
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Google",
+        "allocated_kib": 4208772
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Microsoft",
+        "allocated_kib": 3979192
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/orca",
+        "allocated_kib": 3263016
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/CreateStudio4",
+        "allocated_kib": 1864920
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Zed",
+        "allocated_kib": 1440900
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/zoom.us",
+        "allocated_kib": 1006520
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Feral Interactive",
+        "allocated_kib": 645372
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Application Support/Caches",
+        "allocated_kib": 638676
+      }
+    ]
+  },
+  {
+    "root": "/Users/elihuvillaraus/.claude",
+    "status": "complete",
+    "seconds": 2.1656856250483543,
+    "largest": [
+      {
+        "path": "/Users/elihuvillaraus/.claude",
+        "allocated_kib": 22102912
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/projects",
+        "allocated_kib": 21789852
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/plugins",
+        "allocated_kib": 160868
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/file-history",
+        "allocated_kib": 96432
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/skills",
+        "allocated_kib": 31740
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/shell-snapshots",
+        "allocated_kib": 6328
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/teams",
+        "allocated_kib": 4296
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/telemetry",
+        "allocated_kib": 1372
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/cache",
+        "allocated_kib": 1120
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/backups",
+        "allocated_kib": 1060
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/vendor",
+        "allocated_kib": 848
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/paste-cache",
+        "allocated_kib": 832
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/uploads",
+        "allocated_kib": 712
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/mods-data",
+        "allocated_kib": 688
+      },
+      {
+        "path": "/Users/elihuvillaraus/.claude/session-env",
+        "allocated_kib": 684
+      }
+    ]
+  }
+]

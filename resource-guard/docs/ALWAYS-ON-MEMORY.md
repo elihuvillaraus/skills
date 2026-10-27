@@ -1,3 +1,28 @@
+# Recursos 0.6 — disk recovery delivered
+Updated: 2026-10-27 · Status: DELIVERED. Local commit records this delivery; consult git log -1 and the final Engram entry.
+
+The requested storage inventory and selected recovery are implemented in the native app. Recursos0.6.0/build7 is installed at ~/Applications/Recursos.app, with verified ad-hoc signature, matching bundled scripts/helper and a0.5 backup at ~/Backups/Recursos/Recursos-0.5.0-20261027.app. Source is the real ~/.agents/skills/resource-guard directory; the git mirror is a copy in ~/Docs/SaaS/skills-repo/resource-guard. No push or external release.
+
+## Actual approved cleanup
+The user explicitly approved five exact .next roots and one18GiB simulator log in two replies. cleanup-authorization.json preserves scope; approved-root-identities.json binds the original roots. All six completed through StorageService.purge_generated after fresh identity, approved descendant manifest, owning-project activity, zero tracked-content/protected-name and closed-log checks. All six paths were subsequently absent. Never repeat the approval on rebuilt outputs or extend it to other targets. The operational script restricts the date, identities and previously completed paths.
+
+Audit: docs/tasks/disk-recovery/cleanup-execution-1793134740563516000.json. Approved allocation removed32,418,848,768bytes(30.19GiB). Free volume changed102,151,757,824→134,590,795,776bytes(95.14→125.35GiB), an observed30.21GiB increase. This includes concurrent system activity and APFS sharing, not an exclusive reclaim proof. Earlier free-space jumps before cleanup were not caused by this session. The earlier cleanup-execution.json attempt was blocked and produced no effects.
+
+## Implementation and safety decisions
+Almacenamiento provides genuine volume history, scoped explicit/cancelable scans, allocated/apparent accounting, partial coverage, development outputs, registered worktrees, large files and read-only Docker. Four separate operations: native Trash, exact-receipt purge, non-force Git linked-worktree removal, and explicitly acknowledged permanent generated-original deletion. No automatic cleanup by age/CPU, no arbitrary caller paths, no Docker prune or global Trash purge. No agent/shell/container was stopped; only owned QA monitor processes and Recursos engine were restarted.
+
+Native Foundation helper roundtrip succeeded. Python cannot anchor real ~/.Trash under current TCC, so actual native receipt purge remains blocked; same-volume Trash does not free capacity. The separately reviewed optional original-location permanent action uses no Trash fallback or added permissions. JXA crashed after moving a fixture and is forbidden. Plans retain bounded ephemeral approved per-entry manifests; durable journals stay small and fsynced. Changed/new protected descendants are preserved; unknown outcomes never auto-resume. Polling remains responsive during persistence. At most3 whole fresh activity snapshots tolerate transient process churn; no partial evidence is accepted. User-temp direct large-file pass is bounded10k and exposes logs before recursive object exhaustion.
+
+## Evidence and limits
+Final Python suite271/271 in44.848s; Swift45/45; release and debug build passed. Independent evaluator and Guardian approved final source. Actual native UI showed scan, generated review with unchecked irreversible toggle/disabled blocked execution, cancel, recoverable Trash on own fixture and blocked real-Trash receipt purge. Final installed release showed actual capacity, scoped scan and working accessible Docker.raw inspector269.64GiB assigned/400GiB apparent, with cleanup disabled. True light/dark current-process captures in docs/tasks/disk-recovery/evidence/screenshots; no global appearance change. Exhaustive manual keyboard/theme-state certification remains a disclosed validation limit unless superseded by native-final-check.md. App depends on installed Python and is not notarized.
+
+Read-only diagnosis:376worktree registrations across60common dirs;47.next43.56GiB; Docker.raw~269GiB allocated/400GiB logical, systemdf timeout;219Chrome signing clones~305GiB nominal (APFS sharing, not exclusive); current-user temporary tools substantial. No whole worktree, Docker storage, Chrome clone, dependency cache or unrelated temporary tree was deleted. delivery.html and inventory reports preserve evidence. No open architectural assumed decisions, migrations or feature flags. Bandeja/backlog tools unavailable; no updates claimed.
+
+## Continuation
+The source, package, git mirror and local delivery commit are finalized together. Check git log/status and the final Engram entry before repeating anything. Consult installation.json, timestamped cleanup audit and native-final-check.md rather than earlier in-progress reports. Keep unrelated untracked skill directories untouched. Tests: python3 -B -m unittest discover -s scripts -p 'test*.py' -v; native Swift uses external ~/Library/Caches/resource-guard/swift-build and --jobs2. Do not rerun passing suites absent new changes/failures. No real Vitest was used.
+
+---
+
 # Checkpoint — Recursos 0.5 / projects, origins and evidence alerts
 Updated: 2026-10-26 · Status: DONE for the requested implementation
 

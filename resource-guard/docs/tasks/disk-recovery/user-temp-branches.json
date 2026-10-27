@@ -1,0 +1,29 @@
+{
+  "status": "partial",
+  "largest": [
+    {
+      "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn",
+      "allocated_kib": 344154292
+    },
+    {
+      "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/X",
+      "allocated_kib": 319660476
+    },
+    {
+      "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T",
+      "allocated_kib": 24307384
+    },
+    {
+      "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/C",
+      "allocated_kib": 176548
+    },
+    {
+      "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/0",
+      "allocated_kib": 9864
+    },
+    {
+      "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/shots",
+      "allocated_kib": 0
+    }
+  ]
+}

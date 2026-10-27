@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-10-27T15:17:35.697625",
+  "fixture_path": "/Users/elihuvillaraus/Library/Caches/disk-recovery-feasibility-17ff2a7a-281f-46f8-bea1-43498552945c/native-trash-fixture.txt",
+  "fixture_directory": "/Users/elihuvillaraus/Library/Caches/disk-recovery-feasibility-17ff2a7a-281f-46f8-bea1-43498552945c",
+  "before": {
+    "inode": 422582641,
+    "device": 16777232,
+    "size": 45
+  },
+  "scope": "One self-created disposable fixture only; no existing Trash contents touched; no purge.",
+  "exit_code": -11,
+  "stdout": "",
+  "stderr": "",
+  "original_exists": false,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "passed": false,
+  "expected_path_probe": {
+    "path": "/Users/elihuvillaraus/.Trash/native-trash-fixture.txt",
+    "inode": 422582641,
+    "device": 16777232,
+    "size": 45,
+    "matches_created_fixture": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-10-27T20:38:36.861926+00:00",
+  "authority": "Explicit user replies in this conversation",
+  "approved_operation": "Permanent selected cleanup after fresh identity/activity/Git checks",
+  "approvals": [
+    {
+      "answer": "Sí, esas cinco rutas verificadas",
+      "question_call": "call_cc38be2c9f4c4b4c859faca5ebebaab1",
+      "paths": [
+        "/Users/elihuvillaraus/Docs/SaaS/iris-branding/apps/web/.next",
+        "/Users/elihuvillaraus/Docs/SaaS/atenea/.claude/worktrees/mlops-implementation/apps/web/.next",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next",
+        "/Users/elihuvillaraus/Docs/SaaS/atenea-cockpit-ux/apps/web/.next",
+        "/Users/elihuvillaraus/Docs/SaaS/atenea-demo-world/apps/web/.next"
+      ]
+    },
+    {
+      "answer": "Sí, borrar ese registro",
+      "question_call": "call_7ea25ccbd54f4b40a748f9b1e21f6ff4",
+      "paths": [
+        "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/device-simulator5558622061216318514.log"
+      ]
+    }
+  ],
+  "scope_notes": [
+    "Only these six roots; no other worktree, repository, cache, log, Docker object or Trash item.",
+    "Do not execute while final independent safety findings remain unresolved.",
+    "Conditional approval does not override fresh activity, identity, tracked-content or protected-data blocks."
+  ]
+}

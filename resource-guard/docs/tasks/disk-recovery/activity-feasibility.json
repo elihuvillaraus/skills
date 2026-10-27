@@ -1,0 +1,22 @@
+{
+  "user_processes_before": 784,
+  "after": 781,
+  "resolved_cwd": 780,
+  "unresolved_count": 1,
+  "unresolved": [
+    {
+      "pid": 31037,
+      "start": "Tue Oct 27 15:21:54 2026",
+      "name": "sleep"
+    }
+  ],
+  "changed_count": 9,
+  "collector_children_excluded": [
+    31015,
+    31019,
+    31038
+  ],
+  "lsof_code": 0,
+  "lsof_diagnostic_lines": 0,
+  "at": 1793128914.4552
+}

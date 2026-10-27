@@ -1,0 +1,186 @@
+[
+  {
+    "root": "/Users/elihuvillaraus/Library/Containers/com.docker.docker/Data/vms",
+    "state": "complete",
+    "seconds": 0.010659958003088832,
+    "largest": [
+      {
+        "path": "/Users/elihuvillaraus/Library/Containers/com.docker.docker/Data/vms/0",
+        "allocated_kib": 282507720
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Containers/com.docker.docker/Data/vms",
+        "allocated_kib": 282507720
+      }
+    ]
+  },
+  {
+    "root": "/System/Volumes/VM",
+    "state": "complete",
+    "seconds": 0.010416125180199742,
+    "largest": [
+      {
+        "path": "/System/Volumes/VM",
+        "allocated_kib": 34603008
+      }
+    ]
+  },
+  {
+    "root": "/Users/elihuvillaraus/.Trash",
+    "state": "partial",
+    "seconds": 0.005432833917438984,
+    "largest": []
+  },
+  {
+    "root": "/Users/elihuvillaraus/.cache",
+    "state": "complete",
+    "seconds": 8.231815708102658,
+    "largest": [
+      {
+        "path": "/Users/elihuvillaraus/.cache",
+        "allocated_kib": 47927996
+      },
+      {
+        "path": "/Users/elihuvillaraus/.cache/huggingface",
+        "allocated_kib": 24096640
+      },
+      {
+        "path": "/Users/elihuvillaraus/.cache/uv",
+        "allocated_kib": 9533508
+      },
+      {
+        "path": "/Users/elihuvillaraus/.cache/hyperframes",
+        "allocated_kib": 6295316
+      },
+      {
+        "path": "/Users/elihuvillaraus/.cache/codebase-memory-mcp",
+        "allocated_kib": 2813932
+      },
+      {
+        "path": "/Users/elihuvillaraus/.cache/codex-runtimes",
+        "allocated_kib": 1983612
+      },
+      {
+        "path": "/Users/elihuvillaraus/.cache/puppeteer",
+        "allocated_kib": 1504808
+      },
+      {
+        "path": "/Users/elihuvillaraus/.cache/watch",
+        "allocated_kib": 1089416
+      },
+      {
+        "path": "/Users/elihuvillaraus/.cache/node",
+        "allocated_kib": 205728
+      },
+      {
+        "path": "/Users/elihuvillaraus/.cache/prisma",
+        "allocated_kib": 180776
+      }
+    ]
+  },
+  {
+    "root": "/Users/elihuvillaraus/.npm",
+    "state": "complete",
+    "seconds": 5.519824041984975,
+    "largest": [
+      {
+        "path": "/Users/elihuvillaraus/.npm",
+        "allocated_kib": 6964544
+      },
+      {
+        "path": "/Users/elihuvillaraus/.npm/_npx",
+        "allocated_kib": 5783368
+      },
+      {
+        "path": "/Users/elihuvillaraus/.npm/_cacache",
+        "allocated_kib": 1085952
+      },
+      {
+        "path": "/Users/elihuvillaraus/.npm/sentry-cli",
+        "allocated_kib": 42396
+      },
+      {
+        "path": "/Users/elihuvillaraus/.npm/_libvips",
+        "allocated_kib": 31852
+      },
+      {
+        "path": "/Users/elihuvillaraus/.npm/_prebuilds",
+        "allocated_kib": 19076
+      },
+      {
+        "path": "/Users/elihuvillaraus/.npm/_logs",
+        "allocated_kib": 1896
+      },
+      {
+        "path": "/Users/elihuvillaraus/.npm/_locks",
+        "allocated_kib": 0
+      },
+      {
+        "path": "/Users/elihuvillaraus/.npm/node-sass",
+        "allocated_kib": 0
+      }
+    ]
+  },
+  {
+    "root": "/Users/elihuvillaraus/Library/Caches",
+    "state": "partial",
+    "seconds": 4.649123125011101,
+    "largest": [
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches",
+        "allocated_kib": 12382560
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches/ms-playwright",
+        "allocated_kib": 5424520
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches/com.openai.codex",
+        "allocated_kib": 2403968
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches/Arc",
+        "allocated_kib": 2143816
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches/company.thebrowser.Browser",
+        "allocated_kib": 1329208
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches/orca-updater",
+        "allocated_kib": 532700
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches/BrowserClaw",
+        "allocated_kib": 139404
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches/claude-cli-nodejs",
+        "allocated_kib": 128292
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches/Codex",
+        "allocated_kib": 88172
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Caches/GeoServices",
+        "allocated_kib": 79908
+      }
+    ]
+  },
+  {
+    "root": "/Users/elihuvillaraus/Library/Developer/Xcode/DerivedData",
+    "state": "complete",
+    "seconds": 1.2672172498423606,
+    "largest": [
+      {
+        "path": "/Users/elihuvillaraus/Library/Developer/Xcode/DerivedData/ModuleCache.noindex",
+        "allocated_kib": 4270972
+      },
+      {
+        "path": "/Users/elihuvillaraus/Library/Developer/Xcode/DerivedData",
+        "allocated_kib": 4270972
+      }
+    ]
+  }
+]

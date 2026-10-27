@@ -1,0 +1,62 @@
+{
+  "probe_budget_seconds": 8,
+  "state": "partial",
+  "seconds": 8.180423458805308,
+  "objects": 6892,
+  "kinds": {
+    "folder": 6497,
+    "worktree": 176,
+    "file": 38,
+    "generated": 180,
+    "docker_disk": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "processed_entries": 22408,
+    "pending_roots": [
+      "/Users/elihuvillaraus",
+      "/Users/elihuvillaraus/.bun",
+      "/Users/elihuvillaraus/.cache/uv",
+      "/Users/elihuvillaraus/.claude/file-history/0489878d-2ee8-4d97-b956-bf5320ebfb99",
+      "/Users/elihuvillaraus/.claude/file-history/26667f32-e4da-4873-a177-27656d407077",
+      "/Users/elihuvillaraus/.claude/file-history/44d2bdb8-b5dc-454f-a54e-68da2e14b191",
+      "/Users/elihuvillaraus/.claude/file-history/7a4f494e-fa7c-4f5c-8e8e-46a0a64fb884",
+      "/Users/elihuvillaraus/.claude/file-history/c1debe7e-d4d8-40a8-9618-f27dccb56505",
+      "/Users/elihuvillaraus/.claude/file-history/f9cdafd1-f351-42c0-8594-597fa055fbc8",
+      "/Users/elihuvillaraus/.claude/projects/-Users-elihuvillaraus-Docs-SaaS",
+      "/Users/elihuvillaraus/.claude/session-env",
+      "/Users/elihuvillaraus/.codex/worktrees",
+      "/Users/elihuvillaraus/.copilot/session-state",
+      "/Users/elihuvillaraus/.copilot/skills",
+      "/Users/elihuvillaraus/.gradle/caches/build-cache-1",
+      "/Users/elihuvillaraus/.hyperframes/cache",
+      "/Users/elihuvillaraus/.maestro/tests",
+      "/Users/elihuvillaraus/.npm",
+      "/Users/elihuvillaraus/Developer",
+      "/Users/elihuvillaraus/Docs/Code",
+      "/Users/elihuvillaraus/Docs/SaaS",
+      "/Users/elihuvillaraus/Docs/SaaS/fitai-metahuman",
+      "/Users/elihuvillaraus/Docs/SaaS/hg-sesfix",
+      "/Users/elihuvillaraus/Docs/SaaS/horus",
+      "/Users/elihuvillaraus/Docs/SaaS/horus-legacy-project",
+      "/Users/elihuvillaraus/Docs/SaaS/horus-sync",
+      "/Users/elihuvillaraus/Docs/SaaS/horus-v1-data",
+      "/Users/elihuvillaraus/Docs/SaaS/hosting",
+      "/Users/elihuvillaraus/Docs/SaaS/ideas",
+      "/Users/elihuvillaraus/Docs/SaaS/inmi",
+      "/Users/elihuvillaraus/Docs/SaaS/iris-baseline",
+      "/Users/elihuvillaraus/Docs/SaaS/iris-blacksmith"
+    ],
+    "skipped_count": 0,
+    "reasons": [
+      "Git registry unavailable: Command deadline exceeded",
+      "Scope unavailable: /Users/elihuvillaraus/Developer",
+      "Scope unavailable: /Users/elihuvillaraus/Projects",
+      "Shallow discovery truncated",
+      "Time budget reached",
+      "[Errno 13] Permission denied: '.bun-crash'"
+    ],
+    "truncated": true
+  },
+  "current_root": null
+}

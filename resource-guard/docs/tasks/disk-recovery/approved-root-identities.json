@@ -1,0 +1,47 @@
+{
+  "source": "Reverified against initial read-only identities in this resumed turn; no cleanup has succeeded.",
+  "targets": [
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/iris-branding/apps/web/.next",
+      "device": 16777232,
+      "inode": 418645246,
+      "mode": 16384,
+      "uid": 501
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.claude/worktrees/mlops-implementation/apps/web/.next",
+      "device": 16777232,
+      "inode": 245382095,
+      "mode": 16384,
+      "uid": 501
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next",
+      "device": 16777232,
+      "inode": 419031356,
+      "mode": 16384,
+      "uid": 501
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea-cockpit-ux/apps/web/.next",
+      "device": 16777232,
+      "inode": 397116416,
+      "mode": 16384,
+      "uid": 501
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea-demo-world/apps/web/.next",
+      "device": 16777232,
+      "inode": 397291558,
+      "mode": 16384,
+      "uid": 501
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/device-simulator5558622061216318514.log",
+      "device": 16777232,
+      "inode": 404945642,
+      "mode": 32768,
+      "uid": 501
+    }
+  ]
+}

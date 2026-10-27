@@ -1,0 +1,18 @@
+{
+  "state": "partial",
+  "seconds": 14.377588750096038,
+  "largest": [
+    {
+      "path": "/private/var/folders",
+      "allocated_kib": 342663456
+    },
+    {
+      "path": "/private/var/folders/0l",
+      "allocated_kib": 342663448
+    },
+    {
+      "path": "/private/var/folders/zz",
+      "allocated_kib": 8
+    }
+  ]
+}

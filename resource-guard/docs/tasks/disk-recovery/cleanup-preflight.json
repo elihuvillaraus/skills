@@ -1,0 +1,222 @@
+{
+  "started_at": "2026-10-27T20:52:19.527518Z",
+  "execute": false,
+  "authorization": "cleanup-authorization.json",
+  "free_before_bytes": 94425198592,
+  "targets": [
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/iris-branding/apps/web/.next",
+      "exists_before": true,
+      "review": {
+        "plan_id": "JVTh_pD9TUk8KcR84kjEZD9oCBxbVrxk",
+        "operation": "purge_generated",
+        "expires_at": "2026-10-27T20:53:23.586645Z",
+        "objects": [
+          {
+            "id": "Lu0w-vX1hX1EOtXcCeb8JZqfUOcLU4QI",
+            "kind": "generated",
+            "entry_type": "directory",
+            "source": "project_generated",
+            "path": "/Users/elihuvillaraus/Docs/SaaS/iris-branding/apps/web/.next",
+            "title": ".next",
+            "parent_id": "0RfRkmtoVUEUZ4yIWeHugICUFGlKOXbS",
+            "volume_id": null,
+            "allocated_bytes": 4156940288,
+            "apparent_bytes": 4088462790,
+            "measured_at": "2026-10-27T20:52:21.509271Z",
+            "coverage": {
+              "status": "complete",
+              "processed_entries": 71859,
+              "pending_roots": [],
+              "skipped_count": 0,
+              "reasons": [],
+              "truncated": false
+            },
+            "protection_reasons": [
+              "Observation only; recovery evidence is not collected by inventory."
+            ],
+            "supported_operations": [
+              "trash_generated",
+              "purge_generated"
+            ],
+            "git": null
+          }
+        ],
+        "exact_effect": "Permanently delete selected generated items without Trash. This is irreversible, bypasses Trash and cannot be restored.. Concurrent external writers cannot be frozen; uncertain evidence blocks the operation.",
+        "irreversible": true,
+        "allocation_estimate_bytes": 4156940288,
+        "estimate_warning": "Permanent deletion bypasses Trash and cannot be undone. Observed volume recovery may differ from allocated bytes.",
+        "confirmation": "Permanently delete selected generated items without Trash",
+        "blocked_reasons": []
+      },
+      "status": "review_only"
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.claude/worktrees/mlops-implementation/apps/web/.next",
+      "exists_before": true,
+      "review": {
+        "plan_id": "-rji-wDf0zaD3XH-ne7nR3-rPfJjBPcN",
+        "operation": "purge_generated",
+        "expires_at": "2026-10-27T20:53:23.651972Z",
+        "objects": [
+          {
+            "id": "D83_MOZMt-zvK4VPETVfO9y0B5LmAPZt",
+            "kind": "generated",
+            "entry_type": "directory",
+            "source": "project_generated",
+            "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.claude/worktrees/mlops-implementation/apps/web/.next",
+            "title": ".next",
+            "parent_id": "9h68Mn98LQ0ipDkBZfKOM-xI1XClhRHu",
+            "volume_id": null,
+            "allocated_bytes": 3684323328,
+            "apparent_bytes": 3646438365,
+            "measured_at": "2026-10-27T20:52:22.480195Z",
+            "coverage": {
+              "status": "complete",
+              "processed_entries": 108207,
+              "pending_roots": [],
+              "skipped_count": 0,
+              "reasons": [],
+              "truncated": false
+            },
+            "protection_reasons": [
+              "Observation only; recovery evidence is not collected by inventory."
+            ],
+            "supported_operations": [
+              "trash_generated",
+              "purge_generated"
+            ],
+            "git": null
+          }
+        ],
+        "exact_effect": "Permanently delete selected generated items without Trash. This is irreversible, bypasses Trash and cannot be restored.. Concurrent external writers cannot be frozen; uncertain evidence blocks the operation.",
+        "irreversible": true,
+        "allocation_estimate_bytes": null,
+        "estimate_warning": "Permanent deletion bypasses Trash and cannot be undone. Observed volume recovery may differ from allocated bytes.",
+        "confirmation": "Permanently delete selected generated items without Trash",
+        "blocked_reasons": [
+          "/Users/elihuvillaraus/Docs/SaaS/atenea/.claude/worktrees/mlops-implementation/apps/web/.next: Complete current-user process activity unavailable"
+        ]
+      },
+      "status": "blocked"
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next",
+      "exists_before": true,
+      "review": {
+        "plan_id": "kr_vqkYkTMrzY8VOykQlPbh7IOsDcM2E",
+        "operation": "purge_generated",
+        "expires_at": "2026-10-27T20:53:23.710677Z",
+        "objects": [
+          {
+            "id": "XHqgZXHAtaq-ohI1rZEC0RfezM2dmdaz",
+            "kind": "generated",
+            "entry_type": "directory",
+            "source": "project_generated",
+            "path": "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next",
+            "title": ".next",
+            "parent_id": "UD_9FlAzJKj-wSpbkDHkHDSf2TNxQVFL",
+            "volume_id": null,
+            "allocated_bytes": 692224,
+            "apparent_bytes": 655005,
+            "measured_at": "2026-10-27T20:52:22.726732Z",
+            "coverage": {
+              "status": "partial",
+              "processed_entries": 117402,
+              "pending_roots": [],
+              "skipped_count": 0,
+              "reasons": [],
+              "truncated": false
+            },
+            "protection_reasons": [
+              "Observation only; recovery evidence is not collected by inventory."
+            ],
+            "supported_operations": [],
+            "git": null
+          }
+        ],
+        "exact_effect": "Permanently delete selected generated items without Trash. This is irreversible, bypasses Trash and cannot be restored.. Concurrent external writers cannot be frozen; uncertain evidence blocks the operation.",
+        "irreversible": true,
+        "allocation_estimate_bytes": null,
+        "estimate_warning": "Permanent deletion bypasses Trash and cannot be undone. Observed volume recovery may differ from allocated bytes.",
+        "confirmation": "Permanently delete selected generated items without Trash",
+        "blocked_reasons": [
+          "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next: Complete current-user process activity unavailable"
+        ]
+      },
+      "status": "blocked"
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea-cockpit-ux/apps/web/.next",
+      "exists_before": true,
+      "status": "blocked",
+      "reason": "Exact approved object not uniquely inventoried"
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea-demo-world/apps/web/.next",
+      "exists_before": true,
+      "status": "blocked",
+      "reason": "Exact approved object not uniquely inventoried"
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/device-simulator5558622061216318514.log",
+      "exists_before": true,
+      "status": "blocked",
+      "reason": "Exact approved object not uniquely inventoried"
+    }
+  ],
+  "scan": {
+    "scan_id": "b-68stJzjNQfs1lfS_SNoQlJQFRLUhb1",
+    "state": "partial",
+    "coverage": {
+      "status": "partial",
+      "processed_entries": 117403,
+      "pending_roots": [
+        "/Users/elihuvillaraus/Docs/SaaS/atenea-cockpit-ux/apps/web",
+        "/Users/elihuvillaraus/Docs/SaaS/atenea-demo-world/apps/web",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next/build",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next/cache",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next/dev",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next/diagnostics",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next/node_modules",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next/server",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next/standalone",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next/static",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next/types",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/public/audio",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter/prospects",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter/prospects/[id]",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter/prospects/[id]/forget-request",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter/prospects/[id]/forget-request/__tests__",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter/prospects/[id]/rescore",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter/prospects/[id]/status",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter/prospects/local-storage",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter/prospects/rescore",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruiter/prospects/upload",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruitment",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/recruitment/pipeline",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/sip",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/sip/concurrency",
+        "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/src/app/api/training"
+      ],
+      "skipped_count": 1044,
+      "reasons": [
+        "Incomplete folder scopes",
+        "Object limit reached",
+        "Shallow discovery truncated"
+      ],
+      "truncated": true
+    },
+    "total_objects": 10000
+  },
+  "finished_at": "2026-10-27T20:52:23.720538Z",
+  "free_after_bytes": 94695198720,
+  "observed_free_delta_bytes": 270000128,
+  "measurement_note": "Observed system-wide delta includes concurrent activity and APFS accounting; not a guaranteed exclusive reclaim measurement."
+}

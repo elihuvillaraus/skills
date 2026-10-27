@@ -3,12 +3,14 @@ import Foundation
 enum Section: String, CaseIterable, Identifiable {
     case overview = "Resumen", tests = "Pruebas", claude = "Claude", browsers = "Playwright"
     case agents = "Agentes", hardware = "Hardware"
+    case storage = "Almacenamiento"
     case projects = "Proyectos", alerts = "Alertas", docker = "Docker"
     case simulators = "Simuladores", diagnostics = "Diagnósticos", processes = "Procesos"
     var id: String { rawValue }
     var symbol: String {
         switch self {
         case .overview: return "chart.xyaxis.line"
+        case .storage: return "internaldrive"
         case .projects: return "folder"
         case .alerts: return "bell"
         case .docker: return "shippingbox"
@@ -25,6 +27,7 @@ enum Section: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .overview: return "La carga de tu Mac"
+        case .storage: return "Almacenamiento del Mac"
         case .projects: return "Proyectos y carpetas"
         case .alerts: return "Revisar con evidencia"
         case .docker: return "Docker · solo lectura"
@@ -41,6 +44,7 @@ enum Section: String, CaseIterable, Identifiable {
     var detail: String {
         switch self {
         case .overview: return "Identifica el origen del consumo antes de actuar."
+        case .storage: return "Analiza rutas concretas. Los bloques asignados no equivalen a espacio recuperable exclusivo."
         case .projects: return "CPU propia por identidad; RSS puede contar páginas compartidas."
         case .alerts: return "Mientras Recursos está visible. CPU baja no prueba abandono."
         case .docker: return "Estadísticas de contenedores separadas del consumo del host."
@@ -206,6 +210,7 @@ struct Snapshot: Decodable {
 
     func count(_ section: Section) -> Int {
         switch section {
+        case .storage: return 0
         case .overview: return processes.count
         case .projects: return projects?.count ?? 0
         case .alerts: return alerts?.count ?? 0
@@ -231,7 +236,7 @@ struct Snapshot: Decodable {
             switch section {
             case .claude: records = claude
             case .agents: records = agents ?? claude
-            case .hardware: records = []
+            case .hardware, .storage: records = []
             case .browsers: records = browsers
             case .diagnostics: records = diagnostics ?? []
             default: records = processes

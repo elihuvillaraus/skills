@@ -15,6 +15,11 @@ enum EngineError: LocalizedError {
 
 @MainActor
 final class ResourceStore: ObservableObject {
+    lazy var storage = StorageStore { [weak self] path, payload in
+        guard let self else { throw EngineError.message("Motor no disponible.") }
+        self.panel = try self.loadPanelInfo()
+        return try await self.checkedData(self.request(path: path, payload: payload))
+    }
     @Published var snapshot: Snapshot?
     @Published var section: Section = .overview
     @Published var search = ""
@@ -66,7 +71,15 @@ final class ResourceStore: ObservableObject {
     private var started = false
     private var detailGeneration = 0
     private let session: URLSession
-    private let panelPath = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/resource-guard/panel.json")
+    private let panelPath: URL = {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "--panel-info"), arguments.indices.contains(index + 1) {
+            return URL(fileURLWithPath: arguments[index + 1])
+        }
+        #endif
+        return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/resource-guard/panel.json")
+    }()
 
     init() {
         let config = URLSessionConfiguration.ephemeral
@@ -234,7 +247,7 @@ final class ResourceStore: ObservableObject {
         panel = try loadPanelInfo()
     }
 
-    private func request(path: String, payload: [String: Any]? = nil) throws -> URLRequest {
+    func request(path: String, payload: [String: Any]? = nil) throws -> URLRequest {
         guard let panel, let full = URLComponents(string: panel.url), let host = full.host,
               host == "127.0.0.1", full.scheme == "http", let port = full.port,
               let token = full.fragment, !token.isEmpty,
@@ -252,7 +265,7 @@ final class ResourceStore: ObservableObject {
         return request
     }
 
-    private func checkedData(_ request: URLRequest) async throws -> Data {
+    func checkedData(_ request: URLRequest) async throws -> Data {
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             let body = try? JSONSerialization.jsonObject(with: data) as? [String: String]

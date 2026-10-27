@@ -1,0 +1,13 @@
+{
+  "measured_at": 1793130703.040174,
+  "docker_files": [
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw",
+      "allocated_bytes": 289372626944,
+      "apparent_bytes": 429496729600,
+      "mtime": 1793130700.4330115
+    }
+  ],
+  "available_bytes": 114291204096,
+  "session_cleanup_performed": false
+}

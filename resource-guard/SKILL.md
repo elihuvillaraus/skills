@@ -58,6 +58,27 @@ Docker muestra inventario de solo lectura, etiquetas Compose y estadísticas cua
 
 Las nuevas rutas de preferencias y suspensión conservan Host/Origin/token. No introducir políticas automáticas de cierre o cuotas. La CPU ligera conserva su ruta independiente; no agregar inventarios pesados ocultos para aparentar observación continua. La CLI `estado --json` expone proyectos/orígenes y Docker; los avisos continuos se evalúan mediante el protocolo de observación de la app, no mediante una consulta aislada de CLI.
 
+## Almacenamiento y recuperación seleccionada (0.6)
+
+Usar Almacenamiento en la app nativa para consultar capacidad, historial real, carpetas, desarrollo, worktrees y Docker. El inventario profundo empieza por una acción explícita, admite cancelación y publica alcance, fecha, progreso y motivos de cobertura parcial. No interpretar una fila ausente en un análisis parcial como ausencia del archivo. Analizar un ámbito descubierto permite acotar la consulta; los identificadores de selección los emite el servidor, nunca el cliente a partir de una ruta libre. El inventario directo acotado del temporal del usuario permite mostrar registros grandes antes de agotar la exploración recursiva, sin convertir el ámbito padre en completo.
+
+Separar bytes aparentes, bloques asignados y capacidad observada del volumen. APFS puede compartir bloques entre clones y snapshots; sumar tamaños de carpetas o copias de Chrome no mide espacio físico exclusivo ni garantiza recuperación. No sumar padre e hijo ni prometer que el tamaño seleccionado será el delta de espacio libre. Mover a la Papelera del mismo volumen no libera capacidad. Docker sigue siendo de solo lectura: no ejecutar prune ni borrar imágenes, contenedores o volúmenes desde esta función.
+
+Hay cuatro acciones distintas, sin selección inicial ni ejecución automática:
+
+- `trash_generated`: mover únicamente generados clasificados y verificados a la Papelera nativa, con destino real y recibo persistido; no promete liberar capacidad.
+- `purge_receipts`: eliminar definitivamente solo los elementos exactos vinculados a recibos de Recursos, con su confirmación irreversible independiente. Nunca vaciar la Papelera global.
+- `remove_worktree`: retirar un worktree enlazado con `git worktree remove`, sin force, preservando referencias y configuración compartida.
+- `purge_generated`: eliminar definitivamente generados elegibles en su ubicación original, sin Papelera ni recibo. Es una alternativa explícita e irreversible, nunca una conversión automática de un fallo de Papelera. Requiere la confirmación exacta del servidor y `irreversible_acknowledged` igual al booleano `true`; ese campo no se admite para otras operaciones.
+
+Revisar rutas exactas, operación, evidencia y efecto antes de aceptar. Los planes vinculan identidad, métricas, evidencia, caducidad y nonce de un solo uso. La aprobación no sustituye las comprobaciones frescas de identidad, contenido, actividad y permisos. Generados con contenido rastreado, Git anidado, credenciales, identidad cambiada o evidencia incompleta quedan bloqueados. La actividad relevante del proyecto también protege su salida generada. El único archivo temporal admitido es el registro de simulador reconocido por el clasificador del servidor, del usuario actual, cerrado y con evidencia completa; no habilitar borrado genérico por nombre o extensión.
+
+En worktrees, bloquear checkout principal, activo, sucio, con archivos ignorados o sin seguimiento, bloqueado, detached, sin respaldo remoto comprobado o con evidencia ambigua. Revalidar registro, HEAD, referencias, configuración y actividad completa antes del comando; no usar prune ni force. Ninguna edad, tamaño o CPU baja concede autorización.
+
+Las operaciones registran intención y resultado duraderos, identidades y capacidad antes/después. Cancelar detiene el siguiente objetivo y no revierte efectos terminados. Tras reinicio no se repiten mutaciones: un resultado parcial o desconocido conserva las ubicaciones exactas de recuperación y requiere nueva inspección. Un error del journal, ENOSPC o evidencia incierta no equivale a éxito. La eliminación usa descriptores y manifiesto de identidades aprobado; no puede congelar escritores externos y debe preservar cambios detectados.
+
+En este Mac, TCC permite el traslado nativo de una fixture pero impide que el servidor ancle `.Trash` para purgarla: `Operation not permitted`. La purga real de esos recibos permanece bloqueada; no conceder permisos ni eludir TCC automáticamente. Las pruebas con fixtures controladas no demuestran purga real de la Papelera del usuario. Consultar el [informe de entrega y sus pendientes](docs/tasks/disk-recovery/delivery.html) antes de afirmar limpieza, instalación o espacio recuperado.
+
 ## Ejecutar Vitest
 
 Usar `test-safe` en lugar de ejecuciones directas de Vitest **cuando el proyecto use Vitest**. Mantener el runner propio de proyectos que usen otro framework.

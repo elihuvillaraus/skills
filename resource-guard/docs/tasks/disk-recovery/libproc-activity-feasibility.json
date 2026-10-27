@@ -1,0 +1,37 @@
+{
+  "method": "Read-only libproc PROC_UID_ONLY + PROC_PIDTBSDINFO and PROC_PIDVNODEPATHINFO; structure layout checked against installed SDK",
+  "struct_sizes": {
+    "bsd": 136,
+    "vnode": 152,
+    "cwd": 2352
+  },
+  "rounds": [
+    {
+      "milliseconds": 5.06179197691381,
+      "before": 749,
+      "after": 749,
+      "resolved": 749,
+      "unknown": 0,
+      "changed": 0,
+      "unresolved_pids": []
+    },
+    {
+      "milliseconds": 4.540584050118923,
+      "before": 749,
+      "after": 749,
+      "resolved": 749,
+      "unknown": 0,
+      "changed": 0,
+      "unresolved_pids": []
+    },
+    {
+      "milliseconds": 4.937750054523349,
+      "before": 749,
+      "after": 749,
+      "resolved": 749,
+      "unknown": 0,
+      "changed": 0,
+      "unresolved_pids": []
+    }
+  ]
+}

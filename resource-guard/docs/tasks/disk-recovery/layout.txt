@@ -1,0 +1,31 @@
+Recursos / Almacenamiento
+┌──────────────────┬──────────────────────────────────────────────────┬──────────────────────┐
+│ Resumen          │ Almacenamiento                 [Analizar] [Parar]│ Selección            │
+│ Proyectos        │ Macintosh HD · 2.2 GiB disponibles · observado… │ ruta completa        │
+│ Almacenamiento   │ [historial real de capacidad disponible]        │ asignado / aparente  │
+│ Docker           │ Cobertura parcial · 3 raíces pendientes        │ identidad / fecha    │
+│ …                │ [Carpetas] [Desarrollo] [Worktrees] [Docker]     │ evidencia / bloqueos │
+│                  │ Buscar…                      Orden: asignado ↓  │ [Mostrar en Finder]  │
+│                  │ □ Carpeta · ruta · asignado · estado           │ [Revisar selección…] │
+│                  │ □ …                                             │                      │
+│                  │ 374 rutas existentes / 376 registros Git        │ Sin selección previa │
+│                  │ Los tamaños de carpetas no se suman al volumen. │                      │
+└──────────────────┴──────────────────────────────────────────────────┴──────────────────────┘
+
+Revisión de selección (sheet nativa, lista completa con scroll)
+  Acción: Mover 2 carpetas generadas a la Papelera
+  Rutas completas, asignado/aparente, fecha, riesgos y archivos protegidos.
+  No libera capacidad en el mismo volumen. Puedes restaurar desde Finder.
+  [Volver] [Mover 2 carpetas a la Papelera]
+
+Papelera / recibos de Recursos
+  Solo elementos enviados por esta app, nunca toda la Papelera.
+  [Revisar eliminación permanente…] → rutas exactas + confirmación irreversible.
+  Resultado: operación por elemento y diferencia observada del volumen; no promesa de bytes.
+
+Worktrees: [Revisar eliminación de este worktree…]
+  Confirmación irreversible distinta: git worktree remove sin --force.
+  Bloquear con cambios, ignorados, actividad, locks, referencia sin respaldo o evidencia incompleta.
+
+Estados: sin analizar; analizando (cantidad y ruta, sin porcentaje inventado); parcial;
+completo dentro del alcance; cancelado; sin permiso; no disponible; evidencia vencida.

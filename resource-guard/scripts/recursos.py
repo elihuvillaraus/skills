@@ -26,6 +26,7 @@ import uuid
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from resource_docker import docker_inventory_cached, configure as configure_docker
+import resource_storage
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("RESOURCE_GUARD_STATE", str(Path.home() / "Library/Application Support/resource-guard")))
@@ -1460,6 +1461,7 @@ def serve_panel(port, open_browser=False):
     cache = {"at": 0, "state": None}
     cache_lock = threading.Lock()
     cpu_reader = CPUReader()
+    storage = resource_storage.StorageService(resource_storage.default_roots(), STATE / "storage", None, None)
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -1484,7 +1486,36 @@ def serve_panel(port, open_browser=False):
             valid_origin = origin is None or origin in {f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}"}
             return valid_host and valid_origin and secrets.compare_digest(self.headers.get("X-Recursos-Token", ""), token)
 
+        def storage_request(self, method):
+            if not self.authorized():
+                return self.reply(403, {"error": "Acceso local no válido."})
+            try:
+                parsed=urllib.parse.urlsplit(self.path)
+                data=None
+                if method=='POST':
+                    sizes=self.headers.get_all('Content-Length',[])
+                    if len(sizes)!=1 or self.headers.get('Transfer-Encoding'):raise resource_storage.StorageError(400,'Invalid request framing')
+                    try:size=int(sizes[0])
+                    except ValueError:raise resource_storage.StorageError(400,'Invalid request size')
+                    if not 0<size<=4096:raise resource_storage.StorageError(400,'Invalid request size')
+                    def pairs(items):
+                        result={}
+                        for key,value in items:
+                            if key in result:raise ValueError('Duplicate JSON key')
+                            result[key]=value
+                        return result
+                    try:data=json.loads(self.rfile.read(size),object_pairs_hook=pairs,parse_constant=lambda value: (_ for _ in ()).throw(ValueError('Invalid JSON number')))
+                    except (ValueError,UnicodeError,RecursionError):raise resource_storage.StorageError(400,'Invalid JSON')
+                status,result=storage.dispatch(method,parsed.path,parsed.query,data)
+                return self.reply(status,result)
+            except resource_storage.StorageError as exc:
+                return self.reply(exc.status,dict(error=str(exc)[:512],**exc.details))
+            except Exception:
+                return self.reply(500,{'error':'Storage request failed.'})
+
         def do_GET(self):
+            if urllib.parse.urlsplit(self.path).path.startswith('/api/storage/'):
+                return self.storage_request('GET')
             if self.path == "/":
                 self.reply(200, (ROOT / "assets/panel.html").read_bytes(), "text/html")
             elif urllib.parse.urlsplit(self.path).path == '/api/detail':
@@ -1517,6 +1548,8 @@ def serve_panel(port, open_browser=False):
                 self.reply(404, {"error": "No encontrado."})
 
         def do_POST(self):
+            if urllib.parse.urlsplit(self.path).path.startswith('/api/storage/'):
+                return self.storage_request('POST')
             if self.path not in {"/api/action","/api/alerts/preferences","/api/alerts/ack"}:
                 return self.reply(404, {"error": "No encontrado."})
             if not self.authorized():

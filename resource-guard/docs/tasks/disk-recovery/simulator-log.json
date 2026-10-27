@@ -1,0 +1,13 @@
+{
+  "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/device-simulator5558622061216318514.log",
+  "device": 16777232,
+  "inode": 404945642,
+  "uid": 501,
+  "nlink": 1,
+  "allocated_bytes": 19359199232,
+  "apparent_bytes": 19359197414,
+  "lsof_exit": 1,
+  "open_handle_records": "",
+  "diagnostic_lines": 0,
+  "modified": 1792911641.6692612
+}

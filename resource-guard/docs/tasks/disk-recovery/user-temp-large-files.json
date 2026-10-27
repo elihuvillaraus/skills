@@ -1,0 +1,92 @@
+[
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/device-simulator5558622061216318514.log",
+    "allocated_bytes": 19359199232,
+    "apparent_bytes": 19359197414,
+    "mtime": "2026-10-25T03:00:41.669261"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/device-simulator11905382150938338353.log",
+    "allocated_bytes": 414666752,
+    "apparent_bytes": 414665444,
+    "mtime": "2026-10-25T00:53:21.594353"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/device-simulator9354328602693345429.log",
+    "allocated_bytes": 310075392,
+    "apparent_bytes": 310075220,
+    "mtime": "2026-10-25T00:53:21.589322"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/adb.501.log",
+    "allocated_bytes": 234885120,
+    "apparent_bytes": 218852011,
+    "mtime": "2026-10-27T15:26:48.579260"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/device-simulator10697992542912415270.log",
+    "allocated_bytes": 122290176,
+    "apparent_bytes": 122287599,
+    "mtime": "2026-10-25T00:53:21.589426"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/FitIQ_Human_Master_46875_autosave.blend",
+    "allocated_bytes": 15609856,
+    "apparent_bytes": 15608354,
+    "mtime": "2026-10-25T12:08:05.038382"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/quit.blend",
+    "allocated_bytes": 9560064,
+    "apparent_bytes": 9559554,
+    "mtime": "2026-10-25T00:29:38.418842"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/v7-body_45480_autosave.blend",
+    "allocated_bytes": 9555968,
+    "apparent_bytes": 9554097,
+    "mtime": "2026-10-25T00:27:41.230095"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-73d087da788e85370ef10dc9e33d3b70-b8f4e63a11f7c9aba9f5662f4028c765",
+    "allocated_bytes": 7344128,
+    "apparent_bytes": 7342765,
+    "mtime": "2026-10-25T03:15:04.837246"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-e91fd7877b4a84aff7c4f00b896814a4-6640a4f2132031d5c4c51ff8f759b159",
+    "allocated_bytes": 3072000,
+    "apparent_bytes": 3071732,
+    "mtime": "2026-10-26T18:56:30.966451"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-6dc1ff60c1959c7b3a2dcca49fdc8844-000a81385ccc900e16c241fe9dce8852",
+    "allocated_bytes": 2686976,
+    "apparent_bytes": 2685906,
+    "mtime": "2026-10-26T02:38:50.832912"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-f4bfd122926ec2227a9fda2281bb65cc-000a81385ccc900e16c241fe9dce8852",
+    "allocated_bytes": 2519040,
+    "apparent_bytes": 2515705,
+    "mtime": "2026-10-25T20:45:36.072657"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-40fb2818fd821cd1bc5cf70fdb715735-000a81385ccc900e16c241fe9dce8852",
+    "allocated_bytes": 2510848,
+    "apparent_bytes": 2509070,
+    "mtime": "2026-10-25T19:27:34.430714"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-d4c7ae589fc2c9a9732cb0d159287f58-000a81385ccc900e16c241fe9dce8852",
+    "allocated_bytes": 2510848,
+    "apparent_bytes": 2509635,
+    "mtime": "2026-10-25T19:23:05.101393"
+  },
+  {
+    "path": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-8334515987db2c939cb7207e9dde7423-000a81385ccc900e16c241fe9dce8852",
+    "allocated_bytes": 2506752,
+    "apparent_bytes": 2505178,
+    "mtime": "2026-10-25T19:05:46.130502"
+  }
+]

@@ -22,8 +22,8 @@ struct MainView: View {
             .searchable(text: $store.search, placement: .toolbar, prompt: "Buscar tarea, proyecto o PID")
             .toolbar {
                 ToolbarItemGroup(placement: .primaryAction) {
-                    Button("Optimizar…", systemImage: "slider.horizontal.3") { store.showOptimization = true }.disabled(store.snapshot == nil || store.actionRunning)
-                    Button { Task { await store.refresh(force: true) } } label: { Image(systemName: "arrow.clockwise") }
+                    Button("Optimizar…", systemImage: "slider.horizontal.3") { store.showOptimization = true }.disabled(store.snapshot == nil || store.actionRunning || store.section == .storage)
+                    Button { Task { if store.section == .storage { await store.storage.refreshVolumes() } else { await store.refresh(force: true) } } } label: { Image(systemName: "arrow.clockwise") }
                         .help("Actualizar · ⌘R").accessibilityLabel("Actualizar").disabled(store.refreshing)
                     Button { store.paused.toggle() } label: { Image(systemName: store.paused ? "play" : "pause") }
                         .help(store.paused ? "Reanudar lecturas" : "Pausar lecturas").accessibilityLabel(store.paused ? "Reanudar lecturas" : "Pausar lecturas")
@@ -36,7 +36,9 @@ struct MainView: View {
         .frame(width: bounds.size.width, height: bounds.size.height)
         }
         .inspector(isPresented: $store.showInspector) {
-            if store.section == .alerts {
+            if store.section == .storage {
+                StorageInspectorView(storage: store.storage)
+            } else if store.section == .alerts {
                 AlertInspectorView()
             } else if let row = store.selected {
                 InspectorView(row: row) { confirmAction = row }
@@ -140,7 +142,9 @@ struct MainView: View {
                         }.padding(.trailing, 6)
                     }.frame(height: min(370, max(220, availableHeight - 420)))
                 }
-                if store.section == .projects {
+                if store.section == .storage {
+                    StorageView(storage: store.storage)
+                } else if store.section == .projects {
                     ProjectsView()
                 } else if store.section == .alerts {
                     AlertsView()
@@ -197,7 +201,7 @@ struct SidebarView: View {
                     HStack {
                         Label(section.rawValue, systemImage: section.symbol)
                         Spacer(minLength: 4)
-                        if section != .overview, let count = store.snapshot?.count(section) {
+                        if section != .overview, section != .storage, let count = store.snapshot?.count(section) {
                             Text("\(count)").font(.system(size: 12)).monospacedDigit().foregroundStyle(.secondary)
                         }
                     }.tag(section).padding(.vertical, 3)

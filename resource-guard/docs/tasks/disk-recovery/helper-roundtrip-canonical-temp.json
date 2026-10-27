@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"status\":\"succeeded\",\"resulting_path\":\"\\/Users\\/elihuvillaraus\\/.Trash\\/fixture\",\"inode\":422752154,\"device\":16777232,\"request_id\":\"a5452ac4fbb547b2abf4a50de8cee493\",\"version\":1}\n",
+  "stderr": "",
+  "source": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.recursos-escrow-0p2ysx13/fixture",
+  "restored": true,
+  "exact_bytes": true,
+  "returned_identity": true,
+  "preflight_refusals": 3,
+  "resulting_path": "/Users/elihuvillaraus/.Trash/fixture"
+}

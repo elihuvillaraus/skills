@@ -1,0 +1,386 @@
+{
+  "started_at": "2026-10-27T20:54:10.826314Z",
+  "execute": true,
+  "authorization": "cleanup-authorization.json",
+  "free_before_bytes": 94547255296,
+  "targets": [
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/iris-branding/apps/web/.next",
+      "exists_before": true,
+      "scan": {
+        "scan_id": "DX3YWtE8pLGCeCfNSSdCm6fho2V1wX_K",
+        "state": "partial",
+        "coverage": {
+          "status": "partial",
+          "processed_entries": 72158,
+          "pending_roots": [
+            "/Users/elihuvillaraus/Docs/SaaS/iris-branding/apps/web/public/audio"
+          ],
+          "skipped_count": 825,
+          "reasons": [
+            "Shallow discovery truncated"
+          ],
+          "truncated": true
+        },
+        "total_objects": 6690
+      },
+      "review": {
+        "plan_id": "9t6BHxZ5PlILmin3USbfBfbpK0q_vACV",
+        "operation": "purge_generated",
+        "expires_at": "2026-10-27T20:55:12.372607Z",
+        "objects": [
+          {
+            "id": "yODCeOi8Q6ZE1owGO7l7xniSTgly6MC9",
+            "kind": "generated",
+            "entry_type": "directory",
+            "source": "project_generated",
+            "path": "/Users/elihuvillaraus/Docs/SaaS/iris-branding/apps/web/.next",
+            "title": ".next",
+            "parent_id": "UhuTCn7gz7uoy9UwZsQCh9ePi3ddvkfp",
+            "volume_id": null,
+            "allocated_bytes": 4156940288,
+            "apparent_bytes": 4088462790,
+            "measured_at": "2026-10-27T20:54:11.624601Z",
+            "coverage": {
+              "status": "complete",
+              "processed_entries": 71859,
+              "pending_roots": [],
+              "skipped_count": 0,
+              "reasons": [],
+              "truncated": false
+            },
+            "protection_reasons": [
+              "Observation only; recovery evidence is not collected by inventory."
+            ],
+            "supported_operations": [
+              "trash_generated",
+              "purge_generated"
+            ],
+            "git": null
+          }
+        ],
+        "exact_effect": "Permanently delete selected generated items without Trash. This is irreversible, bypasses Trash and cannot be restored.. Concurrent external writers cannot be frozen; uncertain evidence blocks the operation.",
+        "irreversible": true,
+        "allocation_estimate_bytes": null,
+        "estimate_warning": "Permanent deletion bypasses Trash and cannot be undone. Observed volume recovery may differ from allocated bytes.",
+        "confirmation": "Permanently delete selected generated items without Trash",
+        "blocked_reasons": [
+          "/Users/elihuvillaraus/Docs/SaaS/iris-branding/apps/web/.next: Complete current-user process activity unavailable"
+        ]
+      },
+      "status": "blocked"
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.claude/worktrees/mlops-implementation/apps/web/.next",
+      "exists_before": true,
+      "scan": {
+        "scan_id": "w4JijlP9KZCwUwqTuCAYqvvoUG6cZ737",
+        "state": "complete",
+        "coverage": {
+          "status": "complete",
+          "processed_entries": 36226,
+          "pending_roots": [],
+          "skipped_count": 218,
+          "reasons": [],
+          "truncated": false
+        },
+        "total_objects": 2416
+      },
+      "review": {
+        "plan_id": "wPFL1TrOKtPQhFvMZwjHlPOLhwGFOw5A",
+        "operation": "purge_generated",
+        "expires_at": "2026-10-27T20:55:13.149541Z",
+        "objects": [
+          {
+            "id": "3tZ8Jyn8B_tKvh5EDBEVSfwpF7JVcZ2w",
+            "kind": "generated",
+            "entry_type": "directory",
+            "source": "project_generated",
+            "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.claude/worktrees/mlops-implementation/apps/web/.next",
+            "title": ".next",
+            "parent_id": "NNXKytA74H2VZP0SGIfW06PfNq0l9kdp",
+            "volume_id": null,
+            "allocated_bytes": 3684323328,
+            "apparent_bytes": 3646438365,
+            "measured_at": "2026-10-27T20:54:12.754410Z",
+            "coverage": {
+              "status": "complete",
+              "processed_entries": 36049,
+              "pending_roots": [],
+              "skipped_count": 0,
+              "reasons": [],
+              "truncated": false
+            },
+            "protection_reasons": [
+              "Observation only; recovery evidence is not collected by inventory."
+            ],
+            "supported_operations": [
+              "trash_generated",
+              "purge_generated"
+            ],
+            "git": null
+          }
+        ],
+        "exact_effect": "Permanently delete selected generated items without Trash. This is irreversible, bypasses Trash and cannot be restored.. Concurrent external writers cannot be frozen; uncertain evidence blocks the operation.",
+        "irreversible": true,
+        "allocation_estimate_bytes": null,
+        "estimate_warning": "Permanent deletion bypasses Trash and cannot be undone. Observed volume recovery may differ from allocated bytes.",
+        "confirmation": "Permanently delete selected generated items without Trash",
+        "blocked_reasons": [
+          "/Users/elihuvillaraus/Docs/SaaS/atenea/.claude/worktrees/mlops-implementation/apps/web/.next: Complete current-user process activity unavailable"
+        ]
+      },
+      "status": "blocked"
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next",
+      "exists_before": true,
+      "scan": {
+        "scan_id": "wMtPKv-WQTkpbKK8o4ACZYUH_IOdDVea",
+        "state": "partial",
+        "coverage": {
+          "status": "partial",
+          "processed_entries": 69421,
+          "pending_roots": [
+            "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/public/audio"
+          ],
+          "skipped_count": 721,
+          "reasons": [
+            "Shallow discovery truncated"
+          ],
+          "truncated": true
+        },
+        "total_objects": 6562
+      },
+      "review": {
+        "plan_id": "LJNOt2OInDJSW_jF1g4oP1RNgD8NkSE-",
+        "operation": "purge_generated",
+        "expires_at": "2026-10-27T20:55:15.189246Z",
+        "objects": [
+          {
+            "id": "vdFJFivPzn6RCW9TGRh6kp-rLFjTPdDA",
+            "kind": "generated",
+            "entry_type": "directory",
+            "source": "project_generated",
+            "path": "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next",
+            "title": ".next",
+            "parent_id": "IrFCqjkJ3HDE4TRghkp_i1Yi2jSVNMzX",
+            "volume_id": null,
+            "allocated_bytes": 1829240832,
+            "apparent_bytes": 1765010217,
+            "measured_at": "2026-10-27T20:54:14.915273Z",
+            "coverage": {
+              "status": "complete",
+              "processed_entries": 69420,
+              "pending_roots": [],
+              "skipped_count": 0,
+              "reasons": [],
+              "truncated": false
+            },
+            "protection_reasons": [
+              "Observation only; recovery evidence is not collected by inventory."
+            ],
+            "supported_operations": [
+              "trash_generated",
+              "purge_generated"
+            ],
+            "git": null
+          }
+        ],
+        "exact_effect": "Permanently delete selected generated items without Trash. This is irreversible, bypasses Trash and cannot be restored.. Concurrent external writers cannot be frozen; uncertain evidence blocks the operation.",
+        "irreversible": true,
+        "allocation_estimate_bytes": null,
+        "estimate_warning": "Permanent deletion bypasses Trash and cannot be undone. Observed volume recovery may differ from allocated bytes.",
+        "confirmation": "Permanently delete selected generated items without Trash",
+        "blocked_reasons": [
+          "/Users/elihuvillaraus/Docs/SaaS/iris-baseline/apps/web/.next: Complete current-user process activity unavailable"
+        ]
+      },
+      "status": "blocked"
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea-cockpit-ux/apps/web/.next",
+      "exists_before": true,
+      "scan": {
+        "scan_id": "RqJLympJsc6TbCZOZ3mWyHMvsqWiF2qV",
+        "state": "complete",
+        "coverage": {
+          "status": "complete",
+          "processed_entries": 9235,
+          "pending_roots": [],
+          "skipped_count": 59,
+          "reasons": [],
+          "truncated": false
+        },
+        "total_objects": 670
+      },
+      "review": {
+        "plan_id": "B42c8SsmkLIXLWiqdnb42J39--OkflyX",
+        "operation": "purge_generated",
+        "expires_at": "2026-10-27T20:55:15.566145Z",
+        "objects": [
+          {
+            "id": "RXM624qHG2kugcAVWZ4uaQnP_4UsEBRs",
+            "kind": "generated",
+            "entry_type": "directory",
+            "source": "project_generated",
+            "path": "/Users/elihuvillaraus/Docs/SaaS/atenea-cockpit-ux/apps/web/.next",
+            "title": ".next",
+            "parent_id": "K6bt6EwFlb-4elUs1yxba93bfpa75Z7Q",
+            "volume_id": null,
+            "allocated_bytes": 1818038272,
+            "apparent_bytes": 1813437011,
+            "measured_at": "2026-10-27T20:54:15.384907Z",
+            "coverage": {
+              "status": "complete",
+              "processed_entries": 9066,
+              "pending_roots": [],
+              "skipped_count": 0,
+              "reasons": [],
+              "truncated": false
+            },
+            "protection_reasons": [
+              "Observation only; recovery evidence is not collected by inventory."
+            ],
+            "supported_operations": [
+              "trash_generated",
+              "purge_generated"
+            ],
+            "git": null
+          }
+        ],
+        "exact_effect": "Permanently delete selected generated items without Trash. This is irreversible, bypasses Trash and cannot be restored.. Concurrent external writers cannot be frozen; uncertain evidence blocks the operation.",
+        "irreversible": true,
+        "allocation_estimate_bytes": null,
+        "estimate_warning": "Permanent deletion bypasses Trash and cannot be undone. Observed volume recovery may differ from allocated bytes.",
+        "confirmation": "Permanently delete selected generated items without Trash",
+        "blocked_reasons": [
+          "/Users/elihuvillaraus/Docs/SaaS/atenea-cockpit-ux/apps/web/.next: Complete current-user process activity unavailable"
+        ]
+      },
+      "status": "blocked"
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea-demo-world/apps/web/.next",
+      "exists_before": true,
+      "scan": {
+        "scan_id": "-xo9q3v7qmdgSeHO6qFHo-eKnA-syZRd",
+        "state": "complete",
+        "coverage": {
+          "status": "complete",
+          "processed_entries": 9515,
+          "pending_roots": [],
+          "skipped_count": 59,
+          "reasons": [],
+          "truncated": false
+        },
+        "total_objects": 669
+      },
+      "review": {
+        "plan_id": "XgHkOcQ3i79zCvKeXfOfeqYnxKQaxZgg",
+        "operation": "purge_generated",
+        "expires_at": "2026-10-27T20:55:15.999111Z",
+        "objects": [
+          {
+            "id": "LnKHXAqFra2CAy6DpzLDMxHFl8FCt3ze",
+            "kind": "generated",
+            "entry_type": "directory",
+            "source": "project_generated",
+            "path": "/Users/elihuvillaraus/Docs/SaaS/atenea-demo-world/apps/web/.next",
+            "title": ".next",
+            "parent_id": "euDr3q146BhJepInvbFQdzkKWPFjaoes",
+            "volume_id": null,
+            "allocated_bytes": 1571106816,
+            "apparent_bytes": 1566212204,
+            "measured_at": "2026-10-27T20:54:15.793774Z",
+            "coverage": {
+              "status": "complete",
+              "processed_entries": 9346,
+              "pending_roots": [],
+              "skipped_count": 0,
+              "reasons": [],
+              "truncated": false
+            },
+            "protection_reasons": [
+              "Observation only; recovery evidence is not collected by inventory."
+            ],
+            "supported_operations": [
+              "trash_generated",
+              "purge_generated"
+            ],
+            "git": null
+          }
+        ],
+        "exact_effect": "Permanently delete selected generated items without Trash. This is irreversible, bypasses Trash and cannot be restored.. Concurrent external writers cannot be frozen; uncertain evidence blocks the operation.",
+        "irreversible": true,
+        "allocation_estimate_bytes": null,
+        "estimate_warning": "Permanent deletion bypasses Trash and cannot be undone. Observed volume recovery may differ from allocated bytes.",
+        "confirmation": "Permanently delete selected generated items without Trash",
+        "blocked_reasons": [
+          "/Users/elihuvillaraus/Docs/SaaS/atenea-demo-world/apps/web/.next: Complete current-user process activity unavailable"
+        ]
+      },
+      "status": "blocked"
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/device-simulator5558622061216318514.log",
+      "exists_before": true,
+      "scan": {
+        "scan_id": "Y4ONgA1yntJUJ_dTjUOTyl1ZhnjAzKFj",
+        "state": "partial",
+        "coverage": {
+          "status": "partial",
+          "processed_entries": 40824,
+          "pending_roots": [
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/cd-NnjoS1",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/cd-NnjoS1/5c8df47a-0bf7-4026-af6d-f89a406a98b2",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/cd-NnjoS1/5c8df47a-0bf7-4026-af6d-f89a406a98b2/out",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/cd-XxdJuc",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/cd-XxdJuc/8d9d6b4b-cb03-4a65-8f9d-4870f9291d63",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/cd-XxdJuc/8d9d6b4b-cb03-4a65-8f9d-4870f9291d63/out",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.ManagedSettingsAgent",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.ManagedSettingsAgent/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.ProtectedCloudKeySyncing",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.ProtectedCloudKeySyncing/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.ap.promotedcontentd",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.ap.promotedcontentd/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.appleaccountd",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.appleaccountd/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.appstoreagent",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.appstoreagent/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.desktopservices.ArchiveService",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.desktopservices.ArchiveService/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.facetimemessagestored",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.facetimemessagestored/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.findmy.findmylocateagent",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.findmy.findmylocateagent/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.iconservicesagent",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.iconservicesagent/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.imtransferservices.IMTransferAgent",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.imtransferservices.IMTransferAgent/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.jetpackassetd",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.jetpackassetd/TemporaryItems",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.parsec-fbf",
+            "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/com.apple.parsec-fbf/TemporaryItems"
+          ],
+          "skipped_count": 251,
+          "reasons": [
+            "Incomplete folder scopes",
+            "Object limit reached",
+            "Shallow discovery truncated"
+          ],
+          "truncated": true
+        },
+        "total_objects": 10000
+      },
+      "status": "blocked",
+      "reason": "Exact approved object not uniquely inventoried"
+    }
+  ],
+  "finished_at": "2026-10-27T20:54:19.379463Z",
+  "free_after_bytes": 94378876928,
+  "observed_free_delta_bytes": -168378368,
+  "measurement_note": "Observed system-wide delta includes concurrent activity and APFS accounting; not a guaranteed exclusive reclaim measurement."
+}
