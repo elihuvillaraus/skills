@@ -1,0 +1,13 @@
+{
+  "installed": "/Users/elihuvillaraus/Applications/Recursos.app",
+  "backup": "/Users/elihuvillaraus/Library/Application Support/resource-guard/backups/Recursos-0.4.1-before-projects-20261026-215854.app",
+  "version": "0.5.0",
+  "build": "6",
+  "engine_hashes": {
+    "recursos.py": "e4cbb5c23ef60c72097d2ffb942e4b738545d523cf451d8747ca1a2707524a77",
+    "resource_docker.py": "b300da60c7c1c924a882863729238ce58193e47dce7dd5ea9c3abc0b49e5affc"
+  },
+  "executable_sha256": "356717eb591365570dae76988070479cb4066f5631556464e7b39a3737a9ecf9",
+  "signed": "local ad-hoc, verified",
+  "external_release": false
+}

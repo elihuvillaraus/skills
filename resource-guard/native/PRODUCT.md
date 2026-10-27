@@ -37,3 +37,11 @@ Stats informed the review of telemetry and compact presentation concepts. The im
 
 ## 0.4.1: current CPU and native appearance
 Installed locally after focused review. CPU streams independently of heavy snapshots, rejects long/stale windows, and uses a CPU menubar symbol instead of memory's normal-state check. Graphs use a real120-second window and fixed0–100percent axes; GPU/table timestamps remain separate. Native system Dark is preserved. Debug capture restores its window appearance and uses the actual screen scale. No automatic process limit or closure policy was enabled. Broader prior Beta accessibility/menu control certification remains distinct from this verified fix.
+
+## Projects and evidence review (0.5.0)
+
+Projects groups host process identities by the canonical folder evidence supplied by the engine. The native project list shows normalized equipment CPU and equivalent cores, measured coverage, and summed resident memory. Resident sets can include shared pages. Mixed measurement windows and incomplete origins remain explicit. Selecting a project exposes its member table; selecting a member reuses the existing identity-checked process inspector and action protections. Unknown and shared ownership remain visible.
+
+Alerts are review hints observed while Recursos is visible. Age and observed low CPU remain distinct evidence; neither proves abandonment. The evidence inspector supports episode acknowledgment and one-hour or twenty-four-hour snooze. Native preferences are sent through the authenticated local API and the following snapshot supplies the displayed settings. Docker inventory is read-only and its container CPU and memory domain never contributes to host project totals.
+
+Visible, unpaused inventory requests carry a stable observation UUID. Pause, visibility loss and wake break that observation epoch, including short interruptions. The independent lightweight CPU route retains its existing behavior. Debug capture targets include Projects, Alerts and Docker; capture restores the original window appearance. Builds for review do not install or replace the user's application.

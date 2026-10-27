@@ -19,9 +19,14 @@ final class ResourceStore: ObservableObject {
     @Published var section: Section = .overview
     @Published var search = ""
     @Published var selectedID: String?
+    @Published var selectedProjectID: String? { didSet { if oldValue != selectedProjectID { selectedMemberIdentity = nil; selectedID = nil } } }
+    @Published var selectedAlertID: String?
+    @Published var selectedMemberIdentity: ProcessIdentity?
+    private var observationEpoch = ObservationEpoch()
     @Published var paused = false {
         didSet {
             guard paused != oldValue else { return }
+            observationEpoch.update(observing: false)
             invalidateCPU(clear: !paused)
         }
     }
@@ -55,6 +60,7 @@ final class ResourceStore: ObservableObject {
     @Published var optimizationResults: [String] = []
     #if DEBUG
     @Published var captureMonochrome = false
+    @Published var captureColorScheme: ColorScheme?
     #endif
     private var panel: PanelInfo?
     private var started = false
@@ -95,6 +101,7 @@ final class ResourceStore: ObservableObject {
     }
 
     func invalidateCPU(clear: Bool = true) {
+        observationEpoch.reset()
         cpuGeneration += 1
         historyInterrupted = true; gpuInterrupted = true; memoryInterrupted = true
         if clear { liveCPU = nil; cpuMinimumStart = Date().timeIntervalSince1970 }
@@ -136,6 +143,7 @@ final class ResourceStore: ObservableObject {
     func visibilityChanged(active: Bool? = nil, menu: Bool? = nil) async {
         if let active { appActive = active }
         if let menu { menuVisible = menu }
+        updateObservation()
         now = Date()
         if active == true || menu == true { await refresh() }
     }
@@ -151,7 +159,28 @@ final class ResourceStore: ObservableObject {
     }
 
     var rows: [ResourceRow] {
-        (snapshot?.rows(for: section) ?? []).filter { $0.matches(search) }
+        if section == .projects {
+            let members = Set(snapshot?.projects?.first { $0.id == selectedProjectID }?.identities ?? [])
+            return (snapshot?.processes ?? []).filter { members.contains(ProcessIdentity(pid: $0.pid, start: $0.start ?? "")) }.map { ResourceRow(process: $0, section: .processes) }.filter { $0.matches(search) }
+        }
+        return (snapshot?.rows(for: section) ?? []).filter { $0.matches(search) }
+    }
+    func updateObservation() { observationEpoch.update(observing: !paused && (menuVisible || visibleInventoryWindow)) }
+    func saveAlertSettings(_ settings: AlertSettings) async { await alertPost(path: "/api/alerts/preferences", payload: ["settings": settings.dictionary]) }
+    func suppressAlert(_ alert: AlertRecord, seconds: Int? = nil) async {
+        var payload: [String: Any] = ["id": alert.id, "episode": alert.episode, "mode": seconds == nil ? "acknowledge" : "snooze"]
+        if let seconds { payload["seconds"] = seconds }
+        await alertPost(path: "/api/alerts/ack", payload: payload)
+    }
+    private func alertPost(path: String, payload: [String: Any]) async {
+        do { _ = try await checkedData(request(path: path, payload: payload)); self.error = nil; await refresh(force: true); if self.error == nil { message = "Preferencias guardadas. La tabla muestra la siguiente lectura del motor." } }
+        catch { self.error = error.localizedDescription }
+    }
+    func reviewAlert(_ alert: AlertRecord) {
+        guard let identity = alert.identity, let process = snapshot?.processes.first(where: { $0.pid == identity.pid && $0.start == identity.start }) else { return }
+        section = .processes
+        selectedMemberIdentity = identity
+        selectedID = ResourceRow(process: process, section: .processes).id
     }
     var selected: ResourceRow? { rows.first { $0.id == selectedID } }
     var activeTests: Int { (snapshot?.jobs.filter { $0.status == "running" }.count ?? 0) + (snapshot?.tests.count ?? 0) }
@@ -164,6 +193,7 @@ final class ResourceStore: ObservableObject {
             while !Task.isCancelled {
                 do { try await Task.sleep(nanoseconds: 2_000_000_000) } catch { break }
                 guard let self else { break }
+                self.updateObservation()
                 self.now = Date()
                 Task { await self.refreshCPU() }
                 if self.now.timeIntervalSince(self.lastInventoryRequest) >= 8 {
@@ -213,6 +243,7 @@ final class ResourceStore: ObservableObject {
         }
         var request = URLRequest(url: url)
         request.setValue(token, forHTTPHeaderField: "X-Recursos-Token")
+        if path == "/api/state" { updateObservation(); if let epoch = observationEpoch.header { request.setValue(epoch, forHTTPHeaderField: "X-Recursos-Observation") } }
         if let payload {
             request.httpMethod = "POST"
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")

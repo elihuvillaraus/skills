@@ -1,0 +1,31 @@
+{
+  "app": "/Users/elihuvillaraus/Applications/Recursos.app",
+  "version": "0.5.0",
+  "adapter": "Actual macOS CUA native controls and current-process-window ScreenCaptureKit captures",
+  "smoke": {
+    "passed": true,
+    "failed": false
+  },
+  "observed": [
+    "Projects selected real folder; member python3 selected by current AX identity; inspector showed full cwd, PID, CPU own/children and dated origin",
+    "Installed Alerts showed distinct executable/PID/folder/actual-age cards",
+    "Selected session age alert -> Revisar proceso opened Processes with exact subject PID in inspector",
+    "Scrolled to stopped crm-postgres alert -> Revisar Docker opened Docker inventory with Compose folder and separate container-domain explanation",
+    "Native preferences default Save succeeded; owner0600 file readback; monitor restart and installed preferences reopened same86400/1/900/24 values",
+    "Native pause shortcut showed Reanudar lecturas and historical presentation; resume restored Pausar lecturas",
+    "Installed release default Dark verified; corrected DEBUG Light/Dark actual captures independently approved"
+  ],
+  "screenshots": [
+    "native-verified/projects-dark.png",
+    "native-verified/alerts-dark.png",
+    "native-verified/alerts-light.png",
+    "native-verified/docker-dark.png"
+  ],
+  "ack_snooze_scope": "Buttons observed in native UI; mutation, expiry, cross-episode suppression and restart independently exercised against actual temporary persistence, without hiding real user alerts",
+  "limits": [
+    "No independent hidden-window HTTP request counter instrumented; unchanged visibility policy and existing native visibility tests cover the guard",
+    "Minimum window bounds recorded; full manual minimum-size visual pass not certified",
+    "Prior broader system Increase Contrast/accessibility certification remains separate; appearance captures are not a genuine OS accessibility-toggle test"
+  ],
+  "workload_actions": "No user agent, terminal, browser, VM, simulator or Docker workload stopped; only resource monitor restarted"
+}

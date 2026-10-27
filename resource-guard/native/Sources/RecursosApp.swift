@@ -89,6 +89,10 @@ struct MenuView: View {
 #if DEBUG
 @MainActor
 enum CaptureCoordinator {
+    nonisolated static func colorScheme(for appearance: NSAppearance.Name?) -> ColorScheme? {
+        guard let appearance else { return nil }
+        return appearance == .darkAqua || appearance == .accessibilityHighContrastDarkAqua ? .dark : .light
+    }
     static var captured = false
     static func run(store: ResourceStore) async {
         let arguments = ProcessInfo.processInfo.arguments
@@ -99,19 +103,22 @@ enum CaptureCoordinator {
         try? await Task.sleep(nanoseconds: 6_000_000_000)
         await store.refresh(force: true)
         store.paused = true
-        let allTargets: [(Section, String, NSAppearance.Name)] = [(.overview, "overview-light", .aqua), (.overview, "overview-dark", .darkAqua), (.overview, "overview-contrast", .accessibilityHighContrastAqua), (.overview, "overview-monochrome", .aqua), (.claude, "claude-light", .aqua), (.diagnostics, "diagnostics-dark", .darkAqua), (.tests, "tests-light", .aqua), (.agents, "agents-dark", .darkAqua), (.hardware, "hardware-light", .aqua), (.overview, "optimization-light", .aqua)]
+        let allTargets: [(Section, String, NSAppearance.Name)] = [(.overview, "overview-light", .aqua), (.overview, "overview-dark", .darkAqua), (.overview, "overview-contrast", .accessibilityHighContrastAqua), (.overview, "overview-monochrome", .aqua), (.claude, "claude-light", .aqua), (.diagnostics, "diagnostics-dark", .darkAqua), (.tests, "tests-light", .aqua), (.agents, "agents-dark", .darkAqua), (.hardware, "hardware-light", .aqua), (.projects, "projects-light", .aqua), (.projects, "projects-dark", .darkAqua), (.alerts, "alerts-light", .aqua), (.alerts, "alerts-dark", .darkAqua), (.docker, "docker-dark", .darkAqua), (.overview, "optimization-light", .aqua)]
         let targets = arguments.contains("--capture-dark-only") ? allTargets.filter { $0.2 == .darkAqua } : allTargets
         for (section, filename, appearance) in targets {
             store.section = section
+            if section == .projects { store.selectedProjectID = store.snapshot?.projects?.first(where: { $0.canonical_path != nil })?.id ?? store.snapshot?.projects?.first?.id }
+            if section == .alerts { store.selectedAlertID = store.snapshot?.alerts?.first?.id }
             store.showOptimization = filename == "optimization-light"
             store.captureMonochrome = filename == "overview-monochrome"
             store.showInspector = section != .overview
             try? await Task.sleep(nanoseconds: 200_000_000)
-            store.selectedID = section == .overview ? nil : store.rows.first?.id
+            store.selectedID = [.overview, .alerts, .docker, .hardware].contains(section) ? nil : store.rows.first?.id
             await store.loadDetail()
             guard let window = NSApp.windows.first(where: { $0.title == "Recursos" || $0.contentView != nil && $0.isVisible && $0.frame.width > 900 }) else { continue }
             let originalAppearance = window.appearance
-            defer { window.appearance = originalAppearance; store.captureMonochrome = false }
+            defer { store.captureColorScheme = nil; window.appearance = originalAppearance; store.captureMonochrome = false }
+            store.captureColorScheme = colorScheme(for: appearance)
             window.appearance = NSAppearance(named: appearance)
             window.setContentSize(NSSize(width: 1200, height: 800))
             window.center()

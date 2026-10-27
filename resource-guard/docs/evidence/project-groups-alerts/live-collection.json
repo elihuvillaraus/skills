@@ -1,0 +1,91 @@
+{
+  "rounds": [
+    {
+      "version": "before_0.4.1",
+      "round": 0,
+      "seconds": 0.753367249853909,
+      "processes": 1237,
+      "projects": 0,
+      "origin": null,
+      "docker_status": null
+    },
+    {
+      "version": "after_0.5.0",
+      "round": 0,
+      "seconds": 0.6892707920633256,
+      "processes": 1236,
+      "projects": 2,
+      "origin": {
+        "eligible_count": 1236,
+        "queried_count": 180,
+        "cached_count": 0,
+        "known_count": 0,
+        "unknown_count": 1236,
+        "truncated": true,
+        "measured_at": 1793065982.2448242,
+        "max_identities": 256
+      },
+      "docker_status": "loading"
+    },
+    {
+      "version": "before_0.4.1",
+      "round": 1,
+      "seconds": 0.656427999958396,
+      "processes": 1237,
+      "projects": 0,
+      "origin": null,
+      "docker_status": null
+    },
+    {
+      "version": "after_0.5.0",
+      "round": 1,
+      "seconds": 0.7528162500821054,
+      "processes": 1237,
+      "projects": 32,
+      "origin": {
+        "eligible_count": 1237,
+        "queried_count": 12,
+        "cached_count": 169,
+        "known_count": 314,
+        "unknown_count": 923,
+        "truncated": true,
+        "measured_at": 1793065984.615217,
+        "max_identities": 256
+      },
+      "docker_status": "ready"
+    },
+    {
+      "version": "before_0.4.1",
+      "round": 2,
+      "seconds": 0.7536445409059525,
+      "processes": 1233,
+      "projects": 0,
+      "origin": null,
+      "docker_status": null
+    },
+    {
+      "version": "after_0.5.0",
+      "round": 2,
+      "seconds": 0.7954189172014594,
+      "processes": 1233,
+      "projects": 32,
+      "origin": {
+        "eligible_count": 1233,
+        "queried_count": 21,
+        "cached_count": 159,
+        "known_count": 306,
+        "unknown_count": 927,
+        "truncated": true,
+        "measured_at": 1793065987.2085068,
+        "max_identities": 256
+      },
+      "docker_status": "ready"
+    }
+  ],
+  "cpu_response_count": 29,
+  "cpu_response_p95_ms": 0.22179121151566505,
+  "cpu_response_max_ms": 0.24700001813471317,
+  "scope": "Alternating read-only snapshots on same live Mac workload; isolated temporary queue state; no workload signals",
+  "hidden_inventory": "No new hidden timer; covered by unchanged policy + native visibility tests, no independent request-count instrumentation",
+  "method": "CPUReader sampled four times per second; subsecond reads reuse timestamped one-second cached measurement"
+}

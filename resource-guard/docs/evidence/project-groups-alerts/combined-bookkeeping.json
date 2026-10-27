@@ -1,0 +1,10 @@
+{
+  "kind": "cached origin selection, project aggregation and alert bookkeeping",
+  "process_count": 1200,
+  "agent_roots": 30,
+  "iterations": 50,
+  "p50_ms": 24.920937605202198,
+  "p95_ms": 44.31891697458923,
+  "max_ms": 58.23758291080594,
+  "external_io": false
+}

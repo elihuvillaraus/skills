@@ -1,0 +1,17 @@
+Recursos — native navigation, existing CPU and Dark preserved
++----------------+------------------------------------------+---------------------------+
+| Este Mac       | Proyectos         [Buscar] [Actualizar]  | Proyecto / evidencia      |
+| Resumen        | CPU actual · same live 0.4.1 metric       | Full canonical path       |
+| Proyectos      | Nombre + full folder origin              | Source · collected time   |
+| Avisos (2)     | /Users/…/checkout-A   120% 1.2 cores     | Own PID/start membership  |
+| Agentes        | /Users/…/checkout-B    15% 0.15 cores    | Sessions / descendants    |
+| …existing…     | Compartido / origen desconocido          | Coverage and interval     |
+|                | Docker VM · host metrics separate        | CPU · cores · RSS caveat  |
+|                |------------------------------------------| [Revelar carpeta]         |
+|                | Selected project's sessions/processes    | [Ver procesos]            |
+|                | provider · origin · PID · CPU · RSS       |                           |
++----------------+------------------------------------------+---------------------------+
+Avisos: Antigüedad | CPU baja observada | Posible carga olvidada | Docker para revisar
+Select an alert -> exact evidence, coverage, confidence and review action.
+[Suspender aviso: 1 h / 24 h] [Reconocer] [Configurar umbrales]
+No group stop or Docker cleanup action. Existing individual actions retain preview and identity checks.

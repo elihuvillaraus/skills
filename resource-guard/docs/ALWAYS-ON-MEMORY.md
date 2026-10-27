@@ -1,43 +1,31 @@
-# Checkpoint — Recursos / project grouping and resource alerts
-Updated: 2026-10-26 12:50 EDT · Status: IN_PROGRESS
+# Checkpoint — Recursos 0.5 / projects, origins and evidence alerts
+Updated: 2026-10-26 · Status: DONE for the requested implementation
 
-## Done this session
-- Saved the user's next authorized scope before compact: group sessions and resource usage by project; alert about old/inactive sessions, possibly forgotten processes and potentially unused Docker workloads. The concrete brief is `docs/tasks/project-groups-alerts/brief.md`. This wave has not been implemented.
-- Recursos 0.4.1 remains installed at `~/Applications/Recursos.app`. Its focused CPU, Dark and graph fixes were committed locally as `30dad37`; no push. It passed 49 backend tests and 26 native tests, independent delta review, actual Dark verification and actual menu-to-main interaction.
-- The stale 99.7% bug and nine-hour averaging are fixed: authenticated `/api/cpu` provides independent lightweight observations, with a one-second minimum shared-client cache and two-second native polling. A comparable direct/API reading differed by only 0.004 percentage points. Heavy inventory remains on an eight-second visibility policy.
-- Native graphs use a real 120-second window, fixed 0–100% axes, gaps and explicit CPU versus GPU/table timestamps. Dark follows macOS. Capture builds restore appearance and use the actual screen scale. The old forced-light capture process was closed and verified gone.
-- Only the monitor was restarted. No user agent, shell, browser, VM or simulator was stopped. No automatic budgets, hard CPU caps, session closures or Docker cleanup have been enabled. Backups are recorded in `docs/tasks/live-cpu/installation.json`.
+## Delivered
+- Installed Recursos 0.5.0, bundle 6 at ~/Applications/Recursos.app, local ad-hoc signature verified. Engine SHA256s match canonical source; see docs/tasks/project-groups-alerts/installation.json. Backup 0.4.1: ~/Library/Application Support/resource-guard/backups/Recursos-0.4.1-before-projects-20261026-215854.app. No push or external release.
+- Generic process rows now show measured folder origin, with original/canonical paths, source, timestamp and unknown reasons in the inspector. One asynchronous origin worker, bounded lsof/targeted ps, PID/start revalidation, safe bounded .git metadata, positive/negative caches. Same-identity prior origin stays explicitly historical/pending during 60–120 seconds; failure or expiry becomes unknown. Independent agent roots do not inherit an outer agent's project.
+- Proyectos groups each canonical checkout/worktree separately, keeps unknown/shared buckets, deduplicates own PID/start CPU/RSS and exposes measured/mixed coverage. Container statistics never add to host VM totals. RSS remains summed resident sets, not exclusive physical RAM.
+- Alertas identifies subject by executable/provider, PID, actual folder and actual age. Age, observed own low CPU and possible forgotten work remain distinct. Busy/unmeasured descendants block possible-forgotten inference. Visible/unpaused observation UUIDs reset across pause, hiding, wake or discontinuity; no new hidden process collector.
+- Thresholds, episode acknowledgment and one/24-hour snooze persist atomically in private alert-preferences.json. Numeric validation, corruption warnings, concurrent actual persistence and restart readback are tested. Snooze crosses evidence episodes until expiry and then requires fresh evidence; Docker expiry uses its own observation timestamp.
+- Docker sidebar shows bounded read-only local-context inventory, filtered Compose labels, dates, optional no-stream stats and dangling images. Review alerts distinguish stopped-old, fresh low CPU and dangling-image findings. No prune, stop, restart, deletion or daemon launch. Module scripts/resource_docker.py must ship beside recursos.py.
+- Preserved all previous sections/actions, independent /api/cpu and native Dark. DEBUG captures explicitly map Light/Dark, restore nil/system and original window appearance, clear unrelated selection on nonprocess pages and quit after capture. Production appearance has no override.
 
-## In progress
-- What: New project-grouping and evidence-based alert wave is requested and saved, awaiting the user-requested compact before implementation. Broader prior Beta Increase Contrast/accessibility certification also remains unverified; the focused installed fix is approved.
-- Where: Canonical `~/.agents/skills/resource-guard/`; copy in `~/Docs/SaaS/skills-repo/resource-guard/`; new scope under `docs/tasks/project-groups-alerts/`.
-- Why paused: The user explicitly requested guardado, then compact, then implementation. This is a sequencing boundary, not missing scope approval.
+## Verification and decisions
+- Orchestrator resumed after user compact. ASCII/HTML design and PRD/spec preceded code; two independent gates approved before TDD. Final judges and independent evaluator approved the scoped completed feature. No open assumed decisions, migrations or feature flags.
+- Final complete Python suite: 78 tests, 18.162 s,OK. Final Swift suite: 33 tests,OK. Red/green and focused reproductions in docs/tasks/project-groups-alerts/*-report.md and evaluation.md. Native screenshot controls adapter is AppKit/CUA, not Playwright.
+- Actual installed controls: project/member inspector; distinct alert subjects; alert-to-exact PID navigation; stopped-container alert-to-Docker navigation; native preferences Save, actual 0600 file and restart reopen; pause/resume. Real user alerts were not hidden for QA; ack/snooze mutation semantics were independently tested against real temporary persistence.
+- Corrected coherent Light/Dark screenshots under docs/evidence/project-groups-alerts/native-verified. Final clean Docker recapture removes unrelated DEBUG inspector selection. Self-contained delivery.html and verification.md explain scope and limits.
+- 1,200-process grouping p95 4.934ms; combined cached origin selection/grouping/alerts p95 44.319ms, maximum 58.238 ms, 50 iterations with 30 roots. External I/O excluded. Alternating same-Mac read-only snapshots: old 0.656–0.754 s; new 0.689–0.795 s, roughly 1,233 processes. 306–314 known process origins after warmup, 32 project buckets. CPUReader response p95 0.222ms includes shared subsecond-cache hits, not full UI latency.
 
-## Next steps (ordered, actionable)
-1. After compact, read this checkpoint, `docs/tasks/project-groups-alerts/brief.md` and `docs/tasks/live-cpu/verification.md`. Load Engram context for resource-guard. Resume the requested work without asking again whether to implement it.
-2. Run orchestrator. Prefer codebase-memory discovery; canonical graph project is `Users-elihuvillaraus-.agents-skills-resource-guard` and may need a scoped refresh. Inspect session project/cwd identity, child ownership, coverage and selected-action contracts. Avoid broad home-directory scans.
-3. Specify canonical project/worktree identity and disjoint resource aggregation. Keep unknown/shared ownership explicit. Each PID/start contributes own measured CPU once; do not add overlapping agent trees or treat summed RSS as exclusive RAM.
-4. Specify alerts using age, observed activity, sample coverage, confidence and configurable thresholds. Decide bounded fresh background session observations with an overhead budget. Do not infer inactivity from old snapshots or observation gaps. Inventory Docker capabilities read-only and distinguish host VM accounting from container accounting.
-5. Apply apple-design: ASCII layout, then self-contained HTML in the repo, before native UI code. Produce a reviewed PRD/spec, tests for ownership/coverage and alert false positives, then implementation and native verification. Preserve installed live CPU, Dark and all existing sections/actions.
-6. Copy canonical changes into the git mirror, package without caches, save memory and commit locally after appropriate gates. No push or external release. Do not repeat already-green suites without changed code or a new concern.
+## Remaining limits / future work
+- No requested implementation feature is left pending. Complete manual minimum-window review, independent hidden HTTP request counting and the prior broader OS Increase Contrast/accessibility certification remain unverified; do not claim full certification. App remains dependent on local Python and locally signed, not standalone/notarized.
+- Future background per-session notifications require a separately designed bounded fresh collector. Current inactivity observation explicitly runs only while visible/unpaused. Age, PPID1, listener or low CPU never authorize closure.
+- No user agent, shell, browser, VM, simulator or container was stopped. Only Recursos UI/engine were restarted for the update.
 
-## Learnings / gotchas
-- Session age, PPID 1, a listening port and low CPU do not prove abandonment. A waiting terminal or quiet database may be intentional. Alerts need evidence, time/window and a review path, not automatic closure.
-- Existing background sampling measures global CPU only. Session inventory is visibility gated; per-project or inactivity alerts cannot act on stale hidden-window data. Sleep/restart gaps do not establish hours of inactivity.
-- Canonical paths, repositories and worktrees need deliberate grouping. Matching folder names are insufficient. Nested independent agents and shared services must not be double-counted.
-- Docker stopped/idle/dangling findings are separate. Do not run prune, delete volumes/images, stop containers or assign all Docker VM cost to one project without explicit evidence and authorization. Container metrics must not be added to their host VM as disjoint host usage.
-- CPU process 100% is one core; total-machine 100% is all 18 logical cores here (six Super, twelve Performance; 48 GB RAM). Per-process GPU/core-tier attribution remains unavailable. Preserve Mach timebase 125/3 and the real busy-child regression.
-- Refresh and historical presentation share actual window visibility, minimization and occlusion checks; `NSApp.isActive` alone is insufficient. A shared CPU reader must preserve cached timestamps and prevent subsecond clients stealing its baseline.
-- Keep system Dark. Never leave an ordinary-looking capture app open; resolve `/tmp` versus `/private/tmp` aliases and verify termination. Use the installed canonical app, not obsolete temporary or 0.4.0 review builds.
-- Actions retain fresh PID/start/UID/executable/ancestry checks and protected system/shell/control targets. Lowering priority affects the selected PID, not existing children, and is not a CPU quota. Selected detail is bounded to 128 descendants and must label partial totals.
-- App still depends on local Python, not a standalone/notarized distribution. Use the external Swift cache and two jobs; exclude `.build`, bytecode and caches from the skill archive. Vitest always uses test-safe; none was launched in the last wave.
-
-## Blockers
-- None after compact. New grouping/alerts need design and technical decisions, which are authorized work, not a reason to ask for the same scope again. Automatic cleanup or quotas were not authorized by this alert request.
-- Broader prior Beta accessibility certification is pending and must not be claimed complete. Bandeja/backlog tools are not exposed; no updates were claimed there. No TaskList is in use.
-
-## Key context
-- Branch: main · Commit at save start: 30dad37. This checkpoint may be committed separately; use `git log -1` for its hash. No push.
-- Related files: `docs/tasks/project-groups-alerts/brief.md`; `docs/tasks/live-cpu/` contains current reports, policy proposal, comparison and installation records; `docs/tasks/semantic-states/` retains the broader prior plan. Evidence is under `docs/evidence/live-cpu/`.
-- Memory: Engram #634 records the installed 0.4.1 fix. Older #632/fe70b50 notes about a locked desktop and default 0.3 are superseded. Stats research is #629; precompact semantic plan is #630.
-- Related tasks: None. Unrelated untracked `estudio-pantallas/`, `logo-design/`, `parche-cves-2026-10/` and `runtime-patch-audit/` remain untouched.
+## Paths and commands
+- Canonical real skill: ~/.agents/skills/resource-guard. Git mirror COPY: ~/Docs/SaaS/skills-repo/resource-guard. Branch main. Final commit is local; use git log -1 for hash. Leave unrelated untracked directories untouched.
+- Main changed source: scripts/recursos.py, scripts/resource_docker.py, scripts/test_recursos.py, scripts/test_project_resources.py, scripts/test_resource_docker.py; native/Sources/{Models,ProjectModels,ProjectViews,ResourceStore,Views,RecursosApp}.swift; native/Tests/ProjectAlertTests.swift; native/build.py; SKILL.md. See git diff for exact filenames.
+- Python: python3 -B -m unittest discover -s scripts -p 'test*.py' -v. Swift: nice -n 10 xcrun swift test --package-path native --scratch-path ~/Library/Caches/resource-guard/swift-build --jobs 2. Do not repeat passed suites without source changes or new concerns.
+- Native build refuses existing output; unique reviewed release /tmp/Recursos-0.5.0-final.app. Capture review builds are distinct DEBUG bundle IDs, never the installed default app. No global theme setting changed. Generated bytecode removed with trash before packaging; exclude caches from skill archive.
+- Graph refreshed fast, project Users-elihuvillaraus-.agents-skills-resource-guard. Server index excludes scripts/docs/assets; graph-first returned insufficient Python results, so source fallback was used.
+- Bandeja/backlog tools were unavailable; no updates claimed. No GitHub issue was supplied. Model pins Claude were unavailable; explicit gpt-6.1-sol specialists used honestly.

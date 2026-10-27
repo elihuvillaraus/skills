@@ -1,0 +1,13 @@
+{
+  "kind": "pure build_projects bookkeeping",
+  "process_count": 1200,
+  "project_count": 25,
+  "iterations": 50,
+  "p50_ms": 3.885666956193745,
+  "p95_ms": 4.9339591059833765,
+  "max_ms": 11.465042131021619,
+  "each_identity_once": true,
+  "cpu_sum": 4200.0,
+  "expected_cpu_sum": 4200.0,
+  "excludes": "filesystem and external subprocess wait"
+}

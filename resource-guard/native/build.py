@@ -30,10 +30,13 @@ def build(output, debug=False):
     (resources / "engine/assets").mkdir(parents=True)
     shutil.copy2(Path(binary_path) / "Recursos", macos / executable_name)
     shutil.copy2(skill / "scripts/recursos.py", resources / "engine/scripts/recursos.py")
+    for module in ("resource_projects.py", "resource_alerts.py", "resource_docker.py"):
+        if (skill / "scripts" / module).exists():
+            shutil.copy2(skill / "scripts" / module, resources / "engine/scripts" / module)
     shutil.copy2(skill / "assets/panel.html", resources / "engine/assets/panel.html")
     info = {"CFBundleName":app_name, "CFBundleDisplayName":app_name, "CFBundleExecutable":executable_name,
             "CFBundleIdentifier":"mx.marketinc.recursos.review" if debug else "mx.marketinc.recursos", "CFBundlePackageType":"APPL",
-            "CFBundleShortVersionString":"0.4.1", "CFBundleVersion":"5", "LSMinimumSystemVersion":"14.0",
+            "CFBundleShortVersionString":"0.5.0", "CFBundleVersion":"6", "LSMinimumSystemVersion":"14.0",
             "NSHighResolutionCapable":True, "NSPrincipalClass":"NSApplication",
             "ResourceGuardPython":sys.executable, "CFBundleIconFile":"AppIcon",
             "NSAppTransportSecurity":{"NSAllowsLocalNetworking":True}}

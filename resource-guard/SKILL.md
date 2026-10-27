@@ -32,7 +32,7 @@ Inspeccionar CPU propia frente a hijos, CPU acumulada, ventana observada, últim
 
 «Optimizar» presenta objetivos y efectos, sin selecciones predeterminadas. Elegir acciones concretas; no ejecutar automáticamente por CPU, edad o memoria. Reducir prioridad conserva nice >=10. Las nuevas acciones de agente envían SIGTERM solo a la raíz o hijo seleccionado, sin SIGKILL automático; los hijos pueden seguir vivos. Verificar el resultado al actualizar. El servidor vuelve a validar identidad, usuario, pertenencia y procesos protegidos, incluidos shells de login y agentes anidados independientes.
 
-## Estados y cobertura de CPU (0.4.1 instalada)
+## Estados y cobertura de CPU
 
 El inventario de procesos ya no se limita a dieciséis filas: devuelve todos los registros obtenidos, con búsqueda y ordenación nativas. Distinguir cantidad inventariada de cantidad visible tras filtrar. Los registros generales contienen metadatos mínimos; argumentos completos, puertos y enriquecimiento sensible quedan limitados a la inspección seleccionada. El detalle mide la raíz y hasta 128 descendientes; si hay más, los totales de hijos y RAM del árbol son parciales y se identifican como tales.
 
@@ -45,6 +45,18 @@ La app comparte un modelo semántico entre resumen, tabla, inspector y menú com
 Inspeccionar cualquier PID no autoriza cerrarlo. Las acciones genéricas requieren selección y confirmación del efecto concreto; solo admiten cargas reconocidas del usuario actual y vuelven a verificar PID, inicio, ejecutable y ascendencia. Procesos desconocidos, ajenos, del sistema, infraestructura de sesión/control, motor y ancestros permanecen protegidos. SIGTERM afecta solo al PID seleccionado; bajar prioridad nunca eleva la prioridad existente. Conservar las restricciones independientes de agentes y las selecciones explícitas de Optimizar.
 
 La implementación usa componentes nativos y conceptos estudiados de Stats; no incorpora código fuente ni dependencias de Stats. La dependencia local de Python no cambia. Consultar el [informe de revisión](docs/tasks/semantic-states/delivery.html) y la [procedencia](docs/tasks/semantic-states/source-provenance.md). Las pruebas automatizadas no equivalen a aprobación visual, instalación o entrega final.
+
+## Proyectos, carpetas y alertas (0.5)
+
+Usar Proyectos en la app nativa para revisar el consumo por carpeta y seleccionar un proceso del proyecto. Las filas de procesos muestran su origen debajo del ejecutable; el inspector conserva carpeta original, ruta canónica, fuente y momento de la consulta. La recopilación es asíncrona y acotada: una carpeta desconocida o pendiente no demuestra ausencia de proyecto. La evidencia anterior puede conservarse hasta 120 segundos durante una actualización, siempre con timestamp original y advertencia. No adivinar propiedad a partir del nombre de carpeta, argumentos o nombre del contenedor.
+
+Cada checkout/worktree canónico forma un proyecto distinto. Los totales cuentan CPU propia medida de cada PID/inicio una vez; no sumar árboles ni volver a agregar los hijos de agentes anidados. Las ventanas mezcladas y la cobertura parcial quedan explícitas. RSS es suma de residentes, con posibles páginas compartidas. Los procesos de virtualización permanecen compartidos; las métricas de contenedores tienen otro dominio y no se agregan al host.
+
+Alertas distingue antigüedad, CPU propia baja observada y posibles cargas olvidadas. Un hijo activo o sin medición impide afirmar posible olvido por CPU baja del padre. La observación continua se limita a ventanas visibles y sin pausa; cambios de época, huecos y reinicios reinician esa continuidad. No interpretar baja CPU como falta de interacción ni como autorización para cerrar. Los umbrales son configurables; reconocer suprime el mismo episodio y posponer suprime el aviso durante una o 24 horas, con evidencia fresca después del vencimiento. Las preferencias se guardan localmente con permisos privados.
+
+Docker muestra inventario de solo lectura, etiquetas Compose y estadísticas cuando están disponibles. Distinguir contenedor detenido, CPU baja instantánea e imagen sin etiqueta. Ninguno prueba que sea seguro eliminarlo. Un endpoint remoto no se inspecciona; CLI ausente, timeout, caché anterior y cobertura truncada se muestran explícitamente. No abrir Docker Desktop, ejecutar prune, borrar volúmenes/imágenes o detener contenedores para resolver avisos.
+
+Las nuevas rutas de preferencias y suspensión conservan Host/Origin/token. No introducir políticas automáticas de cierre o cuotas. La CPU ligera conserva su ruta independiente; no agregar inventarios pesados ocultos para aparentar observación continua. La CLI `estado --json` expone proyectos/orígenes y Docker; los avisos continuos se evalúan mediante el protocolo de observación de la app, no mediante una consulta aislada de CLI.
 
 ## Ejecutar Vitest
 

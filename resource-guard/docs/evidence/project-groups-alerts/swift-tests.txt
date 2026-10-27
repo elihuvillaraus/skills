@@ -1,0 +1,118 @@
+Building for debugging...
+[1 / 12]
+[3 / 14] Recursos
+[6 / 20] Recursos-product
+[7 / 20] Recursos-product
+[10 / 25] Recursos-product
+[11 / 32] Recursos-product
+[13 / 32] Recursos-product
+[15 / 34] Recursos-product
+[19 / 34] Recursos
+[20 / 34] Recursos
+[22 / 37] Recursos
+[24 / 37] Recursos
+[24 / 37] Recursos-product
+[25 / 37] Recursos
+[26 / 37] Recursos
+[28 / 37] Recursos
+[31 / 36] RecursosTests-product
+[34 / 39] RecursosTests-product
+[38 / 42] RecursosTests-product
+Build complete! (15.47 s)
+Test Suite 'All tests' started at 2026-10-26 21:57:06.622.
+Test Suite 'RecursosTests.xctest' started at 2026-10-26 21:57:06.624.
+Test Suite 'HistoryTests' started at 2026-10-26 21:57:06.624.
+Test Case '-[RecursosTests.HistoryTests testHistoryBreaksAcrossMissingReadingsAndLongGaps]' started.
+Test Case '-[RecursosTests.HistoryTests testHistoryBreaksAcrossMissingReadingsAndLongGaps]' passed (0.001 seconds).
+Test Case '-[RecursosTests.HistoryTests testHistoryIsBoundedAndRejectsNonfiniteValues]' started.
+Test Case '-[RecursosTests.HistoryTests testHistoryIsBoundedAndRejectsNonfiniteValues]' passed (0.001 seconds).
+Test Case '-[RecursosTests.HistoryTests testHistoryRejectsDuplicateAndOutOfOrderObservations]' started.
+Test Case '-[RecursosTests.HistoryTests testHistoryRejectsDuplicateAndOutOfOrderObservations]' passed (0.000 seconds).
+Test Suite 'HistoryTests' passed at 2026-10-26 21:57:06.626.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'InventoryVisibilityTests' started at 2026-10-26 21:57:06.626.
+Test Case '-[RecursosTests.InventoryVisibilityTests testPauseStillStopsVisiblePanelAndExplicitUpdateStillWorks]' started.
+Test Case '-[RecursosTests.InventoryVisibilityTests testPauseStillStopsVisiblePanelAndExplicitUpdateStillWorks]' passed (0.000 seconds).
+Test Case '-[RecursosTests.InventoryVisibilityTests testVisiblePanelUpdatesWhileAnotherAppHasFocus]' started.
+Test Case '-[RecursosTests.InventoryVisibilityTests testVisiblePanelUpdatesWhileAnotherAppHasFocus]' passed (0.000 seconds).
+Test Suite 'InventoryVisibilityTests' passed at 2026-10-26 21:57:06.627.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'LiveCPUTests' started at 2026-10-26 21:57:06.627.
+Test Case '-[RecursosTests.LiveCPUTests testBarShowsCurrentCPUWithoutMemoryHealthSymbol]' started.
+Test Case '-[RecursosTests.LiveCPUTests testBarShowsCurrentCPUWithoutMemoryHealthSymbol]' passed (0.001 seconds).
+Test Case '-[RecursosTests.LiveCPUTests testGraphWindowExcludesOvernightSamplesAndFutureValues]' started.
+Test Case '-[RecursosTests.LiveCPUTests testGraphWindowExcludesOvernightSamplesAndFutureValues]' passed (0.000 seconds).
+Test Case '-[RecursosTests.LiveCPUTests testResumeRejectsWindowStartedBeforeResume]' started.
+Test Case '-[RecursosTests.LiveCPUTests testResumeRejectsWindowStartedBeforeResume]' passed (0.000 seconds).
+Test Case '-[RecursosTests.LiveCPUTests testStaleOrInvalidSamplesNeverAppearAsCurrentNumbers]' started.
+Test Case '-[RecursosTests.LiveCPUTests testStaleOrInvalidSamplesNeverAppearAsCurrentNumbers]' passed (0.000 seconds).
+Test Suite 'LiveCPUTests' passed at 2026-10-26 21:57:06.629.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'ModelTests' started at 2026-10-26 21:57:06.629.
+Test Case '-[RecursosTests.ModelTests testActiveMaestroBlocksSimulatorAndDiagnosticShutdown]' started.
+Test Case '-[RecursosTests.ModelTests testActiveMaestroBlocksSimulatorAndDiagnosticShutdown]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testAgentChildActionKeepsBothIdentities]' started.
+Test Case '-[RecursosTests.ModelTests testAgentChildActionKeepsBothIdentities]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testAgentOwnAndChildCPUAreIndependent]' started.
+Test Case '-[RecursosTests.ModelTests testAgentOwnAndChildCPUAreIndependent]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testCapacityUsesLiveCoreCountWithoutClampingProcessCPU]' started.
+Test Case '-[RecursosTests.ModelTests testCapacityUsesLiveCoreCountWithoutClampingProcessCPU]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testExternalTestCancellationPreservesPIDAndIdentity]' started.
+Test Case '-[RecursosTests.ModelTests testExternalTestCancellationPreservesPIDAndIdentity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testFinishedJobsCannotBeCancelledAndFailedResultsStayFailed]' started.
+Test Case '-[RecursosTests.ModelTests testFinishedJobsCannotBeCancelledAndFailedResultsStayFailed]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testIdleSimulatorDiagnosticTargetsDeviceRatherThanServicePID]' started.
+Test Case '-[RecursosTests.ModelTests testIdleSimulatorDiagnosticTargetsDeviceRatherThanServicePID]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testPIDReuseChangesSelectionIdentity]' started.
+Test Case '-[RecursosTests.ModelTests testPIDReuseChangesSelectionIdentity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testSearchMatchesProjectCommandAndPID]' started.
+Test Case '-[RecursosTests.ModelTests testSearchMatchesProjectCommandAndPID]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testUnavailableGPUIsDistinctFromMeasuredZero]' started.
+Test Case '-[RecursosTests.ModelTests testUnavailableGPUIsDistinctFromMeasuredZero]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testUnidentifiedProcessAndSystemDiagnosticsHaveNoDestructiveAction]' started.
+Test Case '-[RecursosTests.ModelTests testUnidentifiedProcessAndSystemDiagnosticsHaveNoDestructiveAction]' passed (0.000 seconds).
+Test Suite 'ModelTests' passed at 2026-10-26 21:57:06.632.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'ProjectAlertTests' started at 2026-10-26 21:57:06.632.
+Test Case '-[RecursosTests.ProjectAlertTests testAlertSubjectDistinguishesPIDFolderAndMissingIdentity]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testAlertSubjectDistinguishesPIDFolderAndMissingIdentity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testCaptureAppearanceExplicitlyOverridesAndRestoresSystemScheme]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testCaptureAppearanceExplicitlyOverridesAndRestoresSystemScheme]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testKnownOriginPreservesCanonicalAndOriginalFolder]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testKnownOriginPreservesCanonicalAndOriginalFolder]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testObservationEpochChangesOnlyAtBoundary]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testObservationEpochChangesOnlyAtBoundary]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testOriginRetainsCanonicalPathAndUnknownReason]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testOriginRetainsCanonicalPathAndUnknownReason]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testPreferenceWarningDecodesWithoutBreakingOldSnapshots]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testPreferenceWarningDecodesWithoutBreakingOldSnapshots]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testProjectOwnCPUDoesNotRequireMeasuredCPU]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testProjectOwnCPUDoesNotRequireMeasuredCPU]' passed (0.000 seconds).
+Test Suite 'ProjectAlertTests' passed at 2026-10-26 21:57:06.634.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'SemanticTests' started at 2026-10-26 21:57:06.634.
+Test Case '-[RecursosTests.SemanticTests testCriticalPausedAndFailureKeepHistoricalSeverity]' started.
+Test Case '-[RecursosTests.SemanticTests testCriticalPausedAndFailureKeepHistoricalSeverity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.SemanticTests testFreshnessBoundaryFutureClockAndRecovery]' started.
+Test Case '-[RecursosTests.SemanticTests testFreshnessBoundaryFutureClockAndRecovery]' passed (0.000 seconds).
+Test Case '-[RecursosTests.SemanticTests testJobsHaveSharedExplicitSemantics]' started.
+Test Case '-[RecursosTests.SemanticTests testJobsHaveSharedExplicitSemantics]' passed (0.000 seconds).
+Test Case '-[RecursosTests.SemanticTests testOptionalSchemaAndUnknownStatusesDecode]' started.
+Test Case '-[RecursosTests.SemanticTests testOptionalSchemaAndUnknownStatusesDecode]' passed (0.000 seconds).
+Test Case '-[RecursosTests.SemanticTests testPressureMappingRequiresSuccessfulKnownReading]' started.
+Test Case '-[RecursosTests.SemanticTests testPressureMappingRequiresSuccessfulKnownReading]' passed (0.000 seconds).
+Test Suite 'SemanticTests' passed at 2026-10-26 21:57:06.636.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'VisibilityTests' started at 2026-10-26 21:57:06.636.
+Test Case '-[RecursosTests.VisibilityTests testVisibilityEventsRespectPauseWithoutConnectingToEngine]' started.
+Test Case '-[RecursosTests.VisibilityTests testVisibilityEventsRespectPauseWithoutConnectingToEngine]' passed (0.009 seconds).
+Test Suite 'VisibilityTests' passed at 2026-10-26 21:57:06.644.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'RecursosTests.xctest' passed at 2026-10-26 21:57:06.644.
+	 Executed 33 tests, with 0 failures (0 unexpected) in 0.018 (0.021) seconds
+Test Suite 'All tests' passed at 2026-10-26 21:57:06.645.
+	 Executed 33 tests, with 0 failures (0 unexpected) in 0.018 (0.023) seconds
+􀟈  Test run started.
+􀄵  Testing Library Version: 2084
+􀄵  Target Platform: arm64e-apple-macos14.0
+􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.

@@ -24,6 +24,9 @@ import threading
 import time
 import uuid
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from resource_docker import docker_inventory_cached, configure as configure_docker
+
 ROOT = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("RESOURCE_GUARD_STATE", str(Path.home() / "Library/Application Support/resource-guard")))
 ACTIVE = {"queued", "running"}
@@ -33,6 +36,340 @@ _core_previous = None
 _process_previous = {}
 _process_history = {}
 _process_lock = threading.Lock()
+
+
+# Project attribution and review evidence use cached, identity-bound observations.
+import copy
+import math
+import stat
+import selectors
+
+_resource_lock = threading.RLock()
+_origin_cache = {}
+_origin_thread = None
+_origin_started = 0
+_alert_runs = {}
+_observation_epoch = None
+_observation_baseline = 0
+_observation_clock = None
+_alert_current = {}
+DEFAULT_ALERT_SETTINGS = dict(version=1, age_seconds=86400, low_cpu_percent=1, low_cpu_seconds=900, max_gap_seconds=24, enabled=True)
+
+
+def bounded_command(argv, timeout=3, env=None, stdout_limit=1048576, allowed_returncodes=(0,)):
+    """Drain bounded pipes and reap only this invocation's child on any failure."""
+    child=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env or {**os.environ,'LC_ALL':'C'})
+    selector=selectors.DefaultSelector();output=bytearray();errors=0;deadline=time.monotonic()+timeout
+    for stream in (child.stdout,child.stderr):
+        os.set_blocking(stream.fileno(),False);selector.register(stream,selectors.EVENT_READ)
+    try:
+        while selector.get_map():
+            remaining=deadline-time.monotonic()
+            if remaining<=0:raise subprocess.TimeoutExpired(argv,timeout)
+            for key,_ in selector.select(min(remaining,.1)):
+                chunk=os.read(key.fileobj.fileno(),65536)
+                if not chunk:selector.unregister(key.fileobj);continue
+                if key.fileobj is child.stdout:
+                    if len(output)+len(chunk)>stdout_limit:raise ValueError('Salida excede el límite permitido.')
+                    output.extend(chunk)
+                else:
+                    errors+=len(chunk)
+                    if errors>65536:raise ValueError('Diagnóstico excede el límite permitido.')
+        child.wait(timeout=max(.001,deadline-time.monotonic()))
+        if child.returncode not in allowed_returncodes:raise OSError('Consulta local no disponible.')
+        return output.decode('utf-8',errors='strict')
+    finally:
+        selector.close()
+        if child.poll() is None:
+            child.terminate()
+            try:child.wait(timeout=.2)
+            except subprocess.TimeoutExpired:child.kill();child.wait()
+        child.stdout.close();child.stderr.close()
+
+
+def _safe_metadata(path,limit=8192):
+    fd=os.open(path,os.O_RDONLY|os.O_NONBLOCK|getattr(os,'O_NOFOLLOW',0))
+    try:
+        info=os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size>limit:raise ValueError('Metadatos no regulares o demasiado grandes.')
+        value=os.read(fd,limit+1)
+        if len(value)>limit:raise ValueError('Metadatos demasiado grandes.')
+        return value.decode('utf-8')
+    finally:os.close(fd)
+
+
+def _unknown_origin(reason='Origen pendiente de recopilación.'):
+    return dict(status='unknown',cwd=None,canonical_path=None,project_id='unknown',display_name='Origen desconocido',source='none',observed_at=None,reason=reason)
+
+
+def project_identity(cwd, budget=None):
+    if not isinstance(cwd,str) or not os.path.isabs(cwd) or any(ord(c)<32 or ord(c)==127 for c in cwd):raise ValueError('Carpeta no fiable.')
+    canonical=os.path.realpath(cwd)
+    if not os.path.isdir(canonical):raise ValueError('Carpeta desaparecida o sin permiso.')
+    folder=Path(canonical);repository=None
+    for _ in range(64):
+        if budget is not None:
+            budget['probes']+=1
+            if budget['probes']>256 or time.monotonic()>budget['deadline']:raise TimeoutError('Presupuesto de origen agotado.')
+        marker=folder/'.git'
+        try:
+            info=marker.lstat()
+            if stat.S_ISDIR(info.st_mode):repository=str(folder);break
+            text=_safe_metadata(marker)
+            if not text.startswith('gitdir: ') or '\n' in text.strip():raise ValueError('Metadatos git inválidos.')
+            target=text.strip()[8:]
+            if not target or any(ord(c)<32 for c in target):raise ValueError('Metadatos git inválidos.')
+            repository=str(folder);break
+        except FileNotFoundError:pass
+        if folder.parent==folder:break
+        folder=folder.parent
+    else:raise ValueError('Más de 64 carpetas antecesoras.')
+    path=repository or canonical
+    return dict(id='path:'+path,name=path,canonical_path=path,repository_path=repository)
+
+
+def _cached_project_identity(path):
+    with _resource_lock:
+        return next((dict(id=o["project_id"],canonical_path=o["canonical_path"]) for _,o in _origin_cache.values() if o.get("status")=="known" and path in {o.get("cwd"),o.get("canonical_path")}),None)
+
+configure_docker(project_resolver=_cached_project_identity)
+
+def _origin_worker(selected, now):
+    global _origin_thread
+    results={};deadline=time.monotonic()+3
+    try:
+        output=bounded_command(['lsof','-a','-p',','.join(str(r['pid']) for r in selected),'-d','cwd','-F0pn'],timeout=max(.001,deadline-time.monotonic()),allowed_returncodes=(0,1))
+        found={};pid=None;invalid=set()
+        for field in output.split('\0'):
+            field=field.lstrip('\n')
+            if field.startswith('p') and field[1:].isdigit():pid=int(field[1:])
+            elif field.startswith('n') and pid is not None:
+                path=field[1:]
+                if any(ord(c)<32 or ord(c)==127 for c in path):invalid.add(pid)
+                elif pid in found and found[pid]!=path:invalid.add(pid)
+                else:found[pid]=path
+        live=parse_process_rows(bounded_command(['ps','-p',','.join(str(r['pid']) for r in selected),'-o','pid=,ppid=,pgid=,%cpu=,rss=,etime=,lstart=,tty=,state=,uid=,command='],timeout=max(.001,deadline-time.monotonic())))
+        identities={(r['pid'],r['start']) for r in live};budget=dict(probes=0,deadline=deadline);directories={}
+        for row in selected:
+            key=(row['pid'],row['start']);origin=_unknown_origin('Sin carpeta fiable; permiso insuficiente o carpeta ausente.')
+            try:
+                if key not in identities:raise ValueError('El proceso terminó o cambió de identidad.')
+                if row['pid'] in invalid:raise ValueError('Ruta con caracteres de control; evidencia rechazada.')
+                if row['pid'] in found:
+                    path=found[row['pid']]
+                    if path not in directories:directories[path]=project_identity(path,budget)
+                    project=directories[path]
+                    origin=dict(status='known',cwd=found[row['pid']],canonical_path=project['canonical_path'],project_id=project['id'],display_name=project['name'],repository_path=project['repository_path'],source='cwd:lsof',observed_at=now,reason=None)
+            except (OSError,ValueError,TimeoutError) as exc:origin=_unknown_origin(str(exc))
+            results[key]=(now,origin)
+    except (OSError,ValueError,UnicodeError,subprocess.SubprocessError):
+        results={(r['pid'],r['start']):(now,_unknown_origin('Permiso insuficiente, tiempo agotado o evidencia incompleta.')) for r in selected}
+    finally:
+        with _resource_lock:
+            _origin_cache.update(results)
+            while len(_origin_cache)>512:_origin_cache.pop(next(iter(_origin_cache)))
+
+
+def collect_origins(rows, now):
+    global _origin_thread,_origin_started
+    unique={(r['pid'],r['start']):r for r in rows};live=set(unique)
+    roots=agent_roots(list(unique.values()));root_ids={r['pid'] for r in roots}
+    eligible=[r for r in unique.values() if r.get('uid')==os.getuid() and r.get('pid',0)>1]
+    chosen=sorted(eligible,key=lambda r:(-r.get('cpu',0),r['pid']))[:64]+sorted(roots,key=lambda r:r['pid'])[:64]
+    associated=[]
+    for root in roots:associated.extend(children(list(unique.values()),root['pid']))
+    chosen+=sorted(associated,key=lambda r:r['pid'])[:128]
+    chosen=list({(r['pid'],r['start']):r for r in chosen}.values())[:256];chosen_keys={(r['pid'],r['start']) for r in chosen}
+    with _resource_lock:
+        for key in list(_origin_cache):
+            if key not in chosen_keys:_origin_cache.pop(key,None)
+        cached={key:value for key,value in _origin_cache.items() if key in live and 0<=now-value[0]<60}
+        retained={key:dict(value[1],reason='Carpeta anterior; actualización pendiente') for key,value in _origin_cache.items() if key in live and 60<=now-value[0]<=120 and value[1]['status']=='known'}
+        pending=[r for r in chosen if (r['pid'],r['start']) not in cached]
+        if pending and (_origin_thread is None or not _origin_thread.is_alive()):
+            _origin_started=time.monotonic();_origin_thread=threading.Thread(target=_origin_worker,args=(pending,now),daemon=True);_origin_thread.start()
+        timed_out=time.monotonic()-_origin_started>3
+    origins={key:copy.deepcopy(cached[key][1]) if key in cached else copy.deepcopy(retained[key]) if key in retained else _unknown_origin('No recopilado por límite de presupuesto.' if key not in chosen_keys else 'Origen incompleto: tiempo agotado.' if timed_out else 'Origen pendiente de recopilación.') for key in live}
+    by_pid={r['pid']:r for r in unique.values()}
+    for key,row in unique.items():
+        if origins[key]['status']=='known' or row['pid'] in root_ids:continue
+        parent=row.get('ppid');seen={row['pid']}
+        for _ in range(64):
+            if parent in seen or parent not in by_pid:break
+            seen.add(parent);ancestor=by_pid[parent];ancestor_key=(parent,ancestor['start'])
+            if parent in root_ids:
+                if origins[ancestor_key]['status']=='known':
+                    origins[key]=dict(origins[ancestor_key],source='ancestor-session',reason=origins[ancestor_key].get('reason') or 'Sesión antecesora reconocida más cercana')
+                break
+            parent=ancestor.get('ppid')
+    for key,row in unique.items():
+        if process_family(row)=='virtualization':
+            origins[key]=dict(_unknown_origin('Proceso de virtualización compartido; sin atribución exclusiva.'),status='shared',project_id='shared',display_name='Compartido')
+    known=sum(o['status']=='known' for o in origins.values())
+    return origins,dict(eligible_count=len(unique),queried_count=len(pending),cached_count=len(cached)+len(retained),known_count=known,unknown_count=len(unique)-known,truncated=len(chosen_keys)<len(unique),measured_at=now,max_identities=256)
+
+
+def build_projects(rows,agents,origins):
+    groups={};sessions={(a['pid'],a['start']) for a in agents}
+    newest=max((r.get('measured_at') or 0 for r in rows),default=0)
+    for key,row in {(r['pid'],r['start']):r for r in rows}.items():
+        origin=origins.get(key) or _unknown_origin();pid=origin['project_id']
+        group=groups.setdefault(pid,dict(id=pid,name=origin['display_name'],canonical_path=origin.get('canonical_path'),repository_path=origin.get('repository_path'),identities=[],session_identities=[],providers=[],own_cpu=None,core_equivalents=None,rss_bytes=0,measured_count=0,process_count=0,interval_start=None,interval_end=None,intervals_equal=True,limitations=['Suma de RSS; puede contar páginas compartidas varias veces.']))
+        if origin.get('reason')=='Carpeta anterior; actualización pendiente' and origin['reason'] not in group['limitations']:group['limitations'].append(origin['reason'])
+        identity=dict(pid=key[0],start=key[1]);group['identities'].append(identity)
+        if key in sessions:group['session_identities'].append(identity)
+        provider=row.get('provider') or (agent_provider(row) if 'command' in row else None)
+        if provider and provider not in group['providers']:group['providers'].append(provider)
+        group['rss_bytes']+=row.get('rss_bytes',0);group['process_count']+=1
+        if row.get('cpu_status')=='measured' and row.get('cpu') is not None and (row.get('interval_start') is None or 0<(row.get('interval_end') or 0)-row['interval_start']<=24) and (not newest or row.get('interval_end') is not None and 0<=newest-row['interval_end']<=24):
+            group['own_cpu']=(group['own_cpu'] or 0)+row['cpu'];group['measured_count']+=1
+            window=(row.get('interval_start'),row.get('interval_end'))
+            if group['measured_count']==1:group['interval_start'],group['interval_end']=window
+            elif window!=(group['interval_start'],group['interval_end']):group['intervals_equal']=False
+    for group in groups.values():
+        if group['own_cpu'] is not None:group['core_equivalents']=group['own_cpu']/100
+        if group['measured_count']<group['process_count']:group['limitations'].append('CPU parcial; identidades sin medición excluidas.')
+        if not group['intervals_equal']:group['limitations'].append('Ventanas mezcladas; suma sin reconciliación exacta del host.')
+    return sorted(groups.values(),key=lambda p:-(p['own_cpu'] or 0))
+
+
+def _validated_preferences(value):
+    if not isinstance(value,dict) or set(value)-{'settings','suppressions','warning'}:raise ValueError('Preferencias inválidas.')
+    settings=value.get('settings')
+    if not isinstance(settings,dict) or set(settings)!=set(DEFAULT_ALERT_SETTINGS):raise ValueError('Campos de preferencias inválidos.')
+    if type(settings['version']) is not int or settings['version']!=1 or type(settings['enabled']) is not bool:raise ValueError('Versión inválida.')
+    for key,lo,hi in [('age_seconds',60,31536000),('low_cpu_percent',0,100),('low_cpu_seconds',15,604800),('max_gap_seconds',1,300)]:
+        n=settings[key]
+        if type(n) not in (int,float) or not math.isfinite(n) or not lo<=n<=hi:raise ValueError('Umbral inválido.')
+    suppressions=value.get('suppressions',[])
+    if not isinstance(suppressions,list) or len(suppressions)>512:raise ValueError('Supresiones inválidas.')
+    for item in suppressions:
+        if not isinstance(item,dict) or set(item)!={'id','episode','mode','until'} or any(not isinstance(item[k],str) or not 0<len(item[k])<=256 for k in ['id','episode']) or item['mode'] not in ['acknowledge','snooze']:raise ValueError('Supresión inválida.')
+        until=item['until']
+        if item['mode']=='snooze' and (type(until) not in (int,float) or not math.isfinite(until)):raise ValueError('Vencimiento inválido.')
+        if item['mode']=='acknowledge' and until is not None:raise ValueError('Reconocimiento inválido.')
+    return dict(settings=dict(settings),suppressions=copy.deepcopy(suppressions),warning=None)
+
+
+def load_alert_preferences():
+    with _resource_lock:
+        try:return _validated_preferences(json.loads(_safe_metadata(STATE/'alert-preferences.json',131072)))
+        except FileNotFoundError:return dict(settings=dict(DEFAULT_ALERT_SETTINGS),suppressions=[],warning=None)
+        except (OSError,ValueError,UnicodeError):return dict(settings=dict(DEFAULT_ALERT_SETTINGS),suppressions=[],warning='Preferencias dañadas; valores predeterminados recuperables.')
+
+
+def save_alert_preferences(value):
+    validated=_validated_preferences(value)
+    with _resource_lock:
+        initialize();write_json(STATE/'alert-preferences.json',validated)
+
+
+def evaluate_alerts(rows,projects,settings,now,monotonic_now):
+    global _alert_current
+    alerts=[];live={(r['pid'],r['start']) for r in rows}
+    for key in list(_alert_runs):
+        if key not in live:_alert_runs.pop(key,None)
+    if not settings['enabled']:_alert_runs.clear();return []
+    for row in {(r['pid'],r['start']):r for r in rows}.values():
+        if not row.get('_alert_eligible') and not row.get('provider') and not ('command' in row and agent_provider(row)):continue
+        key=(row['pid'],row['start']);a=row.get('interval_start');b=row.get('interval_end');run=_alert_runs.get(key)
+        valid=row.get('cpu_status')=='measured' and type(a) in (int,float) and type(b) in (int,float) and 0<b-a<=settings['max_gap_seconds'] and 0<=now-b<=settings['max_gap_seconds']
+        if valid and run and b==run['end']:pass
+        elif valid and a>=_observation_baseline and row.get('own_cpu',row.get('cpu',0))<settings['low_cpu_percent'] and (not run or a>=run['end'] and a-run['end']<=.05):
+            if not run:run=dict(seconds=0,end=a,episode=str(uuid.uuid4()))
+            run.update(seconds=run['seconds']+(row.get('observed_seconds') or b-a),end=b);_alert_runs[key]=run
+        else:_alert_runs.pop(key,None);run=None
+        age=row.get('age_seconds',0)>=settings['age_seconds'];low=bool(run and run['seconds']>=settings['low_cpu_seconds'])
+        if not age and not low:continue
+        active=row.get('_active_managed_test',False) or row.get('_busy_descendants',False)
+        kind='possible_forgotten' if age and low and not active else 'low_cpu' if low else 'age'
+        subject=f"{key[0]}:{key[1]}";episode=run['episode'] if low else 'age:'+subject
+        facts=[]
+        if age:facts.append(('Sesión antigua' if row.get('provider') else 'Proceso antiguo')+'; edad no prueba inactividad.')
+        if low:facts.append(f"CPU propia baja observada durante {run['seconds']:.0f} segundos; CPU baja no prueba abandono; los hijos tienen actividad independiente.")
+        if row.get('ppid')==1:facts.append('PPID 1 es contexto, no prueba abandono.')
+        alerts.append(dict(id=kind+':'+subject,episode=episode,kind=kind,subject_id=subject,title='Posiblemente olvidada' if kind=='possible_forgotten' else 'CPU baja observada' if low else ('Sesión antigua' if row.get('provider') else 'Proceso antiguo'),evidence=facts,measured_at=now,observed_seconds=run['seconds'] if low else 0,coverage='continuous' if low else 'age_only',confidence='possible' if kind=='possible_forgotten' else 'observed',review_action='process_detail',identity=dict(pid=key[0],start=key[1]),snoozed_until=None,acknowledged=False))
+    _alert_current={a['id']:a for a in alerts}
+    return alerts
+
+
+def docker_review_alerts(inventory,settings,now):
+    if not settings['enabled'] or inventory.get('status')!='ready':return []
+    alerts=[];context=inventory.get('context') or 'local'
+    for item in inventory.get('containers',[])[:64]:
+        reason=None;observed=0;state=item.get('state')
+        if state in {'exited','dead','created'}:
+            try:
+                stamp=item.get('finished_at') or item.get('created_at')
+                age=now-datetime.datetime.fromisoformat(stamp.replace('Z','+00:00')).timestamp()
+                if age>=settings['age_seconds']:reason='Contenedor detenido antiguo; puede retener datos y espacio. Su estado no autoriza eliminarlo.'
+            except (ValueError,TypeError,AttributeError):pass
+        elif state=='running' and type(item.get('cpu_percent')) in (int,float) and item['cpu_percent']<settings['low_cpu_percent'] and item.get('stats_measured_at') is not None and 0<=now-item['stats_measured_at']<=settings['max_gap_seconds']:
+            reason='Servicio con CPU baja; uso no determinado. Medición del contenedor, separada del host.'
+        if reason:
+            subject=context+':'+item['id'];episode=state+':'+str(item.get('finished_at') or item.get('created_at'))
+            alerts.append(dict(id='docker_review:'+subject,episode=episode,kind='docker_review',subject_id=subject,title='Revisar contenedor · '+item.get('name',item['id']),evidence=[reason],measured_at=inventory.get('measured_at') or now,observed_seconds=observed,coverage='age_only' if state!='running' else 'partial',confidence='possible',review_action='docker_detail',identity=None,snoozed_until=None,acknowledged=False))
+    for item in inventory.get('images',[])[:64]:
+        subject=context+':image:'+item['id']
+        alerts.append(dict(id='docker_review:'+subject,episode='dangling:'+str(item.get('created_at')),kind='docker_review',subject_id=subject,title='Revisar imagen sin etiqueta',evidence=['Imagen dangling; puede ocupar espacio. No demuestra que sea seguro eliminarla.'],measured_at=inventory.get('measured_at') or now,observed_seconds=0,coverage='age_only',confidence='possible',review_action='docker_detail',identity=None,snoozed_until=None,acknowledged=False))
+    return alerts
+
+
+def observe_alerts(rows,projects,settings,now,monotonic_now,epoch,docker=None):
+    global _observation_epoch,_observation_baseline,_observation_clock
+    if epoch is not None:
+        try:
+            if len(epoch)!=36 or str(uuid.UUID(epoch))!=epoch.lower():raise ValueError()
+        except (ValueError,TypeError,AttributeError):raise ValueError('Observación inválida.')
+    with _resource_lock:
+        reset=epoch!=_observation_epoch or epoch is None
+        if _observation_clock:
+            wall,mono=_observation_clock
+            reset=reset or now<wall or monotonic_now<mono or abs((now-wall)-(monotonic_now-mono))>2 or monotonic_now-mono>settings['max_gap_seconds']
+        if reset:_alert_runs.clear();_observation_baseline=now
+        _observation_epoch=epoch;_observation_clock=(now,monotonic_now)
+        candidates=[dict(r,_alert_eligible=True) for r in rows if r.get('provider') or r.get('_alert_eligible') or ('command' in r and agent_provider(r))]
+        if reset or epoch is None:candidates=[dict(r,cpu_status='unavailable') for r in candidates]
+        alerts=evaluate_alerts(candidates,projects,settings,now,monotonic_now)
+        alerts.extend(docker_review_alerts(docker or {},settings,now))
+        _alert_current.update({a['id']:a for a in alerts})
+        prefs=load_alert_preferences();suppressed=set();suppressed_ids=set()
+        current_episodes={(a['id'],a['episode']) for a in alerts}
+        subjects={f"{r['pid']}:{r['start']}" for r in rows}|{a['subject_id'] for a in alerts}
+        retained=[s for s in prefs['suppressions'] if any(s['id'].endswith(':'+subject) for subject in subjects) and (s['mode']!='acknowledge' or (s['id'],s['episode']) in current_episodes)]
+        if retained!=prefs['suppressions']:
+            prefs['suppressions']=retained
+            try:save_alert_preferences(prefs)
+            except OSError:pass
+        ends={f"{r['pid']}:{r['start']}":r.get('interval_end') or 0 for r in rows}
+        for alert in alerts:
+            if alert['review_action']=='docker_detail':ends[alert['subject_id']]=(docker or {}).get('measured_at') or 0
+        for suppression in prefs['suppressions']:
+            if suppression['mode']=='acknowledge':
+                suppressed.add((suppression['id'],suppression['episode']))
+            elif suppression['until']>now or any(a['id']==suppression['id'] and ends.get(a['subject_id'],0)<=suppression['until'] for a in alerts):
+                suppressed_ids.add(suppression['id'])
+        return [a for a in alerts if a['id'] not in suppressed_ids and (a['id'],a['episode']) not in suppressed]
+
+
+def update_alert_preferences(data):
+    if set(data)!={'settings'}:raise ValueError('Campos desconocidos.')
+    with _resource_lock:
+        value=load_alert_preferences();value['settings']=data['settings'];save_alert_preferences(value);return load_alert_preferences()
+
+
+def acknowledge_alert(data):
+    if set(data)-{'id','episode','mode','seconds'} or not {'id','episode','mode'}<=set(data):raise ValueError('Campos inválidos.')
+    with _resource_lock:
+        alert=_alert_current.get(data['id'])
+        if not alert or alert['episode']!=data['episode']:raise ValueError('Episodio desconocido.')
+        if data['mode'] not in ['acknowledge','snooze']:raise ValueError('Modo inválido.')
+        if data['mode']=='snooze' and (type(data.get('seconds')) is not int or data['seconds'] not in [3600,86400]):raise ValueError('Duración inválida.')
+        if data['mode']=='acknowledge' and 'seconds' in data:raise ValueError('Duración inesperada.')
+        value=load_alert_preferences();now=time.time()
+        value['suppressions']=[s for s in value['suppressions'] if s['id']!=data['id'] and (s['mode']=='acknowledge' or s['until']>now)][-511:]
+        value['suppressions'].append(dict(id=data['id'],episode=data['episode'],mode=data['mode'],until=now+data['seconds'] if data['mode']=='snooze' else None))
+        save_alert_preferences(value);return load_alert_preferences()
 
 
 def command(args, timeout=10):
@@ -280,12 +617,12 @@ def cpu_capacity(cpu, cores):
     return {'core_equivalents':cpu/100, 'capacity_percent':cpu/cores if cores else None}
 
 
-def agent_sessions(rows):
+def agent_sessions(rows, cached_only=False):
     roots=agent_roots(rows)
-    cache_working_directories(roots)
+    if not cached_only: cache_working_directories(roots)
     result=[]
     for row in roots:
-        item=enrich(row,rows)
+        item=enrich(row,rows,cached_only=cached_only)
         match=re.search(r'(?:--resume|-r)\s+([0-9a-f-]{36})(?:\s|$)',row['command'])
         item.update(provider=agent_provider(row),name=executable(row),command=executable(row),session_id=match[1] if match else None)
         item.update(action_capability(row,rows))
@@ -388,10 +725,12 @@ def project_name(cwd):
     return Path(cwd).name
 
 
-def enrich(row, rows):
+def enrich(row, rows, cached_only=False):
     out = {k:v for k,v in row.items() if not k.startswith("_")}
-    out["cwd"] = cwd_for(row)
+    out["cwd"] = (_cwd_cache.get((row["pid"],row["start"]),(0,"Desconocido"))[1] if cached_only else cwd_for(row))
+    if row.get("origin") is not None: out["origin"]=row["origin"]
     out["project"] = project_name(out["cwd"])
+    if cached_only:out["command"]=executable(row)
     tree = [row] + children(rows, row["pid"])
     out['last_cpu_activity'] = max((r.get('last_cpu_activity') for r in tree if r.get('last_cpu_activity') is not None),default=None)
     out['own_cpu'] = row['cpu']
@@ -413,14 +752,14 @@ def claude_sessions(rows):
     return [row for row in agent_sessions(rows) if row['provider']=='Claude']
 
 
-def browser_sessions(rows):
+def browser_sessions(rows, cached_only=False):
     by_id = {r["pid"]: r for r in rows}
     result = []
     for row in rows:
         if not is_browser(row):
             continue
         parent = by_id.get(row["ppid"], {})
-        r = enrich(row, rows)
+        r = enrich(row, rows,cached_only=cached_only)
         m = re.search(r"--daemon-session=(\S+)", parent.get("command", ""))
         r["session"] = Path(m[1]).name if m else "Playwright"
         r["command"] = "Chrome automatizado"
@@ -468,6 +807,8 @@ def jobs():
 
 
 def reap_jobs(rows):
+    if not rows:  # ps failed or timed out under load: no evidence that any owner died.
+        return
     by_id = {r["pid"]: r for r in rows}
     for job in jobs():
         owner = by_id.get(job["owner_pid"])
@@ -476,14 +817,14 @@ def reap_jobs(rows):
             write_json(job_path(job["id"]), job)
 
 
-def external_tests(rows, all_jobs):
+def external_tests(rows, all_jobs, cached_only=False):
     managed = set()
     for j in all_jobs:
         # Include surviving children of a wrapper that was killed.
         if j["status"] in ACTIVE and j.get("child_pid") and same_row(rows, j["child_pid"], j.get("child_start")):
             managed.add(j["child_pid"])
             managed.update(r["pid"] for r in children(rows, j["child_pid"]))
-    return [enrich(r, rows) for r in rows if is_test(r) and r["pid"] not in managed]
+    return [enrich(r, rows,cached_only=cached_only) for r in rows if is_test(r) and r["pid"] not in managed]
 
 
 def same_row(rows, pid, start):
@@ -674,19 +1015,31 @@ def snapshot():
     for row in rows:
         if row['pid'] in names: row['_executable_name']=names[row['pid']]
     finished=time.time()
-    cache_working_directories([r for r in rows if agent_provider(r) or is_browser(r) or is_test(r)])
+    origins,origin_coverage=collect_origins(rows,time.time())
+    for row in rows: row["origin"]=origins[(row["pid"],row["start"])]
     with queue_guard():
         reap_jobs(rows)
         all_jobs = jobs()
-    allowed={'pid','ppid','pgid','cpu','rss_bytes','age','age_seconds','start','tty','state','uid','cpu_seconds','observed_seconds','cpu_method','observed_since','last_cpu_activity','activity','cpu_status','cpu_reason','interval_start','interval_end','measured_at'}
-    top=[dict({k:v for k,v in r.items() if k in allowed},name=executable(r),family=process_family(r)) for r in sorted(rows,key=lambda r:-r['cpu'])]
+    allowed={'pid','ppid','pgid','cpu','rss_bytes','age','age_seconds','start','tty','state','uid','cpu_seconds','observed_seconds','cpu_method','observed_since','last_cpu_activity','activity','cpu_status','cpu_reason','interval_start','interval_end','measured_at','origin','_alert_eligible','_active_managed_test','_busy_descendants'}
+    for row in rows:
+        row['_alert_eligible']=row.get('uid')==os.getuid() and (agent_provider(row) is not None or executable(row).lower() in {'node','bun','python','python3','blender','ruby','java','deno','php','postgres','mysqld','redis-server'})
+        descendants=children(rows,row['pid']) if row['_alert_eligible'] else []
+        row['_busy_descendants']=any(c.get('cpu_status')!='measured' or c.get('cpu',0)>=1 for c in descendants)
+        row['_active_managed_test']=any(j.get('status')=='running' and j.get('child_pid') in {row['pid']}|{c['pid'] for c in descendants} for j in all_jobs)
+    top=[dict({k:v for k,v in r.items() if k in allowed},name=executable(r),family=process_family(r),provider=agent_provider(r)) for r in sorted(rows,key=lambda r:-r['cpu'])]
     devices = simulators(rows)
-    agents = agent_sessions(rows)
+    agents = agent_sessions(rows,cached_only=True)
+    projects=build_projects(rows,agents,origins)
+    for agent in agents:
+        descendants={r["pid"] for r in children(rows,agent["pid"])}|{agent["pid"]}
+        agent["_busy_descendants"]=next((r["_busy_descendants"] for r in rows if r["pid"]==agent["pid"]),False)
+        agent["_active_managed_test"]=any(j.get("status")=="running" and j.get("child_pid") in descendants for j in all_jobs)
+    preferences=load_alert_preferences()
     return {"timestamp": time.time(), "system": system_metrics(), "process_coverage": process_coverage(rows,os.cpu_count() or 1,started,finished), "jobs": all_jobs[:100],
             "agents": agents, "optimization": optimization_candidates(rows, agents, devices, all_jobs),
-            "claude": [r for r in agents if r["provider"]=="Claude"], "browsers": browser_sessions(rows),
-            "tests": external_tests(rows, all_jobs), "simulators": devices, "processes": top,
-            "diagnostics": diagnostic_services(rows, devices)}
+            "claude": [r for r in agents if r["provider"]=="Claude"], "browsers": browser_sessions(rows,cached_only=True),
+            "tests": external_tests(rows, all_jobs,cached_only=True), "simulators": devices, "processes": top,
+            "diagnostics": diagnostic_services(rows, devices), "projects":projects,"origin_coverage":origin_coverage,"alerts":[],"alert_settings":preferences["settings"],"alert_preferences_warning":preferences["warning"],"docker":docker_inventory_cached(time.time())}
 
 
 def vitest_command(cwd, args):
@@ -694,7 +1047,9 @@ def vitest_command(cwd, args):
     if any(a.split("=", 1)[0] in forbidden for a in args):
         raise ValueError("test-safe usa ejecución finita y un trabajador. Usar test:watch fuera de la cola solo de forma explícita.")
     for base in [cwd, *cwd.parents]:
-        entry = base / "node_modules/.bin/vitest"
+        # pnpm's .bin/vitest is a sh shim; node must run the real entry
+        real = base / "node_modules/vitest/vitest.mjs"
+        entry = real if real.is_file() else base / "node_modules/.bin/vitest"
         if entry.is_file():
             node = shutil.which("node")
             if not node:
@@ -757,6 +1112,8 @@ def run_job(argv, cwd, timeout=1800, heap_mb=4096):
             rows = process_rows()
             with queue_guard():
                 reap_jobs(rows)
+                if (read_json(path) or {}).get("status") not in ACTIVE:
+                    write_json(path, job)  # this owner is alive; undo a mistaken reap.
                 pending = sorted((j for j in jobs() if j["status"] in ACTIVE), key=lambda j: j["created_ns"])
                 # Cooperate with already-running unwrapped suites; never terminate them automatically.
                 outside = [r for r in rows if is_test(r)]
@@ -1024,7 +1381,9 @@ def process_detail(pid,start):
             if key in _process_history:
                 item.update(_process_history[key])
     ports=process_ports([pid]+[r['pid'] for r in descendants])
-    result=enrich(row,selected)
+    origins,_=collect_origins(rows,time.time())
+    row["origin"]=origins.get((pid,start),_unknown_origin())
+    result=enrich(row,selected,cached_only=True)
     result.pop('cwd',None)
     result.update(measured_at=measured_at,family=process_family(row),provider=agent_provider(row),name=executable(row),command=executable(row),ports=ports.get(pid,[]))
     result.update(action_capability(row,rows) if agent_provider(row) else process_capability(row,rows))
@@ -1032,6 +1391,7 @@ def process_detail(pid,start):
     result['descendants']=[]
     for child in descendants:
         item={k:child.get(k) for k in ['pid','ppid','start','cpu','rss_bytes','age','state','cpu_method','observed_seconds','cpu_seconds','observed_since','last_cpu_activity','cpu_status','cpu_reason','interval_start','interval_end','measured_at']}
+        item['origin']=origins.get((child['pid'],child['start']),_unknown_origin())
         item.update(family=process_family(child),name=workload_name(child),command=executable(child),ports=ports.get(child['pid'],[]))
         item.update(action_capability(child,rows,row) if agent_provider(row) else process_capability(child,rows))
         result['descendants'].append(item)
@@ -1057,7 +1417,7 @@ def optimization_candidates(rows,agents,devices,all_jobs):
             add(f"Reducir prioridad {label}",'Proceso de agente con consumo CPU','Solo la raíz; los hijos existentes conservan su prioridad. No impone un límite de CPU ni termina procesos.',dict(payload,kind='priority'))
     for kind,selected in [('browser',[r for r in rows if is_browser(r)]),('test',external_tests(rows,all_jobs))]:
         for row in selected:
-            add(f"Revisar {kind} · {row.get('project') or project_name(cwd_for(row))} · {row.get('tty','?')} · PID {row['pid']}",'Proceso detectado; requiere selección explícita, edad no prueba abandono','Cierra el árbol mediante el control existente; puede terminar trabajo sin guardar.',dict(kind=kind,pid=row['pid'],start=row['start']))
+            add(f"Revisar {kind} · {row.get('project') or row.get('origin',{}).get('display_name','Origen desconocido')} · {row.get('tty','?')} · PID {row['pid']}",'Proceso detectado; requiere selección explícita, edad no prueba abandono','Cierra el árbol mediante el control existente; puede terminar trabajo sin guardar.',dict(kind=kind,pid=row['pid'],start=row['start']))
     for device in devices:
         if not device['active_test']:
             add('Apagar '+device['name'],'Sin prueba Maestro detectada','Apaga solo este simulador; sin estimación de RAM recuperada.',dict(kind='simulator',udid=device['udid']))
@@ -1148,14 +1508,16 @@ def serve_panel(port, open_browser=False):
                     with cache_lock:
                         if time.monotonic() - cache["at"] > 5:
                             cache.update(state=snapshot(), at=time.monotonic())
-                        self.reply(200, cache["state"])
+                        state=dict(cache["state"])
+                    state["alerts"]=observe_alerts(state.get("processes",[]),state.get("projects",[]),state["alert_settings"],time.time(),time.monotonic(),self.headers.get("X-Recursos-Observation"),state.get("docker"))
+                    self.reply(200,state)
                 except (OSError, subprocess.SubprocessError, ValueError) as exc:
                     self.reply(500, {"error": str(exc)})
             else:
                 self.reply(404, {"error": "No encontrado."})
 
         def do_POST(self):
-            if self.path != "/api/action":
+            if self.path not in {"/api/action","/api/alerts/preferences","/api/alerts/ack"}:
                 return self.reply(404, {"error": "No encontrado."})
             if not self.authorized():
                 return self.reply(403, {"error": "Acceso local no válido."})
@@ -1166,6 +1528,13 @@ def serve_panel(port, open_browser=False):
                 data = json.loads(self.rfile.read(size))
                 if not isinstance(data, dict):
                     raise ValueError("Solicitud inválida.")
+                if self.path.startswith("/api/alerts/"):
+                    try:
+                        result=update_alert_preferences(data) if self.path.endswith("preferences") else acknowledge_alert(data)
+                    except OSError:
+                        return self.reply(500,{"error":"No se pudieron guardar las preferencias."})
+                    cache["at"]=0
+                    return self.reply(200,result)
                 message = action(data)
                 cache["at"] = 0
                 self.reply(200, {"message": message})

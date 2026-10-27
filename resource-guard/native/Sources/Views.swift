@@ -36,7 +36,9 @@ struct MainView: View {
         .frame(width: bounds.size.width, height: bounds.size.height)
         }
         .inspector(isPresented: $store.showInspector) {
-            if let row = store.selected {
+            if store.section == .alerts {
+                AlertInspectorView()
+            } else if let row = store.selected {
                 InspectorView(row: row) { confirmAction = row }
             } else {
                 VStack(spacing: 12) {
@@ -50,17 +52,21 @@ struct MainView: View {
         .inspectorColumnWidth(min: 265, ideal: 290, max: 350)
         .frame(minWidth: 980, minHeight: 640)
         #if DEBUG
+        .preferredColorScheme(store.captureColorScheme)
         .saturation(store.captureMonochrome ? 0 : 1)
         #endif
         .sheet(isPresented: $store.showOptimization) { OptimizationView().environmentObject(store) }
         .task(id: store.selectedID) { await store.loadDetail() }
-        .onChange(of: store.section) { _, _ in store.selectedID = nil; store.search = "" }
+        .onChange(of: store.section) { _, _ in store.search = ""; if store.section != .processes { store.selectedID = nil } }
+        .onChange(of: store.selectedID) { _, _ in store.selectedMemberIdentity = store.selected.map { ProcessIdentity(pid: $0.pid, start: $0.start) } }
         .task {
             await store.start()
             #if DEBUG
             await CaptureCoordinator.run(store: store)
             #endif
         }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didChangeOcclusionStateNotification)) { _ in store.updateObservation() }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didMiniaturizeNotification)) { _ in store.updateObservation() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             Task { await store.visibilityChanged(active: true) }
         }
@@ -134,7 +140,13 @@ struct MainView: View {
                         }.padding(.trailing, 6)
                     }.frame(height: min(370, max(220, availableHeight - 420)))
                 }
-                if store.section == .hardware {
+                if store.section == .projects {
+                    ProjectsView()
+                } else if store.section == .alerts {
+                    AlertsView()
+                } else if store.section == .docker {
+                    DockerView()
+                } else if store.section == .hardware {
                     HardwareView(system: store.displaySystem ?? snapshot.system)
                 } else {
                 HStack {
@@ -144,6 +156,7 @@ struct MainView: View {
                 }
                 ResourceTable(rows: store.rows)
                     .overlay { if store.rows.isEmpty { EmptySectionView(section: store.section, searching: !store.search.isEmpty) } }
+                if store.section == .processes { OriginCoverageView() }
                 if store.section == .tests {
                     HistoryView(jobs: snapshot.jobs.filter { !$0.isActive })
                 }
@@ -250,14 +263,14 @@ struct ResourceTable: View {
                         .font(.system(size: 16)).foregroundStyle(Color.accentColor).frame(width: 22)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(row.title).font(.system(size: 13, weight: .medium)).lineLimit(1)
-                        if !row.subtitle.isEmpty { Text(row.subtitle).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1) }
+                        Text(row.process == nil ? row.subtitle : row.process?.origin?.label ?? (row.cwd.isEmpty ? "Origen desconocido" : row.cwd)).help([row.process?.origin?.canonical_path ?? row.cwd, row.process?.origin?.cwd ?? "", row.process?.origin?.observed_at.map { Date(timeIntervalSince1970: $0).formatted() } ?? "", row.process?.origin?.reason ?? ""].joined(separator: " · ")).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
                     }.padding(.vertical, 4)
                 }
                 .contextMenu {
                     Button("Copiar nombre") { store.copy(row.title) }
                     if row.hasPID { Button("Copiar PID") { store.copy(String(row.pid)) } }
                     if !row.command.isEmpty { Button("Copiar comando") { store.copy(row.command) } }
-                    if !row.cwd.isEmpty { Button("Mostrar proyecto en Finder") { store.reveal(row.cwd) } }
+                    if !row.cwd.isEmpty { Button("Copiar ruta completa") { store.copy(row.cwd) }; Button("Mostrar proyecto en Finder") { store.reveal(row.cwd) } }
                 }
             }.width(min: 130, ideal: 240)
             TableColumn("Estado", value: \.status) { row in
@@ -299,6 +312,7 @@ struct InspectorView: View {
                     Text(row.title).font(.system(size: 19, weight: .semibold)).textSelection(.enabled)
                     Text(row.subtitle.isEmpty ? row.status : row.subtitle).font(.system(size: 12)).foregroundStyle(.secondary).textSelection(.enabled)
                 }
+                OriginView(origin: inspected?.origin ?? row.process?.origin, fallback: inspected?.cwd ?? row.cwd)
                 Divider()
                 VStack(spacing: 13) {
                     StateLabel(presentation: store.rowPresentation(row))

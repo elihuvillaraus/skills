@@ -3,11 +3,15 @@ import Foundation
 enum Section: String, CaseIterable, Identifiable {
     case overview = "Resumen", tests = "Pruebas", claude = "Claude", browsers = "Playwright"
     case agents = "Agentes", hardware = "Hardware"
+    case projects = "Proyectos", alerts = "Alertas", docker = "Docker"
     case simulators = "Simuladores", diagnostics = "Diagnósticos", processes = "Procesos"
     var id: String { rawValue }
     var symbol: String {
         switch self {
         case .overview: return "chart.xyaxis.line"
+        case .projects: return "folder"
+        case .alerts: return "bell"
+        case .docker: return "shippingbox"
         case .agents: return "terminal"
         case .hardware: return "gauge.with.dots.needle.50percent"
         case .tests: return "testtube.2"
@@ -21,6 +25,9 @@ enum Section: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .overview: return "La carga de tu Mac"
+        case .projects: return "Proyectos y carpetas"
+        case .alerts: return "Revisar con evidencia"
+        case .docker: return "Docker · solo lectura"
         case .agents: return "Sesiones de agentes"
         case .hardware: return "Capacidad y hardware"
         case .tests: return "Pruebas y cola"
@@ -34,6 +41,9 @@ enum Section: String, CaseIterable, Identifiable {
     var detail: String {
         switch self {
         case .overview: return "Identifica el origen del consumo antes de actuar."
+        case .projects: return "CPU propia por identidad; RSS puede contar páginas compartidas."
+        case .alerts: return "Mientras Recursos está visible. CPU baja no prueba abandono."
+        case .docker: return "Estadísticas de contenedores separadas del consumo del host."
         case .agents: return "Proveedor, proyecto y consumo propio frente a sus procesos hijos."
         case .hardware: return "Lecturas por núcleo y GPU global. Los grupos describen el hardware."
         case .tests: return "Una ejecución administrada a la vez. Las demás esperan su turno."
@@ -111,6 +121,7 @@ struct ProcessRecord: Decodable, Hashable {
     var interval_start: Double? = nil
     var interval_end: Double? = nil
     var uid: Int? = nil
+    var origin: OriginEvidence? = nil
 }
 struct ProcessChild: Decodable, Hashable, Identifiable {
     var id: String { "\(pid)-\(start)" }
@@ -186,10 +197,19 @@ struct Snapshot: Decodable {
     let agents: [ProcessRecord]?
     let optimization: [OptimizationCandidate]?
     var process_coverage: ProcessCoverage? = nil
+    var projects: [ProjectRecord]? = nil
+    var origin_coverage: OriginCoverage? = nil
+    var alerts: [AlertRecord]? = nil
+    var alert_settings: AlertSettings? = nil
+    var alert_preferences_warning: String? = nil
+    var docker: DockerInventory? = nil
 
     func count(_ section: Section) -> Int {
         switch section {
         case .overview: return processes.count
+        case .projects: return projects?.count ?? 0
+        case .alerts: return alerts?.count ?? 0
+        case .docker: return docker?.containers?.count ?? 0
         case .agents: return agents?.count ?? claude.count
         case .hardware: return system.cores
         case .tests: return jobs.filter(\.isActive).count + tests.count
@@ -247,10 +267,10 @@ struct ResourceRow: Identifiable, Hashable {
         id = "\(section.rawValue)-\(p.pid)-\(p.start ?? "")"
         self.section = section
         process = p
-        title = p.project ?? p.source ?? p.name ?? p.session ?? "Proceso"
+        title = p.name ?? p.provider ?? p.source ?? p.session ?? "Proceso"
         subtitle = section == .claude || section == .agents ? [p.provider ?? "Claude", p.tty ?? ""].joined(separator: " · ") : section == .diagnostics ? "diagnosticd" : (p.session ?? p.name ?? "")
         pid = p.pid; cpu = p.tree_cpu ?? p.cpu; memory = p.tree_rss_bytes ?? p.rss_bytes
-        age = p.age; command = p.command ?? ""; cwd = p.cwd ?? ""; start = p.start ?? ""
+        age = p.age; command = p.command ?? ""; cwd = p.origin?.canonical_path ?? p.cwd ?? ""; start = p.start ?? ""
         status = p.activity.map { $0.contains("descendientes domina") ? "Hijos activos" : $0.hasPrefix("CPU observada") ? "CPU activa" : $0.hasPrefix("Sin CPU significativa") ? "CPU baja" : "Sin intervalo" } ?? (section == .tests ? "Externa" : section == .diagnostics ? (p.device_udid == nil ? "Sistema" : "Simulador") : "Abierta")
         sessionID = p.session_id ?? ""; deviceID = p.device_udid ?? ""; activeTest = p.active_test ?? false
         jobID = ""; logPath = ""
@@ -294,7 +314,7 @@ struct ResourceRow: Identifiable, Hashable {
     }
 
     func matches(_ query: String) -> Bool {
-        query.isEmpty || [title, subtitle, String(pid), command, cwd, sessionID].joined(separator: " ").localizedStandardContains(query)
+        query.isEmpty || [title, subtitle, String(pid), command, cwd, sessionID, process?.project ?? "", process?.origin?.canonical_path ?? ""].joined(separator: " ").localizedStandardContains(query)
     }
 }
 

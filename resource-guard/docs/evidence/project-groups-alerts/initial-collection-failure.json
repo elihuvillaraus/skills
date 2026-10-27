@@ -1,0 +1,60 @@
+{
+  "rounds": [
+    {
+      "seconds": 1.6275630418676883,
+      "processes": 1224,
+      "projects": 2,
+      "origin": {
+        "eligible_count": 1224,
+        "queried_count": 180,
+        "cached_count": 0,
+        "known_count": 0,
+        "unknown_count": 1224,
+        "truncated": true,
+        "measured_at": 1793065478.175387,
+        "max_identities": 256
+      },
+      "docker_status": "loading",
+      "docker_containers": 0
+    },
+    {
+      "seconds": 0.9443518328480422,
+      "processes": 1230,
+      "projects": 2,
+      "origin": {
+        "eligible_count": 1230,
+        "queried_count": 15,
+        "cached_count": 167,
+        "known_count": 0,
+        "unknown_count": 1230,
+        "truncated": true,
+        "measured_at": 1793065481.532661,
+        "max_identities": 256
+      },
+      "docker_status": "ready",
+      "docker_containers": 63
+    },
+    {
+      "seconds": 1.024484416935593,
+      "processes": 1229,
+      "projects": 2,
+      "origin": {
+        "eligible_count": 1229,
+        "queried_count": 9,
+        "cached_count": 172,
+        "known_count": 0,
+        "unknown_count": 1229,
+        "truncated": true,
+        "measured_at": 1793065484.521107,
+        "max_identities": 256
+      },
+      "docker_status": "ready",
+      "docker_containers": 63
+    }
+  ],
+  "cpu_response_count": 29,
+  "cpu_response_p95_ms": 0.40241703391075134,
+  "cpu_response_max_ms": 5.97733398899436,
+  "scope": "Separate temp-state read-only live inventory; no workloads or installed monitor stopped",
+  "cpu_calls_cached_under_1_second": true
+}
