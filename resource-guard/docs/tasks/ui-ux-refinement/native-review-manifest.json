@@ -1,0 +1,12 @@
+{
+  "base": "/Users/elihuvillaraus/Library/Caches/resource-guard/ui-review-dtttyh4z",
+  "state": "/Users/elihuvillaraus/Library/Caches/resource-guard/ui-review-dtttyh4z/state",
+  "panel_info": "/Users/elihuvillaraus/Library/Caches/resource-guard/ui-review-dtttyh4z/state/panel.json",
+  "server_pid": 55663,
+  "scope": "Real system observations; isolated queue/preferences/journal. No user Docker mutation authorized by this launcher.",
+  "native_app": "/tmp/Recursos-UI-Final-20261028.app",
+  "capture_pid": 69259,
+  "capture_directory": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum",
+  "native_pid": 7879,
+  "server_stopped_at": "2026-10-28T08:26:49.399465+00:00"
+}

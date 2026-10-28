@@ -1,0 +1,73 @@
+{
+  "request": "Arreglar UI/UX de Recursos con Impeccable y Apple Design; preservar lo bueno y resolver Proyectos y Docker operativos.",
+  "answers": [
+    "User supplied three screenshots and confirmed the diagnosis.",
+    "User explicitly wants both per-container controls and project retirement preserving volumes."
+  ],
+  "mode": "Operate; existing native macOS identity refinement, code-led, no raster comp",
+  "artifact": "/Users/elihuvillaraus/.agents/skills/resource-guard/native",
+  "brief": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/brief.md",
+  "contract": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/spec.md",
+  "prototype": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/review.html",
+  "craft_floor": "/Users/elihuvillaraus/.agents/skills/impeccable/reference/craft-floor.md",
+  "platform_references": [
+    "/Users/elihuvillaraus/.agents/skills/apple-design/SKILL.md",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/native/PRODUCT.md",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/native/DESIGN.md"
+  ],
+  "screenshots": [
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/overview-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/overview-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/projects-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/projects-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/docker-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/docker-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/storage-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/storage-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/hardware-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/hardware-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/agents-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/agents-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/alerts-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/default/alerts-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/overview-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/overview-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/projects-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/projects-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/docker-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/docker-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/storage-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/storage-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/hardware-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/hardware-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/agents-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/agents-dark.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/alerts-light.png",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/confirm/minimum/alerts-dark.png"
+  ],
+  "evidence": [
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/capture-audit.md",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/backend-report.md",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/docker-native-report.md",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/projects-report.md",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/evaluation.md",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/guardian.md",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/live-docker-proof-84d0e0bc66c3.json",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/prototype-contrast.json"
+  ],
+  "quality_bar": [
+    "Project names/folders and CPU Mac/RSS/process counts directly comparable; member table usable.",
+    "Docker container comparison/status/uptime/CPU/RAM/disk, contextual actions, uncertainty and qualified activity evidence.",
+    "All preexisting screens/actions/details retained; local dates and exact IDs/paths findable.",
+    "Light/Dark native semantic surfaces; minimum980 and default1200pt, sidebar adapts to keep table+inspector usable.",
+    "Native controls/focus/selection; destructive review remains explicit, unchecked and identity-bound."
+  ],
+  "notes": [
+    "No HTML/CSS detector verdict applies to SwiftUI. Prototype-only theme/table false positives have narrow ignores and measured palette contrast >=5.43:1.",
+    "Launcher misclassifies free-text macOS Platform; actual product is SwiftUI/AppKit macOS, not iOS/web. No platform metadata repaired.",
+    "Captures deliberately freeze snapshot and label retained observations historical; inactive window chrome is not a product contrast failure. Real live data vary between themes/times.",
+    "First28-capture batch inspected; one material correction batch. These are final confirmation screenshots; root stops own polishing here.",
+    "Actual HTTP fixture five operations completed and volume marker retained, then only owned fixture resources cleaned. No existing user Docker workload selected.",
+    "322 final Python tests and70 Swift tests pass; backend evaluator and source Guardian approved. Visual review scope is independent."
+  ]
+}

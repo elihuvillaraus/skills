@@ -1,0 +1,89 @@
+{
+  "note": "CSS palettes checked separately; selected secondary path explicitly uses primary ink. Detector mismatches inherited primary ink as black and combines dark text with light surfaces. Table cells supply10px vertical/12px horizontal insets.",
+  "pairs": [
+    {
+      "theme": "dark",
+      "foreground": "#f2f2f5",
+      "background": "#202124",
+      "ratio": 14.41
+    },
+    {
+      "theme": "dark",
+      "foreground": "#f2f2f5",
+      "background": "#292a2d",
+      "ratio": 12.84
+    },
+    {
+      "theme": "dark",
+      "foreground": "#f2f2f5",
+      "background": "#242528",
+      "ratio": 13.72
+    },
+    {
+      "theme": "dark",
+      "foreground": "#b1b2b9",
+      "background": "#202124",
+      "ratio": 7.62
+    },
+    {
+      "theme": "dark",
+      "foreground": "#b1b2b9",
+      "background": "#292a2d",
+      "ratio": 6.79
+    },
+    {
+      "theme": "dark",
+      "foreground": "#b1b2b9",
+      "background": "#242528",
+      "ratio": 7.25
+    },
+    {
+      "theme": "dark",
+      "foreground": "#f2f2f5",
+      "background": "#145fc4",
+      "ratio": 5.43
+    },
+    {
+      "theme": "light",
+      "foreground": "#202126",
+      "background": "#f1f2f4",
+      "ratio": 14.34
+    },
+    {
+      "theme": "light",
+      "foreground": "#202126",
+      "background": "#e8e9ed",
+      "ratio": 13.24
+    },
+    {
+      "theme": "light",
+      "foreground": "#202126",
+      "background": "#ffffff",
+      "ratio": 16.07
+    },
+    {
+      "theme": "light",
+      "foreground": "#595d67",
+      "background": "#f1f2f4",
+      "ratio": 5.88
+    },
+    {
+      "theme": "light",
+      "foreground": "#595d67",
+      "background": "#e8e9ed",
+      "ratio": 5.43
+    },
+    {
+      "theme": "light",
+      "foreground": "#595d67",
+      "background": "#ffffff",
+      "ratio": 6.59
+    },
+    {
+      "theme": "light",
+      "foreground": "#202126",
+      "background": "#dbeaff",
+      "ratio": 13.18
+    }
+  ]
+}

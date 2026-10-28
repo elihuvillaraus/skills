@@ -30,7 +30,7 @@ enum Section: String, CaseIterable, Identifiable {
         case .storage: return "Almacenamiento del Mac"
         case .projects: return "Proyectos y carpetas"
         case .alerts: return "Revisar con evidencia"
-        case .docker: return "Docker · solo lectura"
+        case .docker: return "Contenedores de Docker"
         case .agents: return "Sesiones de agentes"
         case .hardware: return "Capacidad y hardware"
         case .tests: return "Pruebas y cola"
@@ -45,9 +45,9 @@ enum Section: String, CaseIterable, Identifiable {
         switch self {
         case .overview: return "Identifica el origen del consumo antes de actuar."
         case .storage: return "Analiza rutas concretas. Los bloques asignados no equivalen a espacio recuperable exclusivo."
-        case .projects: return "CPU propia por identidad; RSS puede contar páginas compartidas."
+        case .projects: return "Compara carpetas y abre sus procesos para revisar el origen del consumo."
         case .alerts: return "Mientras Recursos está visible. CPU baja no prueba abandono."
-        case .docker: return "Estadísticas de contenedores separadas del consumo del host."
+        case .docker: return "Compara actividad, disco y estado. Revisa cada acción antes de aplicarla."
         case .agents: return "Proveedor, proyecto y consumo propio frente a sus procesos hijos."
         case .hardware: return "Lecturas por núcleo y GPU global. Los grupos describen el hardware."
         case .tests: return "Una ejecución administrada a la vez. Las demás esperan su turno."
@@ -55,7 +55,7 @@ enum Section: String, CaseIterable, Identifiable {
         case .browsers: return "Selecciona una sesión para ver su origen y cerrarla."
         case .simulators: return "Comprueba las pruebas activas antes de apagar un dispositivo."
         case .diagnostics: return "Una instancia por simulador puede ser normal. Revisa qué dispositivo consume."
-        case .processes: return "CPU por proceso: 100% equivale a un núcleo. La RAM indica memoria residente."
+        case .processes: return "CPU del equipo y núcleos equivalentes. La RAM muestra memoria residente."
         }
     }
 }

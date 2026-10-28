@@ -11,6 +11,24 @@
         ],
         "createdAt": "2026-10-25T07:18:28.512Z",
         "reason": "Las tablas usan guiones para mediciones no disponibles; no son puntuación de prosa."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/tasks/ui-ux-refinement/review.html"
+        ],
+        "createdAt": "2026-10-28T06:20:03.794Z",
+        "reason": "Agent: prototype-contrast.json verifies both CSS variable palettes at >=4.5:1; detector substitutes inherited primary ink with black and mixes dark text against light surfaces."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/tasks/ui-ux-refinement/review.html"
+        ],
+        "createdAt": "2026-10-28T06:20:04.039Z",
+        "reason": "Agent: table-wrap borders contain native-style edge-to-edge tables; td/th provide10px vertical and12px horizontal text insets. Wrapper padding would duplicate cell padding."
       }
     ]
   }

@@ -1,5 +1,6 @@
 """Snapshot-triggered, bounded, read-only Docker inventory."""
 import copy
+import datetime
 import json
 import os
 import re
@@ -8,6 +9,8 @@ import shutil
 import subprocess
 import threading
 import time
+
+MAX_INVENTORY=256
 
 class OutputLimit(Exception):
     pass
@@ -95,12 +98,12 @@ def docker_inventory_cached(now):
 def _json_lines(value):
     return [json.loads(line) for line in value.splitlines() if line.strip()]
 
-def _ids(value):
+def _ids(value,limit=64):
     values = list(dict.fromkeys(line.strip() for line in value.splitlines() if re.fullmatch(r'(?:sha256:)?[0-9a-f]{12,64}', line.strip())))
-    return values[:64], len(values)>64
+    return values[:limit], len(values)>limit
 
 def _memory(value):
-    match = re.match(r'([\d.]+)\s*(B|KiB|MiB|GiB|TiB|kB|MB|GB)', str(value))
+    match = re.match(r'([\d]+(?:\.\d+)?)\s*(B|KiB|MiB|GiB|TiB|kB|MB|GB)(?=\s|/|$)', str(value))
     if not match:
         return None
     powers={'B':1,'KiB':1024,'MiB':1024**2,'GiB':1024**3,'TiB':1024**4,'kB':1000,'MB':1000**2,'GB':1000**3}
@@ -141,7 +144,12 @@ def _refresh(now):
         if not isinstance(endpoint,str) or not endpoint.startswith('unix:///') or '\x00' in endpoint or any(ord(c)<32 for c in endpoint):
             result.update(status='unsupported_context',reason='remote_or_invalid_endpoint')
         else:
-            ids,truncated=_ids(run(['ps','-a','--format','{{.ID}}','--no-trunc']))
+            try:
+                daemon=json.loads(run(['info','--format','{{json .ID}}']))
+                result['daemon_id']=daemon if isinstance(daemon,str) and daemon else None
+            except (ValueError,TypeError,RuntimeError):
+                result['daemon_id']=None
+            ids,truncated=_ids(run(['ps','-a','--format','{{.ID}}','--no-trunc']),MAX_INVENTORY)
             result['truncated']=truncated
             fields={'id':'.Id','name':'.Name','state':'.State.Status','created_at':'.Created','started_at':'.State.StartedAt','finished_at':'.State.FinishedAt'}
             labels={'compose_project':'project','compose_service':'service','compose_working_dir':'project.working_dir','compose_config_files':'project.config_files'}
@@ -149,7 +157,7 @@ def _refresh(now):
             parts += ['"'+k+'":{{json (index .Config.Labels "com.docker.compose.'+v+'")}}' for k,v in labels.items()]
             if ids:
                 records=_json_lines(run(['inspect','--type','container','--format','{'+','.join(parts)+'}']+ids))
-                for raw in records[:64]:
+                for raw in records[:MAX_INVENTORY]:
                     if raw.get('id') not in ids:
                         continue
                     container={k:raw.get(k) for k in list(fields)+list(labels)}
@@ -160,6 +168,10 @@ def _refresh(now):
                         identity=_resolver(path)
                         if identity and identity.get('canonical_path'):
                             container.update(project_id=identity.get('id') or identity.get('project_id'),ownership_status='known')
+                    try:
+                        started=datetime.datetime.fromisoformat(container['started_at'].replace('Z','+00:00')).timestamp()
+                        container['uptime_seconds']=now-started if container['state']=='running' and 0<started<=now else None
+                    except (ValueError,TypeError,AttributeError,OverflowError):container['uptime_seconds']=None
                     result['containers'].append(container)
                 running=[c['id'] for c in result['containers'] if c['state']=='running']
                 if running:
@@ -171,6 +183,12 @@ def _refresh(now):
                                     cpu=float(stat.get('CPUPerc','').rstrip('%'))
                                     if 0<=cpu<float('inf'):
                                         container.update(cpu_percent=cpu,memory_bytes=_memory(stat.get('MemUsage')),stats_measured_at=now)
+                                        container['io_counters_exact']=True
+                                        for field,raw in (('network',stat.get('NetIO')),('block',stat.get('BlockIO'))):
+                                            values=str(raw or '').split('/')
+                                            container['io_counters_exact'] &= len(values)==2 and all(re.fullmatch(r'\d+\s*B',v.strip()) is not None for v in values)
+                                            keys=('network_rx_bytes','network_tx_bytes') if field=='network' else ('block_read_bytes','block_write_bytes')
+                                            container.update(dict(zip(keys,[_memory(v.strip()) for v in values] if len(values)==2 else [None,None])))
                     except (ValueError,TypeError,RuntimeError):
                         pass
             image_ids,more=_ids(run(['image','ls','--filter','dangling=true','--quiet','--no-trunc']))
@@ -193,3 +211,7 @@ def _refresh(now):
             old.update(status='stale',reason=result['reason'],truncated=old['truncated'] or result['truncated'])
             result=old
         _cache=result
+
+def invalidate():
+    global _attempt
+    with _lock:_attempt=None

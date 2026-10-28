@@ -4,13 +4,15 @@ import SwiftUI
 
 struct StateLabel: View {
     let presentation: ResourcePresentation
+    var compact = false
     var body: some View {
         Label {
-            Text(presentation.label).foregroundStyle(.primary)
+            Text(compact ? presentation.label.replacingOccurrences(of: "Actividad observada", with: "Actividad").replacingOccurrences(of: "No disponible", with: "Sin lectura") : presentation.label).foregroundStyle(.primary)
         } icon: {
             Image(systemName: presentation.symbol).foregroundStyle(presentation.color)
         }
-            .help(presentation.reason)
+            .help(presentation.label + ". " + presentation.reason)
+            .accessibilityLabel(presentation.label)
     }
 }
 
@@ -79,7 +81,7 @@ struct UsageHistoryChart: View {
                 .chartYScale(domain: pressure ? 1...3 : 0...100)
                 .chartXAxis {
                     AxisMarks(values: [now.addingTimeInterval(-120), now.addingTimeInterval(-60), now]) {
-                        AxisValueLabel(format: .dateTime.hour().minute()).font(.system(size: 9))
+                        AxisValueLabel(format: .dateTime.hour().minute()).font(.system(size: 10))
                     }
                 }
                 .chartYAxis {
@@ -87,14 +89,14 @@ struct UsageHistoryChart: View {
                         AxisGridLine().foregroundStyle(.secondary.opacity(0.13))
                         AxisValueLabel {
                             Text(pressure ? ([1: "Normal", 2: "Alta", 3: "Crítica"][value.as(Int.self) ?? 0] ?? "") : "\(value.as(Int.self) ?? 0)%")
-                                .font(.system(size: 9))
+                                .font(.system(size: 10))
                         }
                     }
                 }
-                .frame(height: compact ? 52 : 92)
+                .frame(height: compact ? 56 : 106)
                 .accessibilityLabel(title + ". Historial real de los últimos dos minutos. Los huecos no se unen.")
             }
-            if !compact { Text(caption ?? (pressure ? "Presión observada · últimos 2 min" : "0–100% · últimos 2 min")).font(.system(size: 10)).foregroundStyle(.secondary) }
+            if !compact { Text(caption ?? (pressure ? "Presión observada · últimos 2 min" : "0–100% · últimos 2 min")).font(.system(size: 11)).foregroundStyle(.secondary) }
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -185,6 +187,9 @@ struct MemoryBreakdownView: View {
             }
             Text("Caché reutilizable y swap se muestran por separado. Memoria residente por proceso puede compartir páginas.")
                 .font(.system(size: 11)).foregroundStyle(.secondary)
+            if let occupied = memory?.occupied_including_cache_bytes {
+                Text("Ocupada incluyendo caché: " + Format.memory(occupied)).font(.caption).foregroundStyle(.secondary)
+            }
         }
     }
     private func component(_ label: String, _ bytes: Int64?, symbol: String) -> some View {

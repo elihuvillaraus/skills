@@ -35,17 +35,6 @@ struct AlertSettings: Codable, Equatable {
     var low_cpu_seconds = 900.0; var max_gap_seconds = 24.0; var enabled = true
     var dictionary: [String: Any] { (try? JSONSerialization.jsonObject(with: JSONEncoder().encode(self))) as? [String: Any] ?? [:] }
 }
-struct DockerInventory: Decodable {
-    var status: String?; var measured_at: Double?; var context: String?; var containers: [ContainerRecord]?
-    var images: [ImageFinding]?; var truncated: Bool?; var reason: String?
-}
-struct ContainerRecord: Decodable, Identifiable {
-    let id: String; var name: String?; var state: String?; var created_at: String?; var started_at: String?; var finished_at: String?
-    var compose_project: String?; var compose_service: String?; var compose_working_dir: String?; var compose_config_files: String?
-    var project_id: String?; var ownership_status: String?; var source: String?; var cpu_percent: Double?; var memory_bytes: Int64?
-    var stats_measured_at: Double?; var accounting_domain: String?
-}
-struct ImageFinding: Decodable, Identifiable { let id: String; var created_at: String?; var size_bytes: Int64?; var kind: String?; var reason: String? }
 struct ObservationEpoch {
     private(set) var header: String?
     mutating func update(observing: Bool) { if observing { if header == nil { header = UUID().uuidString } } else { header = nil } }

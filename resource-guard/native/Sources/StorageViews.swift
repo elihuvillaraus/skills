@@ -4,19 +4,26 @@ import Charts
 func storageBytes(_ value: Int64?) -> String { value.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .binary) } ?? "No disponible" }
 struct StorageView: View {
     @ObservedObject var storage: StorageStore
+    var onInspect: () -> Void = {}
     @State private var irreversibleConfirmed = false
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let error = storage.error { Text(error).foregroundStyle(.red).textSelection(.enabled) }
             ForEach(storage.volumes?.warnings ?? [], id: \.self) { warning in
-                Label(warning, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(.orange).textSelection(.enabled)
+                Label(warning, systemImage: "exclamationmark.triangle").font(.callout).foregroundStyle(.orange).textSelection(.enabled)
             }
             ForEach(storage.volumes?.volumes ?? []) { volume in
-                VStack(alignment: .leading) {
-                    Text(volume.mount_path).font(.headline)
-                    Text("Disponible: \(storageBytes(volume.available_bytes)) · capacidad: \(storageBytes(volume.total_bytes)) · \(volume.measured_at)").font(.caption)
-                    if let reason = volume.reason { Text(reason).foregroundStyle(.secondary) }
-                    StorageHistory(samples: storage.volumes?.samples.filter { $0.volume_id == volume.id } ?? [])
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Label(UIFormat.pathTitle(volume.mount_path), systemImage: "internaldrive").font(.headline).help(volume.mount_path)
+                        Spacer()
+                        Text(storageBytes(volume.available_bytes) + " disponibles").monospacedDigit()
+                        Text("de " + storageBytes(volume.total_bytes)).foregroundStyle(.secondary).monospacedDigit()
+                    }.font(.callout)
+                    if let reason = volume.reason { Text(reason).font(.callout).foregroundStyle(.secondary) }
+                    DisclosureGroup("Historial de capacidad · " + UIFormat.date(volume.measured_at)) {
+                        StorageHistory(samples: storage.volumes?.samples.filter { $0.volume_id == volume.id } ?? []).padding(.top, 8)
+                    }.font(.callout).foregroundStyle(.secondary)
                 }
             }
             Picker("Categoría", selection: $storage.category) {
@@ -24,61 +31,104 @@ struct StorageView: View {
                 Text("Worktrees").tag("worktrees"); Text("Docker").tag("docker")
             }.pickerStyle(.segmented)
             HStack {
-                Menu("Ámbitos (\(storage.rootIDs.count))") {
+                Menu(storage.rootIDs.isEmpty ? "Ámbitos predeterminados" : "Ámbitos (\(storage.rootIDs.count))") {
                     ForEach(storage.volumes?.roots ?? []) { root in
                         Toggle(root.title ?? root.path ?? root.id, isOn: Binding(get: { storage.rootIDs.contains(root.id) }, set: { if $0 { storage.rootIDs.insert(root.id) } else { storage.rootIDs.remove(root.id) } }))
                     }
                 }
-                Button("Analizar") { Task { await storage.startScan() } }.disabled(storage.loading || storage.scan?.active == true)
+                Button("Analizar") { Task { await storage.startScan() } }.buttonStyle(.borderedProminent).disabled(storage.loading || storage.scan?.active == true)
                 if storage.scan?.active == true { Button("Cancelar análisis") { Task { await storage.cancelScan() } } }
                 Spacer()
                 Toggle("Recibos de Papelera", isOn: $storage.showReceipts).toggleStyle(.checkbox)
             }
             if let scan = storage.scan {
-                Text("\(storageStatusLabel(scan.state)) · \(scan.coverage.processed_entries) entradas · \(storage.objects.count) cargados de \(scan.total_objects) · \(storageStatusLabel(scan.coverage.status))").font(.caption)
+                Text("\(storageStatusLabel(scan.state)) · \(scan.coverage.processed_entries) entradas · \(storage.objects.count) cargados de \(scan.total_objects) · \(storageStatusLabel(scan.coverage.status))").font(.callout)
                 if scan.active { ProgressView().progressViewStyle(.linear) }
-                if let root = scan.current_root { Text(root).font(.caption).textSelection(.enabled) }
+                if let root = scan.current_root { Text(root).font(.callout).textSelection(.enabled) }
                 if !scan.coverage.reasons.isEmpty || !scan.coverage.pending_roots.isEmpty {
                     DisclosureGroup("Cobertura: \(scan.coverage.reasons.count) avisos · \(scan.coverage.pending_roots.count) rutas pendientes") {
                         ScrollView {
                             Text((scan.coverage.reasons + scan.coverage.pending_roots).joined(separator: "\n"))
-                                .font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                                .font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }.frame(maxHeight: 90)
-                    }.font(.caption)
+                    }.font(.callout)
                 }
             }
             HStack {
-                TextField("Buscar en todos los objetos cargados", text: $storage.search)
-                Toggle("Mayor tamaño primero", isOn: $storage.largestFirst)
-            }
+                Text(storage.showReceipts ? "\(storage.receipts.count) recibos" : "\(storage.rows.count) visibles de \(storage.objects.count) cargados").foregroundStyle(.secondary)
+                Spacer()
+                if !storage.showReceipts { Toggle("Mayor tamaño primero", isOn: $storage.largestFirst).toggleStyle(.checkbox) }
+            }.font(.callout)
             if storage.showReceipts {
-                List(storage.receipts) { receipt in
-                    HStack {
+                List(storage.receipts.filter { storage.search.isEmpty || ($0.original_path + " " + $0.actual_trash_path).localizedStandardContains(storage.search) }) { receipt in
+                    HStack(spacing: 10) {
                         selection(receipt.id)
-                        VStack(alignment: .leading) { Text(receipt.original_path); Text(receipt.actual_trash_path).font(.caption); Text(storageStatusLabel(receipt.status)).font(.caption) }.textSelection(.enabled)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(UIFormat.compactPath(receipt.original_path)).lineLimit(1).truncationMode(.middle).help(receipt.original_path)
+                            Text(UIFormat.compactPath(receipt.actual_trash_path)).font(.callout).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle).help(receipt.actual_trash_path)
+                            Text(storageStatusLabel(receipt.status) + " · " + UIFormat.date(receipt.action_time)).font(.callout).foregroundStyle(.secondary)
+                        }.textSelection(.enabled)
+                        Spacer()
+                        Text(storageBytes(receipt.allocated_bytes)).monospacedDigit()
+                    }.padding(.vertical, 4)
+                    .contextMenu {
+                        Button("Copiar ruta original") { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(receipt.original_path, forType: .string) }
+                        Button("Mostrar en Papelera") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: receipt.actual_trash_path)]) }
                     }
                 }
-                Button("Revisar eliminación permanente…", role: .destructive) { Task { await storage.review("purge_receipts") } }.disabled(storage.selectedIDs.isEmpty)
+                .listStyle(.inset(alternatesRowBackgrounds: true))
+                .overlay {
+                    if storage.receipts.isEmpty { ContentUnavailableView("Sin recibos de Papelera", systemImage: "trash", description: Text("Los traslados realizados desde Recursos aparecerán aquí para revisar su eliminación permanente.")) }
+                    else if !storage.search.isEmpty && !storage.receipts.contains(where: { ($0.original_path + " " + $0.actual_trash_path).localizedStandardContains(storage.search) }) { ContentUnavailableView.search(text: storage.search) }
+                }
             } else {
-                Text("\(storage.rows.count) visibles de \(storage.objects.count) cargados").font(.caption).foregroundStyle(.secondary)
-                List(storage.rows) { row in
-                    HStack(alignment: .top) {
-                        selection(row.id)
-                        Image(systemName: (row.kind == "file" || row.entry_type == "regular_file") ? "doc" : row.kind == "folder" ? "folder" : row.kind == "worktree" ? "arrow.triangle.branch" : row.kind.hasPrefix("docker_") ? "shippingbox" : "hammer").foregroundStyle(.secondary)
-                        Button { storage.inspectedID = row.id } label: {
-                            VStack(alignment: .leading) { Text(row.title); Text(row.path ?? "Sin ruta local").font(.caption).foregroundStyle(.secondary) }
-                        }.buttonStyle(.borderless)
-                            .accessibilityLabel("Inspeccionar \(row.title)")
-                        Spacer()
-                        VStack(alignment: .trailing) { Text(storageBytes(row.allocated_bytes)); Text(storageStatusLabel(row.coverage.status)).font(.caption).foregroundStyle(.secondary) }
-                    }.padding(.vertical, 3)
+                Table(storage.rows, selection: $storage.inspectedID) {
+                    TableColumn("Elegir") { row in selection(row.id).accessibilityLabel("Seleccionar \(row.title) para revisión") }.width(42)
+                    TableColumn("Carpeta / objeto") { row in
+                        HStack(spacing: 9) {
+                            Image(systemName: (row.kind == "file" || row.entry_type == "regular_file") ? "doc" : row.kind == "folder" ? "folder" : row.kind == "worktree" ? "arrow.triangle.branch" : row.kind.hasPrefix("docker_") ? "shippingbox" : "hammer").foregroundStyle(.secondary).frame(width: 20)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(row.title).fontWeight(.medium).lineLimit(1)
+                                Text(row.path.map { UIFormat.compactPath($0) } ?? "Sin ruta local").font(.callout).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                            }.padding(.vertical, 4)
+                        }.help(row.path ?? row.title)
+                    }.width(min: 130, ideal: 250)
+                    TableColumn("Asignado") { row in Text(storageBytes(row.allocated_bytes)).monospacedDigit().frame(maxWidth: .infinity, alignment: .trailing) }.width(min: 80, ideal: 90, max: 115)
+                    TableColumn("Cobertura") { row in
+                        Label(storageStatusLabel(row.coverage.status), systemImage: row.coverage.status == "complete" ? "checkmark.circle" : "info.circle").foregroundStyle(.secondary).lineLimit(1)
+                    }.width(min: 85, ideal: 105, max: 125)
                 }
-                VStack(alignment: .leading, spacing: 6) {
-                    Button("Revisar traslado a Papelera…") { Task { await storage.review("trash_generated") } }.disabled(!canReview("trash_generated"))
-                    Button("Eliminar generados definitivamente…", role: .destructive) { Task { await storage.review("purge_generated") } }.disabled(!canReview("purge_generated"))
-                    Button("Revisar retirada de worktree…") { Task { await storage.review("remove_worktree") } }.disabled(!canReview("remove_worktree"))
+                .tableStyle(.inset(alternatesRowBackgrounds: true))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .overlay { RoundedRectangle(cornerRadius: 8).stroke(.separator, lineWidth: 0.5) }
+                .overlay {
+                    if storage.rows.isEmpty {
+                        if storage.scan?.active == true {
+                            ContentUnavailableView("Análisis en curso", systemImage: "externaldrive.badge.magnifyingglass", description: Text("Los objetos aparecerán a medida que se midan los ámbitos seleccionados."))
+                        } else if storage.scan == nil {
+                            ContentUnavailableView("Analiza el almacenamiento", systemImage: "internaldrive", description: Text("Elige una categoría y pulsa Analizar. Los ámbitos predeterminados están disponibles en el menú Ámbitos."))
+                        } else if !storage.search.isEmpty {
+                            ContentUnavailableView.search(text: storage.search)
+                        } else {
+                            ContentUnavailableView("Sin objetos en esta categoría", systemImage: "folder", description: Text("Revisa la cobertura del análisis o elige otra categoría y vuelve a analizar."))
+                        }
+                    }
                 }
+                .accessibilityLabel("Objetos de almacenamiento. Selecciona una fila para inspeccionar; usa las casillas para revisión por lotes.")
+            }
+            HStack(spacing: 12) {
+                Text(storage.selectedIDs.isEmpty ? "Marca las casillas de los objetos que quieras revisar." : "\(storage.selectedIDs.count) seleccionados para revisión").font(.callout).foregroundStyle(.secondary)
+                Spacer()
+                Menu("Revisar selección…") {
+                    if storage.showReceipts {
+                        Button("Revisar eliminación permanente…", role: .destructive) { Task { await storage.review("purge_receipts") } }.disabled(storage.selectedIDs.isEmpty)
+                    } else {
+                        Button("Revisar traslado a Papelera…") { Task { await storage.review("trash_generated") } }.disabled(!canReview("trash_generated"))
+                        Button("Eliminar generados definitivamente…", role: .destructive) { Task { await storage.review("purge_generated") } }.disabled(!canReview("purge_generated"))
+                        Button("Revisar retirada de worktree…") { Task { await storage.review("remove_worktree") } }.disabled(!canReview("remove_worktree"))
+                    }
+                }.disabled(storage.selectedIDs.isEmpty || (!storage.showReceipts && !canReview("trash_generated") && !canReview("purge_generated") && !canReview("remove_worktree")))
             }
             if let operation = storage.operation {
                 Text("Operación \(operation.operation_id): \(storageStatusLabel(operation.state))").font(.headline)
@@ -87,9 +137,9 @@ struct StorageView: View {
                         VStack(alignment: .leading, spacing: 8) {
                 ForEach(operation.results) { result in
                     VStack(alignment: .leading) {
-                        Text("\(result.path): \(operation.active && result.status == "failed" && result.reason == nil ? "En curso" : storageStatusLabel(result.status))" + (result.reason.map { " · " + $0 } ?? "")).font(.caption).textSelection(.enabled)
+                        Text("\(result.path): \(operation.active && result.status == "failed" && result.reason == nil ? "En curso" : storageStatusLabel(result.status))" + (result.reason.map { " · " + $0 } ?? "")).font(.callout).textSelection(.enabled)
                         if let path = result.recovery_path {
-                            Text("Ruta de recuperación: \(path)").font(.caption).textSelection(.enabled)
+                            Text("Ruta de recuperación: \(path)").font(.callout).textSelection(.enabled)
                             Button("Mostrar recuperación en Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: path)]) }
                         }
                     }
@@ -100,13 +150,14 @@ struct StorageView: View {
                 ForEach(operation.volumes_after) { after in
                     if let before = operation.volumes_before.first(where: { $0.id == after.id }) {
                         Text("\(after.mount_path): disponible antes \(storageBytes(before.available_bytes)) · después \(storageBytes(after.available_bytes)) · cambio observado \(observedChange(before: before.available_bytes, after: after.available_bytes))")
-                            .font(.caption).textSelection(.enabled)
+                            .font(.callout).textSelection(.enabled)
                     }
                 }
-                Text("Cambio observado, sin garantía de recuperación: otros procesos y APFS pueden cambiar la capacidad disponible.").font(.caption).foregroundStyle(.secondary)
+                Text("Cambio observado, sin garantía de recuperación: otros procesos y APFS pueden cambiar la capacidad disponible.").font(.callout).foregroundStyle(.secondary)
                 if operation.active { Button("Cancelar antes del siguiente objeto") { Task { await storage.cancelOperation() } } }
             }
         }
+        .onChange(of: storage.inspectedID) { _, id in if id != nil { onInspect() } }
         .onChange(of: storage.category) { _, _ in storage.selectedIDs = []; storage.plan = nil }
         .onChange(of: storage.showReceipts) { _, visible in storage.selectedIDs = []; if visible { Task { await storage.loadReceipts() } } }
         .task {
@@ -131,9 +182,9 @@ struct StorageView: View {
                     ForEach(plan.objects) { row in Text(row.path ?? row.title).textSelection(.enabled) }
                     Text("Estimación asignada: \(storageBytes(plan.allocation_estimate_bytes))\nLos bloques pueden compartirse mediante APFS. Esta estimación no garantiza capacidad recuperable.")
                     DisclosureGroup("Detalle del servidor") {
-                        Text(plan.exact_effect + "\n" + plan.estimate_warning + "\n" + plan.confirmation).font(.caption).textSelection(.enabled)
+                        Text(plan.exact_effect + "\n" + plan.estimate_warning + "\n" + plan.confirmation).font(.callout).textSelection(.enabled)
                     }
-                    Text("Vence: \(plan.expires_at)").font(.caption)
+                    Text("Vence: " + UIFormat.date(plan.expires_at)).font(.callout)
                     ForEach(plan.blocked_reasons, id: \.self) { Text($0).foregroundStyle(.red) }
                         }.frame(maxWidth: .infinity, alignment: .leading)
                     }.frame(maxHeight: 420)
@@ -163,36 +214,88 @@ struct StorageView: View {
 struct StorageHistory: View {
     let samples: [StorageSample]
     var body: some View {
-        Chart(StorageTime.points(samples)) { point in
-            LineMark(x: .value("Hora", point.date), y: .value("Disponible", Double(point.available) / 1_073_741_824), series: .value("Observación", point.segment))
-            PointMark(x: .value("Hora", point.date), y: .value("Disponible", Double(point.available) / 1_073_741_824))
-        }.chartYAxisLabel("GiB disponibles · muestras reales").frame(height: 70)
+        if StorageTime.points(samples).isEmpty {
+            Text("Sin muestras de capacidad disponibles. El historial se forma durante la observación visible.").font(.callout).foregroundStyle(.secondary)
+        } else {
+            Chart(StorageTime.points(samples)) { point in
+                LineMark(x: .value("Hora", point.date), y: .value("Disponible", Double(point.available) / 1_073_741_824), series: .value("Observación", point.segment))
+                PointMark(x: .value("Hora", point.date), y: .value("Disponible", Double(point.available) / 1_073_741_824))
+            }.chartYAxisLabel("GiB disponibles · muestras reales").frame(height: 85)
+        }
     }
 }
 struct StorageInspectorView: View {
     @ObservedObject var storage: StorageStore
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 18) {
                 if let row = storage.inspected {
-                    Text(row.title).font(.title2)
-                    if let source = row.source { Text(storageSourceLabel(source)).font(.caption).foregroundStyle(.secondary).help(source) }
+                    Label(row.title, systemImage: row.kind == "worktree" ? "arrow.triangle.branch" : "folder").font(.title3).textSelection(.enabled)
+                    if let source = row.source { Text(storageSourceLabel(source)).font(.callout).foregroundStyle(.secondary).help(source) }
                     if row.kind == "folder", row.entry_type == "directory", row.coverage.status != "unavailable" {
                         Button("Analizar esta carpeta") { Task { await storage.startScan(rootIDs: [row.id]) } }.disabled(storage.loading || storage.scan?.active == true)
                     }
-                    Text(row.path ?? "Sin ruta local").textSelection(.enabled)
-                    if let path = row.path { Button("Mostrar en Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: path)]) } }
-                    Text("Asignado: \(storageBytes(row.allocated_bytes))\nAparente: \(storageBytes(row.apparent_bytes))\nMedido: \(row.measured_at)")
-                    Text("Cobertura: \(storageStatusLabel(row.coverage.status))\n\(row.coverage.reasons.joined(separator: "\n"))")
-                    ForEach(row.protection_reasons, id: \.self) { Text($0).foregroundStyle(.orange) }
-                    if let git = row.git {
-                        Text("Registro: \(git.registered_path)\nRepositorio común: \(git.common_dir)\nHEAD: \(git.head ?? "desconocido")\nRama: \(git.branch ?? "desconocida")\nUpstream: \(git.upstream ?? "desconocido")\nProceso: \(storageStatusLabel(git.process_coverage))\nComprobado: \(git.checked_at ?? "no disponible")").textSelection(.enabled)
-                        Text("Principal: \(git.main ? "sí" : "no") · bloqueado: \(git.locked ? "sí" : "no")\nExiste: \(flag(git.exists))\nCambios: \(flag(git.tracked_changes)) · sin seguimiento: \(flag(git.untracked)) · ignorados: \(flag(git.ignored))\nActividad: \(flag(git.active)) · respaldado por referencia local: \(flag(git.backed_by_remote_ref))")
+                    Text(row.path ?? "Sin ruta local").font(.callout).textSelection(.enabled)
+                    if let path = row.path {
+                        HStack {
+                            Button("Copiar ruta") { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(path, forType: .string) }
+                            Button("Mostrar en Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: path)]) }
+                        }.buttonStyle(.link)
                     }
-                    Text("APFS puede compartir bloques. Papelera en el mismo volumen no libera capacidad. La actividad externa puede cambiar después de comprobarla.").font(.caption).foregroundStyle(.secondary)
-                } else { Text("Selecciona una ruta para revisar cobertura y bloqueos.").foregroundStyle(.secondary) }
-            }.padding(20)
-        }
+                    Divider()
+                    VStack(spacing: 10) {
+                        DetailLine(title: "Asignado", value: storageBytes(row.allocated_bytes))
+                        DetailLine(title: "Aparente", value: storageBytes(row.apparent_bytes))
+                        DetailLine(title: "Medido", value: UIFormat.date(row.measured_at))
+                        DetailLine(title: "Cobertura", value: storageStatusLabel(row.coverage.status))
+                    }
+                    if !row.protection_reasons.isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Label("Protecciones", systemImage: "lock.shield").font(.headline)
+                            ForEach(row.protection_reasons, id: \.self) { Text($0).font(.callout).textSelection(.enabled) }
+                        }
+                    }
+                    DisclosureGroup("Detalle de cobertura") {
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(row.coverage.reasons, id: \.self) { Text($0) }
+                            DetailLine(title: "Entradas procesadas", value: String(row.coverage.processed_entries))
+                            DetailLine(title: "Omitidas", value: String(row.coverage.skipped_count))
+                            if row.coverage.truncated { Text("Cobertura truncada; la medición es parcial.") }
+                            ForEach(row.coverage.pending_roots, id: \.self) { Text("Pendiente: " + $0) }
+                        }.font(.callout).textSelection(.enabled).padding(.top, 8)
+                    }.font(.callout)
+                    if let git = row.git {
+                        DisclosureGroup("Comprobación de Git") {
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text("Ruta registrada").foregroundStyle(.secondary)
+                                Text(git.registered_path).textSelection(.enabled)
+                                Text("Repositorio común").foregroundStyle(.secondary)
+                                Text(git.common_dir).textSelection(.enabled)
+                                DetailLine(title: "HEAD", value: git.head ?? "desconocido")
+                                DetailLine(title: "Rama", value: git.branch ?? "desconocida")
+                                DetailLine(title: "Upstream", value: git.upstream ?? "desconocido")
+                                DetailLine(title: "Cobertura de procesos", value: storageStatusLabel(git.process_coverage))
+                                DetailLine(title: "Comprobado", value: UIFormat.date(git.checked_at))
+                                DetailLine(title: "Worktree principal", value: flag(git.main))
+                                DetailLine(title: "Bloqueado", value: flag(git.locked))
+                                DetailLine(title: "Existe", value: flag(git.exists))
+                                DetailLine(title: "Cambios seguidos", value: flag(git.tracked_changes))
+                                DetailLine(title: "Sin seguimiento", value: flag(git.untracked))
+                                DetailLine(title: "Archivos ignorados", value: flag(git.ignored))
+                                DetailLine(title: "Actividad", value: flag(git.active))
+                                DetailLine(title: "Referencia local de respaldo", value: flag(git.backed_by_remote_ref))
+                                DetailLine(title: "HEAD separado", value: flag(git.detached))
+                                DetailLine(title: "Commits por delante", value: git.ahead.map { String($0) } ?? "desconocido")
+                                if let reason = git.prunable_reason { Text("Registro podable: " + reason).textSelection(.enabled) }
+                            }.font(.callout).padding(.top, 8)
+                        }.font(.callout)
+                    }
+                    Text("APFS puede compartir bloques. Papelera en el mismo volumen no libera capacidad. La actividad externa puede cambiar después de comprobarla.").font(.callout).foregroundStyle(.secondary)
+                } else {
+                    ContentUnavailableView("Selecciona una ruta", systemImage: "internaldrive", description: Text("Selecciona una fila para revisar sus medidas, cobertura y bloqueos. Las casillas eligen objetos para una revisión por lotes."))
+                }
+            }.padding(22)
+        }.background(Color(nsColor: .controlBackgroundColor))
     }
     private func flag(_ value: Bool?) -> String { value.map { $0 ? "sí" : "no" } ?? "desconocido" }
 }

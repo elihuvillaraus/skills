@@ -1,0 +1,18 @@
+{
+  "python_tests": 322,
+  "swift_tests": 70,
+  "visual_disposition": "ship",
+  "visual_capture_count": 28,
+  "visual_scope": "Seven native sections,Light/Dark,1200pt and980pt; uncaptured states not visually certified.",
+  "live_fixture": "live-docker-proof-84d0e0bc66c3.json",
+  "manual_ui": "blocked_locked_screen",
+  "screen_lock_confirmed": true,
+  "cua_error": "cgWindowNotFound",
+  "source_code_frozen": true,
+  "installed_version": "0.7.0",
+  "installed_build": "8",
+  "cua_launch_attempt": "cgWindowNotFound",
+  "existing_user_containers_mutated": false,
+  "owned_fixture_operations_completed": 5,
+  "owned_fixture_volume_marker_verified": true
+}

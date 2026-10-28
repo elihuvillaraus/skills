@@ -3,13 +3,54 @@ import Charts
 import Combine
 import SwiftUI
 
+@MainActor
+private struct SectionSearchModifier: ViewModifier {
+    @EnvironmentObject var store: ResourceStore
+    private var query: Binding<String> {
+        Binding(get: {
+            if store.section == .docker { return store.docker.search }
+            if store.section == .storage { return store.storage.search }
+            return store.search
+        }, set: { value in
+            if store.section == .docker { store.docker.search = value }
+            else if store.section == .storage { store.storage.search = value }
+            else { store.search = value }
+        })
+    }
+    func body(content: Content) -> some View {
+        if store.section == .hardware { content }
+        else { content.searchable(text: query, placement: .toolbar, prompt: store.section == .docker ? "Buscar contenedor o proyecto" : store.section == .storage ? "Buscar nombre o ruta" : "Buscar tarea, proyecto o PID") }
+    }
+}
+
+@MainActor
+private struct DockerOperationNotice: View {
+    @ObservedObject var docker: DockerStore
+    let openDocker: () -> Void
+    var body: some View {
+        if docker.recoveryPending || docker.operation?.active == true || docker.operation?.reinspection_required == true {
+            HStack(spacing: 12) {
+                Label(docker.recoveryPending ? "Docker: resultado pendiente de recuperar" : docker.operation?.active == true ? "Docker: operación en curso" : "Docker: resultado que requiere revisión", systemImage: docker.operation?.active == true ? "shippingbox" : "exclamationmark.triangle")
+                    .font(.callout)
+                Spacer(minLength: 8)
+                if docker.recoveryPending {
+                    Button("Recuperar resultado") { Task { await docker.recoverExecution() } }.disabled(docker.executing)
+                }
+                Button("Ver Docker", action: openDocker)
+            }.padding(10).background(.quaternary.opacity(0.25), in: RoundedRectangle(cornerRadius: 8))
+        }
+    }
+}
+
 struct MainView: View {
     @EnvironmentObject var store: ResourceStore
     @State private var confirmAction: ResourceRow?
+    @State private var columnVisibility: NavigationSplitViewVisibility = .all
+    @State private var collapsedForInspector = false
 
     var body: some View {
         GeometryReader { bounds in
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $columnVisibility) {
             SidebarView()
                 .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 230)
         } detail: {
@@ -19,7 +60,7 @@ struct MainView: View {
             }
             .frame(height: bounds.size.height, alignment: .top)
             .navigationTitle(store.section.rawValue)
-            .searchable(text: $store.search, placement: .toolbar, prompt: "Buscar tarea, proyecto o PID")
+            .modifier(SectionSearchModifier())
             .toolbar {
                 ToolbarItemGroup(placement: .primaryAction) {
                     Button("Optimizar…", systemImage: "slider.horizontal.3") { store.showOptimization = true }.disabled(store.snapshot == nil || store.actionRunning || store.section == .storage)
@@ -29,26 +70,26 @@ struct MainView: View {
                         .help(store.paused ? "Reanudar lecturas" : "Pausar lecturas").accessibilityLabel(store.paused ? "Reanudar lecturas" : "Pausar lecturas")
                     Button { store.showInspector.toggle() } label: { Image(systemName: "sidebar.right") }
                         .help("Mostrar u ocultar el inspector").accessibilityLabel("Mostrar u ocultar el inspector")
+                        .disabled(!InspectorPolicy.supports(store.section))
                 }
             }
         }
         .navigationSplitViewStyle(.balanced)
         .frame(width: bounds.size.width, height: bounds.size.height)
         }
-        .inspector(isPresented: $store.showInspector) {
+        .inspector(isPresented: Binding(get: { store.showInspector && InspectorPolicy.supports(store.section) }, set: { if InspectorPolicy.supports(store.section) { store.showInspector = $0 } })) {
             if store.section == .storage {
                 StorageInspectorView(storage: store.storage)
+            } else if store.section == .docker {
+                DockerInspectorView(docker: store.docker)
             } else if store.section == .alerts {
                 AlertInspectorView()
             } else if let row = store.selected {
                 InspectorView(row: row) { confirmAction = row }
+            } else if store.section == .projects {
+                ProjectInspectorView()
             } else {
-                VStack(spacing: 12) {
-                    Image(systemName: "cursorarrow.click").font(.system(size: 27)).foregroundStyle(.tertiary)
-                    Text("Selecciona una tarea").font(.headline)
-                    Text("Su origen, detalles y acciones aparecerán aquí.")
-                        .font(.system(size: 13)).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                }.padding(28).frame(maxWidth: .infinity, maxHeight: .infinity)
+                ContentUnavailableView("Selecciona una tarea", systemImage: "cursorarrow.click", description: Text("Su carpeta, consumo y acciones aparecerán aquí."))
             }
         }
         .inspectorColumnWidth(min: 265, ideal: 290, max: 350)
@@ -59,8 +100,25 @@ struct MainView: View {
         #endif
         .sheet(isPresented: $store.showOptimization) { OptimizationView().environmentObject(store) }
         .task(id: store.selectedID) { await store.loadDetail() }
-        .onChange(of: store.section) { _, _ in store.search = ""; if store.section != .processes { store.selectedID = nil } }
-        .onChange(of: store.selectedID) { _, _ in store.selectedMemberIdentity = store.selected.map { ProcessIdentity(pid: $0.pid, start: $0.start) } }
+        .onChange(of: store.section) { _, section in
+            store.search = ""
+            if section != .processes { store.selectedID = nil }
+            switch section {
+            case .docker: store.showInspector = store.docker.selectedID != nil
+            case .storage: store.showInspector = store.storage.inspectedID != nil
+            case .projects: store.showInspector = store.selectedProjectID != nil
+            case .alerts: store.showInspector = store.selectedAlertID != nil
+            default: store.showInspector = store.selectedID != nil && InspectorPolicy.supports(section)
+            }
+            adaptSidebar()
+        }
+        .onChange(of: store.showInspector) { _, _ in adaptSidebar() }
+        .onChange(of: store.selectedID) { _, value in
+            store.selectedMemberIdentity = store.selected.map { ProcessIdentity(pid: $0.pid, start: $0.start) }
+            if value != nil { store.showInspector = true }
+        }
+        .onChange(of: store.selectedProjectID) { _, value in if value != nil { store.showInspector = true } }
+        .onChange(of: store.selectedAlertID) { _, value in if value != nil { store.showInspector = true } }
         .task {
             await store.start()
             #if DEBUG
@@ -69,6 +127,7 @@ struct MainView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didChangeOcclusionStateNotification)) { _ in store.updateObservation() }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didMiniaturizeNotification)) { _ in store.updateObservation() }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResizeNotification)) { _ in adaptSidebar() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             Task { await store.visibilityChanged(active: true) }
         }
@@ -94,8 +153,20 @@ struct MainView: View {
         }
     }
 
+    private func adaptSidebar() {
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.frame.width >= 900 }) else { return }
+        if window.frame.width < 1100 && store.showInspector && InspectorPolicy.supports(store.section) {
+            if columnVisibility != .detailOnly { columnVisibility = .detailOnly; collapsedForInspector = true }
+        } else if collapsedForInspector {
+            columnVisibility = .all; collapsedForInspector = false
+        }
+    }
+
     private func content(availableHeight: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 14) {
+            if store.section != .docker {
+                DockerOperationNotice(docker: store.docker) { store.section = .docker }
+            }
             if let error = store.error {
                 MessageBanner(text: error, isError: true) { Task { await store.refresh(force: true) } }
             } else if let message = store.message {
@@ -103,7 +174,7 @@ struct MainView: View {
             }
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(store.section.title).font(.system(size: 24, weight: .semibold)).tracking(-0.5)
+                    Text(store.section.title).font(.system(size: 21, weight: .semibold)).tracking(-0.35)
                     Text(store.section.detail).font(.system(size: 13)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 12)
@@ -140,16 +211,16 @@ struct MainView: View {
                                 }.padding(.top, 10)
                             }.font(.system(size: 12))
                         }.padding(.trailing, 6)
-                    }.frame(height: min(370, max(220, availableHeight - 420)))
+                    }.frame(height: min(330, max(220, availableHeight - 370)))
                 }
                 if store.section == .storage {
-                    StorageView(storage: store.storage)
+                    StorageView(storage: store.storage, onInspect: { store.showInspector = true })
                 } else if store.section == .projects {
                     ProjectsView()
                 } else if store.section == .alerts {
                     AlertsView()
                 } else if store.section == .docker {
-                    DockerView()
+                    DockerWorkspaceView(docker: store.docker)
                 } else if store.section == .hardware {
                     HardwareView(system: store.displaySystem ?? snapshot.system)
                 } else {
@@ -171,7 +242,7 @@ struct MainView: View {
                 Spacer()
             } else { Spacer() }
         }
-        .padding(20)
+        .padding(18)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Color(nsColor: .windowBackgroundColor))
     }
@@ -183,10 +254,10 @@ struct MainView: View {
                 Text("· CPU " + Date(timeIntervalSince1970: timestamp).formatted(date: .omitted, time: .standard)).monospacedDigit()
             }
             Spacer()
-            Text("CPU equipo: 100% = toda la capacidad")
+            Text(InspectorPolicy.footer(store.section)).lineLimit(1)
         }
-        .font(.system(size: 12)).foregroundStyle(.secondary)
-        .padding(.horizontal, 24).padding(.vertical, 9)
+        .font(.system(size: 11)).foregroundStyle(.secondary)
+        .padding(.horizontal, 18).padding(.vertical, 8)
         .background(.bar)
         .overlay(alignment: .top) { Divider() }
     }
@@ -196,17 +267,9 @@ struct SidebarView: View {
     @EnvironmentObject var store: ResourceStore
     var body: some View {
         List(selection: $store.section) {
-            SwiftUI.Section("Este Mac") {
-                ForEach(Section.allCases) { section in
-                    HStack {
-                        Label(section.rawValue, systemImage: section.symbol)
-                        Spacer(minLength: 4)
-                        if section != .overview, section != .storage, let count = store.snapshot?.count(section) {
-                            Text("\(count)").font(.system(size: 12)).monospacedDigit().foregroundStyle(.secondary)
-                        }
-                    }.tag(section).padding(.vertical, 3)
-                }
-            }
+            group("Este Mac", [.overview, .hardware, .storage])
+            group("Trabajo", [.projects, .agents, .claude, .tests, .browsers])
+            group("Revisión", [.alerts, .docker, .simulators, .diagnostics, .processes])
         }
         .listStyle(.sidebar)
         .safeAreaInset(edge: .bottom) {
@@ -219,6 +282,19 @@ struct SidebarView: View {
             }.padding(.horizontal, 18).padding(.bottom, 18)
         }
     }
+    private func group(_ title: String, _ sections: [Section]) -> some View {
+        SwiftUI.Section(title) {
+            ForEach(sections) { section in
+                HStack {
+                    Label(section.rawValue, systemImage: section.symbol)
+                    Spacer(minLength: 4)
+                    if section != .overview, section != .storage, section != .hardware, let count = store.snapshot?.count(section) {
+                        Text("\(count)").font(.system(size: 11)).monospacedDigit().foregroundStyle(.secondary)
+                    }
+                }.tag(section).padding(.vertical, 2)
+            }
+        }
+    }
 }
 
 struct MetricView: View {
@@ -229,7 +305,7 @@ struct MetricView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.system(size: 12)).foregroundStyle(.secondary)
-            Text(value).font(.system(size: 27, weight: .medium)).monospacedDigit().tracking(-0.6).foregroundStyle(tint).lineLimit(1).minimumScaleFactor(0.8)
+            Text(value).font(.system(size: 23, weight: .semibold)).monospacedDigit().tracking(-0.4).foregroundStyle(tint).lineLimit(1).minimumScaleFactor(0.8)
             Text(detail).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(2)
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -238,12 +314,19 @@ struct MetricView: View {
 struct MetricsStrip: View {
     let system: SystemState
     var body: some View {
-        HStack(alignment: .top, spacing: 18) {
-            MetricView(title: "CPU total", value: system.cpu_percent.map(Format.percent) ?? "—", detail: system.cpu_percent.map { Format.number($0 * Double(system.cores) / 100, decimals: 2) + " de \(system.cores) núcleos eq." } ?? "\(system.cores) núcleos", tint: .accentColor)
-            MetricView(title: "Memoria ocupada", value: system.memory == nil ? Format.memory(system.used_bytes) : system.memory?.occupied_including_cache_bytes.map(Format.memory) ?? "—", detail: "De \(Format.memory(system.total_bytes)) · incluye caché")
-            MetricView(title: "Swap usado", value: system.memory == nil ? Format.memory(system.swap_bytes) : system.memory?.swap_bytes.map(Format.memory) ?? "—", detail: (system.memory == nil ? Format.memory(system.compressed_bytes) : system.memory?.compressed_bytes.map(Format.memory) ?? "—") + " comprimidos")
-            MetricView(title: "Carga de 1 minuto", value: Format.number(system.load.first ?? 0), detail: "Referencia: \(system.cores) núcleos")
-        }.padding(.bottom, 19).overlay(alignment: .bottom) { Divider() }
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: 18) { ForEach(0..<4, id: \.self) { metrics[$0] } }.frame(minWidth: 620)
+            Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 14) {
+                GridRow { metrics[0]; metrics[1] }
+                GridRow { metrics[2]; metrics[3] }
+            }
+        }.padding(.bottom, 14).overlay(alignment: .bottom) { Divider() }
+    }
+    private var metrics: [MetricView] {
+        [MetricView(title: "CPU del equipo", value: system.cpu_percent.map(Format.percent) ?? "—", detail: system.cpu_percent.map { Format.number($0 * Double(system.cores) / 100, decimals: 2) + " de \(system.cores) núcleos eq." } ?? "\(system.cores) núcleos", tint: .accentColor),
+         MetricView(title: system.memory == nil ? "RAM ocupada" : "RAM en uso", value: system.memory == nil ? Format.memory(system.used_bytes) : system.memory?.used_bytes.map(Format.memory) ?? "—", detail: "De \(Format.memory(system.total_bytes)) · " + (system.memory == nil ? "incluye caché" : "sin caché reutilizable")),
+         MetricView(title: "Swap usado", value: system.memory == nil ? Format.memory(system.swap_bytes) : system.memory?.swap_bytes.map(Format.memory) ?? "—", detail: (system.memory == nil ? Format.memory(system.compressed_bytes) : system.memory?.compressed_bytes.map(Format.memory) ?? "—") + " comprimidos"),
+         MetricView(title: "Carga de 1 minuto", value: system.load.first.map { Format.number($0) } ?? "—", detail: "Referencia: \(system.cores) núcleos")]
     }
 }
 
@@ -267,7 +350,7 @@ struct ResourceTable: View {
                         .font(.system(size: 16)).foregroundStyle(Color.accentColor).frame(width: 22)
                     VStack(alignment: .leading, spacing: 3) {
                         Text(row.title).font(.system(size: 13, weight: .medium)).lineLimit(1)
-                        Text(row.process == nil ? row.subtitle : row.process?.origin?.label ?? (row.cwd.isEmpty ? "Origen desconocido" : row.cwd)).help([row.process?.origin?.canonical_path ?? row.cwd, row.process?.origin?.cwd ?? "", row.process?.origin?.observed_at.map { Date(timeIntervalSince1970: $0).formatted() } ?? "", row.process?.origin?.reason ?? ""].joined(separator: " · ")).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
+                        Text(row.process == nil ? row.subtitle : row.process?.origin?.status == "known" ? UIFormat.compactPath(row.process?.origin?.canonical_path ?? row.process?.origin?.cwd) : row.process?.origin?.label ?? (row.cwd.isEmpty ? "Origen desconocido" : UIFormat.compactPath(row.cwd))).help([row.process?.origin?.canonical_path ?? row.cwd, row.process?.origin?.cwd ?? "", row.process?.origin?.observed_at.map { Date(timeIntervalSince1970: $0).formatted() } ?? "", row.process?.origin?.reason ?? ""].joined(separator: " · ")).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                     }.padding(.vertical, 4)
                 }
                 .contextMenu {
@@ -278,13 +361,13 @@ struct ResourceTable: View {
                 }
             }.width(min: 130, ideal: 240)
             TableColumn("Estado", value: \.status) { row in
-                StateLabel(presentation: store.rowPresentation(row)).font(.system(size: 11)).lineLimit(1)
-            }.width(min: 78, ideal: 95, max: 115)
-            TableColumn("CPU equipo", value: \.cpu) { row in
+                StateLabel(presentation: store.rowPresentation(row), compact: true).font(.system(size: 12)).lineLimit(1)
+            }.width(min: 88, ideal: 115, max: 145)
+            TableColumn("CPU Mac", value: \.cpu) { row in
                 VStack(alignment: .trailing, spacing: 3) {
                     Text(row.hasProcessMetrics ? (row.process?.cpu_status == "fallback" ? "≈ " : "") + Format.number(CPUCapacity.percent(row.cpu, cores: store.snapshot?.system.cores ?? 1), decimals: 2) + "%" : "—").font(.system(size: 13)).monospacedDigit()
                     if row.hasProcessMetrics { Text(Format.number(CPUCapacity.equivalents(row.cpu), decimals: 2) + " núcl.").font(.system(size: 10)).foregroundStyle(.secondary) }
-                }.help("\(Format.percent(row.cpu)) al sumar núcleos; 100% equivale a un núcleo. En agentes incluye hijos.").frame(maxWidth: .infinity, alignment: .trailing)
+                }.help("\(Format.percent(row.cpu)) al sumar núcleos; 100% equivale a un núcleo. Consulta el inspector para separar CPU propia y de hijos.").frame(maxWidth: .infinity, alignment: .trailing)
             }.width(min: 78, ideal: 85, max: 100)
             TableColumn("RAM", value: \.memory) { row in
                 Text(row.hasProcessMetrics ? Format.residentMemory(row.memory) : "—").font(.system(size: 13)).monospacedDigit().frame(maxWidth: .infinity, alignment: .trailing)
@@ -322,11 +405,17 @@ struct InspectorView: View {
                     StateLabel(presentation: store.rowPresentation(row))
                         .font(.system(size: 12)).frame(maxWidth: .infinity, alignment: .leading)
                     if row.hasPID { DetailLine(title: "PID", value: String(row.pid)) }
-                    DetailLine(title: "CPU", value: row.hasProcessMetrics ? Format.percent(displayedCPU) : "—")
-                    DetailLine(title: "RAM residente", value: row.hasProcessMetrics ? Format.residentMemory(displayedMemory) : "—")
+                    DetailLine(title: inspected?.tree_cpu == nil ? "CPU del equipo" : "CPU equipo · con hijos", value: row.hasProcessMetrics ? Format.percent(CPUCapacity.percent(displayedCPU, cores: store.snapshot?.system.cores ?? 1)) : "—")
+                    DetailLine(title: inspected?.tree_rss_bytes == nil ? "RAM residente" : "RAM con hijos", value: row.hasProcessMetrics ? Format.residentMemory(displayedMemory) : "—")
                     DetailLine(title: "Antigüedad", value: row.age)
+                    if let date = store.detailTimestamp, inspected != nil {
+                        Text("Detalle: " + date.formatted(date: .omitted, time: .standard) + " · medición independiente de la tabla")
+                            .font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
-                if row.hasProcessMetrics { CPUExplanationView(cpu: displayedCPU, cores: store.snapshot?.system.cores ?? 1) }
+                if row.hasProcessMetrics {
+                    DisclosureGroup("Equivalencia de CPU") { CPUExplanationView(cpu: displayedCPU, cores: store.snapshot?.system.cores ?? 1).padding(.top, 8) }.font(.callout)
+                }
                 if row.process?.provider != nil || row.section == .overview || row.section == .processes {
                     AgentDetailView(row: row).id(row.id)
                 }
@@ -337,7 +426,7 @@ struct InspectorView: View {
                 if row.activeTest {
                     Label("Maestro está activo. Espera a que termine antes de apagar.", systemImage: "testtube.2").font(.system(size: 12)).foregroundStyle(.orange)
                 }
-                if !row.cwd.isEmpty {
+                if !row.cwd.isEmpty && row.process?.origin == nil {
                     VStack(alignment: .leading, spacing: 7) {
                         Text("Proyecto").font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary)
                         Text(row.cwd).font(.system(size: 12)).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
@@ -375,7 +464,7 @@ struct DetailLine: View {
     let title: String
     let value: String
     var body: some View {
-        HStack { Text(title).foregroundStyle(.secondary); Spacer(); Text(value).monospacedDigit().textSelection(.enabled) }.font(.system(size: 13))
+        HStack(alignment: .firstTextBaseline, spacing: 12) { Text(title).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true); Spacer(minLength: 4); Text(value).monospacedDigit().textSelection(.enabled).multilineTextAlignment(.trailing) }.font(.system(size: 13))
     }
 }
 

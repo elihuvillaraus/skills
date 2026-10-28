@@ -59,7 +59,7 @@ struct MenuView: View {
                 }
                 HStack(spacing: 14) {
                     MiniHistoryView(title: "CPU", samples: store.history)
-                    MiniHistoryView(title: "Presión 1 / 2 / 3", samples: store.memoryHistory, pressure: true)
+                    MiniHistoryView(title: "Presión", samples: store.memoryHistory, pressure: true)
                 }
                 DetailLine(title: "Swap", value: Format.memory(state.system.swap_bytes))
                 DetailLine(title: "Pruebas en curso", value: String(store.activeTests))
@@ -107,24 +107,31 @@ enum CaptureCoordinator {
         defer { store.section = originalSection; store.paused = originalPaused; store.selectedID = originalSelection }
         store.paused = true
         let allTargets: [(Section, String, NSAppearance.Name)] = [(.overview, "overview-light", .aqua), (.overview, "overview-dark", .darkAqua), (.overview, "overview-contrast", .accessibilityHighContrastAqua), (.overview, "overview-monochrome", .aqua), (.claude, "claude-light", .aqua), (.diagnostics, "diagnostics-dark", .darkAqua), (.tests, "tests-light", .aqua), (.agents, "agents-dark", .darkAqua), (.hardware, "hardware-light", .aqua), (.projects, "projects-light", .aqua), (.projects, "projects-dark", .darkAqua), (.alerts, "alerts-light", .aqua), (.alerts, "alerts-dark", .darkAqua), (.docker, "docker-dark", .darkAqua), (.storage, "storage-light", .aqua), (.storage, "storage-dark", .darkAqua), (.overview, "optimization-light", .aqua)]
-        let targets = arguments.contains("--capture-dark-only") ? allTargets.filter { $0.2 == .darkAqua } : allTargets
+        let reviewSections: [(Section, String)] = [(.overview,"overview"),(.projects,"projects"),(.docker,"docker"),(.storage,"storage"),(.hardware,"hardware"),(.agents,"agents"),(.alerts,"alerts")]
+        let reviewTargets: [(Section, String, NSAppearance.Name)] = reviewSections.flatMap { section, name in [(section,name + "-light",.aqua),(section,name + "-dark",.darkAqua)] }
+        let selectedTargets = arguments.contains("--capture-ui-review") ? reviewTargets : allTargets
+        let targets = arguments.contains("--capture-dark-only") ? selectedTargets.filter { $0.2 == .darkAqua } : selectedTargets
+        let compact = arguments.contains("--capture-compact")
         for (section, filename, appearance) in targets {
             store.section = section
             if section == .storage { await store.storage.refreshVolumes() }
-            if section == .projects { store.selectedProjectID = store.snapshot?.projects?.first(where: { $0.canonical_path != nil })?.id ?? store.snapshot?.projects?.first?.id }
+            if section == .projects { store.selectedProjectID = store.snapshot?.projects?.first(where: { $0.canonical_path?.contains("/Docs/") == true })?.id ?? store.snapshot?.projects?.first?.id }
+            if section == .docker {
+                await store.docker.select(store.snapshot?.docker?.containers?.first(where: { $0.state == "running" })?.id ?? store.snapshot?.docker?.containers?.first?.id)
+            }
             if section == .alerts { store.selectedAlertID = store.snapshot?.alerts?.first?.id }
             store.showOptimization = filename == "optimization-light"
             store.captureMonochrome = filename == "overview-monochrome"
             store.showInspector = section != .overview
             try? await Task.sleep(nanoseconds: 200_000_000)
-            store.selectedID = [.overview, .alerts, .docker, .hardware].contains(section) ? nil : store.rows.first?.id
+            store.selectedID = [.overview, .projects, .alerts, .docker, .storage, .hardware].contains(section) ? nil : store.rows.first?.id
             await store.loadDetail()
             guard let window = NSApp.windows.first(where: { $0.title == "Recursos" || $0.contentView != nil && $0.isVisible && $0.frame.width > 900 }) else { continue }
             let originalAppearance = window.appearance
             defer { store.captureColorScheme = nil; window.appearance = originalAppearance; store.captureMonochrome = false }
             store.captureColorScheme = colorScheme(for: appearance)
             window.appearance = NSAppearance(named: appearance)
-            window.setContentSize(NSSize(width: 1200, height: 800))
+            window.setContentSize(NSSize(width: compact ? 980 : 1200, height: compact ? 640 : 800))
             window.center()
             window.makeKeyAndOrderFront(nil)
             try? await Task.sleep(nanoseconds: 800_000_000)

@@ -4,14 +4,14 @@ description: Herramienta nativa para reconocer el origen del consumo antes de ac
 typography:
   section-title:
     fontFamily: "-apple-system"
-    fontSize: "24pt"
+    fontSize: "21pt"
     fontWeight: 600
-    letterSpacing: "-0.5pt"
+    letterSpacing: "-0.35pt"
   metric:
     fontFamily: "-apple-system"
-    fontSize: "27pt"
-    fontWeight: 500
-    letterSpacing: "-0.6pt"
+    fontSize: "23pt"
+    fontWeight: 600
+    letterSpacing: "-0.4pt"
   inspector-title:
     fontFamily: "-apple-system"
     fontSize: "19pt"
@@ -29,8 +29,8 @@ rounded:
   table-banner: "8pt"
 spacing:
   detail-gap: "6pt"
-  section-gap: "20pt"
-  content-inset: "24pt"
+  section-gap: "14pt"
+  content-inset: "18pt"
   inspector-inset: "22pt"
 ---
 
@@ -80,7 +80,7 @@ La fuente es la de sistema de SwiftUI. `-apple-system` en el frontmatter identif
 ### Hierarchy
 
 - **Título de sección:** `section-title`; seminegrita.
-- **Lectura de métrica:** `metric`; peso medio y cifras monoespaciadas, con una línea y reducción mínima de escala (0.8).
+- **Lectura de métrica:** `metric`; seminegrita y cifras monoespaciadas, con una línea y reducción mínima de escala (0.8).
 - **Título del inspector:** `inspector-title`; seminegrita y texto seleccionable.
 - **Cuerpo y mediciones de tabla:** `body`; títulos de fila con peso medio.
 - **Detalle, estado y pie:** `detail`; jerarquía secundaria cuando corresponde.
@@ -96,7 +96,9 @@ Ventana inicial (1,200 × 800 puntos), mínimo (980 × 640). `NavigationSplitVie
 
 `GeometryReader` limita el split view al ancho y alto disponibles. La columna de detalle contiene contenido y pie; el contenido ocupa el espacio restante. La tabla crece con el alto disponible, con mínimo (120 puntos), y desplaza sus filas dentro de ese espacio. No fijar el alto del contenido a una suma que expulse el pie fuera de la ventana.
 
-El contenido usa `content-inset` y `section-gap`; el inspector usa `inspector-inset` y scroll propio. El resumen dispone métricas, actividad y tabla verticalmente. La gráfica mide (116 puntos) de alto y su bloque de recuentos (175 puntos) de ancho. El historial de pruebas se revela con `DisclosureGroup`, con scroll limitado (165 puntos).
+Con inspector visible y ventana de menos de 1,100 puntos de ancho, la barra lateral se contrae para preservar la comparación; el control nativo permite recuperarla. Hardware no muestra inspector de procesos ni búsqueda de tareas. Proyectos divide comparación y miembros mediante `VSplitView`, con mínimos de 150 y 180 puntos.
+
+El contenido usa `content-inset` y `section-gap`; el inspector usa `inspector-inset` y scroll propio. El resumen dispone métricas, actividad y tabla verticalmente. El resumen mantiene un área de métricas e historiales desplazable encima de la tabla. El historial de pruebas se revela con `DisclosureGroup`, con scroll limitado (165 puntos).
 
 **The Containment Rule.** Tabla, inspector y pie deben permanecer dentro del espacio de la ventana; las listas desplazan su propio contenido.
 
@@ -112,7 +114,7 @@ Las formas de botones, campos, selección y navegación pertenecen a los control
 
 ### Navigation
 
-`List(selection:)` con estilo `.sidebar`, sección «Este Mac», etiquetas con SF Symbols y recuentos secundarios. La toolbar `.unifiedCompact` reúne búsqueda, actualización, pausa y alternancia del inspector. Los botones de icono tienen ayuda y etiqueta accesible.
+`List(selection:)` con estilo `.sidebar`, grupos «Este Mac», «Trabajo» y «Revisión», etiquetas con SF Symbols y recuentos secundarios. La toolbar `.unifiedCompact` reúne búsqueda, actualización, pausa y alternancia del inspector. Los botones de icono tienen ayuda y etiqueta accesible.
 
 ### Resource Table
 
@@ -124,11 +126,23 @@ Scroll independiente con símbolo, título, estado y datos de la selección. Com
 
 ### Metrics and Activity
 
-Métricas sin tarjetas individuales, separadas del resto por un divisor. `Chart` de muestras reales: línea de acento (1.8 puntos), área tenue y dominio (0–100). Sin historial suficiente, explicación explícita en lugar de una serie ficticia. No hay animaciones continuas.
+Métricas sin tarjetas individuales, separadas del resto por un divisor. `Chart` de muestras reales: línea de acento (1.8 puntos), área tenue y dominio (0–100). RAM en uso excluye caché reutilizable; el detalle conserva la ocupada incluida caché y sus categorías. Si solo existe la medición antigua, se etiqueta RAM ocupada e incluye caché. Sin historial suficiente, explicación explícita en lugar de una serie ficticia. No hay animaciones continuas.
 
 ### Feedback and Empty States
 
 `ProgressView` nativo para carga. Banner con SF Symbol, texto seleccionable y acción «Reconectar» o «Cerrar». Estado vacío superpuesto a la tabla con símbolo, explicación y superficie de control. Pie con indicador, pausa/conexión, hora y aclaración de CPU por núcleo.
+
+### Projects and Shared Presentation
+
+La tabla de proyectos separa carpeta, CPU Mac, RAM RSS y cantidad de procesos; su selección abre miembros e inspector contextual. Raíz, carpeta personal, origen desconocido y compartido conservan identidad propia. `UIFormat` centraliza nombres y compacción de rutas, fecha local y duración: solo sustituye el prefijo real de la carpeta personal por `~`; la ruta exacta sigue en ayuda, copia e inspector. No disponible no se convierte en cero.
+
+### Docker Workspace and Review
+
+Las pestañas Contenedores, Disco y Revisión de uso separan comparación, medición explícita y evidencia. Tabla e inspector conservan estado con símbolo y texto, tiempo de ejecución, CPU/RAM del contenedor, capa escribible, raíz compartible, montajes, redes y fechas independientes. CPU Mac representa capacidad del equipo y equivalentes de núcleos; CPU de Docker tiene otro dominio y no se suma al Mac.
+
+Las acciones se preparan desde la selección y abren una hoja desplazable con destinos, pasos, recursos retenidos, caducidad y controles de confirmación fijados. La aceptación irreversible empieza desmarcada. Resultados por paso, parciales o desconocidos permanecen visibles al navegar; no se deduce éxito de la aceptación HTTP. La capa escribible puede perder datos al retirar un proyecto aunque su tamaño sea desconocido. Se conservan volúmenes, imágenes y cachés; un volumen anónimo puede requerir reconexión manual. Redes externas, compartidas o sin propiedad verificable se retienen; solo una red revisada, vacía y de identidad y propiedad verificadas puede eliminarse.
+
+CPU baja, antigüedad o una lectura ausente de E/S no prueban abandono. Cobertura, métodos y tiempos pertenecen a la evidencia seleccionable. Estadísticas del contenedor, detalle y disco no simulan una misma fecha de medición.
 
 ### Menu Bar
 

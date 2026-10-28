@@ -1,0 +1,684 @@
+{
+  "started_at": 1793172794.6012568,
+  "scope": "New uniquely labeled fixture only; no existing user container selected.",
+  "name": "recursos-ui-qa-84d0e0bc66c3",
+  "volume": "recursos-ui-qa-84d0e0bc66c3-data",
+  "operations": [
+    {
+      "operation": "start",
+      "plan": {
+        "plan_id": "5cb97679baf79094b7ca82097799bb26",
+        "operation": "start",
+        "created_at": 1793172796.173547,
+        "expires_at": 1793172856.173547,
+        "effect": "Start the reviewed exact container. Observed state does not establish application health.",
+        "requires_irreversible_acknowledgement": false,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "0001-01-01T00:00:00Z",
+            "state": "created",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "start",
+                "intent_at": null,
+                "outcome": "pending",
+                "verified_at": null,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "retained_volumes": [
+          {
+            "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+            "reason": "preserved"
+          },
+          {
+            "name": "recursos-ui-qa-84d0e0bc66c3-data",
+            "reason": "preserved"
+          }
+        ],
+        "retained_images": [
+          {
+            "id": "sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04",
+            "reason": "preserved"
+          }
+        ],
+        "retained_networks": [],
+        "coverage": {
+          "complete": true,
+          "reasons": []
+        },
+        "warnings": []
+      },
+      "operation_id": "ff71d0548f4a579c44acde79f2bc9dde",
+      "result": {
+        "operation_id": "ff71d0548f4a579c44acde79f2bc9dde",
+        "plan_id": "5cb97679baf79094b7ca82097799bb26",
+        "operation": "start",
+        "state": "completed",
+        "active": false,
+        "started_at": 1793172796.175039,
+        "finished_at": 1793172796.896503,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "0001-01-01T00:00:00Z",
+            "state": "created",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "start",
+                "intent_at": 1793172796.373717,
+                "outcome": "succeeded",
+                "verified_at": 1793172796.895893,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Retained volume: fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949 (preserved).",
+          "Retained volume: recursos-ui-qa-84d0e0bc66c3-data (preserved).",
+          "Retained image: sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04 (preserved)."
+        ],
+        "reinspection_required": false
+      }
+    },
+    {
+      "operation": "stop",
+      "plan": {
+        "plan_id": "4e35744e825d10fdafa074a9f3e667fb",
+        "operation": "stop",
+        "created_at": 1793172797.4486039,
+        "expires_at": 1793172857.4486039,
+        "effect": "Stop the reviewed exact container. Observed state does not establish application health.",
+        "requires_irreversible_acknowledgement": false,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "2026-10-28T07:33:16.63690667Z",
+            "state": "running",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "stop",
+                "intent_at": null,
+                "outcome": "pending",
+                "verified_at": null,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "retained_volumes": [
+          {
+            "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+            "reason": "preserved"
+          },
+          {
+            "name": "recursos-ui-qa-84d0e0bc66c3-data",
+            "reason": "preserved"
+          }
+        ],
+        "retained_images": [
+          {
+            "id": "sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04",
+            "reason": "preserved"
+          }
+        ],
+        "retained_networks": [
+          {
+            "id": "7a063dbfbe787c8f4bda18bb7f11c7edefc5796b2d8716b21182174d37c60191",
+            "name": "none",
+            "reason": "external_or_unverified"
+          }
+        ],
+        "coverage": {
+          "complete": true,
+          "reasons": []
+        },
+        "warnings": [
+          "Service interruption: Docker allows 10 seconds of grace, then may send SIGKILL."
+        ]
+      },
+      "operation_id": "1dff41acdd5ae3553da5835a77266d6e",
+      "result": {
+        "operation_id": "1dff41acdd5ae3553da5835a77266d6e",
+        "plan_id": "4e35744e825d10fdafa074a9f3e667fb",
+        "operation": "stop",
+        "state": "completed",
+        "active": false,
+        "started_at": 1793172797.4503198,
+        "finished_at": 1793172798.055636,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "2026-10-28T07:33:16.63690667Z",
+            "state": "running",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "stop",
+                "intent_at": 1793172797.662078,
+                "outcome": "succeeded",
+                "verified_at": 1793172798.0549061,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Service interruption: Docker allows 10 seconds of grace, then may send SIGKILL.",
+          "Retained volume: fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949 (preserved).",
+          "Retained volume: recursos-ui-qa-84d0e0bc66c3-data (preserved).",
+          "Retained image: sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04 (preserved).",
+          "Retained network: none 7a063dbfbe787c8f4bda18bb7f11c7edefc5796b2d8716b21182174d37c60191 (external_or_unverified)."
+        ],
+        "reinspection_required": false
+      }
+    },
+    {
+      "operation": "start",
+      "plan": {
+        "plan_id": "8d9aa594ce6086c0da01635065b0a2dd",
+        "operation": "start",
+        "created_at": 1793172798.437568,
+        "expires_at": 1793172858.437568,
+        "effect": "Start the reviewed exact container. Observed state does not establish application health.",
+        "requires_irreversible_acknowledgement": false,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "2026-10-28T07:33:16.63690667Z",
+            "state": "exited",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "start",
+                "intent_at": null,
+                "outcome": "pending",
+                "verified_at": null,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "retained_volumes": [
+          {
+            "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+            "reason": "preserved"
+          },
+          {
+            "name": "recursos-ui-qa-84d0e0bc66c3-data",
+            "reason": "preserved"
+          }
+        ],
+        "retained_images": [
+          {
+            "id": "sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04",
+            "reason": "preserved"
+          }
+        ],
+        "retained_networks": [
+          {
+            "id": "7a063dbfbe787c8f4bda18bb7f11c7edefc5796b2d8716b21182174d37c60191",
+            "name": "none",
+            "reason": "external_or_unverified"
+          }
+        ],
+        "coverage": {
+          "complete": true,
+          "reasons": []
+        },
+        "warnings": []
+      },
+      "operation_id": "0833fb4fed9fe61ca8eeca51325fca37",
+      "result": {
+        "operation_id": "0833fb4fed9fe61ca8eeca51325fca37",
+        "plan_id": "8d9aa594ce6086c0da01635065b0a2dd",
+        "operation": "start",
+        "state": "completed",
+        "active": false,
+        "started_at": 1793172798.438952,
+        "finished_at": 1793172799.214962,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "2026-10-28T07:33:16.63690667Z",
+            "state": "exited",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "start",
+                "intent_at": 1793172798.611028,
+                "outcome": "succeeded",
+                "verified_at": 1793172799.2142642,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Retained volume: fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949 (preserved).",
+          "Retained volume: recursos-ui-qa-84d0e0bc66c3-data (preserved).",
+          "Retained image: sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04 (preserved).",
+          "Retained network: none 7a063dbfbe787c8f4bda18bb7f11c7edefc5796b2d8716b21182174d37c60191 (external_or_unverified)."
+        ],
+        "reinspection_required": false
+      }
+    },
+    {
+      "operation": "restart",
+      "plan": {
+        "plan_id": "b53ed0dc4b8b2e7165837609bf68fb91",
+        "operation": "restart",
+        "created_at": 1793172799.6700149,
+        "expires_at": 1793172859.6700149,
+        "effect": "Restart the reviewed exact container. Observed state does not establish application health.",
+        "requires_irreversible_acknowledgement": false,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "2026-10-28T07:33:18.83575188Z",
+            "state": "running",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "restart",
+                "intent_at": null,
+                "outcome": "pending",
+                "verified_at": null,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "retained_volumes": [
+          {
+            "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+            "reason": "preserved"
+          },
+          {
+            "name": "recursos-ui-qa-84d0e0bc66c3-data",
+            "reason": "preserved"
+          }
+        ],
+        "retained_images": [
+          {
+            "id": "sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04",
+            "reason": "preserved"
+          }
+        ],
+        "retained_networks": [
+          {
+            "id": "7a063dbfbe787c8f4bda18bb7f11c7edefc5796b2d8716b21182174d37c60191",
+            "name": "none",
+            "reason": "external_or_unverified"
+          }
+        ],
+        "coverage": {
+          "complete": true,
+          "reasons": []
+        },
+        "warnings": [
+          "Service interruption: Docker allows 10 seconds of grace, then may send SIGKILL.",
+          "Restart starts an already stopped service."
+        ]
+      },
+      "operation_id": "7427e1997502fe86fc595bc61fc1d6e5",
+      "result": {
+        "operation_id": "7427e1997502fe86fc595bc61fc1d6e5",
+        "plan_id": "b53ed0dc4b8b2e7165837609bf68fb91",
+        "operation": "restart",
+        "state": "completed",
+        "active": false,
+        "started_at": 1793172799.671223,
+        "finished_at": 1793172800.250571,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "2026-10-28T07:33:18.83575188Z",
+            "state": "running",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "restart",
+                "intent_at": 1793172799.825637,
+                "outcome": "succeeded",
+                "verified_at": 1793172800.249682,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Service interruption: Docker allows 10 seconds of grace, then may send SIGKILL.",
+          "Restart starts an already stopped service.",
+          "Retained volume: fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949 (preserved).",
+          "Retained volume: recursos-ui-qa-84d0e0bc66c3-data (preserved).",
+          "Retained image: sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04 (preserved).",
+          "Retained network: none 7a063dbfbe787c8f4bda18bb7f11c7edefc5796b2d8716b21182174d37c60191 (external_or_unverified)."
+        ],
+        "reinspection_required": false
+      }
+    },
+    {
+      "operation": "project_down",
+      "plan": {
+        "plan_id": "e81c52ae17223dae5fc084526c40c541",
+        "operation": "project_down",
+        "created_at": 1793172800.687784,
+        "expires_at": 1793172860.687784,
+        "effect": "Stop reviewed containers and remove their writable layers; retain all volumes, images and build cache.",
+        "requires_irreversible_acknowledgement": true,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "2026-10-28T07:33:20.020577755Z",
+            "state": "running",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "stop",
+                "intent_at": null,
+                "outcome": "pending",
+                "verified_at": null,
+                "error_code": null
+              },
+              {
+                "action": "remove_container",
+                "intent_at": null,
+                "outcome": "pending",
+                "verified_at": null,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "retained_volumes": [
+          {
+            "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+            "reason": "preserved"
+          },
+          {
+            "name": "recursos-ui-qa-84d0e0bc66c3-data",
+            "reason": "preserved"
+          }
+        ],
+        "retained_images": [
+          {
+            "id": "sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04",
+            "reason": "preserved"
+          }
+        ],
+        "retained_networks": [
+          {
+            "id": "7a063dbfbe787c8f4bda18bb7f11c7edefc5796b2d8716b21182174d37c60191",
+            "name": "none",
+            "reason": "external_or_unverified"
+          }
+        ],
+        "coverage": {
+          "complete": true,
+          "reasons": []
+        },
+        "warnings": [
+          "Service interruption: Docker allows 10 seconds of grace, then may send SIGKILL.",
+          "Writable-layer data is lost; unknown size does not mean no data loss.",
+          "Anonymous volumes remain, but future Compose up may not reattach them automatically.",
+          "Networks are retained because external/shared ownership cannot be established safely."
+        ]
+      },
+      "operation_id": "87979df21b51ab9d1b57ad8ad25ddc2b",
+      "result": {
+        "operation_id": "87979df21b51ab9d1b57ad8ad25ddc2b",
+        "plan_id": "e81c52ae17223dae5fc084526c40c541",
+        "operation": "project_down",
+        "state": "completed",
+        "active": false,
+        "started_at": 1793172800.689256,
+        "finished_at": 1793172802.215693,
+        "targets": [
+          {
+            "kind": "container",
+            "id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+            "name": "recursos-ui-qa-84d0e0bc66c3",
+            "created_at": "2026-10-28T07:33:15.412789378Z",
+            "started_at": "2026-10-28T07:33:20.020577755Z",
+            "state": "running",
+            "compose_project": "recursos-ui-qa-84d0e0bc66c3",
+            "compose_service": "fixture",
+            "writable_bytes": null,
+            "mounts": [
+              {
+                "type": "volume",
+                "name": "recursos-ui-qa-84d0e0bc66c3-data",
+                "destination": "/fixture-data",
+                "read_write": true
+              },
+              {
+                "type": "volume",
+                "name": "fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949",
+                "destination": "/data",
+                "read_write": true
+              }
+            ],
+            "steps": [
+              {
+                "action": "stop",
+                "intent_at": 1793172800.979541,
+                "outcome": "succeeded",
+                "verified_at": 1793172801.481411,
+                "error_code": null
+              },
+              {
+                "action": "remove_container",
+                "intent_at": 1793172801.766704,
+                "outcome": "succeeded",
+                "verified_at": 1793172802.2148428,
+                "error_code": null
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "Service interruption: Docker allows 10 seconds of grace, then may send SIGKILL.",
+          "Writable-layer data is lost; unknown size does not mean no data loss.",
+          "Anonymous volumes remain, but future Compose up may not reattach them automatically.",
+          "Networks are retained because external/shared ownership cannot be established safely.",
+          "Retained volume: fecfb16ebf48c94a28c11e6077def192b022a916c4231dca54bbc66032253949 (preserved).",
+          "Retained volume: recursos-ui-qa-84d0e0bc66c3-data (preserved).",
+          "Retained image: sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04 (preserved).",
+          "Retained network: none 7a063dbfbe787c8f4bda18bb7f11c7edefc5796b2d8716b21182174d37c60191 (external_or_unverified)."
+        ],
+        "reinspection_required": false
+      }
+    }
+  ],
+  "marker_verified": true,
+  "cleanup": [
+    "Exact owned fixture volume removed after retained-data proof"
+  ],
+  "existing_container_count": 63,
+  "image": "sha256:52d0098541c3d073213ca1889629da836eef745c2bc525239000cb0dac019f04",
+  "image_tag": "redis:7",
+  "expected_marker_sha256": "2dd35fe2311a72bed24793e0ca368c021e7f9f8498249daff536b00de2108265",
+  "container_id": "7ca824b95228b820c423f99adc7c9d1fa23b0f0ae465296ee3b3be5249d95c8e",
+  "container_removed": true,
+  "status": "passed",
+  "finished_at": 1793172802.898668
+}

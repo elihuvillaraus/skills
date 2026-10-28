@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-25T07:36:23.262490+00:00",
+  "generatedAt": "2026-10-28T08:18:51.805182+00:00",
   "title": "Design System: Recursos · macOS",
   "extensions": {
     "native": {
@@ -45,7 +45,12 @@
           265,
           290,
           350
-        ]
+        ],
+        "adaptiveSidebar": {
+          "belowWidth": 1100,
+          "condition": "Inspector visible and supported",
+          "effect": "Collapse sidebar; retain native sidebar control"
+        }
       },
       "components": [
         "NavigationSplitView",
@@ -55,21 +60,29 @@
         "Chart",
         "ProgressView",
         "DisclosureGroup",
-        "MenuBarExtra(.window)"
+        "MenuBarExtra(.window)",
+        "VSplitView project comparison/member tables",
+        "Docker segmented workspace",
+        "Identity-bound Docker review sheet"
       ],
       "previewPolicy": "Native controls require native rendering. No HTML/CSS substitute, fixed hex approximation or synthetic tonal ramp.",
       "evidence": {
         "source": [
           "Sources/Views.swift",
+          "Sources/ProjectViews.swift",
+          "Sources/Presentation.swift",
+          "Sources/DockerViews.swift",
           "Sources/RecursosApp.swift"
         ],
-        "screenshots": [
-          "/tmp/recursos-layout-fixed/overview-light.png",
-          "/tmp/recursos-layout-fixed/claude-light.png",
-          "/tmp/recursos-layout-fixed/diagnostics-dark.png",
-          "/tmp/recursos-layout-fixed/tests-light.png"
-        ],
-        "reviewScope": "Prior overflow fix only; all four real-window captures contain content and footer. Not whole-app certification."
+        "review": "../docs/tasks/ui-ux-refinement/finish-review.md",
+        "captures": "../docs/tasks/ui-ux-refinement/.impeccable/review/confirm/{default,minimum}/",
+        "reviewScope": "28 confirmation captures independently reviewed; disposition ship. Captured visual states only; no full manual/keyboard certification or installation claim."
+      },
+      "presentation": {
+        "dates": "UIFormat local date/time; invalid values unavailable",
+        "paths": "UIFormat compacts only actual home prefix; exact paths remain accessible",
+        "domains": "CPU Mac equipment capacity and core equivalents; Docker CPU/RAM independent",
+        "memory": "Used excludes reusable cache; occupied-including-cache retained and labeled"
       }
     },
     "typographyMeta": {
@@ -98,7 +111,9 @@
       "Barra lateral, toolbar compacta, tabla e inspector nativos.",
       "Tipografía de sistema y SF Symbols.",
       "Colores semánticos adaptables a apariencia clara y oscura.",
-      "Sin animaciones continuas."
+      "Sin animaciones continuas.",
+      "Comparación nativa y selección con inspector contextual.",
+      "Barra lateral agrupada y adaptable; evidencia parcial e histórica explícita."
     ],
     "rules": [
       {

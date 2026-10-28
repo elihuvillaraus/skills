@@ -40,6 +40,16 @@ class DockerTests(unittest.TestCase):
             self.assertFalse(any(k.startswith('DOCKER_') for k in env))
             self.assertLessEqual(timeout,3)
         self.assertNotIn('.Config.Env',str(calls))
+    def test_io_exactness_rejects_rounded_formatter_counters(self):
+        for value,exact in (('10MiB / 10MiB',False),('10B / 20B',True),('unknown / 0B',False)):
+            def runner(argv,timeout,env):
+                if 'info' in argv:return json.dumps('daemon')
+                if 'ps' in argv:return 'a'*64
+                if 'inspect' in argv:return json.dumps(dict(id='a'*64,state='running',name='test'))
+                if 'stats' in argv:return json.dumps(dict(ID='a'*64,CPUPerc='0%',MemUsage='1MiB / 1GiB',NetIO=value,BlockIO='0B / 0B'))
+                return ''
+            result=self.run_inventory(runner,{'DOCKER_HOST':'unix:///tmp/test.sock'})
+            self.assertEqual(result['containers'][0]['io_counters_exact'],exact)
     def test_single_worker_and_no_self_poll(self):
         gate=threading.Event(); entered=threading.Event(); calls=[]
         def runner(*args):
@@ -72,15 +82,28 @@ class DockerTests(unittest.TestCase):
         for argv in calls[1:]: self.assertEqual(argv[1:3],['--host','unix:///tmp/context.sock'])
     def test_inventory_bound(self):
         calls=[]
-        ids=['%064x'%i for i in range(70)]
+        ids=['%064x'%i for i in range(270)]
         def runner(argv, timeout, env):
             calls.append(argv)
             if 'ps' in argv: return '\n'.join(ids)
+            if 'inspect' in argv and '--type' in argv:return '\n'.join(json.dumps(dict(id=id,state='exited',name=id)) for id in ids[:256])
             return ''
         result=self.run_inventory(runner, {'DOCKER_HOST':'unix:///tmp/s'})
-        self.assertTrue(result['truncated'])
+        self.assertTrue(result['truncated']);self.assertEqual(len(result['containers']),256)
         inspect=next(a for a in calls if 'inspect' in a)
-        self.assertEqual(len(inspect[8:]),64)
+        self.assertEqual(len(inspect[8:]),256)
+    def test_inventory_65_rows_and_independent_dangling_image_limit(self):
+        ids=['%064x'%i for i in range(65)]
+        def runner(argv,timeout,env):
+            if 'info' in argv:return json.dumps('daemon')
+            if 'ps' in argv:return '\n'.join(ids)
+            if 'inspect' in argv and '--type' in argv:return '\n'.join(json.dumps(dict(id=id,state='exited',name=id)) for id in ids)
+            return ''
+        result=self.run_inventory(runner,{'DOCKER_HOST':'unix:///tmp/test.sock'})
+        self.assertEqual(len(result['containers']),65);self.assertFalse(result['truncated'])
+        bounded,truncated=d._ids('\n'.join('%064x'%i for i in range(257)),d.MAX_INVENTORY)
+        self.assertEqual(len(bounded),256);self.assertTrue(truncated)
+        images,truncated=d._ids('\n'.join(ids));self.assertEqual(len(images),64);self.assertTrue(truncated)
     def test_total_deadline(self):
         value=[0]
         def runner(*args): value[0]+=6; return ''

@@ -1,0 +1,23 @@
+{
+  "installed_at": "2026-10-28T08:24:09.541575+00:00",
+  "app": "/Users/elihuvillaraus/Applications/Recursos.app",
+  "version": "0.7.0",
+  "build": "8",
+  "backup": "/Users/elihuvillaraus/Backups/Recursos/Recursos-0.6.0-before-ui-20261028.app",
+  "signature": "local ad-hoc verified",
+  "engine_modules_match": [
+    "recursos.py",
+    "resource_docker.py",
+    "resource_docker_actions.py",
+    "resource_storage.py"
+  ],
+  "engine_hashes": {
+    "recursos.py": "c8b82c2f97b8193d6750899a6c99aac94b394238dad5faf9dfe3bc4812f89800",
+    "resource_docker.py": "9a3f0a59a81ebe55394f265bbb35c09ccf22d84181c607bd8d035e9af19af431",
+    "resource_docker_actions.py": "ee10c8cef4742456ca0a5a69945a650c69aba4e33daf8176332967153e01d539",
+    "resource_storage.py": "4e1a529e3bc6b8f1c261125c5361f88df9c0fa0d5c1c1b1c88c1b1763dafb5f2"
+  },
+  "native_binary_sha256": "ce6398f4e4a36adecdccc1db56a42967c18074b321915f9635a09e9865230a10",
+  "helper_sha256": "fa08a1109faa62adcfa6b1bcacee5c68cfa4b889911efc26b2da4cd93ca6bf2f",
+  "manual_ui": "Pending screen unlock; no manual interaction success claimed"
+}

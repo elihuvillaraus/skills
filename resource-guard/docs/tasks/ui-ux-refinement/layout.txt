@@ -1,0 +1,46 @@
+RECURSOS — propuesta nativa, identidad conservada
+
+┌───────────────┬──────────────────────────────────────────────────────────────┐
+│ Este Mac      │ Proyectos                       Buscar proyecto o proceso   │
+│ Resumen       ├──────────────────────────────────────────────────────────────┤
+│ Hardware      │ Proyecto / carpeta    CPU equipo     RAM residente Procesos │
+│ Almacenamiento│ ▸ fitai                 12.8%          3 GB          46     │
+│               │   ~/Docs/SaaS/fitai                                        │
+│ Trabajo       │ ▸ Procesos en /         11.5%          1.4 GB        17     │
+│ Proyectos     │ ▸ Compartido            5.5%           2.8 GB         1     │
+│ Agentes       ├──────────────────────────────────────────────────────────────┤
+│ Claude        │ fitai · 46 procesos               Copiar ruta · Finder      │
+│ Pruebas       │ Proceso / origen        Estado       CPU equipo    RAM PID │
+│ Playwright    │ … tabla existente, selección e inspector de proceso …      │
+│               │                                                              │
+│ Revisión      │ Cobertura de origen ▸ detalle técnico, sin repetir avisos   │
+│ Alertas       ├──────────────────────────────────────────────────────────────┤
+│ Docker        │ Lectura actual · hora local          Alcance CPU: equipo    │
+│ Simuladores   └──────────────────────────────────────────────────────────────┘
+│ Diagnósticos
+│ Procesos
+└───────────────
+
+DOCKER — tabla operativa, detalle contextual
+┌───────────────┬──────────────────────────────────────────┬────────────────────┐
+│               │ Docker · contexto local                  │ Contenedor         │
+│               │ Contenedores / Disco / revisión de uso    │ nombre + proyecto  │
+│               │ Buscar              filtro Estado        │ Estado + tiempo    │
+│               ├──────────────────────────────────────────┤ CPU · RAM          │
+│               │ Nombre / proyecto Estado Tiempo CPU RAM  │ Capa escritura     │
+│               │ ícono estado …    Activo …      …   …    │ Imagen compartida  │
+│               │ ícono estado …    Detenido …    —   —    │ Volúmenes separados│
+│               │                                          │                    │
+│               │ Evidencia de actividad / candidato      │ Iniciar / Detener  │
+│               │ a revisión; nunca abandono afirmado      │ Reiniciar          │
+│               │                                          │ Bajar proyecto…    │
+│               ├──────────────────────────────────────────┤ (revisión exacta)  │
+│               │ Cobertura / hora / error recuperable     │ Evidencia ▸        │
+└───────────────┴──────────────────────────────────────────┴────────────────────┘
+
+CLARO Y OSCURO: colores del sistema, SF Symbols, selección/foco nativos.
+No se muestran acciones destructivas en filas sin selección. No se confunde
+CPU del contenedor con CPU del equipo ni imagen compartida con disco exclusivo.
+En980pt se compactan columnas y textos auxiliares; ninguna acción queda fuera
+de la ventana. Inspector solo donde existe un detalle útil. Todos los datos
+y funciones existentes siguen accesibles por inspector o detalles desplegables.

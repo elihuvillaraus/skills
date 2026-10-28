@@ -60,7 +60,7 @@ struct AgentDetailView: View {
     let row: ResourceRow
     @State private var pending: ActionPayload?
     @State private var outcome: String?
-    var record: ProcessRecord? { store.detail ?? row.process }
+    var record: ProcessRecord? { store.detail.flatMap { $0.pid == row.pid && $0.start == row.start ? $0 : nil } ?? row.process }
     var isPriority: Bool { pending?.kind == "priority" || pending?.kind == "process-priority" }
     var body: some View {
         VStack(alignment: .leading, spacing: 13) {
@@ -78,8 +78,8 @@ struct AgentDetailView: View {
             }
             if store.detailLoading { ProgressView().controlSize(.small) }
             if let record {
-                DetailLine(title: "CPU propia", value: Format.percent(record.own_cpu ?? record.cpu))
-                DetailLine(title: record.descendants_truncated == true ? "CPU de hijos (parcial)" : "CPU de hijos", value: record.children_cpu.map(Format.percent) ?? "Sin lectura")
+                DetailLine(title: "CPU propia · 1 núcleo", value: Format.percent(record.own_cpu ?? record.cpu))
+                DetailLine(title: record.descendants_truncated == true ? "CPU hijos · parcial" : "CPU hijos · 1 núcleo", value: record.children_cpu.map(Format.percent) ?? "Sin lectura")
                 DetailLine(title: "RAM propia", value: Format.residentMemory(record.rss_bytes))
                 DetailLine(title: record.descendants_truncated == true ? "RAM con hijos (parcial)" : "RAM con hijos", value: record.tree_rss_bytes.map(Format.residentMemory) ?? "Sin lectura")
                 if let seconds = record.cpu_seconds { DetailLine(title: "CPU acumulada", value: Format.duration(seconds)) }

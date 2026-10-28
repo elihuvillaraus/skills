@@ -10,11 +10,21 @@ struct PanelInfo: Decodable {
 
 enum EngineError: LocalizedError {
     case message(String)
-    var errorDescription: String? { if case let .message(s) = self { return s }; return nil }
+    case response(status: Int, message: String, accepted: Bool?)
+    var errorDescription: String? {
+        switch self {
+        case .message(let text), .response(_, let text, _): return text
+        }
+    }
 }
 
 @MainActor
 final class ResourceStore: ObservableObject {
+    lazy var docker = DockerStore { [weak self] path, payload in
+        guard let self else { throw EngineError.message("Motor no disponible.") }
+        self.panel = try self.loadPanelInfo()
+        return try await self.checkedData(self.request(path: path, payload: payload))
+    }
     lazy var storage = StorageStore { [weak self] path, payload in
         guard let self else { throw EngineError.message("Motor no disponible.") }
         self.panel = try self.loadPanelInfo()
@@ -36,7 +46,7 @@ final class ResourceStore: ObservableObject {
         }
     }
     @Published var refreshing = false
-    @Published var showInspector = true
+    @Published var showInspector = false
     @Published var message: String?
     @Published var error: String?
     @Published var actionRunning = false
@@ -268,8 +278,10 @@ final class ResourceStore: ObservableObject {
     func checkedData(_ request: URLRequest) async throws -> Data {
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-            let body = try? JSONSerialization.jsonObject(with: data) as? [String: String]
-            throw EngineError.message(body?["error"] ?? "El motor no respondió. Actualiza para reconectar.")
+            let body = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+            throw EngineError.response(status: (response as? HTTPURLResponse)?.statusCode ?? 0,
+                                       message: body?["error"] as? String ?? "El motor no respondió. Actualiza para reconectar.",
+                                       accepted: body?["accepted"] as? Bool)
         }
         return data
     }
