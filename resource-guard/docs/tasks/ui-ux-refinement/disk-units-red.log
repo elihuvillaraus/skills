@@ -1,0 +1,50 @@
+warning: 'native': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/elihuvillaraus/.agents/skills/resource-guard/native/Tests/helper_roundtrip.py
+Building for debugging...
+[1 / 14]
+[3 / 14] Recursos
+[6 / 18] Recursos-product
+[8 / 18] Recursos-product
+[10 / 40] Recursos-product
+[12 / 40] Recursos-product
+[14 / 42] Recursos-product
+[19 / 42] Recursos-product
+[20 / 42] Recursos-product
+[21 / 42] Recursos-product
+[22 / 42] Recursos-product
+[23 / 42] Recursos
+[24 / 42] Recursos
+[26 / 44] Recursos
+[27 / 44] Recursos
+[28 / 45] Recursos-product
+[30 / 45] Recursos
+[32 / 45] Recursos
+[33 / 45] Recursos
+[34 / 45] Recursos
+[34 / 45]
+[36 / 45] Recursos
+[39 / 44] RecursosTests-product
+[42 / 56] RecursosTests-product
+[43 / 56] RecursosTests-product
+[47 / 58] RecursosTests-product
+[52 / 58] RecursosTests-product
+[54 / 58] RecursosTests-product
+[55 / 58] RecursosTests-product
+[57 / 61] RecursosTests-product
+Build complete! (19.52 s)
+Test Suite 'Selected tests' started at 2026-10-28 17:12:35.909.
+Test Suite 'RecursosTests.xctest' started at 2026-10-28 17:12:35.912.
+Test Suite 'PresentationTests' started at 2026-10-28 17:12:35.912.
+Test Case '-[RecursosTests.PresentationTests testSameDiskBytesUseTheSameScaleAcrossDockerAndStorage]' started.
+/Users/elihuvillaraus/.agents/skills/resource-guard/native/Tests/PresentationTests.swift:7: error: -[RecursosTests.PresentationTests testSameDiskBytesUseTheSameScaleAcrossDockerAndStorage] : XCTAssertEqual failed: ("1 GB") is not equal to ("953.7 MB") - The same measured disk bytes must not change scale between screens
+/Users/elihuvillaraus/.agents/skills/resource-guard/native/Tests/PresentationTests.swift:7: error: -[RecursosTests.PresentationTests testSameDiskBytesUseTheSameScaleAcrossDockerAndStorage] : XCTAssertEqual failed: ("1.07 GB") is not equal to ("1 GB") - The same measured disk bytes must not change scale between screens
+/Users/elihuvillaraus/.agents/skills/resource-guard/native/Tests/PresentationTests.swift:7: error: -[RecursosTests.PresentationTests testSameDiskBytesUseTheSameScaleAcrossDockerAndStorage] : XCTAssertEqual failed: ("291.77 GB") is not equal to ("271.73 GB") - The same measured disk bytes must not change scale between screens
+Test Case '-[RecursosTests.PresentationTests testSameDiskBytesUseTheSameScaleAcrossDockerAndStorage]' failed (0.294 seconds).
+Test Suite 'PresentationTests' failed at 2026-10-28 17:12:36.207.
+	 Executed 1 test, with 3 failures (0 unexpected) in 0.294 (0.295) seconds
+Test Suite 'RecursosTests.xctest' failed at 2026-10-28 17:12:36.207.
+	 Executed 1 test, with 3 failures (0 unexpected) in 0.294 (0.295) seconds
+Test Suite 'Selected tests' failed at 2026-10-28 17:12:36.207.
+	 Executed 1 test, with 3 failures (0 unexpected) in 0.294 (0.298) seconds
+Note: Some test targets reported failures:
+  - RecursosTests (XCTest)

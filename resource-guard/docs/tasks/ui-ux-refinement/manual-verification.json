@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-10-28T21:17:59.100011+00:00",
+  "app": "~/Applications/Recursos.app",
+  "tested_version": "0.7.0",
+  "checks": [
+    {
+      "check": "projects_navigation_search",
+      "result": "passed",
+      "evidence": "Opened Projects; impossible query yielded0visible; clearing restored27projects."
+    },
+    {
+      "check": "project_members_inspector",
+      "result": "passed",
+      "evidence": "Selected speechlytics; member table and project CPU/RSS/count inspector appeared."
+    },
+    {
+      "check": "member_keyboard_selection",
+      "result": "passed",
+      "evidence": "Selected Claude PID14497; Down selected PID73292 and inspector switched to matching identity with independent time and own/children labels."
+    },
+    {
+      "check": "docker_search_detail",
+      "result": "passed",
+      "evidence": "Searched atenea-mlops-sidecar; row selection loaded same container, current uptime, CPU/RAM, writable layer and rootfs."
+    },
+    {
+      "check": "docker_stop_review_cancel",
+      "result": "passed",
+      "evidence": "Stop review listed exact ID and10second forced-termination policy; empty confirmation left action disabled; closed without executing."
+    },
+    {
+      "check": "docker_project_ambiguity",
+      "result": "passed",
+      "evidence": "Retirement plan for atenea blocked with Ambiguous project identity. No effects."
+    },
+    {
+      "check": "docker_project_review_cancel",
+      "result": "passed",
+      "evidence": "pdg retirement review listed2containers, retained volumes/images/network; irreversible toggle unchecked and confirm disabled; closed without executing."
+    },
+    {
+      "check": "docker_usage_review",
+      "result": "passed",
+      "evidence": "Usage review showed insufficient observation and no abandonment claim; no action selected."
+    },
+    {
+      "check": "docker_disk_request",
+      "result": "passed_partial_data",
+      "evidence": "Explicit Measure disk transitioned in-progress to partial;63container sizes returned, volume/image usage incomplete and honestly markedpartial."
+    },
+    {
+      "check": "storage_scoped_analysis",
+      "result": "passed",
+      "evidence": "Selected only Docker backing disk; scan complete with1object; no recursive whole-home scan."
+    },
+    {
+      "check": "storage_inspection_not_batch",
+      "result": "passed",
+      "evidence": "Selecting Docker.raw opened allocated/apparent/date/protection inspector; its batch checkbox stayed0 and no recovery action ran."
+    },
+    {
+      "check": "docker_state_filter_selection",
+      "result": "unverified",
+      "evidence": "Opened the native state menu via Alt+Down; effective selection remainedTodos, so Activos filtering is not claimed verified."
+    }
+  ],
+  "user_workload_effects": false,
+  "new_bug": "Mixed SI/binary disk formatter scale; regression reproduced and corrected in0.7.1.",
+  "certification_scope": "Named flows only, not full accessibility or every OS/input path."
+}

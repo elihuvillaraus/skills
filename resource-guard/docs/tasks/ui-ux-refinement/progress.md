@@ -19,3 +19,7 @@ The Impeccable launcher misclassifies this existing macOS PRODUCT platform as we
 ## Final verification boundary
 
 Python322passed; Swift70passed. Source evaluator/Guardian approved. Actual HTTP start/stop/start/restart/project_down on one isolated owned container passed; no existing user workloads selected. Volume bytes survived project retirement and only the owned test volume was subsequently cleaned. The Mac reports a locked screen; CUA returns cgWindowNotFound for both app identities. Final manual pointer/keyboard and uncaptured-state visual certification remain unverified. The asynchronous unlock request is pending; this limitation is disclosed rather than treated as a passing interaction gate.
+
+## Continuation verification and0.7.1
+
+The locked desktop became accessible; named native pointer/keyboard/search/inspection/review-cancel and readonly measurement checks passed as recorded in manual-verification.md. The Estado dropdown selection remains unconfirmed. Actual use found the SI/binary disk-display mismatch; regression failed then passed after reuse ofstorageBytes.71Swift tests pass; no Python changes or repeated live mutations. Eight affected captures reviewedship,0.7.1 installed/backed up, signatures/engine match verified.

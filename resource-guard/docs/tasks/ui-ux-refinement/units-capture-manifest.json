@@ -1,0 +1,26 @@
+{
+  "app": "/tmp/Recursos-Units-Review-20261028.app",
+  "scope": "Read-only affected surfaces after shared disk formatter fix",
+  "captures": [
+    {
+      "group": "default",
+      "directory": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/units/default",
+      "files": [
+        "docker-dark.png",
+        "docker-light.png",
+        "storage-light.png",
+        "storage-dark.png"
+      ]
+    },
+    {
+      "group": "minimum",
+      "directory": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/ui-ux-refinement/.impeccable/review/units/minimum",
+      "files": [
+        "docker-dark.png",
+        "docker-light.png",
+        "storage-light.png",
+        "storage-dark.png"
+      ]
+    }
+  ]
+}

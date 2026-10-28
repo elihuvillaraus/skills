@@ -1,0 +1,1 @@
+scale 1.0; appearance NSAppearanceNameAqua; monochrome false; window (1222.0, 1261.0, 980.0, 678.0); min (980.0, 678.0); content Optional((0.0, 0.0, 980.0, 678.0)); bounds Optional((0.0, 0.0, 980.0, 678.0)); current-process-window

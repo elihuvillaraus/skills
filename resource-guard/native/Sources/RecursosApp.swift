@@ -110,7 +110,11 @@ enum CaptureCoordinator {
         let reviewSections: [(Section, String)] = [(.overview,"overview"),(.projects,"projects"),(.docker,"docker"),(.storage,"storage"),(.hardware,"hardware"),(.agents,"agents"),(.alerts,"alerts")]
         let reviewTargets: [(Section, String, NSAppearance.Name)] = reviewSections.flatMap { section, name in [(section,name + "-light",.aqua),(section,name + "-dark",.darkAqua)] }
         let selectedTargets = arguments.contains("--capture-ui-review") ? reviewTargets : allTargets
-        let targets = arguments.contains("--capture-dark-only") ? selectedTargets.filter { $0.2 == .darkAqua } : selectedTargets
+        var targets = arguments.contains("--capture-dark-only") ? selectedTargets.filter { $0.2 == .darkAqua } : selectedTargets
+        if let filterIndex = arguments.firstIndex(of: "--capture-sections"), arguments.indices.contains(filterIndex + 1) {
+            let names = Set(arguments[filterIndex + 1].split(separator: ",").map(String.init))
+            targets = targets.filter { names.contains(String($0.1.split(separator: "-")[0])) }
+        }
         let compact = arguments.contains("--capture-compact")
         for (section, filename, appearance) in targets {
             store.section = section

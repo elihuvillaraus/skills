@@ -6,9 +6,9 @@ private extension ContainerRecord {
     var sortUptime: Double { uptime_seconds ?? -1 }
     var sortDisk: Int64 { writable_bytes ?? -1 }
 }
-private enum DockerDisplay {
+enum DockerDisplay {
     static func tableBytes(_ value: Int64?) -> String { value.map { bytes($0) } ?? "—" }
-    static func bytes(_ value: Int64?) -> String { value.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "No disponible" }
+    static func bytes(_ value: Int64?) -> String { storageBytes(value) }
     static func activity(_ value: DockerActivityClass) -> String {
         switch value {
         case .insufficient: return "La observación no basta para valorar actividad baja: se necesitan al menos 120 segundos continuos con CPU y entrada/salida disponibles."

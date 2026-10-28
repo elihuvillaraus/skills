@@ -2,6 +2,11 @@ import XCTest
 @testable import Recursos
 
 final class PresentationTests: XCTestCase {
+    func testSameDiskBytesUseTheSameScaleAcrossDockerAndStorage() {
+        for bytes: Int64? in [nil, 0, 1_000_000_000, 1_073_741_824, 291_770_000_000] {
+            XCTAssertEqual(DockerDisplay.bytes(bytes), storageBytes(bytes), "The same measured disk bytes must not change scale between screens")
+        }
+    }
     func testProjectNamesAndHomePrefixKeepExactIdentity() {
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         XCTAssertEqual(UIFormat.pathTitle("/"), "Carpeta raíz (/)")

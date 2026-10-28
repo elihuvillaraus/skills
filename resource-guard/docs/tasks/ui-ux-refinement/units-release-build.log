@@ -1,0 +1,11 @@
+warning: 'native': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/elihuvillaraus/.agents/skills/resource-guard/native/Tests/helper_roundtrip.py
+Building for production...
+[1 / 4]
+[2 / 3] Recursos-product
+[3 / 4] Recursos-product
+[6 / 8] Recursos-product
+[7 / 8] Recursos-product
+Build complete! (17.04 s)
+/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/recursos-app-_rtnd9sv/Recursos.app: replacing existing signature
+App creada: /private/tmp/Recursos-0.7.1-Final-20261028.app

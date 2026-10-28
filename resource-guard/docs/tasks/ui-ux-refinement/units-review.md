@@ -1,0 +1,15 @@
+## verdict
+
+**Resolved — cross-screen disk byte formatting.** The narrow source check confirms that `DockerDisplay.bytes` now delegates directly to the existing `storageBytes` function. Storage resolves that function with `ByteCountFormatter` and `.binary`; Docker's backing-file allocated and logical-size fields use the delegated formatter. This removes the independent SI conversion that could render identical input bytes as 291.77 GB in Docker and 271.74 GB in Storage. This review inspected the formatter and its affected presentation call sites without executing a build or test. The owner's 71 passing Swift tests and previously failing identical-input regression are separately recorded in `manual-verification.md`; this reviewer does not claim to have rerun them.
+
+**Resolved — affected number-field readability and preserved layout.** All eight supplied captures were opened: `.impeccable/review/units/default/docker-light.png`, `default/docker-dark.png`, `default/storage-light.png`, `default/storage-dark.png`, `minimum/docker-light.png`, `minimum/docker-dark.png`, `minimum/storage-light.png`, and `minimum/storage-dark.png`. They are nonblank, show the named native section and theme, and include the window top. Default images are 1,200 × 800 pixels and minimum images are 980 × 678 pixels. The changed capture scale does not invalidate their visibly complete native viewports.
+
+Docker's writable-layer comparison values, including 63 bytes, 239.7 MB, and 3.1 GB, remain readable and right aligned. The selected inspector's 324 KB writable layer and 1.18 GB shareable root remain fully visible in both themes and both widths. The native table, horizontal and vertical scroll surfaces, inspector, state text, CPU/RAM columns, and Stop/Restart/Retire entry points retain their structure. The minimum layout preserves its hidden-sidebar arrangement and readable inspector. Storage retains readable available/total capacity, category and scope controls, table headings, empty-state instructions, and selection-dependent review control. Inspector-open and inspector-closed variants retain their existing distributions.
+
+The captures show Containers and Storage's unanalysed state; they do not display the same Docker.raw allocation simultaneously on both surfaces. Therefore, visual evidence establishes readable affected fields and preserved layout, while equality for the exact same byte input is established by the shared formatter and the owner's regression evidence. No screenshot-only claim of observing the corrected 271.74 GB backing-file pair is made. No visual regression introduced by the formatting correction was observed.
+
+## remaining
+
+Clear for the scoped unit-formatting correction and its captured layout/readability effects. This is a scoring pass for this correction only, not a new whole-surface review or interaction certification. The original `finish-review.md` remains unchanged. No source edit, UI interaction, Docker operation, build, or test was performed during this pass.
+
+disposition: ship
