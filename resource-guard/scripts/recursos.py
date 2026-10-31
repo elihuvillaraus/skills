@@ -28,6 +28,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from resource_docker import docker_inventory_cached, configure as configure_docker
 import resource_storage
 import resource_docker_actions
+import resource_worktrees
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("RESOURCE_GUARD_STATE", str(Path.home() / "Library/Application Support/resource-guard")))
@@ -1662,6 +1663,13 @@ def main(argv=None):
     shutdown.add_argument("udid")
     log = sub.add_parser("log")
     log.add_argument("id")
+    wt = sub.add_parser("worktrees", help="Inventario y cierre seguro de worktrees de git.")
+    wt.add_argument("accion", nargs="?", choices=["listar", "cerrar", "podar"], default="listar")
+    wt.add_argument("rutas", nargs="*", help="cerrar: rutas de worktrees.")
+    wt.add_argument("--repo", help="Limitar a un repo (cualquier ruta dentro de él).")
+    wt.add_argument("--todos", action="store_true", help="listar: incluir los activos.")
+    wt.add_argument("--cerrables", action="store_true", help="cerrar: todos los cerrables (de --repo o de todos los repos).")
+    wt.add_argument("--json", action="store_true")
     panel = sub.add_parser("panel")
     panel.add_argument("--port", type=int, default=8769)
     panel.add_argument("--open", action="store_true")
@@ -1673,6 +1681,25 @@ def main(argv=None):
         if not app.is_dir():
             raise ValueError("Compilar la app con: python3 " + str(ROOT / "native/build.py"))
         subprocess.run(["open", str(app)], check=True)
+    elif args.action == "worktrees":
+        if args.accion == "listar":
+            rows = resource_worktrees.inventory(args.repo)
+            print(json.dumps(rows, ensure_ascii=False, indent=2) if args.json else resource_worktrees.report(rows, args.todos))
+        elif args.accion == "podar":
+            done = resource_worktrees.prune(args.repo)
+            print("Registros huérfanos quitados en: " + (", ".join(done) or "ninguno"))
+        else:
+            targets = args.rutas or ([r["path"] for r in resource_worktrees.inventory(args.repo) if r["clase"] == "cerrable"] if args.cerrables else [])
+            if not targets:
+                raise ValueError("Indicar rutas o --cerrables.")
+            failed = 0
+            for path in targets:
+                try:
+                    print(resource_worktrees.close(path))
+                except (ValueError, subprocess.SubprocessError) as error:
+                    failed += 1
+                    print(str(error), file=sys.stderr)
+            return 1 if failed else 0
     elif args.action == "cancelar":
         print(cancel_job(args.id))
     elif args.action == "cerrar":

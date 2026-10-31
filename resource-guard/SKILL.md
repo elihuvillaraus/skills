@@ -58,6 +58,12 @@ La vista Docker de0.5 aportó inventario de solo lectura;0.7 añade las acciones
 
 Las nuevas rutas de preferencias y suspensión conservan Host/Origin/token. No introducir políticas automáticas de cierre o cuotas. La CPU ligera conserva su ruta independiente; no agregar inventarios pesados ocultos para aparentar observación continua. La CLI `estado --json` expone proyectos/orígenes y Docker; los avisos continuos se evalúan mediante el protocolo de observación de la app, no mediante una consulta aislada de CLI.
 
+## Worktrees de git (CLI)
+
+`recursos worktrees [--repo <ruta>] [--todos] [--json]` clasifica cada worktree enlazado de los repos bajo `~/Docs/SaaS` (o `RECURSOS_WT_ROOTS`, separados por `:`): `cerrable` (HEAD ya en la rama principal, por ancestro o por `git cherry`; sin cambios ni archivos sin seguimiento; sin proceso dentro), `huerfano` (registro sin carpeta), `activo` (proceso dentro o actividad ≤ 7 días) y `revisar` (el resto, lo decide el usuario).
+
+`recursos worktrees cerrar <ruta>…` o `cerrar --repo . --cerrables` revalida al momento y ejecuta `git worktree remove` sin force; se niega si hay ignorados que no son generados (p. ej. `.env*`). Los generados (`node_modules`, `.next`, `dist`…) se borran con la carpeta y liberan disco. La rama se conserva. `recursos worktrees podar` quita solo registros huérfanos. El hook `~/.claude/hooks/worktrees-session-reminder` muestra el conteo del repo al iniciar sesión desde un caché que refresca cada hora en segundo plano.
+
 ## Almacenamiento y recuperación seleccionada (0.6)
 
 Usar Almacenamiento en la app nativa para consultar capacidad, historial real, carpetas, desarrollo, worktrees y Docker. El inventario profundo empieza por una acción explícita, admite cancelación y publica alcance, fecha, progreso y motivos de cobertura parcial. No interpretar una fila ausente en un análisis parcial como ausencia del archivo. Analizar un ámbito descubierto permite acotar la consulta; los identificadores de selección los emite el servidor, nunca el cliente a partir de una ruta libre. El inventario directo acotado del temporal del usuario permite mostrar registros grandes antes de agotar la exploración recursiva, sin convertir el ámbito padre en completo.

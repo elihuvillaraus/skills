@@ -151,6 +151,7 @@ Sort each ambiguity into one bucket; never guess silently and never block by def
 - File ownership: write only the story's **Files**; read anything. If `git diff --name-only` shows a file you don't own, undo that change. Merge conflicts in owned files → `RALPH_BLOCKED: concurrent modification conflict detected in <file>`.
 - Don't implement adjacent stories, and don't remove or overwrite existing behavior unless the story says so.
 - No hardcoded secrets or keys; read them from environment variables. Never create or edit `.env*` files. Adding a new variable (startup validation, `.env.example`): `references/conditional-checklists.md` §5.
+- Work in the checkout the orchestrator gave you. Never create, move, or remove a git worktree (no `git worktree add`, no `isolation: "worktree"`); if you think you need one, return `RALPH_BLOCKED: needs isolated worktree`. Why: per-story worktrees were never closed and piled up by the hundreds.
 - Output complete code: no `// ...`, no "the rest follows the same pattern", no skeletons standing in for an implementation. For a very large file, write it in full across several tool calls. Never pause to wait for "continue"; nobody is there to send it.
 
 ## Done means

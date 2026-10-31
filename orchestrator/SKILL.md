@@ -72,6 +72,10 @@ This table is mirrored in `~/.claude/AGENTS.md` (section "Modelos y orquestació
 | tester | inherit | medium | |
 | documenter | `haiku` | low | The agent definition sets both. |
 
+### Provider equivalents authorized by the user (2026-10-30)
+
+Sol may fill Opus roles; Luna may fill Sonnet roles, including Codex subagents. Why: do not limit orchestration to Claude or spend Opus on implementation. Apply the same role split and effort, pass provider/model explicitly, and verify the effective model in the launch receipt. A mismatch is not an accepted launch. Preserve already advanced sessions instead of discarding their work. These are authorized routing equivalents, not a measured claim of equal model performance. This authorization takes precedence over the Claude-only pins and the benchmark requirement for an agent-invented reassignment below.
+
 Rules for every launch:
 
 - **Haiku 5.5 (`claude-haiku-5-5`, $0.10/$0.50 per MTok ≤100k, ~75% below Haiku 4.5; reads $0.01):** use it for the volume work above, summaries/compaction, DB queries, browser automation and screenshot checks. Its Terminal-Bench is 39% against Sonnet's 71%, so never ralph, architect, evaluator or any judge. Rule: if a wrong answer is cheap to spot, use haiku; if it ships, use sonnet or better.
@@ -89,6 +93,7 @@ Rules for every launch:
 1. `engram context`, then `engram search "<feature keywords>" --type architecture --limit 5`. Apply past decisions; don't repeat past mistakes.
 2. Initialize `docs/ALWAYS-ON-MEMORY.md` with session info and the objective.
 3. If `codebase-memory-mcp` is available: index the project on first run ("Index this project"), then `get_architecture` and `find_http_routes`. Use graph queries throughout.
+4. **Worktree, only if needed.** Run `recursos worktrees --repo .` first and reuse this feature's existing worktree if there is one. Create a new one only when another session edits the same checkout, always at `../<repo>-wt/<slug>` (`git worktree add ../<repo>-wt/<slug> -b <branch>`), and write its path and branch in `progress.md`. One per feature, never one per story or per ralph. Why: 293 abandoned worktrees across the user's repos filled the disk to 95%.
 
 ### Phase 0.1 — Ambition gate
 
@@ -140,7 +145,7 @@ Tier ≥ Beta only; Prototype and Alpha stop at Phase 4. `@tester` gets the PRD 
 
 ### Phase 6 — Final report
 
-Close the GitHub issue. Output a structured completion report: summary, artifacts, test results, what's next, blocked items, and (Law 15) every PRD with open `## Assumed Decisions` entries. They don't block the report but owe an `architect ratify` pass. Then:
+Close the GitHub issue. If this run created a worktree and its branch is merged, close it with `recursos worktrees cerrar <path>` (refuses unmerged, dirty, in-use, or non-generated ignored files such as `.env`); if it can't close yet, say why and where in the report. Output a structured completion report: summary, artifacts, test results, what's next, blocked items, and (Law 15) every PRD with open `## Assumed Decisions` entries. They don't block the report but owe an `architect ratify` pass. Then:
 
 ```bash
 engram save "Session $(date +%Y-%m-%d): <feature>" "<what built, decisions, blockers, next>" --type session
@@ -173,3 +178,7 @@ When in doubt, use `/orchestrator`. For marketing, sales, support, finance, or p
 ## Aborting and resuming
 
 `Ctrl+C` preserves state in `progress.md` and the PRD (unchecked = pending). Resume with: `Continue orchestrator pipeline for <feature>, starting from Priority N`.
+
+## Portable delivery and worktree completion
+
+When the user requests instructions for other agents, commit the operational procedure and its root AGENTS.md entry to the repository default branch. Use relative paths, explicit access requirements, environment-supplied credentials, and repository URLs; local skills, memory and machine-specific paths cannot be prerequisites. Do not create worktrees for documentation or small changes. If a task needs one, integrate the authorized changes, preserve all remaining files, verify the remote result, and remove the temporary worktree before reporting completion. Why: a local link, isolated branch or abandoned worktree leaves the requested handoff inaccessible to other agents.
