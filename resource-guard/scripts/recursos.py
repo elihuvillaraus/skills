@@ -1664,12 +1664,13 @@ def main(argv=None):
     log = sub.add_parser("log")
     log.add_argument("id")
     wt = sub.add_parser("worktrees", help="Inventario y cierre seguro de worktrees de git.")
-    wt.add_argument("accion", nargs="?", choices=["listar", "cerrar", "podar"], default="listar")
+    wt.add_argument("accion", nargs="?", choices=["listar", "cerrar", "podar", "aligerar"], default="listar")
     wt.add_argument("rutas", nargs="*", help="cerrar: rutas de worktrees.")
     wt.add_argument("--repo", help="Limitar a un repo (cualquier ruta dentro de él).")
     wt.add_argument("--todos", action="store_true", help="listar: incluir los activos.")
     wt.add_argument("--cerrables", action="store_true", help="cerrar: todos los cerrables (de --repo o de todos los repos).")
     wt.add_argument("--json", action="store_true")
+    wt.add_argument("--simular", action="store_true", help="aligerar: solo medir, no borrar.")
     panel = sub.add_parser("panel")
     panel.add_argument("--port", type=int, default=8769)
     panel.add_argument("--open", action="store_true")
@@ -1688,6 +1689,26 @@ def main(argv=None):
         elif args.accion == "podar":
             done = resource_worktrees.prune(args.repo)
             print("Registros huérfanos quitados en: " + (", ".join(done) or "ninguno"))
+        elif args.accion == "aligerar":
+            from concurrent.futures import ThreadPoolExecutor
+            rows = {r["path"]: r for r in resource_worktrees.inventory(args.repo)}
+            paths = [str(Path(p).expanduser().resolve()) for p in args.rutas] or [p for p, r in rows.items() if r["clase"] in ("cerrable", "revisar")]
+            def one(path):
+                try:
+                    return resource_worktrees.lighten(path, args.simular, rows.get(path)), None
+                except (ValueError, subprocess.SubprocessError, OSError) as error:
+                    return None, str(error)
+            total = failed = 0
+            with ThreadPoolExecutor(4) as pool:
+                for res, err in pool.map(one, paths):
+                    if err:
+                        failed += 1
+                        print(err, file=sys.stderr)
+                    elif res[0]:
+                        total += res[0]
+                        print(res[1], flush=True)
+            print(f"Total: {total / 1048576:.1f} GB {'recuperables' if args.simular else 'liberados'} en {len(paths)} worktrees.")
+            return 1 if failed else 0
         else:
             targets = args.rutas or ([r["path"] for r in resource_worktrees.inventory(args.repo) if r["clase"] == "cerrable"] if args.cerrables else [])
             if not targets:

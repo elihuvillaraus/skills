@@ -36,7 +36,8 @@ class LightenTests(unittest.TestCase):
         (self.wt / "tracked_dir" / "node_modules").mkdir()  # no ignorado por git: no se toca
         self.wt_in = self.wt / "tracked_dir" / "node_modules"
         (self.wt_in / "g").write_text("z")
-        os.utime(self.wt, (1, 1))  # sin actividad reciente
+        for f in ("feat.txt", "src", "tracked_dir"):
+            os.utime(self.wt / f, (1, 1))  # sin actividad reciente
 
     def tearDown(self):
         self.t.cleanup()
@@ -98,11 +99,19 @@ class LightenNativeTests(LightenTests):
             (self.wt / d).mkdir(parents=True)
             (self.wt / d / "f").write_text("y")
         (self.wt / ".gitignore").write_text("/node_modules\n.next\n/apps/mobile/ios\nbuild/\n")
-        os.utime(self.wt, (1, 1))
+        for f in (".gitignore", "apps", "mobile"):
+            os.utime(self.wt / f, (1, 1))
         w.lighten(str(self.wt))
         self.assertFalse((self.wt / "apps/mobile/ios").exists())
         self.assertFalse((self.wt / "mobile/build").exists())
         self.assertTrue((self.wt / "src/keep.ts").exists())
+
+
+class ActivityTests(LightenTests):
+    def test_deleting_generated_dirs_does_not_count_as_activity(self):
+        w.lighten(str(self.wt))  # cambia la fecha de la raíz
+        row = next(iter(w.inspect(self.repo, set(), only=str(self.wt))))
+        self.assertEqual(row["clase"], "revisar")
 
 
 if __name__ == "__main__":

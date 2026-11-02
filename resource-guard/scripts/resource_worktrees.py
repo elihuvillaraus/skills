@@ -99,7 +99,10 @@ def inspect(repo, cwds, now=None, only=None):
         tracked = [l for l in status.splitlines() if not l.startswith("??")]
         untracked = [l for l in status.splitlines() if l.startswith("??")]
         ts = int((git(path, "log", "-1", "--format=%ct") or "0").strip() or 0)
-        mtime = max(ts, int(os.stat(path).st_mtime))
+        # Actividad = último commit o última edición de un archivo con cambios. No la fecha de la carpeta raíz:
+        # borrar node_modules (aligerar) la actualiza y haría parecer activo un worktree abandonado.
+        changed = [os.path.join(path, l[3:].split(" -> ")[-1].strip('"')) for l in status.splitlines()]
+        mtime = max([ts] + [int(os.stat(f).st_mtime) for f in changed if os.path.exists(f)])
         age = int((now - mtime) // 86400)
         in_use = any(c == path or c.startswith(path + "/") for c in cwds)
         remote = backed_up(path)

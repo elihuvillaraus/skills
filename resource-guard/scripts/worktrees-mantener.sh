@@ -7,8 +7,8 @@ LOG="$HOME/Library/Logs/worktrees-mantener.log"
 CACHE="$HOME/Library/Application Support/resource-guard/worktrees.json"
 {
   echo "== $(date '+%F %T')"
-  recursos worktrees cerrar --cerrables 2>&1 | tail -20
-  recursos worktrees aligerar 2>&1 | tail -5
+  recursos worktrees cerrar --cerrables 2>&1 | grep -v "^No se cierra"
+  recursos worktrees aligerar 2>&1 | grep -v "^No se aligera"
   recursos worktrees podar 2>&1
   mkdir -p "$(dirname "$CACHE")"
   recursos worktrees --json > "$CACHE.tmp" 2>/dev/null && mv "$CACHE.tmp" "$CACHE"
