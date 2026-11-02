@@ -2,7 +2,7 @@
 # Mantenimiento periódico de worktrees (launchd agency.marketinc.worktrees-mantener, cada 6 h).
 # Cierra los cerrables (limpios y respaldados en remoto), aligera node_modules/builds de los inactivos,
 # refresca el caché del aviso de sesión y avisa si el disco baja de 60 GB libres. Nunca toca trabajo sin commit.
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 LOG="$HOME/Library/Logs/worktrees-mantener.log"
 CACHE="$HOME/Library/Application Support/resource-guard/worktrees.json"
 {
