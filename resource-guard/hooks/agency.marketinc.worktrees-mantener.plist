@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>agency.marketinc.worktrees-mantener</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/worktrees-mantener.sh</string></array>
+  <key>StartInterval</key><integer>21600</integer>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>15</integer>
+  <key>StandardErrorPath</key><string>/Users/elihuvillaraus/Library/Logs/worktrees-mantener.err</string>
+</dict></plist>

@@ -2,12 +2,13 @@
 
 Clases:
   huerfano  registro sin carpeta; `podar` lo quita (git worktree prune, solo metadatos).
-  cerrable  su HEAD ya está en la rama principal (ancestro o todos los commits aplicados),
+  cerrable  su HEAD ya está en una rama remota o en la principal (ancestro o todos los commits aplicados),
             sin cambios rastreados ni archivos sin seguimiento, y ningún proceso lo usa.
   activo    algún proceso tiene su cwd dentro, o hubo commit/cambio en los últimos 7 días.
   revisar   todo lo demás: trabajo sin mergear o cambios sin commit. Nunca se cierra solo.
 """
 import os
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -62,6 +63,12 @@ def main_ref(repo):
     return None
 
 
+def backed_up(path):
+    """HEAD alcanzable desde alguna rama remota (p. ej. origin/feat/v1): cerrar no pierde commits."""
+    out = git(path, "for-each-ref", "--contains", "HEAD", "--count=1", "--format=%(refname:short)", "refs/remotes")
+    return (out or "").strip() or None
+
+
 def merged(path, ref):
     if not ref:
         return False
@@ -71,7 +78,7 @@ def merged(path, ref):
     return cherry is not None and cherry.strip() != "" and all(l.startswith("-") for l in cherry.splitlines())
 
 
-def inspect(repo, cwds, now=None):
+def inspect(repo, cwds, now=None, only=None):
     now = now or time.time()
     ref = main_ref(repo)
     out = git(repo, "worktree", "list", "--porcelain") or ""
@@ -79,7 +86,7 @@ def inspect(repo, cwds, now=None):
     for i, block in enumerate(out.strip().split("\n\n")):
         rec = dict((l.split(" ", 1) + [""])[:2] for l in block.splitlines())
         path = rec.get("worktree")
-        if i == 0 or not path:
+        if i == 0 or not path or (only and path != only):
             continue  # el checkout principal nunca es candidato
         row = {"repo": repo.name, "path": path, "branch": rec.get("branch", "(detached)").replace("refs/heads/", ""),
                "locked": "locked" in rec}
@@ -94,12 +101,13 @@ def inspect(repo, cwds, now=None):
         mtime = max(ts, int(os.stat(path).st_mtime))
         age = int((now - mtime) // 86400)
         in_use = any(c == path or c.startswith(path + "/") for c in cwds)
-        is_merged = row["branch"] != "(detached)" and merged(path, ref)
+        remote = backed_up(path)
+        is_merged = bool(remote) or (row["branch"] != "(detached)" and merged(path, ref))
         row.update(dias=age, cambios=len(tracked), sin_seguimiento=len(untracked), mergeado=is_merged, en_uso=in_use)
         if in_use:
             row.update(clase="activo", motivo="un proceso lo tiene abierto")
         elif is_merged and not tracked and not untracked and not row["locked"]:
-            row.update(clase="cerrable", motivo=f"mergeado en {ref} y limpio")
+            row.update(clase="cerrable", motivo=f"{'en ' + remote if remote else 'mergeado en ' + str(ref)} y limpio")
         elif age <= ACTIVE_DAYS:
             row.update(clase="activo", motivo=f"actividad hace {age} días")
         else:
@@ -125,7 +133,7 @@ def close(path):
     if not common:
         raise ValueError(f"{path} no es un worktree de git.")
     repo = Path(common.strip()).parent
-    row = next((r for r in inspect(repo, process_cwds()) if r["path"] == path), None)
+    row = next(iter(inspect(repo, process_cwds(), only=path)), None)
     if not row:
         raise ValueError(f"{path} no es un worktree enlazado de {repo.name} (el checkout principal no se cierra).")
     if row["clase"] != "cerrable":
@@ -140,6 +148,53 @@ def close(path):
     if r.returncode != 0:
         raise ValueError(r.stderr.strip())
     return f"Cerrado {path} (rama {row['branch']} conservada)."
+
+
+# Regenerables: dependencias, cachés de build y proyectos nativos de Expo CNG (prebuild los recrea).
+LIGHTEN = {"node_modules", ".next", ".turbo", "build", ".expo", "Pods", ".gradle", "ios", "android", "DerivedData"}
+
+
+def _du_kb(path):
+    out = subprocess.run(["du", "-sk", path], capture_output=True, text=True).stdout.split()
+    return int(out[0]) if out else 0
+
+
+def lighten_targets(path):
+    """Carpetas regenerables (LIGHTEN) hasta 3 niveles, solo si git las ignora y no rastrea nada dentro."""
+    found = []
+    base = Path(path)
+    for dirpath, dirnames, _ in os.walk(base):
+        depth = len(Path(dirpath).relative_to(base).parts)
+        hits = [d for d in dirnames if d in LIGHTEN]
+        for d in hits:
+            full = os.path.join(dirpath, d)
+            ignored = subprocess.run(["git", "-C", path, "check-ignore", "-q", full]).returncode == 0
+            if ignored and not (git(path, "ls-files", "--", full) or "").strip():  # nada rastreado dentro
+                found.append(full)
+        dirnames[:] = [d for d in dirnames if d not in LIGHTEN and d != ".git"] if depth < 3 else []
+    return found
+
+
+def lighten(path, dry_run=False, row=None):
+    """Borra las carpetas LIGHTEN ignoradas de un worktree `cerrable` o `revisar`.
+    No toca código, commits ni cambios; `pnpm install` lo regenera. Nunca sobre `activo`."""
+    path = str(Path(path).expanduser().resolve())
+    common = git(path, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    if not common:
+        raise ValueError(f"{path} no es un worktree de git.")
+    repo = Path(common.strip()).parent
+    row = next(iter(inspect(repo, process_cwds(), only=path)), None)
+    if not row:
+        raise ValueError(f"{path} no es un worktree enlazado de {repo.name}.")
+    if row["clase"] not in ("cerrable", "revisar"):
+        raise ValueError(f"No se aligera {path}: {row['clase']} — {row['motivo']}.")
+    targets = lighten_targets(path)
+    kb = sum(_du_kb(t) for t in targets)
+    if not dry_run:
+        for t in targets:
+            shutil.rmtree(t)
+    verb = "Liberaría" if dry_run else "Liberados"
+    return kb, f"{verb} {kb / 1048576:.2f} GB en {path} ({len(targets)} carpetas)."
 
 
 def prune(selected=None):

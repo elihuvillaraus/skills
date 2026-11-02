@@ -1,0 +1,23 @@
+#!/bin/bash
+# SessionStart: muestra al usuario cuántos worktrees de este repo están cerrables o por revisar,
+# leyendo el caché del último inventario, y refresca el caché en segundo plano (tarda ~1-2 min).
+CACHE="$HOME/Library/Application Support/resource-guard/worktrees.json"
+cat >/dev/null  # consumir stdin del hook
+common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || exit 0
+repo=$(basename "$(dirname "$common")")
+age=$(( $(date +%s) - $(stat -f %m "$CACHE" 2>/dev/null || echo 0) ))
+if [ "$age" -gt 3600 ]; then
+  (nice -n 15 "$HOME/.local/bin/recursos" worktrees --json > "$CACHE.tmp" 2>/dev/null && mv "$CACHE.tmp" "$CACHE") >/dev/null 2>&1 &
+  disown
+fi
+[ -f "$CACHE" ] || exit 0
+python3 - "$CACHE" "$repo" <<'PY'
+import json, shutil, sys
+free = shutil.disk_usage("/System/Volumes/Data").free / 1e9
+rows = [r for r in json.load(open(sys.argv[1])) if r["repo"] == sys.argv[2]]
+c = {k: sum(r["clase"] == k for r in rows) for k in ("cerrable", "huerfano", "revisar")}
+if c["cerrable"] + c["huerfano"] >= 1 or c["revisar"] >= 5 or free < 60:
+    msg = (f"Disco libre: {free:.0f} GB. Worktrees de {sys.argv[2]}: {c['cerrable']} cerrables, {c['huerfano']} huérfanos, {c['revisar']} por revisar. "
+           "Ver: recursos worktrees --repo .  ·  Cerrar los seguros: recursos worktrees cerrar --repo . --cerrables")
+    print(json.dumps({"systemMessage": msg}))
+PY

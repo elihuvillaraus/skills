@@ -1,0 +1,37 @@
+#!/bin/bash
+# PreToolUse (Bash|Agent|EnterWorktree|Workflow): frena worktrees nuevos cuando el disco o el repo ya están saturados.
+# Por qué: el 2-nov-2026 había 267 worktrees (~650 GB aparentes) y el disco de datos al 99 %.
+# Umbrales: WT_GUARD_MIN_FREE_GB (60) y WT_GUARD_MAX_PER_REPO (12).
+input=$(cat)
+python3 - "$input" <<'PY'
+import json, os, re, shutil, subprocess, sys
+d = json.loads(sys.argv[1] or "{}")
+tool, ti = d.get("tool_name", ""), d.get("tool_input") or {}
+# Solo como comando real (inicio de línea o tras ; & | ( ), no como texto dentro de un heredoc o una cadena.
+CMD = re.compile(r"(?m)(?:^|[;&|(])\s*git(?:\s+-C\s+\S+)?\s+worktree\s+add\b")
+wants = (tool == "Bash" and CMD.search(ti.get("command") or "")) \
+     or (tool == "Agent" and ti.get("isolation") == "worktree") \
+     or tool == "EnterWorktree"
+if not wants:
+    sys.exit(0)
+cwd = d.get("cwd") or os.getcwd()
+free_gb = shutil.disk_usage("/System/Volumes/Data" if os.path.isdir("/System/Volumes/Data") else "/").free / 1e9
+out = subprocess.run(["git", "-C", cwd, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout
+count = max(0, out.count("\nworktree ") + out.startswith("worktree ") - 1)
+min_free = float(os.environ.get("WT_GUARD_MIN_FREE_GB", 60))
+max_repo = int(os.environ.get("WT_GUARD_MAX_PER_REPO", 12))
+why = []
+if free_gb < min_free:
+    why.append(f"quedan {free_gb:.0f} GB libres (mínimo {min_free:.0f})")
+if count >= max_repo:
+    why.append(f"este repo ya tiene {count} worktrees (máximo {max_repo})")
+if why:
+    msg = ("Worktree nuevo bloqueado: " + "; ".join(why) + ". Primero: `recursos worktrees cerrar --repo . --cerrables` "
+           "y `recursos worktrees aligerar --repo .`; reutiliza el worktree de la tarea (`recursos worktrees --repo . --todos`) "
+           "o trabaja en el checkout si nadie más lo edita. Regla: uno por tarea, nunca uno por subagente.")
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": msg}}))
+    sys.exit(0)
+note = ("Worktree: uno por tarea en ../<repo>-wt/<slug>; al integrar, `recursos worktrees cerrar <ruta>`. "
+        f"Disco libre {free_gb:.0f} GB, worktrees en el repo: {count}.")
+print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": note}}))
+PY
