@@ -15,9 +15,10 @@ from pathlib import Path
 
 GENERATED = {"node_modules", ".next", ".turbo", "dist", "build", ".expo", "coverage", ".cache",
              ".playwright-cli", "playwright-report", "test-results", "__pycache__", ".pytest_cache",
-             ".venv", "venv", "target", ".parcel-cache", ".vercel", "out"}
-GENERATED_SUFFIXES = (".tsbuildinfo", ".log", ".pyc")
-GENERATED_FILES = {".DS_Store", "next-env.d.ts"}
+             ".venv", "venv", "target", ".parcel-cache", ".vercel", "out", ".swc", ".impeccable", "ios", "android",
+             "Pods", ".gradle", "DerivedData"}
+GENERATED_SUFFIXES = (".tsbuildinfo", ".log", ".pyc", ".egg-info")
+GENERATED_FILES = {".DS_Store", "next-env.d.ts", "expo-env.d.ts"}
 ACTIVE_DAYS = 7
 
 
