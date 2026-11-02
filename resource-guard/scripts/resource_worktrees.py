@@ -196,7 +196,7 @@ def lighten(path, dry_run=False, row=None):
     kb = sum(_du_kb(t) for t in targets)
     if not dry_run:
         for t in targets:
-            shutil.rmtree(t)
+            os.unlink(t) if os.path.islink(t) else shutil.rmtree(t)  # node_modules enlazado: quitar el enlace
     verb = "Liberaría" if dry_run else "Liberados"
     return kb, f"{verb} {kb / 1048576:.2f} GB en {path} ({len(targets)} carpetas)."
 
