@@ -116,3 +116,70 @@ class ActivityTests(LightenTests):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArchiveTests(unittest.TestCase):
+    """archivar no pierde nada no regenerable; restaurar lo devuelve igual."""
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory()
+        base = Path(self.t.name).resolve()
+        self.repo, self.wt = base / "repo", base / "wt"
+        os.environ["RECURSOS_ARCHIVO"] = str(base / "archivo")
+        w.ARCHIVE = base / "archivo"
+        self.repo.mkdir()
+        g = ("git", "-c", "user.email=a@b", "-c", "user.name=a")
+        sh("git", "init", "-q", "-b", "main", cwd=self.repo)
+        (self.repo / ".gitignore").write_text("node_modules\n.env\n")
+        (self.repo / "a.txt").write_text("a")
+        (self.repo / "b.txt").write_text("b")
+        sh("git", "add", ".", cwd=self.repo)
+        sh(*g, "commit", "-q", "-m", "i", cwd=self.repo)
+        sh("git", "worktree", "add", "-q", "-b", "feat", str(self.wt), cwd=self.repo)
+        (self.wt / "c.txt").write_text("c")
+        sh("git", "add", "c.txt", cwd=self.wt)
+        sh(*g, "commit", "-q", "-m", "c", cwd=self.wt)  # commit sin mergear
+        (self.wt / "a.txt").write_text("a2")             # cambio
+        (self.wt / "b.txt").unlink()                     # borrado
+        (self.wt / "nuevo.md").write_text("n")           # sin seguimiento
+        (self.wt / ".env").write_text("S=1")             # ignorado no generado
+        (self.wt / "build").mkdir()
+        (self.wt / "build" / "o").write_text("x")        # sin seguimiento pero regenerable
+        (self.wt / "node_modules").mkdir()
+        (self.wt / "node_modules" / "m").write_text("m")
+        for f in self.wt.rglob("*"):
+            if ".git" not in f.parts:
+                os.utime(f, (1, 1))
+
+    def tearDown(self):
+        self.t.cleanup()
+
+    def test_round_trip(self):
+        msg = w.archive(str(self.wt))
+        self.assertIn("refs/archivo/", msg)
+        self.assertFalse(self.wt.exists())
+        w.restore(self.wt.name)
+        self.assertEqual((self.wt / "a.txt").read_text(), "a2")
+        self.assertFalse((self.wt / "b.txt").exists())
+        self.assertEqual((self.wt / "c.txt").read_text(), "c")
+        self.assertEqual((self.wt / "nuevo.md").read_text(), "n")
+        self.assertEqual((self.wt / ".env").read_text(), "S=1")
+        self.assertFalse((self.wt / "build").exists())
+        out = subprocess.run(["git", "-C", str(self.wt), "status", "--porcelain"], capture_output=True, text=True).stdout
+        self.assertEqual(sorted(out.splitlines()), [" D b.txt", " M a.txt", "?? nuevo.md"])
+
+    def test_dry_run_touches_nothing(self):
+        w.archive(str(self.wt), dry_run=True)
+        self.assertTrue((self.wt / "node_modules" / "m").exists())
+        self.assertIsNone(w.git(self.repo, "for-each-ref", "refs/archivo") or None)
+
+    def test_refuses_big_uncommitted_file(self):
+        with open(self.wt / "big.bin", "wb") as fh:
+            fh.truncate((w.MAX_FILE_MB + 1) * 1048576)
+        os.utime(self.wt / "big.bin", (1, 1))
+        with self.assertRaises(ValueError):
+            w.archive(str(self.wt))
+        self.assertTrue(self.wt.exists())
+
+    def test_refuses_main_checkout(self):
+        with self.assertRaises(ValueError):
+            w.archive(str(self.repo))

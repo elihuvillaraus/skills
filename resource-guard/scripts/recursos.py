@@ -1664,13 +1664,16 @@ def main(argv=None):
     log = sub.add_parser("log")
     log.add_argument("id")
     wt = sub.add_parser("worktrees", help="Inventario y cierre seguro de worktrees de git.")
-    wt.add_argument("accion", nargs="?", choices=["listar", "cerrar", "podar", "aligerar"], default="listar")
+    wt.add_argument("accion", nargs="?", choices=["listar", "cerrar", "podar", "aligerar", "archivar", "restaurar"], default="listar")
     wt.add_argument("rutas", nargs="*", help="cerrar: rutas de worktrees.")
     wt.add_argument("--repo", help="Limitar a un repo (cualquier ruta dentro de él).")
     wt.add_argument("--todos", action="store_true", help="listar: incluir los activos.")
     wt.add_argument("--cerrables", action="store_true", help="cerrar: todos los cerrables (de --repo o de todos los repos).")
     wt.add_argument("--json", action="store_true")
-    wt.add_argument("--simular", action="store_true", help="aligerar: solo medir, no borrar.")
+    wt.add_argument("--simular", action="store_true", help="aligerar/archivar: solo medir, no tocar nada.")
+    wt.add_argument("--revisar", action="store_true", help="archivar: todos los «revisar» y «cerrable» inactivos.")
+    wt.add_argument("--dias", type=int, default=14, help="archivar --revisar: solo con N días o más sin actividad (14).")
+    wt.add_argument("--ruta", help="restaurar: carpeta destino (por defecto la original).")
     panel = sub.add_parser("panel")
     panel.add_argument("--port", type=int, default=8769)
     panel.add_argument("--open", action="store_true")
@@ -1708,6 +1711,24 @@ def main(argv=None):
                         total += res[0]
                         print(res[1], flush=True)
             print(f"Total: {total / 1048576:.1f} GB {'recuperables' if args.simular else 'liberados'} en {len(paths)} worktrees.")
+            return 1 if failed else 0
+        elif args.accion == "restaurar":
+            if len(args.rutas) != 1:
+                raise ValueError("restaurar: indicar una ref (refs/archivo/...), su slug o la ruta original.")
+            print(resource_worktrees.restore(args.rutas[0], args.ruta))
+        elif args.accion == "archivar":
+            targets = args.rutas or ([r["path"] for r in resource_worktrees.inventory(args.repo)
+                                      if r["clase"] in ("revisar", "cerrable") and r.get("dias", 0) >= args.dias] if args.revisar else [])
+            if not targets:
+                raise ValueError("Indicar rutas o --revisar.")
+            failed = 0
+            for path in targets:
+                try:
+                    print(resource_worktrees.archive(path, args.simular), flush=True)
+                except (ValueError, subprocess.SubprocessError, OSError) as error:
+                    failed += 1
+                    print(str(error), file=sys.stderr, flush=True)
+            print(f"{len(targets) - failed} de {len(targets)} {'archivables' if args.simular else 'archivados'}.")
             return 1 if failed else 0
         else:
             targets = args.rutas or ([r["path"] for r in resource_worktrees.inventory(args.repo) if r["clase"] == "cerrable"] if args.cerrables else [])
