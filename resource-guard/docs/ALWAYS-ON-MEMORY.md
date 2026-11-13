@@ -34,3 +34,12 @@ Updated: 2026-10-28 17:23 · Status: DONE
 - Related tasks: US001–US004 implemented. Engram651 is an intermediate checkpoint; final delivery entry supersedes it. Bandeja/backlog tools unavailable; no updates claimed. Leave unrelated untracked skill folders untouched.
 
 Continuation found mixed SI/binary disk formatting; exact regression failed then passed. DockerDisplay.bytes now delegates existingstorageBytes; measured bytes/actions unchanged.71Swift pass, prior322Python unchanged. Eight affected recaptures reviewedship in units-review.md. Installed0.7.1 signature/engine verified; backup0.7 retained. Commit follow-up records this state, final Engram records hash.
+
+
+## 2026-10-29 — Limpieza autorizada de simuladores e incidente del Mac
+- Usuario autorizó conservar iPhone18Pro B014F968-AFD7-40CC-BA1D-EACAE686F232 e iPhone18ProMax8AD926A5-5F39-4C80-BEBF-1EA8FF10537F y eliminar los otros24 del manifiesto cleanup-review-20261028.json. Ejecutado simctl delete por UDID con identidad/Shutdown y ausencia de Maestro/xcodebuild comprobadas. Quedan exactamente2. Carpeta61.302→16.046GB asignados. Observación posterior libre195.839→238.601GB (+42.762GB); no atribución física exclusiva por APFS/actividad concurrente.
+- Auditoría: resource-guard/docs/tasks/disk-recovery/simulator-cleanup-execution-20261029.json. Informe incident-review-20261029.html/.json, copiado al espejo.
+- Último arranque28oct21:36:10EDT; WindowServer/loginwindow/Finder/WallpaperAgent siguen desde21:37. No causa de reinicio reciente establecida. .contents.panic es14sept, no actual.
+- WallpaperAgent29oct10:53:25: fallos caché NSCocoaErrorDomain4 y displaydescriptor CoreGraphicsErrorDomain1011. JPEG fondo existe y es válido; plist218Spaces/30Displays. Compatible con problema gráfico/configuración; sin prueba de causa. No se modificaron preferencias/servicios. Falta hora incidente del usuario.
+- Discord firma válida/notarizado, no crash nombrado en ubicaciones revisadas; SIP/Gatekeeper activos/XProtect presente; revisión limitada de LaunchAgents sin evidencia positiva malware. No equivale a descarte exhaustivo.
+- Docker truth-ch-bench y volumen70.06GB siguen sin autorización específica de borrado: conservar. Ninguna carga Docker ni sesión de usuario modificada.

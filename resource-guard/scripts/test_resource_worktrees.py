@@ -200,3 +200,12 @@ class ArchiveTests(unittest.TestCase):
     def test_refuses_main_checkout(self):
         with self.assertRaises(ValueError):
             w.archive(str(self.repo))
+
+
+class GeneratedNamesTests(unittest.TestCase):
+    def test_build_caches_are_generated(self):
+        from resource_worktrees import generated
+        for rel in ("walloy-app/.next-walk2", "apps/agent/.output", "packages/db/src/generated", "dev-runtime", ".next"):
+            self.assertTrue(generated(rel), rel)
+        for rel in (".env", ".well-known", "traces", ".nextrc"):
+            self.assertFalse(generated(rel), rel)

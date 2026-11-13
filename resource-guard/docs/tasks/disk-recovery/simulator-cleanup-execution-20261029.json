@@ -1,0 +1,216 @@
+{
+  "started_at": "2026-10-29T14:09:54.498018-04:00",
+  "authorization": "User 2026-10-29: Si autorizo, conservamos 2, eliminamos los otros",
+  "source_plan": "cleanup-review-20261028.json",
+  "preserved": [
+    {
+      "id": "8AD926A5-5F39-4C80-BEBF-1EA8FF10537F",
+      "name": "iPhone 18 Pro Max",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+      "operation": "preserve",
+      "path": "/Users/elihuvillaraus/Library/Developer/CoreSimulator/Devices/8AD926A5-5F39-4C80-BEBF-1EA8FF10537F"
+    },
+    {
+      "id": "B014F968-AFD7-40CC-BA1D-EACAE686F232",
+      "name": "iPhone 18 Pro",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+      "operation": "preserve",
+      "path": "/Users/elihuvillaraus/Library/Developer/CoreSimulator/Devices/B014F968-AFD7-40CC-BA1D-EACAE686F232"
+    }
+  ],
+  "free_before": 195838570496,
+  "simulator_allocated_before": 61302087680,
+  "results": [
+    {
+      "id": "14914372-02CF-4F01-B778-753C3F2F8A84",
+      "name": "FitIQ Watch Tour",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "1751E799-185B-4C4D-9F8F-2ABE7D1BBC0D",
+      "name": "bc-e2e",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "23882CA9-7A11-4415-8631-B0501610272D",
+      "name": "iPhone Air",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "25D5FE77-67E7-46A0-B3CE-A39752EC0E2D",
+      "name": "iPad Air 13-inch (M4)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "26402912-CEC3-49B5-951F-9F077D7FCCC4",
+      "name": "FitIQ Watch Tour W",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "2D70D12F-2452-4F2E-AADC-F21EE7390F6E",
+      "name": "Apple Watch Series 12 (42mm)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "3A787921-5B36-4044-81F0-E514F992E650",
+      "name": "iPad (A16)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "48685282-DD96-4E6B-BFAA-BA9649BC0906",
+      "name": "Monis iOS27",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "4913CA0D-D715-4AFF-85AA-F313E8428569",
+      "name": "Apple TV 4K (3rd generation) (at 1080p)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "4B6E01BB-503C-4FC0-8195-4822F44E86E0",
+      "name": "ralph-bug",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "50E36205-6F51-4D17-9B9A-31A13F7D13A4",
+      "name": "Apple Watch SE 3 (44mm)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "560F852E-AF31-4288-9B2A-A115228BF0F5",
+      "name": "Apple Watch Series 12 (46mm)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "77D9541E-CD86-40CB-B704-ED127D9E8950",
+      "name": "iPad mini (A17 Pro)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "7DD29B65-745F-49FC-8277-42C3A574EA78",
+      "name": "iPad Air 11-inch (M4)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "82D99843-656B-4862-B3CB-E55E01CA5845",
+      "name": "Apple TV 4K (3rd generation)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "869688B9-47F9-4631-8E9F-8A56BD48BDAE",
+      "name": "iPad Pro 11-inch (M5)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "8F31047C-D328-4337-B609-2BFC4047984E",
+      "name": "iPhone 17",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "C4B9B2AF-3B30-42D3-BC4E-4D9D936454A6",
+      "name": "Apple Watch Ultra 4 (49mm)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "CF4E64C9-DD84-4175-9C00-FF889D7BE4E1",
+      "name": "FitIQ Fidelity 2",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "D579D225-FA20-4B4A-9986-884E078EA46F",
+      "name": "iPhone 17e",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "D6403178-A78A-4009-9004-10C29C38882A",
+      "name": "iPad Pro 13-inch (M5)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "DDDCF97A-E4DC-4716-975D-7EDE8B5C2444",
+      "name": "MIDO QA",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "E013E023-FC07-48F5-BE97-F7F84457F36C",
+      "name": "Apple Watch SE 3 (40mm)",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "id": "E25F1E9E-4F6C-4D45-8CDD-3235D7B80712",
+      "name": "FitIQ Walk",
+      "state": "deleted",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "finished_at": "2026-10-29T14:10:25.471066-04:00",
+  "remaining_devices": [
+    {
+      "id": "B014F968-AFD7-40CC-BA1D-EACAE686F232",
+      "name": "iPhone 18 Pro",
+      "state": "Shutdown"
+    },
+    {
+      "id": "8AD926A5-5F39-4C80-BEBF-1EA8FF10537F",
+      "name": "iPhone 18 Pro Max",
+      "state": "Shutdown"
+    }
+  ],
+  "free_after": 199922384896,
+  "simulator_allocated_after": 16045973504,
+  "all_preserved_present": true,
+  "deleted_targets_absent": true,
+  "post_observation": {
+    "recorded_at": "2026-10-29T14:12:39.789658-04:00",
+    "free_bytes": 238601154560,
+    "free_delta_from_before": 42762584064,
+    "note": "Later observation after cleanup; concurrent filesystem activity means not exclusive causal accounting."
+  }
+}

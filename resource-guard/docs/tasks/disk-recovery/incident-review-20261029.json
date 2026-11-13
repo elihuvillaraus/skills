@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-10-29T14:12:39.789658-04:00",
+  "boot_local": "2026-10-28 21:36:10 -0400",
+  "core_processes_since": "2026-10-28 21:37",
+  "no_later_boot_observed": true,
+  "recent_reboot_cause": "not established",
+  "wallpaper": {
+    "image_exists": true,
+    "image_valid_jpeg": true,
+    "image_dimensions": "1920x1080",
+    "image_bytes": 123248,
+    "configuration_spaces": 218,
+    "configuration_displays": 30,
+    "configuration_image_references": 674,
+    "error_local": "2026-10-29 10:53:25 -0400",
+    "errors": [
+      "Could not cache desktop settings view model: NSCocoaErrorDomain (4)",
+      "No display descriptor: CoreGraphicsErrorDomain (1011)"
+    ],
+    "interpretation": "Compatible with display/cache coordination failure; does not establish root cause. No settings changed."
+  },
+  "security": {
+    "Discord_signature_valid": true,
+    "Discord_notarized": true,
+    "Discord_named_crash_report_found": false,
+    "SIP_enabled": true,
+    "Gatekeeper_enabled": true,
+    "XProtect_present": true,
+    "firewall_enabled": false,
+    "malware_positive_evidence_found": false,
+    "scope": "Limited persistence, signatures and diagnostics review; not an exhaustive malware scan."
+  },
+  "simulator_cleanup": {
+    "deleted": 24,
+    "remaining": [
+      {
+        "id": "B014F968-AFD7-40CC-BA1D-EACAE686F232",
+        "name": "iPhone 18 Pro",
+        "state": "Shutdown"
+      },
+      {
+        "id": "8AD926A5-5F39-4C80-BEBF-1EA8FF10537F",
+        "name": "iPhone 18 Pro Max",
+        "state": "Shutdown"
+      }
+    ],
+    "allocated_before": 61302087680,
+    "allocated_after": 16045973504,
+    "observed_free_before": 195838570496,
+    "observed_free_after_immediate": 199922384896,
+    "observed_free_now": 238601154560,
+    "data_volume_snapshots_found": false,
+    "recovery_limit": "Allocated directory sizes are not exclusive APFS physical bytes. Exact cause of smaller free-space delta not established."
+  },
+  "unchanged": [
+    "Docker volumes/images/containers",
+    "wallpaper settings",
+    "security settings",
+    "user sessions"
+  ],
+  "limits": [
+    "Exact incident time still pending user response.",
+    "Broad log queries timed out; narrow intervals were accessible.",
+    "No recent matching kernel-panic report found; .contents.panic refers to2026-09-14.",
+    "JetsamEvent2026-10-28 22:26 names stickersd per-process-limit; not evidence of reboot cause."
+  ]
+}

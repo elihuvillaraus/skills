@@ -19,7 +19,7 @@ from pathlib import Path
 GENERATED = {"node_modules", ".next", ".turbo", "dist", "build", ".expo", "coverage", ".cache",
              ".playwright-cli", "playwright-report", "test-results", "__pycache__", ".pytest_cache",
              ".venv", "venv", "target", ".parcel-cache", ".vercel", "out", ".swc", ".impeccable", "ios", "android",
-             "Pods", ".gradle", "DerivedData"}
+             "Pods", ".gradle", "DerivedData", ".output", "generated", "dev-runtime", "sandbox-cache"}
 GENERATED_SUFFIXES = (".tsbuildinfo", ".log", ".pyc", ".egg-info")
 GENERATED_FILES = {".DS_Store", "next-env.d.ts", "expo-env.d.ts"}
 ACTIVE_DAYS = 7
@@ -27,7 +27,8 @@ ACTIVE_DAYS = 7
 
 def generated(rel):
     name = Path(rel).name
-    return name in GENERATED or name in GENERATED_FILES or name.endswith(GENERATED_SUFFIXES)
+    # .next-<alias> (p. ej. .next-walk2): segundo distDir de Next, igual de regenerable que .next.
+    return name in GENERATED or name in GENERATED_FILES or name.endswith(GENERATED_SUFFIXES) or name.startswith(".next-")
 
 
 def roots():
