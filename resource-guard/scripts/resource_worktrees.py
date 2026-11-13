@@ -261,6 +261,17 @@ def _plan(path):
                 big.append(f)
             else:
                 keep.append(f)
+    # Archivos en el índice real pero no en HEAD (git add, add -N, renombres): ni `ls-files --others` ni `add -u`
+    # sobre un índice leído de HEAD los ven. El 12-nov-2026 así se perdió la edición de un archivo renombrado.
+    in_head = set(_z(path, "ls-tree", "-r", "-z", "--name-only", "HEAD"))
+    for f in _z(path, "ls-files", "-z"):
+        full = os.path.join(path, f)
+        if f in in_head or f in keep or not os.path.lexists(full):
+            continue
+        if os.path.isfile(full) and not os.path.islink(full) and os.path.getsize(full) > MAX_FILE_MB * 1048576:
+            big.append(f)
+        else:
+            keep.append(f)
     ignored = []
     for line in (git(path, "status", "--porcelain", "--ignored", "--untracked-files=normal") or "").splitlines():
         if line.startswith("!!") and not _gen_path(line[3:].strip('"')):

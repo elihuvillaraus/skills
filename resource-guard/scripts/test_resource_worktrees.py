@@ -167,6 +167,23 @@ class ArchiveTests(unittest.TestCase):
         out = subprocess.run(["git", "-C", str(self.wt), "status", "--porcelain"], capture_output=True, text=True).stdout
         self.assertEqual(sorted(out.splitlines()), [" D b.txt", " M a.txt", "?? nuevo.md"])
 
+    def test_keeps_index_only_files(self):
+        """Nuevos en el índice: staged (A), intent-to-add (add -N) y renombrado con edición (RM)."""
+        (self.wt / "staged.ts").write_text("s")
+        (self.wt / "ita.ts").write_text("i")
+        sh("git", "add", "staged.ts", cwd=self.wt)
+        sh("git", "add", "-N", "ita.ts", cwd=self.wt)
+        sh("git", "mv", "c.txt", "c2.txt", cwd=self.wt)
+        (self.wt / "c2.txt").write_text("c-editado")
+        for f in ("staged.ts", "ita.ts", "c2.txt"):
+            os.utime(self.wt / f, (1, 1))
+        w.archive(str(self.wt))
+        w.restore(self.wt.name)
+        self.assertEqual((self.wt / "staged.ts").read_text(), "s")
+        self.assertEqual((self.wt / "ita.ts").read_text(), "i")
+        self.assertEqual((self.wt / "c2.txt").read_text(), "c-editado")
+        self.assertFalse((self.wt / "c.txt").exists())
+
     def test_dry_run_touches_nothing(self):
         w.archive(str(self.wt), dry_run=True)
         self.assertTrue((self.wt / "node_modules" / "m").exists())
