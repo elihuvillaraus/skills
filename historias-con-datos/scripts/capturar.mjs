@@ -40,6 +40,18 @@ for (const c of casos) {
   const ids = await page.$$eval(".paso", (ps) => ps.map((p) => p.id));
   const etiqueta = `${c.w}-${c.tema}${c.rm ? "-rm" : ""}`;
   const problemas = [];
+  // Modo dirección: todo dentro de la primera pantalla, sin scroll y sin recortes internos.
+  const dir = await page.$('[data-modo="direccion"]');
+  if (dir) {
+    await page.waitForTimeout(c.rm ? 250 : 1100);
+    const r = await dir.evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      const fuera = [...el.querySelectorAll("*")].filter((x) => { const q = x.getBoundingClientRect(); return q.height && (q.bottom > innerHeight + 1 || q.right > innerWidth + 1); });
+      return { bajo: Math.round(b.bottom - innerHeight), recorte: el.scrollHeight - el.clientHeight, fuera: fuera.length };
+    });
+    if (r.bajo > 1 || r.recorte > 1 || r.fuera) problemas.push(`modo dirección no cabe en ${c.w}×${c.h} (sobra ${Math.max(r.bajo, r.recorte)} px, ${r.fuera} elementos fuera)`);
+    await page.screenshot({ path: join(out, `${etiqueta}-direccion.png`) });
+  }
   for (const [i, id] of ids.entries()) {
     // Coloca el centro de la tarjeta sobre la línea de activación de la plantilla
     // (50 % en escritorio, 75 % en móvil ≤ 860 px), que es donde la lee una persona.

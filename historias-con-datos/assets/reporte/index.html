@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A dónde va una llamada</title>
+<meta name="description" content="Plantilla de reporte: modo dirección y scrollytelling con ECharts. Datos de ejemplo.">
+<style>
+/* Tokens copiados de speechlytics apps/web/src/app/globals.css y styles/presets/cohere.css
+   (TRUTH, preset Cohere). En otra plataforma, sustituye SÓLO este bloque por sus tokens.
+   Vale cualquier color CSS (oklch incluido): el motor los resuelve a rgba() con una sonda y un
+   lienzo, igual que leerTokens() de components/cohere/charts/echart.tsx. */
+:root {
+  --background: #ffffff;
+  --foreground: #212121;
+  --muted-foreground: #616161;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --viz-2: #1c64d7;            /* acento "info": énfasis neutro */
+  --viz-3: #e4573f;            /* acento "riesgo": hallazgo */
+  --viz-mute: #c9c9d1;         /* contexto: todo lo que no es el punto */
+  --nodo: #8a8a94;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111116;
+    --foreground: #edebe6;
+    --muted-foreground: #93939f;
+    --card: #17171c;
+    --border: #2f2f36;
+    --viz-2: #3375e3;
+    --viz-3: #e05c45;
+    --viz-mute: #45454f;
+    --nodo: #7a7a86;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--background); color: var(--foreground);
+  font: 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.ejemplo {
+  display: inline-block; white-space: nowrap; padding: 3px 8px; border: 1px solid currentColor; border-radius: 4px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+}
+.cifra { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-variant-numeric: tabular-nums; }
+.cifra .marca { align-self: center; width: 12px; height: 12px; border-radius: 2px; flex: none; background: var(--viz-mute); }
+.cifra[data-acento="info"] .marca { background: var(--viz-2); }
+.cifra[data-acento="riesgo"] .marca { background: var(--viz-3); }
+.cifra .n { font-weight: 600; letter-spacing: -.01em; }
+.cifra .resto { color: var(--muted-foreground); }
+
+/* ── Modo dirección: todo lo necesario en una pantalla, sin scroll ── */
+.direccion {
+  height: 100dvh; min-height: 560px; max-width: 1180px; margin: 0 auto; padding: 32px 24px 24px;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr;
+  gap: 20px 48px; align-items: start;
+}
+.direccion .cabeza { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.direccion .cabeza .reporte { font-weight: 600; font-size: 14px; }
+.direccion .lado { display: flex; flex-direction: column; gap: 22px; align-self: center; }
+.direccion h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -.02em; margin: 0; font-weight: 600; }
+.direccion .lede { margin: 0; color: var(--muted-foreground); max-width: 44ch; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.kpi { border-top: 1px solid var(--border); padding-top: 10px; margin: 0; }
+.kpi dt { color: var(--muted-foreground); margin: 0 0 6px; }
+.kpi dd { margin: 0; }
+.kpi .n { font-size: 28px; }
+.kpi .resto { font-size: 13px; }
+.direccion .grafico-dir { align-self: center; min-width: 0; }
+.direccion .grafico-dir .titulo { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.direccion .grafico-dir .sub { color: var(--muted-foreground); margin: 0 0 8px; }
+#grafico-direccion { width: 100%; height: min(44dvh, 340px); }
+.seguir { color: var(--foreground); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.seguir:hover { text-decoration-thickness: 2px; }
+.seguir:focus-visible { outline: 2px solid var(--viz-2); outline-offset: 3px; border-radius: 2px; }
+
+/* ── Scrollytelling: texto a la IZQUIERDA, gráfico fijo a la DERECHA ── */
+.historia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 48px; max-width: 1180px; margin: 0 auto; padding: 0 24px; border-top: 1px solid var(--border); }
+.pasos { padding: 30dvh 0 40dvh; }
+.escena { position: sticky; top: 0; height: 100dvh; display: flex; align-items: center; z-index: 1; }
+.escena figure { margin: 0; width: 100%; }
+.escena figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.escena figcaption .titulo { font-size: 14px; font-weight: 600; }
+.escena figcaption .sub { color: var(--muted-foreground); }
+#grafico { width: 100%; height: min(68dvh, 560px); }
+.escena .pie { margin: 10px 0 0; font-size: 12px; color: var(--muted-foreground); max-width: 70ch; }
+
+.paso { min-height: 85dvh; display: flex; align-items: center; }
+.tarjeta { border-left: 2px solid var(--border); padding: 4px 0 4px 20px; max-width: 42ch; opacity: .35; transition: opacity .5s var(--ease), border-color .5s var(--ease); }
+.paso.activo .tarjeta { opacity: 1; border-left-color: var(--foreground); }
+.tarjeta .num { color: var(--muted-foreground); margin: 0 0 10px; }
+.tarjeta h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.12; letter-spacing: -.01em; margin: 0 0 14px; font-weight: 600; }
+.tarjeta p { margin: 0 0 12px; }
+.tarjeta .cifra { margin-top: 18px; }
+.tarjeta .cifra .n { font-size: 34px; }
+.tarjeta .cifra .resto { font-size: 15px; }
+
+/* Tabla: la misma información sin gráfico (accesibilidad, impresión, sin JS) */
+.tabla { max-width: 1180px; margin: 0 auto; padding: 64px 24px 32px; }
+.tabla h2 { font-size: 22px; margin: 0 0 4px; }
+.tabla .sub { color: var(--muted-foreground); margin: 0 0 20px; font-size: 14px; }
+.tabla .desliza { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; color: var(--muted-foreground); font-size: 12px; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+footer { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; color: var(--muted-foreground); font-size: 13px; }
+.aviso-datos { display: none; margin: 16px 0; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--viz-3) 20%, transparent); background: color-mix(in srgb, var(--viz-3) 10%, transparent); border-radius: 6px; }
+
+/* Móvil. Dirección: apilado y compacto, sigue sin scroll. Historia: el gráfico arriba, fijo y POR
+   ENCIMA; las tarjetas se leen en la mitad libre de abajo y se esconden bajo el gráfico al subir.
+   Si lo cruzaran, taparían justo lo que describen. */
+@media (max-width: 860px) {
+  .direccion { display: flex; flex-direction: column; gap: 14px; padding: 14px 16px 16px; min-height: 0; }
+  .direccion .lado { gap: 14px; align-self: stretch; }
+  .direccion h1 { font-size: 28px; }
+  .direccion .lede { display: none; }
+  .kpis { gap: 10px; }
+  .kpi .n { font-size: 22px; }
+  .kpi .resto { font-size: 12px; }
+  .kpi dt { font-size: 10px; letter-spacing: .04em; }
+  .direccion .grafico-dir { align-self: stretch; }
+  #grafico-direccion { height: 30dvh; }
+  .historia { display: flex; flex-direction: column; padding: 0; }
+  .escena { order: -1; height: auto; padding: 12px 16px 8px; background: var(--background); border-bottom: 1px solid var(--border); z-index: 3; }
+  #grafico { height: 44dvh; }
+  .escena .pie { display: none; }
+  .pasos { padding: 4dvh 16px 45dvh; position: relative; z-index: 1; }
+  .paso { min-height: 60dvh; align-items: center; }
+  .tarjeta { opacity: 1; max-width: none; background: var(--card); border: 1px solid var(--border); border-left: 2px solid var(--border); border-radius: 6px; padding: 16px; }
+  .paso.activo .tarjeta { border-left-color: var(--foreground); }
+  .tarjeta h2 { font-size: 22px; }
+  .tarjeta .cifra .n { font-size: 28px; }
+  .tabla, footer { padding-left: 16px; padding-right: 16px; }
+}
+/* Escritorio: el orden visual lo fija el DOM (pasos antes que escena) = texto izquierda. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── MODO DIRECCIÓN · la conclusión, tres cifras y el gráfico ideal; nada exige scroll ── -->
+<header class="direccion" data-modo="direccion">
+  <div class="cabeza">
+    <span class="reporte">Reporte de llamadas · <span class="mono">periodo de ejemplo</span></span>
+    <span class="ejemplo">Datos de ejemplo</span>
+  </div>
+  <div class="lado">
+    <h1>Escalar es donde se pierden clientes</h1>
+    <p class="lede">De <span data-valor="N:total">1,000</span> llamadas de ejemplo, las escaladas terminan en baja <span data-valor="veces:Escalada>Baja|Resuelta en primer contacto>Baja">10.5</span> veces más que las resueltas a la primera.</p>
+    <dl class="kpis">
+      <div class="kpi"><dt class="mono">Resueltas a la primera</dt><dd class="cifra" data-metric="Resuelta en primer contacto"><span class="n">540</span><span class="resto">/ 1,000 (54.0 %)</span></dd></div>
+      <div class="kpi"><dt class="mono">Escaladas</dt><dd class="cifra" data-metric="Escalada"><span class="n">180</span><span class="resto">/ 1,000 (18.0 %)</span></dd></div>
+      <div class="kpi"><dt class="mono">Bajas</dt><dd class="cifra" data-metric="Baja"><span class="n">140</span><span class="resto">/ 1,000 (14.0 %)</span></dd></div>
+    </dl>
+    <a class="seguir" href="#paso-1">Ver el porqué, paso a paso ↓</a>
+  </div>
+  <figure class="grafico-dir" style="margin:0">
+    <p class="titulo">Bajas según cómo se atendió la llamada</p>
+    <p class="sub mono">Datos de ejemplo · % de cada tipo de atención</p>
+    <div id="grafico-direccion" class="grafico" role="img" aria-label="Bajas según la atención. Datos de ejemplo."
+      data-estado='{"forma":"barras","de":["Resuelta en primer contacto","Transferida","Escalada"],"a":"Baja","destacar":["Escalada"],"acento":"riesgo"}'></div>
+  </figure>
+</header>
+
+<!-- ── SCROLLYTELLING · el porqué, paso a paso. Cada paso elige la forma ideal para SU dato ── -->
+<main class="historia">
+  <div class="pasos">
+    <div class="aviso-datos" id="aviso-datos" role="alert"></div>
+
+    <section class="paso" id="paso-1" data-titulo="Motivo → atención → desenlace" data-resaltar='{"forma":"sankey"}'>
+      <div class="tarjeta">
+        <p class="num mono">1 · El flujo completo</p>
+        <h2>Mil llamadas entran por cuatro puertas</h2>
+        <p>Cada llamada tiene un motivo, recibe una atención y termina en un desenlace. El ancho de cada banda es cuántas llamadas siguen ese camino.</p>
+        <p class="cifra" data-metric="total"><span class="marca"></span><span class="n">1,000</span><span class="resto">llamadas de ejemplo</span></p>
+      </div>
+    </section>
+
+    <section class="paso" id="paso-2" data-titulo="Motivo → atención → desenlace" data-resaltar='{"forma":"sankey","acento":"info","nodos":["Resuelta en primer contacto"],"conVecinos":true}'>
+      <div class="tarjeta">
+        <p class="num mono">2 · El camino corto</p>
+        <h2>Más de la mitad se resuelve a la primera</h2>
+        <p>Es el flujo más ancho, y casi todas terminan con el cliente retenido: <b><span data-valor="n:Resuelta en primer contacto>Retenido">470</span> de <span data-valor="N:Resuelta en primer contacto>Retenido">540</span></b>.</p>
+        <p class="cifra" data-metric="Resuelta en primer contacto" data-acento="info"><span class="marca"></span><span class="n">540</span><span class="resto">/ 1,000 (54.0 %)</span></p>
+      </div>
+    </section>
+
+    <section class="paso" id="paso-3" data-titulo="Llamadas escaladas, por motivo" data-resaltar='{"forma":"barras","de":["Facturación","Falla técnica","Cambio de plan","Cancelación"],"a":"Escalada","destacar":["Cancelación","Falla técnica"],"acento":"riesgo"}'>
+      <div class="tarjeta">
+        <p class="num mono">3 · Dónde se atora</p>
+        <h2>Cancelaciones y fallas técnicas son las que escalan</h2>
+        <p>Escalan <span data-valor="pct:Cancelación>Escalada">35.7 %</span> y <span data-valor="pct:Falla técnica>Escalada">31.0 %</span>. <b>Facturación</b>, el motivo más frecuente, sólo <span data-valor="n:Facturación>Escalada">30</span> de <span data-valor="N:Facturación>Escalada">380</span> (<span data-valor="pct:Facturación>Escalada">7.9 %</span>).</p>
+        <p class="cifra" data-metric="Cancelación>Escalada" data-acento="riesgo"><span class="marca"></span><span class="n">50</span><span class="resto">/ 140 (35.7 %)</span></p>
+      </div>
+    </section>
+
+    <section class="paso" id="paso-4" data-titulo="Bajas, por tipo de atención" data-resaltar='{"forma":"barras","de":["Resuelta en primer contacto","Transferida","Escalada"],"a":"Baja","destacar":["Escalada"],"acento":"riesgo"}'>
+      <div class="tarjeta">
+        <p class="num mono">4 · Lo que cuesta</p>
+        <h2>Escalar es donde se pierden clientes</h2>
+        <p>De las escaladas, <span data-valor="pct:Escalada>Baja">38.9 %</span> termina en baja. De las resueltas a la primera, <span data-valor="pct:Resuelta en primer contacto>Baja">3.7 %</span>.</p>
+        <p class="cifra" data-metric="Escalada>Baja" data-acento="riesgo"><span class="marca"></span><span class="n">70</span><span class="resto">/ 180 (38.9 %)</span></p>
+      </div>
+    </section>
+
+    <section class="paso" id="paso-5" data-titulo="Motivo → atención → desenlace" data-resaltar='{"forma":"sankey"}'>
+      <div class="tarjeta">
+        <p class="num mono">5 · Lo que este gráfico no dice</p>
+        <h2>Un Sankey de dos saltos no sigue a cada llamada</h2>
+        <p>Las bandas se mezclan en la columna del centro: este diagrama no permite afirmar cuántas llamadas de <b>cancelación</b> terminaron en <b>baja</b>. Esa pregunta se contesta con el cruce motivo × desenlace, no con este gráfico.</p>
+        <p>Ahora explora: pasa el cursor o toca cualquier banda.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="escena">
+    <figure>
+      <figcaption>
+        <span>
+          <span class="titulo" id="titulo-escena">Motivo → atención → desenlace</span><br>
+          <span class="sub mono">Datos de ejemplo · <span id="contador">paso 1 de 5</span></span>
+        </span>
+        <span class="ejemplo sub">Ejemplo</span>
+      </figcaption>
+      <div id="grafico" class="grafico" role="img" aria-label="Flujo de 1,000 llamadas de ejemplo, de su motivo a su desenlace."></div>
+      <p class="pie">Pasa el cursor o toca una marca para ver su cifra. La tabla al final tiene los mismos datos.</p>
+    </figure>
+  </div>
+</main>
+
+<section class="tabla" aria-labelledby="tabla-titulo">
+  <h2 id="tabla-titulo">Los mismos datos, en tabla</h2>
+  <p class="sub">Datos de ejemplo. «% del origen» = llamadas del camino / llamadas del nodo de origen.</p>
+  <div class="desliza"><table id="tabla"><thead><tr><th>Origen</th><th>Destino</th><th class="num">Llamadas</th><th class="num">% del origen</th></tr></thead><tbody></tbody></table></div>
+  <noscript><p>Activa JavaScript para ver la tabla y los gráficos.</p></noscript>
+</section>
+
+<footer>
+  Fuente: datos de ejemplo, inventados para ilustrar la forma. No describen ninguna operación real.
+  Plantilla <span class="mono">reporte</span> de la skill historias-con-datos. El tercer modo, el video
+  narrado, sale del mismo guion con hyperframes.
+</footer>
+
+<!-- Los datos van aparte del motor: para otra historia se cambia este bloque y los pasos. -->
+<script type="application/json" id="datos">
+{
+  "unidad": "llamadas",
+  "niveles": [
+    ["Facturación", "Falla técnica", "Cambio de plan", "Cancelación"],
+    ["Resuelta en primer contacto", "Transferida", "Escalada"],
+    ["Retenido", "Pendiente", "Baja"]
+  ],
+  "cortos": { "Resuelta en primer contacto": "1er contacto", "Cambio de plan": "Cambio plan" },
+  "enlaces": [
+    ["Facturación", "Resuelta en primer contacto", 250], ["Facturación", "Transferida", 100], ["Facturación", "Escalada", 30],
+    ["Falla técnica", "Resuelta en primer contacto", 110], ["Falla técnica", "Transferida", 90], ["Falla técnica", "Escalada", 90],
+    ["Cambio de plan", "Resuelta en primer contacto", 150], ["Cambio de plan", "Transferida", 30], ["Cambio de plan", "Escalada", 10],
+    ["Cancelación", "Resuelta en primer contacto", 30], ["Cancelación", "Transferida", 60], ["Cancelación", "Escalada", 50],
+    ["Resuelta en primer contacto", "Retenido", 470], ["Resuelta en primer contacto", "Pendiente", 50], ["Resuelta en primer contacto", "Baja", 20],
+    ["Transferida", "Retenido", 150], ["Transferida", "Pendiente", 80], ["Transferida", "Baja", 50],
+    ["Escalada", "Retenido", 60], ["Escalada", "Pendiente", 50], ["Escalada", "Baja", 70]
+  ]
+}
+</script>
+<script src="vendor/echarts-6.1.0.min.js"></script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("datos").textContent);
+  const nf = new Intl.NumberFormat("es-MX");
+  const pct = (n, N) => (N ? ((n / N) * 100).toFixed(1) : "0.0") + " %"; // sin corte entre cifra y %
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const estrecho = matchMedia("(max-width: 560px)");
+
+  // ── Totales y conservación del flujo ─────────────────────────────
+  const entra = {}, sale = {}, enlace = {};
+  for (const [s, t, v] of D.enlaces) {
+    sale[s] = (sale[s] || 0) + v; entra[t] = (entra[t] || 0) + v; enlace[s + ">" + t] = v;
+  }
+  const total = D.niveles[0].reduce((a, n) => a + (sale[n] || 0), 0);
+  const nodoTotal = (n) => Math.max(entra[n] || 0, sale[n] || 0);
+  // Un nodo intermedio que no conserva el flujo dibuja un Sankey falso. Se dice en pantalla.
+  const rotos = D.niveles.slice(1, -1).flat().filter((n) => (entra[n] || 0) !== (sale[n] || 0));
+  if (rotos.length) {
+    const el = document.getElementById("aviso-datos");
+    el.style.display = "block";
+    el.textContent = "Los datos no cuadran: entra distinto de lo que sale en " + rotos.join(", ") + ". Revisa el bloque de datos.";
+    console.error("[reporte] flujo no conservado:", rotos);
+  }
+
+  // n / N de una clave: "total", "Nodo" o "Origen>Destino" (denominador = el origen).
+  function metrica(k) {
+    if (k === "total") return { n: total, N: total };
+    if (k.includes(">")) { const s = k.split(">")[0]; return { n: enlace[k] ?? 0, N: nodoTotal(s) }; }
+    return { n: nodoTotal(k), N: total };
+  }
+  const tasa = (k) => { const m = metrica(k); return m.N ? m.n / m.N : 0; };
+
+  // Las cifras del texto salen de los datos, nunca a mano: si cambian los datos, cambia la prosa.
+  // Campos: n, N, pct (n/N) y veces (tasa de A ÷ tasa de B, con "A|B").
+  for (const el of document.querySelectorAll("[data-valor]")) {
+    const i = el.dataset.valor.indexOf(":"), campo = el.dataset.valor.slice(0, i), k = el.dataset.valor.slice(i + 1);
+    if (campo === "veces") { const [a, b] = k.split("|"); el.textContent = (tasa(a) / tasa(b)).toFixed(1); continue; }
+    const m = metrica(k);
+    el.textContent = campo === "pct" ? pct(m.n, m.N) : nf.format(campo === "N" ? m.N : m.n);
+  }
+  for (const el of document.querySelectorAll(".cifra[data-metric]")) {
+    const m = metrica(el.dataset.metric);
+    el.querySelector(".n").textContent = nf.format(m.n);
+    if (el.dataset.metric !== "total") el.querySelector(".resto").textContent = "/ " + nf.format(m.N) + " (" + pct(m.n, m.N) + ")";
+  }
+
+  // ── Tabla ────────────────────────────────────────────────────────
+  document.querySelector("#tabla tbody").innerHTML = D.enlaces.map(([s, t, v]) =>
+    `<tr><td>${s}</td><td>${t}</td><td class="num">${nf.format(v)}</td><td class="num">${pct(v, nodoTotal(s))}</td></tr>`).join("");
+
+  // ── Tokens → rgba() ──────────────────────────────────────────────
+  // ECharts no entiende var() ni oklch(): una sonda computa la expresión y un lienzo de 1 px la
+  // normaliza. Mismo método que leerTokens() del primitivo EChart de TRUTH.
+  const lienzo = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  const sonda = document.createElement("span");
+  function token(n) {
+    if (n.startsWith("--font")) return getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    sonda.style.color = `var(${n})`; document.body.appendChild(sonda);
+    const c = getComputedStyle(sonda).color; sonda.remove();
+    lienzo.clearRect(0, 0, 1, 1); lienzo.fillStyle = "#000"; lienzo.fillStyle = c; lienzo.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = lienzo.getImageData(0, 0, 1, 1).data;
+    return `rgba(${r}, ${g}, ${b}, ${Math.round((a / 255) * 1000) / 1000})`;
+  }
+  const colores = (estado) => ({ fg: token("--foreground"), muted: token("--muted-foreground"), bg: token("--background"),
+    mute: token("--viz-mute"), nodo: token("--nodo"), acento: token(estado.acento === "riesgo" ? "--viz-3" : "--viz-2") });
+  const nombre = (n) => (estrecho.matches && D.cortos[n]) || n;
+  const tooltipBase = (c) => ({ trigger: "item", confine: true, backgroundColor: c.fg, borderWidth: 0, padding: [8, 10],
+    textStyle: { color: c.bg, fontSize: 12 }, extraCssText: "border-radius:6px;box-shadow:none;" });
+  const animacion = () => ({ animation: !reduce.matches, animationDurationUpdate: reduce.matches ? 0 : 650, animationEasingUpdate: "cubicOut" });
+
+  // ── Formas. Cada paso pide la ideal para SU dato; agregar una = una función más aquí. ──
+  const FORMAS = {
+    // Flujo de ≥ 3 niveles, muchos a muchos.
+    sankey(estado, c) {
+      const hayFoco = !!(estado.nodos?.length || estado.enlaces?.length);
+      const nodosF = new Set(estado.nodos || []);
+      const enlacesF = new Set((estado.enlaces || []).map(([s, t]) => s + ">" + t));
+      if (estado.conVecinos) for (const [s, t] of D.enlaces) if (nodosF.has(s) || nodosF.has(t)) enlacesF.add(s + ">" + t);
+      // Un extremo de una banda resaltada NO se pinta de acento: el nodo entero afirmaría que todo
+      // su volumen sigue ese camino. Sólo se mantiene opaco; el acento es para los nodos nombrados.
+      const tocados = new Set([...nodosF]);
+      for (const k of enlacesF) k.split(">").forEach((n) => tocados.add(n));
+      const nivel = {}; D.niveles.forEach((ns, i) => ns.forEach((n) => (nivel[n] = i)));
+      const corto = estrecho.matches, fs = corto ? 11 : 13;
+      return {
+        tooltip: { ...tooltipBase(c), formatter: (p) => {
+          if (p.dataType === "edge") {
+            const { source: s, target: t, value: v } = p.data;
+            return `${s} → ${t}<br><b>${nf.format(v)} / ${nf.format(nodoTotal(s))}</b> (${pct(v, nodoTotal(s))}) de ${s.toLowerCase()}`;
+          }
+          return `${p.name}<br><b>${nf.format(p.value)} / ${nf.format(total)}</b> (${pct(p.value, total)}) de las ${D.unidad}`;
+        } },
+        series: [{
+          type: "sankey", left: 4, right: corto ? 4 : 8, top: 8, bottom: 8,
+          nodeWidth: corto ? 10 : 12, nodeGap: corto ? 10 : 14, nodeAlign: "justify",
+          layoutIterations: 0, // respeta el orden de los datos: la posición sigue a la entidad
+          draggable: false, emphasis: { focus: "adjacency" }, lineStyle: { curveness: 0.5 },
+          label: {
+            color: c.fg, fontSize: fs, lineHeight: fs + 3, textBorderColor: c.bg, textBorderWidth: 3,
+            formatter: (p) => `{b|${nombre(p.name)}}\n${nf.format(p.value)}`,
+            rich: { b: { fontWeight: 600, fontSize: fs, color: c.fg, textBorderColor: c.bg, textBorderWidth: 3 } },
+          },
+          levels: [{ depth: 0, label: { position: "right" } }, { depth: 1, label: { position: "right" } }, { depth: 2, label: { position: "left" } }],
+          data: D.niveles.flat().map((n) => ({ name: n, depth: nivel[n],
+            itemStyle: { color: hayFoco && nodosF.has(n) ? c.acento : c.nodo, borderWidth: 0, opacity: hayFoco && !tocados.has(n) ? 0.45 : 1 } })),
+          links: D.enlaces.map(([s, t, v]) => { const f = enlacesF.has(s + ">" + t);
+            return { source: s, target: t, value: v, lineStyle: { color: f ? c.acento : c.mute, opacity: f ? 0.72 : hayFoco ? 0.28 : 0.6 } }; }),
+        }],
+      };
+    },
+
+    // Comparar una tasa entre grupos: barras horizontales ordenadas, un acento + gris.
+    // Tasa = llamadas que van de cada grupo de `de` hacia `a` / llamadas del grupo.
+    barras(estado, c) {
+      const destacar = new Set(estado.destacar || []);
+      const filas = estado.de.map((o) => ({ o, n: enlace[o + ">" + estado.a] ?? 0, N: nodoTotal(o) }))
+        .map((f) => ({ ...f, t: f.N ? f.n / f.N : 0 })).sort((x, y) => y.t - x.t);
+      const max = Math.min(1, Math.max(...filas.map((f) => f.t)) * 1.75); // aire para la etiqueta
+      const fs = estrecho.matches ? 11 : 13;
+      return {
+        grid: { left: 4, right: 4, top: 4, bottom: 4, containLabel: true },
+        tooltip: { ...tooltipBase(c), formatter: (p) => { const f = filas[p.dataIndex];
+          return `${f.o}<br><b>${nf.format(f.n)} / ${nf.format(f.N)}</b> (${pct(f.n, f.N)}) terminan en ${estado.a.toLowerCase()}`; } },
+        xAxis: { type: "value", min: 0, max, show: false },
+        yAxis: { type: "category", inverse: true, data: filas.map((f) => nombre(f.o)),
+          axisLine: { show: true, lineStyle: { color: c.muted } }, axisTick: { show: false },
+          axisLabel: { color: c.fg, fontSize: fs, fontWeight: 600, margin: 10 } },
+        series: [{
+          type: "bar", barWidth: estrecho.matches ? 14 : 20,
+          data: filas.map((f) => ({ value: f.t, itemStyle: { color: destacar.has(f.o) ? c.acento : c.mute, borderRadius: [0, 4, 4, 0] } })),
+          label: { show: true, position: "right", color: c.fg, fontSize: fs, fontFamily: token("--font-body"),
+            formatter: (p) => { const f = filas[p.dataIndex]; return `{p|${pct(f.n, f.N)}}  ${nf.format(f.n)} / ${nf.format(f.N)}`; },
+            rich: { p: { fontWeight: 600, fontSize: fs, color: c.fg } } },
+        }],
+      };
+    },
+  };
+
+  // Un gráfico = un elemento + su estado. pintar() reconstruye la opción completa; si cambia la
+  // forma, notMerge (no hay transición honesta entre un Sankey y unas barras).
+  function grafico(el) {
+    const chart = echarts.init(el, null, { renderer: "svg" });
+    let estado = JSON.parse(el.dataset.estado || '{"forma":"sankey"}'), forma = null;
+    function pintar(nuevo) {
+      if (nuevo) estado = nuevo;
+      const f = estado.forma || "sankey";
+      chart.setOption({ ...animacion(), textStyle: { fontFamily: token("--font-body") }, ...FORMAS[f](estado, colores(estado)) },
+        f === forma ? { replaceMerge: ["series"] } : { notMerge: true });
+      forma = f;
+    }
+    new ResizeObserver(() => chart.resize()).observe(el);
+    pintar();
+    return { pintar };
+  }
+  const graficos = [...document.querySelectorAll(".grafico")].map((el) => [el.id, grafico(el)]);
+  const escena = Object.fromEntries(graficos).grafico;
+  const repintar = () => graficos.forEach(([, g]) => g.pintar());
+  estrecho.addEventListener("change", repintar);
+  reduce.addEventListener("change", repintar);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repintar);
+
+  // ── Pasos ────────────────────────────────────────────────────────
+  const pasos = [...document.querySelectorAll(".paso")];
+  const contador = document.getElementById("contador"), tituloEscena = document.getElementById("titulo-escena");
+  const elEscena = document.getElementById("grafico");
+  const vistos = new WeakSet();
+
+  function contar(cifra) {
+    if (!cifra || vistos.has(cifra)) return;
+    vistos.add(cifra);
+    const n = metrica(cifra.dataset.metric).n, out = cifra.querySelector(".n");
+    if (reduce.matches) { out.textContent = nf.format(n); return; }
+    const t0 = performance.now(), dur = 700;
+    const paso = (t) => { const k = Math.min(1, (t - t0) / dur); out.textContent = nf.format(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+
+  function activar(sec) {
+    if (sec.classList.contains("activo")) return;
+    pasos.forEach((p) => p.classList.toggle("activo", p === sec));
+    contador.textContent = `paso ${pasos.indexOf(sec) + 1} de ${pasos.length}`;
+    tituloEscena.textContent = sec.dataset.titulo || tituloEscena.textContent;
+    elEscena.setAttribute("aria-label", sec.querySelector("h2").textContent + ". Datos de ejemplo.");
+    escena.pintar(JSON.parse(sec.dataset.resaltar || "{}"));
+    contar(sec.querySelector(".cifra[data-metric]"));
+  }
+
+  // Línea de activación: a media pantalla en escritorio; en móvil al 75 %, en medio de la zona
+  // que el gráfico fijo deja libre. capturar.mjs coloca cada tarjeta sobre esta misma línea.
+  const movil = matchMedia("(max-width: 860px)");
+  let io;
+  function observar() {
+    io?.disconnect();
+    const linea = movil.matches ? 75 : 50;
+    io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && activar(e.target)), { rootMargin: `-${linea}% 0px -${99 - linea}% 0px` });
+    pasos.forEach((p) => io.observe(p));
+  }
+  observar();
+  movil.addEventListener("change", observar);
+  activar(document.getElementById(location.hash.slice(1)) || pasos[0]);
+})();
+</script>
+</body>
+</html>

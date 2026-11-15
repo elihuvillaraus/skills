@@ -6,7 +6,7 @@
 | --- | --- |
 | Producto TRUTH (`apps/web`) | **Siempre ECharts, por el primitivo** de `components/cohere/charts/`: `echart.tsx` (`EChart`), `echart-formas.tsx` (`GraficoRanking`, `GraficoContraPromedio`, `GraficoRangos`, `GraficoMapaDeCalor`, `GraficoCurvaAcumulada`, `GraficoAcumuladoAnual`), `echart-tema.ts` (tema desde tokens), `echart-motor.ts` (registro por módulos). Regla en `CLAUDE.md` § Gráficos; `charts/__tests__/solo-echarts.test.ts` falla con recharts o con `echarts` importado fuera de `charts/`. `echarts` 6.1.0 |
 | Iris | Verificado sólo esto: el `package.json` de `iris-rebrand` y el de `sellia` declaran `recharts`. Antes de construir ahí, mira sus componentes de gráfico |
-| Historias, decks y páginas autónomas (cualquier plataforma) | ECharts 6.1.0 incrustado, como la plantilla `assets/scrolly-sankey/` |
+| Historias, decks y páginas autónomas (cualquier plataforma) | ECharts 6.1.0 incrustado, como la plantilla `assets/reporte/` |
 
 Verifica el primitivo en `origin/master`, no en un checkout local atrasado: el 14-nov-2026 el
 `master` local iba 175 commits detrás y no tenía `echarts`.
