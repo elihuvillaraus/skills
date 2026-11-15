@@ -89,7 +89,7 @@ const put = (name: string, transform?: (s: string) => string, keep = false) => {
   writeFileSync(dst, transform ? transform(s) : s);
 };
 
-for (const f of ["studio.js", "studio.css", "serve.ts"]) put(f);
+for (const f of ["studio.js", "studio.css", "serve.ts", "bundle.py"]) put(f);
 put("studio.config.js", (s) => {
   if (accent) s = s.replace("accent: '#D4FF3D'", `accent: '${accent}'`);
   if (device === "desktop") s = s.replace("device: 'phone'", "device: 'desktop'").replace("defaultTheme: 'dark'", "defaultTheme: 'light'");

@@ -63,6 +63,10 @@
       saved: 'Guardado en {file}', savedLocalPush: 'Guardado en este navegador; se subirá al recargar', serverDown: 'Servidor apagado: guardado en este navegador; se subirá al recargar',
       savedLocal: 'Guardado en este navegador. Usa "Exportar comentarios" o abre el estudio desde serve.ts', savedAll: 'Comentario guardado para todos', saveFail: 'No se pudo guardar el comentario: ',
       syncLost: 'Los comentarios dejaron de sincronizarse; recarga la página', errIn: 'Error en {x}: {m}',
+      'com.gx': 'Se guardan en el borrador de esta página de Ghostex, en disco: sobreviven a cerrar la ventana y a reiniciar Ghostex. Al volver a generar el estudio (bundle.py) se copian a comments.json.',
+      savedGx: 'Guardado en Ghostex (borrador de la página)', gxFail: 'NO se guardó en Ghostex. Copia tus comentarios con «Exportar comentarios» antes de cerrar.',
+      noStore: 'Los comentarios de esta vista NO se están guardando (el navegador bloquea el almacenamiento). Usa «Exportar comentarios» antes de cerrar.',
+      exportH: 'Comentarios ({n})', exportP: 'Copia este texto y guárdalo como comments.json.', copy: 'Copiar', copied: 'Copiado', close: 'Cerrar',
       'prod.title': 'Producto: lo mínimo para producción', 'prod.text': 'Filas: grupos de pantallas. Columnas: MVP (lo mínimo para producción), V1 (mejora lo que ya existe) e Ideal (la visión completa). Cada pantalla dice si ya está en la app, comprobado con una captura real.',
       tierAria: 'Filtrar por nivel', 'prod.n': '{n} pantalla|{n} pantallas', 'prod.nApp': '{n} en la app', 'prod.nCambios': '{n} con cambios aprobados sin código', 'prod.nMock': '{n} solo mock', 'prod.nFalta': '{n} falta|{n} faltan', 'prod.nNone': '{n} sin revisar', 'prod.nMiss': '{n} aprobada sin estar en la app|{n} aprobadas sin estar en la app',
       'prod.none': 'Sin pantallas en este nivel.', 'prod.nogroup': 'Sin grupo', 'tier.mvp': 'MVP', 'tier.v1': 'V1', 'tier.ideal': 'Ideal',
@@ -102,6 +106,10 @@
       saved: 'Saved to {file}', savedLocalPush: 'Saved in this browser; it will upload on reload', serverDown: 'Server is off: saved in this browser; it will upload on reload',
       savedLocal: 'Saved in this browser. Use "Export comments" or open the studio from serve.ts', savedAll: 'Comment saved for everyone', saveFail: 'Could not save the comment: ',
       syncLost: 'Comments stopped syncing; reload the page', errIn: 'Error in {x}: {m}',
+      'com.gx': 'They are saved in this Ghostex page\'s draft, on disk: they survive closing the window and restarting Ghostex. Rebuilding the studio (bundle.py) copies them into comments.json.',
+      savedGx: 'Saved in Ghostex (page draft)', gxFail: 'NOT saved in Ghostex. Copy your comments with "Export comments" before closing.',
+      noStore: 'Comments in this view are NOT being saved (the browser blocks storage). Use "Export comments" before closing.',
+      exportH: 'Comments ({n})', exportP: 'Copy this text and save it as comments.json.', copy: 'Copy', copied: 'Copied', close: 'Close',
       'prod.title': 'Product: the minimum for production', 'prod.text': 'Rows: screen groups. Columns: MVP (the minimum for production), V1 (improves what already exists) and Ideal (the full vision). Each screen says whether it is already in the app, checked with a real capture.',
       tierAria: 'Filter by tier', 'prod.n': '{n} screen|{n} screens', 'prod.nApp': '{n} in the app', 'prod.nCambios': '{n} with approved changes not in code', 'prod.nMock': '{n} mock only', 'prod.nFalta': '{n} missing', 'prod.nNone': '{n} unchecked', 'prod.nMiss': '{n} approved but not in the app|{n} approved but not in the app',
       'prod.none': 'No screens in this tier.', 'prod.nogroup': 'No group', 'tier.mvp': 'MVP', 'tier.v1': 'V1', 'tier.ideal': 'Ideal',
@@ -171,7 +179,7 @@
   const P = CFG.storagePrefix;
   const LS = P + '-studio-comments', LS_AUTHOR = P + '-studio-author', LS_LANG = P + '-studio-lang', LS_THEME = P + '-studio-theme', LS_VIEW = P + '-studio-view';
   const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
   (function initPrefs() {
     const q = new URLSearchParams(location.search);
     const l = q.get('l') || lsGet(LS_LANG), t = q.get('t') || lsGet(LS_THEME);
@@ -209,6 +217,16 @@
     }
     let local = [];
     try { local = JSON.parse(lsGet(LS) || '[]'); } catch (e) {}
+    // Página de Ghostex: el borrador de la página es lo único que persiste (ver GX arriba).
+    if (GX) {
+      comments = mergeById(SEED, local, gxDraftComments());
+      document.addEventListener('gx-draft', () => {
+        comments = mergeById(comments, gxDraftComments());
+        applyStatuses(); render();
+        if (current && !typing()) openItem(current, true);
+      });
+      return;
+    }
     if (location.protocol.startsWith('http')) {
       try {
         const r = await fetch(CFG.commentsApi);
@@ -234,22 +252,88 @@
         }
       } catch (e) {}
     }
-    comments = local;
+    comments = mergeById(SEED, local);
   }
   async function persist(c) {
+    c.updatedAt = new Date().toISOString();
     if (!cdb) return saveComments([c]);
     try { await cdb.collection('comments').doc(c.id).set(c); toast(T('savedAll')); }
     catch (e) { toast(T('saveFail') + (e && e.code ? e.code : 'error')); }
   }
   // Con servidor se envían solo los comentarios que cambiaron; el servidor fusiona por id, así una pestaña vieja no deshace lo de otro.
   async function saveComments(changed) {
-    lsSet(LS, JSON.stringify(comments));
+    const inLs = lsSet(LS, JSON.stringify(comments));
+    if (GX) return saveGx(changed || comments);
     if (serverMode) {
       try {
         const r = await fetch(CFG.commentsApi, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(changed || comments) });
-        toast(r.ok ? T('saved', { file: CFG.commentsFile }) : T('savedLocalPush'));
-      } catch (e) { toast(T('serverDown')); }
-    } else toast(T('savedLocal'));
+        toast(r.ok ? T('saved', { file: CFG.commentsFile }) : inLs ? T('savedLocalPush') : T('noStore'));
+        if (!r.ok && !inLs) warnBar(T('noStore'));
+      } catch (e) { toast(inLs ? T('serverDown') : T('noStore')); if (!inLs) warnBar(T('noStore')); }
+    } else if (inLs) toast(T('savedLocal'));
+    else { toast(T('noStore')); warnBar(T('noStore')); }
+  }
+
+  // ---------- Ghostex ----------
+  // Ghostex sirve la página con CSP `sandbox allow-scripts allow-forms allow-popups`: origen opaco, así que localStorage
+  // lanza, /api/studio-comments no existe y las descargas están bloqueadas. Lo que sí persiste en disco (y sobrevive a
+  // cerrar la ventana y a reiniciar Ghostex) es el borrador de la página: ghostex.saveDraft() / ghostex.draft.
+  // Volver a publicar crea otra página con borrador vacío: bundle.py recoge esos borradores en comments.json y los
+  // embebe como window.STUDIO_SEED, así la página nueva arranca con todo. El 15-nov se perdieron así los comentarios.
+  const GX = !!(window.ghostex && typeof window.ghostex.saveDraft === 'function');
+  const SEED = Array.isArray(window.STUDIO_SEED) ? window.STUDIO_SEED : [];
+  const stamp = (c) => String(c.updatedAt || c.at || '');
+  // Une listas de comentarios por id; gana la versión editada más tarde. Nunca borra.
+  function mergeById(...lists) {
+    const by = new Map();
+    lists.flat().forEach((c) => { if (c && c.id && (!by.has(c.id) || stamp(c) >= stamp(by.get(c.id)))) by.set(c.id, c); });
+    return [...by.values()];
+  }
+  function gxDraftComments() {
+    try { const d = window.ghostex.draft; return d && Array.isArray(d.comments) ? d.comments : []; } catch (e) { return []; }
+  }
+  async function saveGx(changed) {
+    const ids = changed.map((c) => c.id);
+    try {
+      window.ghostex.saveDraft({ comments });
+      if (window.ghostex.__flush) window.ghostex.__flush();
+      // Comprobar contra lo que Ghostex devuelve, no suponer: la página avisa si el comentario no llegó al disco.
+      const r = await fetch(location.pathname.replace(/\/+$/, '') + '/draft', { cache: 'no-store' });
+      const j = r.ok ? await r.json() : null;
+      const kept = new Set(((j && j.draft && j.draft.page && j.draft.page.comments) || []).map((c) => c.id));
+      if (ids.every((id) => kept.has(id))) { toast(T('savedGx')); warnBar(null); return; }
+    } catch (e) {}
+    if (window.ghostex.exported) { toast(T('savedGx')); return; } // copia exportada: Ghostex guarda en el navegador
+    toast(T('gxFail')); warnBar(T('gxFail'));
+  }
+  // Aviso fijo cuando lo escrito no está a salvo: un toast de 2 s no basta para eso.
+  function warnBar(msg) {
+    let b = document.getElementById('st-warnbar');
+    if (!msg) { if (b) b.remove(); return; }
+    if (!b) {
+      b = document.createElement('div'); b.id = 'st-warnbar'; b.setAttribute('role', 'alert');
+      b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:70;padding:10px 14px;border-radius:10px;font-weight:600;background:#b42318;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.3)';
+      document.body.appendChild(b);
+    }
+    b.textContent = msg;
+  }
+  // Exportar sin descarga (el sandbox de Ghostex la bloquea): el JSON en un cuadro para copiar.
+  function exportDialog() {
+    const text = JSON.stringify(comments, null, 2);
+    const w = document.createElement('div');
+    w.style.cssText = 'position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)';
+    w.innerHTML = `<div class="st-box" style="width:min(640px,100%);background:var(--st-bg);display:flex;flex-direction:column;gap:10px"><h3>${esc(T('exportH', { n: comments.length }))}</h3><p>${esc(T('exportP'))}</p><textarea readonly data-gx-nodraft style="min-height:240px;width:100%;font:12px/1.5 ui-monospace,Menlo,monospace"></textarea><div style="display:flex;gap:8px;justify-content:flex-end"><button class="st-btn" type="button" data-x>${esc(T('close'))}</button><button class="st-btn pri" type="button" data-c>${esc(T('copy'))}</button></div></div>`;
+    const ta = w.querySelector('textarea'); ta.value = text;
+    w.addEventListener('click', (e) => {
+      if (e.target === w || e.target.closest('[data-x]')) w.remove();
+      else if (e.target.closest('[data-c]')) {
+        ta.focus(); ta.select();
+        const ok = () => { e.target.textContent = T('copied'); };
+        try { if (document.execCommand('copy')) return ok(); } catch (err) {}
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, () => {});
+      }
+    });
+    document.body.appendChild(w); ta.select();
   }
   const openFor = (id) => comments.filter((c) => c.screen === id && !c.resolved && !c.kind).length;
   const byTime = (a, b) => String(a.at).localeCompare(String(b.at));
@@ -536,7 +620,7 @@
 
   function renderComments() {
     const list = comments.slice().sort((a, b) => (a.resolved - b.resolved) || byTime(b, a));
-    $('#st-main').innerHTML = `<section class="st-intro"><h1>${esc(T('com.title'))}</h1><p>${esc(cdb ? T('com.shared') : serverMode ? T('com.server', { file: CFG.commentsFile }) : T('com.local'))}</p></section>
+    $('#st-main').innerHTML = `<section class="st-intro"><h1>${esc(T('com.title'))}</h1><p>${esc(cdb ? T('com.shared') : GX ? T('com.gx') : serverMode ? T('com.server', { file: CFG.commentsFile }) : T('com.local'))}</p></section>
       <div class="st-box">${list.length ? list.map((c) => commentHtml(c, true)).join('') : `<p>${esc(T('com.none'))}</p>`}</div>`;
   }
 
@@ -775,6 +859,7 @@
       openItem(current, true); render();
     }
     else if (t.id === 'st-export') {
+      if (GX || !lsSet(LS + '-probe', '1')) { exportDialog(); return; }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(comments, null, 2)], { type: 'application/json' }));
       a.download = CFG.commentsFile; a.click();
@@ -824,6 +909,7 @@
     buildChrome();
     applyPrefs();
     await loadComments();
+    if (!cdb && !GX && !serverMode && !lsSet(LS + '-probe', '1')) warnBar(T('noStore'));
     applyStatuses();
     $('#st-q').addEventListener('input', () => { if (view !== 'mapa' && view !== 'producto' && view !== 'componentes') view = 'mapa'; render(); });
     render();

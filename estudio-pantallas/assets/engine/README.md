@@ -10,6 +10,7 @@ bun __DIRPATH__serve.ts
 ```
 
 Con el servidor, los comentarios se escriben en `comments.json` (ruta `/api/studio-comments`, mezcla por id). Si abres `index.html` directo, se quedan en el navegador; usa "Exportar comentarios" y guarda el archivo encima de `comments.json`.
+Como página de Ghostex: `python3 __DIRPATH__bundle.py` y luego `ghostex show __DIRPATH__estudio-autocontenido.html`. Ghostex sirve la página con CSP `sandbox` (sin `localStorage` ni `/api/studio-comments`): cada comentario se guarda en el borrador de la página y la página lo confirma releyéndolo; si no pudo, muestra un aviso rojo fijo y nunca «Guardado». Cada publicación crea una página con borrador vacío: **corre `bundle.py` antes de cada `ghostex show`**, que junta en `comments.json` los borradores de las páginas anteriores y los embebe.
 Parámetros: `?l=es&t=light` (idioma y apariencia de las pantallas) y `#id-de-pantalla` para abrir una pantalla.
 
 ## Vistas
@@ -33,6 +34,7 @@ Siempre en este orden: **ASCII -> HTML -> código**. Los cambios de estructura s
 - `flows.js`: historias (`S.story`) y carriles (`S.flow`) con ids de pantalla en `steps`.
 - `screens/*.js`: una pantalla por `S.add({...})`; `screens/_ejemplo.js` trae el contrato comentado.
 - `comments.json`: comentarios (`id, screen, author, text, at, resolved, kind?`).
+- `bundle.py`: genera `estudio-autocontenido.html` (un solo archivo) para Ghostex y recoge sus comentarios.
 - `serve.ts`: servidor local; para compartir, túnel de Cloudflare (`cloudflared tunnel --url http://127.0.0.1:4377`).
 
 ## Agregar una pantalla

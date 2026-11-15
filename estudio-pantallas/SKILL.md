@@ -27,8 +27,13 @@ Motor genérico y sin build (HTML + JS clásico + CSS, servidor con bun). Se ins
    python3 ~/.agents/skills/estudio-pantallas/scripts/check-studio.py http://localhost:4377/studio/ --out <capturas> [--write]
    ```
    Cero errores de consola/peticiones, todas las vistas (Producto incluida, con sus filtros de nivel y las capturas de la app), cada pantalla y componente abiertos, pines dibujados, sin scroll horizontal en 390 px. Mira también las capturas.
-9. **Compartir** subiéndolo al Estudio de PDG (https://pdg.marketinc.agency/studio) con `pdg-studio push`; el túnel de Cloudflare queda solo como respaldo local. Nunca como Artifact de claude.ai (`references/workflow.md`, sección 7).
-10. **Atender comentarios**: verificar cada cambio en el html antes de marcarlo `revisar` (sección 8).
+   Si se abrirá como página de Ghostex, además (código 0 obligatorio; trabaja sobre una copia):
+   ```sh
+   python3 ~/.agents/skills/estudio-pantallas/scripts/test-guardado-ghostex.py --studio <carpeta>/studio
+   ```
+9. **Página de Ghostex** (si la persona lo revisa en Ghostex): `python3 <carpeta>/studio/bundle.py` y después `ghostex show <carpeta>/studio/estudio-autocontenido.html`. **`bundle.py` antes de cada `ghostex show`, siempre** (`references/workflow.md`, sección 7).
+10. **Compartir** subiéndolo al Estudio de PDG (https://pdg.marketinc.agency/studio) con `pdg-studio push`; el túnel de Cloudflare queda solo como respaldo local. Nunca como Artifact de claude.ai (`references/workflow.md`, sección 7).
+11. **Atender comentarios** (en Ghostex, corre antes `bundle.py` para traer los borradores a `comments.json`): verificar cada cambio en el html antes de marcarlo `revisar` (sección 8).
 
 ## Teléfono o escritorio
 
@@ -43,6 +48,8 @@ Motor genérico y sin build (HTML + JS clásico + CSS, servidor con bun). Se ins
 - Sin emoji en la interfaz; iconos del kit o SVG en línea. Sin nombres de proveedores en textos visibles.
 - Sub-agentes por flujo: cada uno edita solo su `screens/<flujo>.js` y su línea `steps`; nadie toca `studio.*` ni git salvo el documentador.
 - Nunca publiques el estudio como Artifact de claude.ai.
+- **Nunca decir «Guardado» sin confirmar que quedó en disco.** Un aviso de guardado sale solo tras comprobarlo (respuesta del servidor, o el borrador de Ghostex releído); si no se pudo, aviso rojo fijo, nunca un toast optimista. Si tocas el guardado en `studio.js`, `scripts/test-guardado-ghostex.py` debe seguir en verde. El 15-nov-2026 se perdió 1 h de retro: Ghostex bloquea `localStorage` y el estudio decía «Guardado» igual.
+- **`bundle.py` antes de cada `ghostex show`.** Cada publicación es una página con borrador vacío; `bundle.py` junta los borradores de las anteriores en `comments.json` y los embebe.
 - Todo pill, chip y segmento lleva ícono; `.m-btn` nunca se encoge (`flex:none`); contenido largo hace scroll con botones fijos abajo.
 - Toda pantalla aprobada abre una tarea en el backlog con `mcp__backlog__backlog` y no se cierra hasta capturarla en la app y poner `app.state = 'en-app'`. Una aprobada que no está en la app sale con el aviso "Aprobada · falta en la app" en el cajón, en Producto y en Cobertura.
 - El mapa de producto: cada pantalla con `tier` y `app.state` comprobado con captura real (nunca de memoria ni por leer el código); los niveles son una propuesta que decide la persona, y nada sale del alcance por estar en V1 o Ideal.
@@ -50,7 +57,7 @@ Motor genérico y sin build (HTML + JS clásico + CSS, servidor con bun). Se ins
 
 ## Qué trae
 
-- `assets/engine/`: `studio.js`, `studio.css`, `serve.ts` (comentarios con fusión por id y escritura atómica, escucha en 0.0.0.0), `phone-kit.css/js`, y plantillas (`index.html`, `studio.config.js`, `flows.js`, `screens/_ejemplo.js`, `README.md` del proyecto).
-- `scripts/new-studio.ts` (crear / `--sync`) y `scripts/check-studio.py` (verificación con playwright).
+- `assets/engine/`: `studio.js`, `studio.css`, `serve.ts` (comentarios con fusión por id y escritura atómica, escucha en 0.0.0.0), `bundle.py` (un solo HTML para Ghostex, con los comentarios de páginas anteriores), `phone-kit.css/js`, y plantillas (`index.html`, `studio.config.js`, `flows.js`, `screens/_ejemplo.js`, `README.md` del proyecto).
+- `scripts/new-studio.ts` (crear / `--sync`), `scripts/check-studio.py` (verificación con playwright) y `scripts/test-guardado-ghostex.py` (comentar en una página de Ghostex simulada con su CSP y runtime reales: sobrevive a recargar y republicar, y nunca dice «Guardado» sin disco).
 - `references/screen-contract.md`: contrato de `S.add` / `S.flow` / `S.story` / `S.group` (incluye `tier` y `app`), estados, esquema de comentarios, adaptador del kit.
 - `references/workflow.md`: puesta en marcha, inventario y port, paridad, paralelismo, comprobación, compartir en PDG (o por túnel) y atención de comentarios.

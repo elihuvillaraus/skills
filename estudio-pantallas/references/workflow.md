@@ -7,7 +7,7 @@
 4. Trabajo en paralelo por flujo
 5. Iterar: ASCII -> HTML -> código
 6. Comprobar
-7. Compartir con otras personas (túnel)
+7. Compartir con otras personas (PDG, página de Ghostex o túnel)
 8. Atender comentarios sin perder ninguno
 9. Mapa de producto: niveles y estado en la app
 
@@ -54,6 +54,12 @@ python3 <skill>/scripts/check-studio.py http://localhost:4377/studio/ --out <car
 ```
 Recorre 1440x900 y 390x844, cada idioma x apariencia, todas las vistas, abre cada pantalla y componente, y exige: cero `console.error`/errores de página/peticiones fallidas, pines dibujados, sin scroll horizontal; con `--write` comenta y aprueba y verifica que el servidor guardó. Revisa también las capturas a ojo (franja inferior del móvil incluida). `--write` deja comentarios de prueba en `comments.json`: bórralos o usa un estudio de pruebas.
 
+Si el estudio se va a abrir como página de Ghostex, además (no toca el `comments.json` del estudio: trabaja sobre una copia):
+```sh
+python3 <skill>/scripts/test-guardado-ghostex.py --studio <estudio>
+```
+Sirve el `estudio-autocontenido.html` con la misma cabecera CSP `sandbox` que gxserver y su runtime de páginas real, comenta, recarga, corre `bundle.py`, vuelve a publicar con borrador vacío y exige que el comentario siga; y con el borrador roto o sin runtime exige que ningún aviso diga «Guardado» y que salga el aviso rojo fijo. Sin `--studio` prueba la plantilla. Debe salir con código 0.
+
 ## 7. Compartir con otras personas (PDG)
 
 El estudio vive en el Estudio de PDG (PRD-55): proyectos, revisores externos invitados por correo, comentarios con elementos señalados e imágenes de referencia.
@@ -63,6 +69,17 @@ El estudio vive en el Estudio de PDG (PRD-55): proyectos, revisores externos inv
 3. Sube: `PDG_STUDIO_TOKEN=$(cat ~/.config/pdg-studio/<proyecto>.token) bun …/cli.ts push <estudio>`. Una vez por proyecto, `import-comments <estudio>/comments.json`.
 4. Lee y responde comentarios desde ahí: `cli.ts comments [--all] [--json]`, `cli.ts reply <screenId> <texto> [--revisar|--implementada] [--resolves ids]` (`--download-images` baja las imágenes de referencia).
 5. Tras cada cambio de pantallas, vuelve a correr `push`; PDG guarda versiones.
+
+### Como página de Ghostex (`ghostex show`)
+
+Ghostex sirve la página con `Content-Security-Policy: sandbox allow-scripts allow-forms allow-popups`: origen opaco, así que `localStorage` lanza `SecurityError`, `/api/studio-comments` no existe (solo lo da `serve.ts`) y las descargas están bloqueadas. Lo único que persiste en disco es el borrador de la página (`ghostex.saveDraft` / `ghostex.draft`), y cada `ghostex show` crea una página con **id y borrador nuevos, vacíos**. El motor ya lo maneja: guarda cada comentario en el borrador, lo relee de `<página>/draft` para confirmar, muestra un aviso rojo fijo si no quedó, y «Exportar comentarios» abre el JSON para copiar. Lo que te toca a ti:
+
+1. **Siempre `python3 <estudio>/bundle.py` antes de cada `ghostex show`.** Recoge en `comments.json` los borradores de todas las páginas publicadas desde `estudio-autocontenido.html` (y `comments-recuperados-*.json`) y los embebe como semilla; sin eso, la página nueva arranca vacía y lo comentado en la anterior queda varado en su borrador.
+2. Publica `estudio-autocontenido.html` (no `index.html`): `ghostex show <estudio>/estudio-autocontenido.html --title "…"`. Tope: 8 MiB con imágenes (`bundle.py` avisa).
+3. Antes de publicar, `scripts/test-guardado-ghostex.py --studio <estudio>` en verde.
+4. Antes de leer comentarios para trabajar, corre `bundle.py` y lee `comments.json`: los de Ghostex no están ahí hasta entonces.
+
+Un comentario perdido no se nota: una página que dice «Guardado» sin haber guardado se ve igual que una que sí. Por eso la regla dura del motor es nunca decir «Guardado» sin confirmarlo contra lo que quedó en disco.
 
 ### Respaldo local (túnel)
 
