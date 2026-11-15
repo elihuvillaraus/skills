@@ -1,66 +1,65 @@
 ---
 name: deck-studio
-description: Build a presentation deck that lands on the first try. Orchestrates brief and brand lock, a story with one illustrated scene per slide (no card grids), a standalone offline HTML viewer with speaker notes, and an automatic visual QA gate, then hands off to video. Use whenever the user asks for a deck, slides, presentation, pitch, sales deck, "lámina/presentación/deck", or a deck that will become a video, or asks to redo or improve a deck that came out generic, too dense, off-brand or "AI slop". Uses master-slides and motion-showreel as libraries of patterns, never as identity.
+description: El estándar de todo deck de venta, defensa de RFP, pitch o presentación (deck v6 de la defensa AMX, aprobado el 15-nov-2026). Guion primero (titular, lo que se ve, revelado, ASCII y nota por lámina) y matriz de cobertura contra el RFP o la agenda del cliente; una idea por lámina que se construye con revelado progresivo, números grandes, fondo por capítulo, réplica fiel de la UI real y copy desde el valor. Trae el motor genérico (un solo HTML sin red, pie de navegación con capítulos numerados y progreso por paso, sin riel lateral, respaldo con B, notas con N, ECharts incrustado), un build con candado (metanotas, competidores, proveedores, costo propio, frases en negativo, cifras sin fuente) y un QA en Chrome y WebKit a cuatro tamaños con captura a mitad y al final de cada paso. Usar siempre que pidan un deck, láminas, presentación, pitch, «deck de venta», «defensa», «presentación para el cliente», o rehacer un deck que salió genérico, denso, sin ritmo o con «AI slop».
 ---
 
 # deck-studio
 
-Goal: the user opens the deck once and it is right. Every past rework came from skipping one of the phases below: unclear deliverable, brand not read, too many words, generic cards, bugs only visible in screenshots. Do the phases in order; do not show the user anything before phase 3 passes.
+El usuario abre el deck una vez y está bien. Cada retrabajo de los decks AMX v3–v5 vino de saltarse una fase: se diseñó antes de tener guion, se repitieron mensajes, se llenó la pantalla de datos o se dejó una lámina sin contexto, se colaron metanotas y estados, y una animación que no arrancaba se «arregló» quitándola. Las fases van en orden y nadie ve nada antes de que la fase 4 pase.
 
-Precedence when instructions conflict: the user's words > the project's real brand > skill defaults (master-slides paper/orange/Instrument Serif, motion-showreel accents). Those skills lend grammar and components; the brand owns identity.
+Precedencia: lo que dice el usuario > la marca y la UI reales del producto > esta skill. Estándar visual de referencia: `speechlytics/docs/sales/amco/defensa-17nov/deck-v6/defensa-amx-v6.html` (abrirlo y navegarlo antes del primer deck); retro que lo originó: `deck-v5/retro/RETRO-ELIHU-15nov.md`.
 
-## Phase 0 — Brief and lock (before any drawing)
+## Fase 0 · Entrada
 
-1. Ask at most 3 questions, only for what is truly unknown: audience and technical level; slide count / will a video follow; anything the deck must not say. Do not ask about format: default is one standalone `viewer.html` (offline, no hosting, no artifact logos). Publish as an Artifact only if the user asks.
-2. Read the real brand surfaces, do not guess: the live home/landing, tokens file, logo files, brand book, PRODUCT/DESIGN docs, and any memory notes. Screenshot the home (Playwright) and look at it. Note tokens, fonts, logo file (use pixel-exact, never redraw), motion feel, naming rules, forbidden words.
-3. Build the **claims ledger**: every fact on screen with its source, date and status (TODAY / IN PROGRESS / ROADMAP). Verify third-party facts against primary sources; label in-progress features visibly ("EN CONSTRUCCIÓN"); never promise what is not built; label illustrative numbers "ejemplo"; no real customer names.
-4. Write `DECK-BRIEF.md` using [references/brief-template.md](references/brief-template.md). It is the contract for the rest of the work.
+1. Leer lo que el cliente califica (RFP, guía de evaluación, agenda) y fijar el **orden del deck por el documento que califica**. Leer la marca (tokens, logos, fuentes), la UI real del producto y las cifras con su fuente. Detalle: [references/metodo.md](references/metodo.md) §1.
+2. Preguntar sólo lo que de verdad falta (audiencia, duración, quién presenta, qué no puede decirse). El formato no se pregunta: un HTML local sin red.
 
-## Phase 1 — Story and scene table
+## Fase 1 · Guion y cobertura (antes de cualquier HTML)
 
-Read [references/anti-slop-and-density.md](references/anti-slop-and-density.md) and [references/scene-catalog.md](references/scene-catalog.md).
+1. `guion.md`: por lámina, ID · capítulo, titular (y sus cambios por paso), lo que se ve, revelado paso a paso, boceto ASCII y nota del presentador. Formato: [plantilla/guion.md](plantilla/guion.md).
+2. `COBERTURA.md`: agenda/temas → lámina dueña; requisitos obligatorios → lámina; **mensajes únicos** (cada uno una sola vez); cifras → fuente. Formato: [plantilla/COBERTURA.md](plantilla/COBERTURA.md).
+3. Leer [references/reglas-duras.md](references/reglas-duras.md) y pasar el texto visible por `/copywriting` y `/humanizer`.
+4. Visto bueno del usuario al guion (texto + ASCII). En decks grandes, prototipo de 4–5 láminas representativas antes del resto; el prototipo sólo navega lo construido (el motor lo garantiza).
 
-1. Choose one **motif**: a single object that opens the deck and returns, transformed, at the close (a door, a lens, a route).
-2. Write the story spine in 5–7 beats. Put the honest limit and the competitor's real strengths on screen; concede first, then win.
-3. Produce the **scene table**, one row per slide, before writing HTML:
+## Fase 2 · Andamio
 
-   | # | idea (≤ 8 words) | scene (from the catalog, drawn from the idea's mechanism) | moving element | on-screen words | notes carry |
-   |---|---|---|---|---|---|
+```bash
+S=~/.agents/skills/deck-studio
+cp -R $S/plantilla <carpeta-del-deck> && cp -R $S/motor <carpeta-del-deck>/motor
+```
 
-   Cards are the last resort: max one parallel-items slide per deck. If nothing fits, sketch 3 variants of that scene in a scratch deck and pick.
-4. Show the table to the user in ≤ 15 lines and continue unless they object. This is the cheapest place to correct direction.
+La copia del motor queda dentro del deck: el deck se reconstruye igual aunque la skill cambie. Luego:
+- `deck.json`: título, idioma (`es-MX` coma de millares, `es-ES` punto), salida, capítulos (`caps`), respaldo, términos prohibidos del cliente (sus competidores, nombres retirados en la retro).
+- `tema.css`: tokens y logos reales. `assets/`: logos e imágenes (se incrustan solos con `<img data-asset="x.svg">`).
+- Borrar las láminas P01–P06 y R1 de la plantilla al reemplazarlas; las que no estén en `caps` hacen fallar el build.
 
-## Phase 2 — Build
+## Fase 3 · Construir
 
-1. Copy `assets/kit/example-deck.mjs` next to the project as `deck.mjs`. Replace tokens with the brand's. Scenes are functions returning HTML strings plus CSS; start from `assets/reference/controlai-tres-puertas/scenes.mjs` and adapt (doors, radar, hub, racks, rail, territories, wall diagram, terminal, bento). Keep repeated pieces as functions, not pasted HTML.
-2. Contract of `deck.mjs`: `{ title, lang, fonts?, css, assetsDir?, slides: [{ id, label, notes, acc?, html, frags?, branchOf?, branchLabel? }] }`. `frags` lists clicks (arrays of element ids revealed together). `branchOf` marks detail slides opened from a button only if the audience asks.
-3. Every main slide has `notes` (spoken detail, sources, caveats). Title + scene on screen; everything else in notes.
-4. Every slide has one meaningful moving element. Content centers vertically under the title. Use brand tokens only; color always paired with a text label.
-5. Assemble: `node ~/.agents/skills/deck-studio/scripts/assemble.mjs deck.mjs` → `viewer.html` (one file, images inlined, index, notes, progress bar, auto-hiding controls, swipe) and `story.json`.
+Cada lámina en `laminas/<ID>.html`, `css/<ID>.css`, `js/<ID>.js` con su `NOTAS.<ID>`. Contrato y patrones (portada viva, caos → orden, lista + visual, título + ECharts, réplica + cursor, transformación, cierre con el motivo, respaldo): [references/patrones.md](references/patrones.md). Copiar el patrón de la plantilla o del v6 y adaptarlo.
 
-## Phase 3 — QA gate (mandatory; the user sees nothing before this passes)
+- Una idea por lámina, construida con revelado (`data-p`, `data-solo`); ni muro de datos ni láminas sueltas.
+- Título a la izquierda junto a su visual; arriba sólo si el visual llena la pantalla. Sin antetítulos: el capítulo vive en el pie.
+- Cifra activa a 120–200 px, con contexto y `.fuente`; la proyección rotulada `cálculo`.
+- Fondo por capítulo (`.oscuro`, `.noche`, `.piedra`).
+- Réplica fiel de la UI real con espacio Demo y cursor, cuando el producto tiene pantallas.
+- `node motor/build.mjs` tras cada tanda; `DECK_SOLO=P02,P05` para construir sólo unas.
 
-1. Run `python3 ~/.agents/skills/deck-studio/scripts/deck_qa.py viewer.html --out qa`. It renders every slide and reports errors (console errors, missing charset, clipped or out-of-canvas text, overlapping text) and warnings (word budget, headline length, tiny type, content stuck at the top, CSS classes used but never defined, missing notes).
-2. **Read the contact sheets** (`qa/contact-*.png`) with the image viewer, not just the report. Then run the rubric:
-   - Five-second test: can a non-expert say what each slide claims after 5 s?
-   - Is any slide interchangeable with a generic template? Redesign it.
-   - Does the motif return at the end? Is every claim in the ledger? Are limits and "in progress" visible?
-   - Does anything look big, cramped, empty, or cropped?
-3. Fix, re-run. Loop until zero errors and every warning is either fixed or consciously accepted. Max 3 loops; if still failing, tell the user what remains.
-4. When the deck matters (client-facing, high stakes) spawn one blind critic subagent: give it only the contact sheets and the rubric, ask for the three weakest slides and why. Apply what is valid.
-5. Validate the gate itself when you change it: it must fail on a deliberately broken control slide (see how `assets/kit/example-deck.mjs` and a copy with overlapping text, tiny type and a typo'd class behave).
+## Fase 4 · QA (obligatoria; nadie ve el deck antes)
 
-## Phase 4 — Deliver
+`bash motor/qa-todo.sh` → build con candado, animación por paso y diseño en Chrome y WebKit a 1920×1080, 1440×900, 1536×864 y 1280×720 (captura a mitad y al final de cada paso), respaldo, hojas de contacto y `qa/RESUMEN-QA.md`. Debe salir con 0: cero errores, cero peticiones externas, cero desbordes, recortes o texto tapado, cero animaciones que no arrancan. Luego **mirar las hojas de contacto**: la medición no ve un logo vacío ni una tabla angosta. Detalle: [references/qa.md](references/qa.md).
 
-`open viewer.html`. Reply in ≤ 10 lines: file path; keys (←/→, I index, N notes, F fullscreen, "Por clic" mode); what is labelled in-progress or illustrative; what was deliberately left out. Offer single-slide fixes ("dime el número y qué sientes flojo"). Do not publish an Artifact, upload, or send anything unless asked. If the user corrects taste, save it as a feedback memory (what they disliked, why, what to do instead).
+Una animación que no arranca se arregla (reflujo antes de encender lo que entra, estado inicial explícito); nunca se quita ni se cambia por un respaldo estático.
 
-## Phase 5 — Video handoff (only if a video follows)
+## Fase 5 · Entrega
 
-`story.json` is the single source: slide ids, labels, notes, click counts. Turn notes into the voice-over script; then use `hyperframes-helper`, `video-storytelling` and `motion-showreel` (voice paces everything; the viewer is not rendered to MP4 directly). Reuse the motif, the path tracker and the scene functions so deck and video are one visual world. Cut variants (full, 60 s, per-topic) by selecting slide ids, not by rebuilding.
+Ruta clicable de `deck.html` y de `qa/RESUMEN-QA.md`, teclas (→ / espacio, ←, N notas, B respaldo, F pantalla completa, P oculta el pie) y, si hubo retro, `RETRO-ATENDIDA.md` (cada punto textual → qué se hizo → dónde). Si el usuario corrige el gusto, guardarlo como memoria de feedback y, si es regla general, sumarlo a `reglas-duras.md` y al candado.
 
-## Resources
-- `scripts/assemble.mjs` — deck module → single-file viewer + story.json.
-- `scripts/deck_qa.py` — render, check, contact sheets (needs `playwright` and `pillow` for Python).
-- `references/brief-template.md`, `references/anti-slop-and-density.md`, `references/scene-catalog.md`.
-- `assets/kit/example-deck.mjs` — minimal working deck to copy.
-- `assets/reference/controlai-tres-puertas/` — the approved deck's scene code, base CSS and contact sheets: the taste anchor. Look at the contact sheets before designing.
+## Video
+
+Las notas son el guion de voz; el video sale con `hyperframes` y `video-storytelling` (la voz marca el ritmo). Mismas escenas, mismo mundo visual.
+
+## Recursos
+
+- `motor/`: `build.mjs` (un HTML sin red + candado), `base.css`, `pie.css`, `base.js`, `motor.js` (pie, revelado, respaldo, notas, escala), `fonts/` (Inter, Space Grotesk, JetBrains Mono, OFL), `vendor/echarts-5.5.1.min.js` (Apache 2.0), `qa-anim.py`, `qa.py`, `hoja.py`, `resumen.py`, `qa-todo.sh`.
+- `plantilla/`: deck de muestra con datos ficticios (ORBE × Corporativo Demo, 6 láminas + respaldo) que construye y pasa el QA; su evidencia (resumen y hojas de contacto) en `evidencia-plantilla/`.
+- `references/`: `metodo.md`, `reglas-duras.md`, `patrones.md`, `qa.md`.

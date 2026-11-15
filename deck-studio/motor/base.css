@@ -1,0 +1,66 @@
+/* Motor de láminas · lienzo 1920×1080 escalado a la ventana: lámina 1920×1016 + pie de navegación de 64 px.
+   Los valores de :root son neutros; cada deck los reemplaza en su tema.css con la marca real. */
+:root{
+  --bg:#fff;--stone:#eeece7;--ink:#17171c;--text:#212121;--dim:#5f5f6b;--muted:#6b6b78;--line:#e5e7eb;--hair:#d9d9dd;
+  --brand:#1f2a37;--brand-2:#334155;--accent:#e4573f;--accent-ink:#b8361f;--accent-wash:rgba(228,87,63,.10);--accent-rule:rgba(228,87,63,.28);
+  --night:#0b1220;--pos:#00977c;--neg:#e4573f;
+  --viz-1:#1c64d7;--viz-2:#00977c;--viz-3:#e4573f;--viz-4:#6b6b78;--viz-5:#d29922;--viz-6:#7a4fd0;
+  --fd:'Space Grotesk',Inter,sans-serif;--fb:Inter,Arial,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0d1110}
+body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- lienzo ---------- */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;transform:translate(-50%,-50%);background:var(--bg);overflow:hidden}
+#lienzo{position:absolute;left:0;top:0;width:1920px;height:1016px;overflow:hidden}
+body.sin-pie #lienzo{height:1080px}
+body.sin-pie #pie{transform:translateY(100%)}
+
+/* ---------- lámina; fondo por capítulo: blanco por defecto, .oscuro (marca profunda), .noche, .piedra ---------- */
+.lam{position:absolute;inset:0;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
+.lam.on{opacity:1;visibility:visible;transition:opacity .45s var(--ease)}
+.lam.oscuro{background:var(--brand);color:#fff}
+.lam.noche{background:var(--night);color:#fff}
+.lam.piedra{background:var(--stone)}
+
+/* marca superior: logo de la marca (y del socio, si lo hay) */
+.marca{position:absolute;left:72px;top:44px;display:flex;align-items:center;gap:14px;font:600 19px var(--fd);letter-spacing:.06em;color:var(--ink);z-index:2}
+.marca img{height:30px;display:block}
+.marca .x{color:var(--muted);font-weight:400}
+.oscuro .marca,.noche .marca{color:#fff}
+.oscuro .marca .x,.noche .marca .x{color:rgba(255,255,255,.55)}
+
+/* revelado: data-p="k" aparece desde el paso k y se queda; data-solo="k" sólo en el paso k */
+[data-p]{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+[data-p].vis{opacity:1;transform:none}
+[data-solo]{opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+[data-solo].vis{opacity:1;pointer-events:auto}
+
+/* titulares y piezas comunes */
+.tit{font:500 64px/1.04 var(--fd);letter-spacing:-.025em;color:var(--ink)}
+.tit em{font-style:normal;color:var(--accent-ink)}
+.oscuro .tit,.noche .tit{color:#fff}
+.oscuro .tit em,.noche .tit em{color:var(--accent)}
+.pila{display:grid}
+.pila>*{grid-area:1/1}
+.fuente{font:500 15px/1.5 var(--fm);letter-spacing:.02em;color:var(--muted)}
+.oscuro .fuente,.noche .fuente{color:rgba(255,255,255,.6)}
+.mono{font-family:var(--fm)}
+.calc{display:inline-block;font:600 13px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);border:1px solid var(--accent-rule);border-radius:999px;padding:3px 10px;margin-left:12px;vertical-align:middle}
+.oscuro .calc,.noche .calc{color:var(--accent);border-color:rgba(255,255,255,.3)}
+
+/* composición de dos columnas: lista que se acumula a la izquierda, visual que cambia a la derecha */
+.izq{position:absolute;left:72px;top:118px;bottom:120px;width:760px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.der{position:absolute;left:900px;right:72px;top:118px;bottom:120px}
+.der .vz{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.pie-l{position:absolute;left:72px;right:72px;bottom:44px}
+.pie-l .fuente{position:absolute;left:0;bottom:0}
+
+/* cursor de una réplica de producto */
+.cursor{position:absolute;z-index:9;width:22px;height:22px;pointer-events:none;transition:left .8s var(--ease-io),top .8s var(--ease-io),opacity .3s;opacity:0}
+.cursor svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.cursor.clic::after{content:"";position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:2px solid var(--accent);animation:clic .5s var(--ease) forwards}
+@keyframes clic{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}

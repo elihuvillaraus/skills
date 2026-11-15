@@ -1,0 +1,26 @@
+/* ============ P03 · Escala ============ */
+#P03 .fila{padding:14px 0;border-top:1px solid rgba(255,255,255,.14);transition:opacity .6s var(--ease)}
+#P03 .fila:first-child{border-top:0}
+#P03 .fila b{display:block;font:600 52px/1 var(--fd);letter-spacing:-.03em;color:rgba(255,255,255,.5);transition:font-size .7s var(--ease),color .6s}
+#P03 .fila span{display:block;font:400 22px/1.3 var(--fb);color:rgba(255,255,255,.5);margin-top:6px;transition:font-size .7s var(--ease),color .6s}
+#P03 .fila.act b{font-size:132px;color:#fff}
+#P03 .fila.act span{font-size:34px;color:#fff;font-family:var(--fd);font-weight:500;letter-spacing:-.01em;line-height:1.15}
+#P03 .puntos{display:grid;grid-template-columns:repeat(16,1fr);gap:12px;width:100%}
+#P03 .puntos i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);transition:background .2s}
+#P03 .puntos i.on{background:#fff}
+#P03 .puntos i.ult{background:var(--accent)}
+#P03 .ley{font:500 19px var(--fm);color:rgba(255,255,255,.7);margin-top:22px;letter-spacing:.02em}
+#P03 .ley b{color:#fff;font-weight:600}
+#P03 .anios{display:flex;gap:18px;align-items:flex-end;height:420px}
+#P03 .anios span{flex:1;height:100%;max-width:200px;background:rgba(255,255,255,.08);border-radius:10px;position:relative;overflow:hidden}
+#P03 .anios span i{position:absolute;left:0;right:0;bottom:0;height:0;background:#fff;border-radius:10px;transition:height .9s var(--ease)}
+#P03 .anios span:last-child i{background:var(--accent)}
+#P03 .barras{display:flex;flex-direction:column;gap:42px}
+#P03 .br .et{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+#P03 .br .et span{font:400 26px var(--fb);color:rgba(255,255,255,.8)}
+#P03 .br .et b{font:600 56px var(--fd);color:#fff;letter-spacing:-.02em}
+#P03 .br .t{height:40px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+#P03 .br .t i{display:block;height:100%;width:0;background:rgba(255,255,255,.75);border-radius:8px;transition:width 1.2s var(--ease)}
+#P03 .br.acento .t i{background:var(--accent)}
+#P03 .br.acento .et b{color:var(--accent)}
+#P03 .veces{font:400 26px/1.35 var(--fb);color:rgba(255,255,255,.8)}

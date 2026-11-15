@@ -1,0 +1,40 @@
+/* ============ P05 · Réplica del producto. En un deck real se copian clases, tipografía y colores del producto (su HTML o sus pantallas), no se inventan ============ */
+#P05 .tit5{position:absolute;left:72px;right:72px;top:118px;max-width:1500px}
+#P05 .ventana{position:absolute;left:72px;right:72px;top:290px;bottom:96px;border-radius:16px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.06);overflow:hidden}
+#P05 .app{position:absolute;inset:0;display:grid;grid-template-columns:250px 1fr;font-family:var(--fb);color:#17171c}
+#P05 .app-side{background:#f6f5f2;border-right:1px solid #ebe9e3;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+#P05 .app-brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
+#P05 .app-brand img{width:24px;height:24px}
+#P05 .app-brand b{font:600 17px/1.1 var(--fb)}
+#P05 .app-brand small{display:block;font:400 12px var(--fb);color:#6b6b78}
+#P05 .app-it{font:400 16px var(--fb);color:#2b2b31;padding:9px 10px;border-radius:8px}
+#P05 .app-it.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);font-weight:500}
+#P05 .app-main{position:relative;overflow:hidden;display:grid;grid-template-rows:54px 1fr;grid-template-columns:1fr auto}
+#P05 .app-top{grid-column:1/3}
+#P05 .app-top{height:54px;border-bottom:1px solid #ecebe7;display:flex;align-items:center;gap:16px;padding:0 26px}
+#P05 .bus{width:330px;height:34px;border:1px solid #e3e2de;border-radius:8px;display:flex;align-items:center;padding:0 12px;font:400 15px var(--fb);color:#8a8a94}
+#P05 .hoy{margin-left:auto;font:400 15px var(--fb);color:#4b4b55}
+#P05 .vista{padding:28px 30px}
+#P05 .vista h3{font:500 26px var(--fb);letter-spacing:-.01em}
+#P05 .tabla{width:100%;border-collapse:collapse;margin-top:18px;font:400 17px var(--fb)}
+#P05 .tabla th{font:500 13px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:#4b4b55;text-align:left;padding:10px 12px;border-bottom:1px solid #e3e2de}
+#P05 .tabla td{padding:14px 12px;border-bottom:1px solid #efeeea;color:#2b2b31;white-space:nowrap;transition:background .4s}
+#P05 .tabla tr.sel td{background:var(--accent-wash)}
+#P05 .sn{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;background:var(--neg)}
+#P05 .sn.m{background:var(--viz-5)}
+#P05 .sn.b{background:var(--pos)}
+#P05 .detalle{width:0;opacity:0;overflow:hidden;background:#fff;border-left:1px solid #e6e5e1;transition:width .7s var(--ease),opacity .4s var(--ease)}
+#P05 .det-in{width:560px;padding:28px 30px;display:flex;flex-direction:column;gap:20px}
+#P05 .detalle.on{width:560px;opacity:1}
+#P05 .d-cab b{display:block;font:600 22px var(--fb)}
+#P05 .d-cab span{display:inline-block;margin-top:8px;font:500 14px var(--fb);color:var(--accent-ink);background:var(--accent-wash);border:1px solid var(--accent-rule);border-radius:999px;padding:4px 12px}
+#P05 .d-cita{border-left:3px solid var(--accent);background:#faf9f7;border-radius:0 8px 8px 0;padding:14px 18px}
+#P05 .d-cita small{font:500 12.5px var(--fb);letter-spacing:.12em;color:#4b4b55;text-transform:uppercase}
+#P05 .d-cita p{font:400 19px/1.45 var(--fb);margin-top:6px}
+#P05 .d-cita u{text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:2px}
+#P05 .d-dat{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font:400 16px var(--fb)}
+#P05 .d-dat dt{color:#6b6b78}
+#P05 .d-btn{align-self:flex-start;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:10px;background:var(--brand);color:#fff;font:500 16px var(--fb);transition:box-shadow .3s}
+#P05 .d-btn.on{box-shadow:0 0 0 5px var(--accent-rule)}
+#P05 .d-ok{font:500 16px var(--fb);color:var(--pos);opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+#P05 .d-ok.on{opacity:1;transform:none}

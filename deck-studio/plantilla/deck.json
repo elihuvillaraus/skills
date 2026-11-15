@@ -1,0 +1,16 @@
+{
+  "titulo": "ORBE × Corporativo Demo · Propuesta de analítica de soporte",
+  "lang": "es-MX",
+  "salida": "deck.html",
+  "icono": "orbe-tinta.svg",
+  "caps": [
+    ["", "El reto", ["P01", "P02"]],
+    ["01", "Escala", ["P03"]],
+    ["02", "Resultados", ["P04"]],
+    ["03", "Producto", ["P05"]],
+    ["", "Cierre", ["P06"]]
+  ],
+  "respaldo": "R1",
+  "prohibido": ["Zendesk", "Freshdesk", ["\\bSLA interno\\b", ""]],
+  "frasesPermitidas": []
+}

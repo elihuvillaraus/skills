@@ -1,0 +1,13 @@
+/* ============ P01 · Portada ============ */
+#P01 .cuerpo{position:absolute;left:72px;right:72px;top:150px;bottom:56px;display:flex;flex-direction:column}
+#P01 h1{font:500 148px/.95 var(--fd);letter-spacing:-.035em;color:#fff}
+#P01 h1 em{font-style:normal;color:var(--accent)}
+#P01 .baj{font:400 30px/1.35 var(--fb);color:rgba(255,255,255,.78);margin-top:30px;max-width:40ch}
+#P01 .flujo{position:relative;margin-top:auto;height:300px}
+#P01 .flujo svg{position:absolute;left:0;top:0;width:1776px;height:300px;overflow:visible}
+#P01 .t{fill:rgba(255,255,255,.26)}
+#P01 .t.c{fill:var(--accent)}
+#P01 .lente{fill:none;stroke:#fff;stroke-width:2}
+#P01 .lente-h{fill:rgba(255,255,255,.06)}
+#P01 .dec text{font:600 34px var(--fd);letter-spacing:.06em;fill:#fff}
+#P01 .dec path{stroke:var(--accent)}

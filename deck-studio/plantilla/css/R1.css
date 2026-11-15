@@ -1,0 +1,6 @@
+/* ============ R1 · Respaldo ============ */
+#R1 .titr{position:absolute;left:72px;top:118px}
+#R1 .tr{position:absolute;left:72px;width:1776px;top:250px;border-collapse:collapse;font:400 26px var(--fb)}
+#R1 .tr th{font:500 15px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 16px;border-bottom:2px solid var(--ink)}
+#R1 .tr td{padding:16px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#R1 .tr td:not(:first-child),#R1 .tr th:not(:first-child){text-align:right}

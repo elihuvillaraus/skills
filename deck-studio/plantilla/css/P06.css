@@ -1,0 +1,12 @@
+/* ============ P06 · Cierre ============ */
+#P06 .cuerpo{position:absolute;left:72px;top:0;bottom:0;width:980px;display:flex;flex-direction:column;justify-content:center;gap:64px}
+#P06 .tit{font-size:96px;line-height:1}
+#P06 .plan{list-style:none;display:flex;flex-direction:column;gap:26px}
+#P06 .plan li{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:baseline;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+#P06 .plan b{font:600 26px var(--fd);color:var(--accent)}
+#P06 .plan span{font:400 28px/1.3 var(--fb);color:rgba(255,255,255,.88)}
+#P06 .orbita{position:absolute;right:120px;top:50%;width:560px;height:560px;margin-top:-280px}
+#P06 .orbita b{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:var(--accent)}
+#P06 .orbita i{position:absolute;inset:0;border:3px solid rgba(255,255,255,.9);border-radius:50%;transform:rotate(-24deg) scaleY(.43);animation:orbita 9s linear infinite}
+#P06 .orbita i::after{content:"";position:absolute;left:50%;top:-12px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff}
+@keyframes orbita{from{transform:rotate(-24deg) scaleY(.43) rotate(0)}to{transform:rotate(-24deg) scaleY(.43) rotate(360deg)}}

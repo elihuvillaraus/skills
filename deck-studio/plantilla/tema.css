@@ -1,0 +1,8 @@
+/* Tema del deck: tokens de la marca. Reemplázalos con los del producto real (léelos de su DESIGN.md, tokens o la home; nunca los adivines). */
+:root{
+  --brand:#14324a;--brand-2:#1f4a6b;--accent:#ff8a3d;--accent-ink:#b8500c;--accent-wash:rgba(255,138,61,.10);--accent-rule:rgba(255,138,61,.30);
+  --stone:#efece6;--night:#0b1622;--pos:#0f8a6c;--neg:#d9502f;
+  --viz-1:#1f6fd1;--viz-2:#0f8a6c;--viz-3:#d9502f;--viz-4:#6b6b78;--viz-5:#c28a12;--viz-6:#7a4fd0;
+}
+/* marca: logo con aro blanco en fondos oscuros (orbe.svg) y con aro tinta en claros (orbe-tinta.svg) */
+.marca .logo{width:34px;height:34px;display:block}
