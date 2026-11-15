@@ -75,6 +75,13 @@ body {
 .kpi dd { margin: 0; }
 .kpi .n { font-size: 28px; }
 .kpi .resto { font-size: 13px; }
+.kpi .nota { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 500; }
+.tarjeta .num { display: flex; justify-content: space-between; gap: 8px; }
+/* Evidencia: una cita con su segundo. En producto lleva «Oír en m:ss» (CallPlayback). */
+.cita { margin: 0 0 12px; padding: 12px 14px; background: color-mix(in srgb, var(--foreground) 4%, var(--background)); border: 1px solid var(--border); border-radius: 10px; }
+.cita .t { color: var(--muted-foreground); }
+.cita p { margin: 4px 0 0; font-size: 15px; }
+.cita mark { background: color-mix(in srgb, var(--viz-3) 12%, transparent); color: inherit; text-decoration: underline; text-decoration-color: var(--viz-3); text-underline-offset: 3px; }
 .direccion .grafico-dir { align-self: center; min-width: 0; }
 .direccion .grafico-dir .titulo { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
 .direccion .grafico-dir .sub { color: var(--muted-foreground); margin: 0 0 8px; }
@@ -162,9 +169,9 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; color: var(
     <h1>Escalar es donde se pierden clientes</h1>
     <p class="lede">De <span data-valor="N:total">1,000</span> llamadas de ejemplo, las escaladas terminan en baja <span data-valor="veces:Escalada>Baja|Resuelta en primer contacto>Baja">10.5</span> veces más que las resueltas a la primera.</p>
     <dl class="kpis">
-      <div class="kpi"><dt class="mono">Resueltas a la primera</dt><dd class="cifra" data-metric="Resuelta en primer contacto"><span class="n">540</span><span class="resto">/ 1,000 (54.0 %)</span></dd></div>
-      <div class="kpi"><dt class="mono">Escaladas</dt><dd class="cifra" data-metric="Escalada"><span class="n">180</span><span class="resto">/ 1,000 (18.0 %)</span></dd></div>
-      <div class="kpi"><dt class="mono">Bajas</dt><dd class="cifra" data-metric="Baja"><span class="n">140</span><span class="resto">/ 1,000 (14.0 %)</span></dd></div>
+      <div class="kpi"><dt class="mono">Resueltas a la primera</dt><dd class="cifra" data-metric="Resuelta en primer contacto"><span class="n">540</span><span class="resto">/ 1,000 (54.0 %)</span></dd><a class="seguir nota" href="#paso-2">Ver por qué ↓</a></div>
+      <div class="kpi"><dt class="mono">Escaladas</dt><dd class="cifra" data-metric="Escalada"><span class="n">180</span><span class="resto">/ 1,000 (18.0 %)</span></dd><a class="seguir nota" href="#paso-3">Ver por qué ↓</a></div>
+      <div class="kpi"><dt class="mono">Bajas</dt><dd class="cifra" data-metric="Baja"><span class="n">140</span><span class="resto">/ 1,000 (14.0 %)</span></dd><a class="seguir nota" href="#paso-4">Ver por qué ↓</a></div>
     </dl>
     <a class="seguir" href="#paso-1">Ver el porqué, paso a paso ↓</a>
   </div>
@@ -183,7 +190,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; color: var(
 
     <section class="paso" id="paso-1" data-titulo="Motivo → atención → desenlace" data-resaltar='{"forma":"sankey"}'>
       <div class="tarjeta">
-        <p class="num mono">1 · El flujo completo</p>
+        <p class="num mono"><span>1 · El flujo completo</span></p>
         <h2>Mil llamadas entran por cuatro puertas</h2>
         <p>Cada llamada tiene un motivo, recibe una atención y termina en un desenlace. El ancho de cada banda es cuántas llamadas siguen ese camino.</p>
         <p class="cifra" data-metric="total"><span class="marca"></span><span class="n">1,000</span><span class="resto">llamadas de ejemplo</span></p>
@@ -192,7 +199,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; color: var(
 
     <section class="paso" id="paso-2" data-titulo="Motivo → atención → desenlace" data-resaltar='{"forma":"sankey","acento":"info","nodos":["Resuelta en primer contacto"],"conVecinos":true}'>
       <div class="tarjeta">
-        <p class="num mono">2 · El camino corto</p>
+        <p class="num mono"><span>2 · El camino corto</span></p>
         <h2>Más de la mitad se resuelve a la primera</h2>
         <p>Es el flujo más ancho, y casi todas terminan con el cliente retenido: <b><span data-valor="n:Resuelta en primer contacto>Retenido">470</span> de <span data-valor="N:Resuelta en primer contacto>Retenido">540</span></b>.</p>
         <p class="cifra" data-metric="Resuelta en primer contacto" data-acento="info"><span class="marca"></span><span class="n">540</span><span class="resto">/ 1,000 (54.0 %)</span></p>
@@ -201,7 +208,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; color: var(
 
     <section class="paso" id="paso-3" data-titulo="Llamadas escaladas, por motivo" data-resaltar='{"forma":"barras","de":["Facturación","Falla técnica","Cambio de plan","Cancelación"],"a":"Escalada","destacar":["Cancelación","Falla técnica"],"acento":"riesgo"}'>
       <div class="tarjeta">
-        <p class="num mono">3 · Dónde se atora</p>
+        <p class="num mono"><span>3 · Dónde se atora</span></p>
         <h2>Cancelaciones y fallas técnicas son las que escalan</h2>
         <p>Escalan <span data-valor="pct:Cancelación>Escalada">35.7 %</span> y <span data-valor="pct:Falla técnica>Escalada">31.0 %</span>. <b>Facturación</b>, el motivo más frecuente, sólo <span data-valor="n:Facturación>Escalada">30</span> de <span data-valor="N:Facturación>Escalada">380</span> (<span data-valor="pct:Facturación>Escalada">7.9 %</span>).</p>
         <p class="cifra" data-metric="Cancelación>Escalada" data-acento="riesgo"><span class="marca"></span><span class="n">50</span><span class="resto">/ 140 (35.7 %)</span></p>
@@ -210,16 +217,17 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; color: var(
 
     <section class="paso" id="paso-4" data-titulo="Bajas, por tipo de atención" data-resaltar='{"forma":"barras","de":["Resuelta en primer contacto","Transferida","Escalada"],"a":"Baja","destacar":["Escalada"],"acento":"riesgo"}'>
       <div class="tarjeta">
-        <p class="num mono">4 · Lo que cuesta</p>
+        <p class="num mono"><span>4 · Lo que cuesta</span></p>
         <h2>Escalar es donde se pierden clientes</h2>
         <p>De las escaladas, <span data-valor="pct:Escalada>Baja">38.9 %</span> termina en baja. De las resueltas a la primera, <span data-valor="pct:Resuelta en primer contacto>Baja">3.7 %</span>.</p>
+        <blockquote class="cita"><span class="t mono">3:12 · Cliente · llamada de ejemplo</span><p><mark>Ya me pasaron con tres personas y nadie me dice nada</mark>; mejor lo doy de baja.</p></blockquote>
         <p class="cifra" data-metric="Escalada>Baja" data-acento="riesgo"><span class="marca"></span><span class="n">70</span><span class="resto">/ 180 (38.9 %)</span></p>
       </div>
     </section>
 
     <section class="paso" id="paso-5" data-titulo="Motivo → atención → desenlace" data-resaltar='{"forma":"sankey"}'>
       <div class="tarjeta">
-        <p class="num mono">5 · Lo que este gráfico no dice</p>
+        <p class="num mono"><span>5 · Lo que este gráfico no dice</span></p>
         <h2>Un Sankey de dos saltos no sigue a cada llamada</h2>
         <p>Las bandas se mezclan en la columna del centro: este diagrama no permite afirmar cuántas llamadas de <b>cancelación</b> terminaron en <b>baja</b>. Esa pregunta se contesta con el cruce motivo × desenlace, no con este gráfico.</p>
         <p>Ahora explora: pasa el cursor o toca cualquier banda.</p>
@@ -276,7 +284,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; color: var(
   ]
 }
 </script>
-<script src="vendor/echarts-6.1.0.min.js"></script>
+<script src="../vendor/echarts-6.1.0.min.js"></script>
 <script>
 (() => {
   const D = JSON.parse(document.getElementById("datos").textContent);
@@ -440,6 +448,9 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; color: var(
 
   // ── Pasos ────────────────────────────────────────────────────────
   const pasos = [...document.querySelectorAll(".paso")];
+  // Contador «01 / 05» en cada rótulo, calculado: añadir o quitar un paso no deja números viejos.
+  const dos = (n) => String(n).padStart(2, "0");
+  pasos.forEach((p, i) => { const r = p.querySelector(".num"); if (r) r.insertAdjacentHTML("beforeend", `<span>${dos(i + 1)} / ${dos(pasos.length)}</span>`); });
   const contador = document.getElementById("contador"), tituloEscena = document.getElementById("titulo-escena");
   const elEscena = document.getElementById("grafico");
   const vistos = new WeakSet();

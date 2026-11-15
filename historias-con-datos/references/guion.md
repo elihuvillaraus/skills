@@ -26,6 +26,25 @@ VIDEO NARRADO
   Apertura = titular del modo dirección; cierre = lo que el reporte no permite afirmar.
 ```
 
+## Guion de una entidad (una llamada, un agente, un cliente)
+
+En `assets/entidad/` el guion vive en `#datos` como datos puros, y la pantalla lo pinta:
+
+```
+MODO DIRECCIÓN
+  Corte:     tipo e id · fecha · duración · grupo · agente
+  Titular:   motivo + cifra                                   «Cargo duplicado en factura: $480»
+  Bajada:    cómo quedó (el compromiso o el desenlace)
+  Estados:   resolución aparente · sentimiento · riesgo, cada uno con su ID
+  Cifras:    3, cada una con el paso que la explica
+
+PASOS 1…k · momento a momento (un paso por momento con cita; no se rellenan)
+  t, etq, turnos (la cita), subrayar (lo leído), frase, lecturas [campo, ID, valor], cifra de contexto
+
+PASOS k+1… · cómo se le atendió (cambia la forma: llamada → calidad)
+  calidad general contra piso y meta; luego la dimensión más baja
+```
+
 ## Reglas del guion
 
 - **3 a 7 pasos.** El primero orienta (qué es cada marca, cuánto es todo); el último dice lo que

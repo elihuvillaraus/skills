@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de una llamada</title>
+<meta name="description" content="Plantilla de reporte de una entidad (una llamada): modo dirección, momento a momento y calidad. Datos de ejemplo.">
+<style>
+/* Plantilla «entidad»: el reporte de UNA cosa (una llamada, un agente, un cliente).
+   Tokens copiados de speechlytics apps/web/src/app/globals.css y styles/presets/cohere.css
+   (TRUTH, preset Cohere). En otra plataforma, sustituye SÓLO este bloque por sus tokens.
+   Vale cualquier color CSS (oklch incluido): el motor los resuelve a rgba() con una sonda y un
+   lienzo, igual que leerTokens() de components/cohere/charts/echart.tsx. */
+:root {
+  --background: #ffffff;
+  --foreground: #212121;
+  --muted-foreground: #616161;
+  --card: #ffffff;
+  --muted: #f4f3f0;              /* superficie de la cita */
+  --border: #e5e7eb;
+  --viz-1: #00977c;              /* identidad: agente */
+  --viz-2: #1c64d7;              /* identidad: cliente */
+  --viz-3: #e4573f;              /* hallazgo / riesgo */
+  --viz-mute: #c9c9d1;           /* sin voz, contexto */
+  --viz-track: #eeeef1;          /* pista de barra, ventana resaltada */
+  --signal-positive: #003c33;    /* meta, resolución */
+  --signal-caution: #ffad9b;     /* riesgo medio */
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111116; --foreground: #edebe6; --muted-foreground: #93939f; --card: #17171c;
+    --muted: #1d1d23; --border: #2f2f36;
+    --viz-1: #00ab8f; --viz-2: #3375e3; --viz-3: #e05c45; --viz-mute: #45454f; --viz-track: #232329;
+    --signal-positive: #7fd4c1; --signal-caution: #ffad9b;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--foreground); font: 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+.mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.ejemplo { display: inline-block; white-space: nowrap; padding: 3px 8px; border: 1px solid currentColor; border-radius: 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.enlace { color: var(--foreground); text-decoration: underline; text-decoration-color: var(--viz-3); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.enlace:hover { text-decoration-thickness: 2.5px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--viz-2); outline-offset: 3px; border-radius: 2px; }
+.cifra { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin: 0; font-variant-numeric: tabular-nums; }
+.cifra .marca { align-self: center; width: 12px; height: 12px; border-radius: 2px; flex: none; background: var(--viz-mute); }
+.cifra[data-acento="riesgo"] .marca { background: var(--viz-3); }
+.cifra .n { font-weight: 400; letter-spacing: -.02em; }
+.cifra .resto { color: var(--muted-foreground); font-family: var(--font-mono); font-size: 13px; }
+.rombo { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; }
+.rombo::before { content: ""; grid-area: 1/1; width: 14px; height: 14px; transform: rotate(45deg); background: var(--foreground); border-radius: 2px; }
+.rombo.riesgo::before { background: var(--viz-3); }
+.rombo b { grid-area: 1/1; position: relative; color: var(--background); font: 600 10px var(--font-mono); }
+
+/* ── Modo dirección ── */
+.direccion { height: 100dvh; min-height: 600px; max-width: 1240px; margin: 0 auto; padding: 24px 24px 20px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 16px 48px; }
+.corte { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--border); color: var(--muted-foreground); }
+.corte .datos { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.direccion .lado { display: flex; flex-direction: column; gap: 16px; align-self: center; min-width: 0; }
+.direccion h1 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08; letter-spacing: -.03em; margin: 0; font-weight: 400; }
+.bajada { margin: 0; font-size: 17px; color: var(--muted-foreground); max-width: 52ch; }
+.estados { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted-foreground); }
+.estados li { display: inline-flex; align-items: center; gap: 7px; }
+.estados .punto { width: 9px; height: 9px; border-radius: 50%; background: var(--viz-mute); }
+.estados b { color: var(--foreground); font-weight: 600; }
+.estados .id { font-family: var(--font-mono); font-size: 11px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.kpi { border-top: 1px solid var(--border); padding-top: 10px; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.kpi dt { color: var(--muted-foreground); }
+.kpi dd { margin: 0; }
+.kpi .n { font-size: 32px; line-height: 1.1; }
+.kpi .nota { font-size: 13px; color: var(--muted-foreground); margin: 0; }
+.figura { align-self: center; min-width: 0; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 12px; background: var(--card); }
+.figura .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.figura .titulo { font-size: 15px; font-weight: 500; }
+.figura .sub { color: var(--muted-foreground); }
+#grafico-direccion { width: 100%; height: min(42dvh, 330px); }
+.momentos { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.momentos a { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; color: var(--foreground); text-decoration: none; background: var(--card); }
+.momentos a:hover { border-color: var(--foreground); }
+.momentos .t { font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); }
+
+/* ── Scrollytelling: texto a la IZQUIERDA, gráfico fijo a la DERECHA (5 : 7) ── */
+.historia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 48px; max-width: 1240px; margin: 0 auto; padding: 0 24px; border-top: 1px solid var(--border); }
+.pasos { padding: 24dvh 0 36dvh; }
+.escena { position: sticky; top: 0; height: 100dvh; display: flex; align-items: center; z-index: 1; }
+.escena .figura { width: 100%; }
+#grafico { width: 100%; height: min(62dvh, 500px); }
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--muted-foreground); }
+.leyenda li { display: inline-flex; align-items: center; gap: 6px; }
+.leyenda i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.pie { margin: 8px 0 0; font-size: 12px; color: var(--muted-foreground); }
+
+.paso { min-height: 88dvh; display: flex; align-items: center; }
+.tarjeta { border-left: 1px solid var(--border); padding: 4px 0 4px 20px; width: 100%; max-width: 46ch; opacity: .35; transition: opacity .5s var(--ease), border-color .5s var(--ease); }
+.paso.activo .tarjeta { opacity: 1; border-left-color: var(--foreground); }
+.rotulo { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted-foreground); margin: 0 0 10px; }
+.rotulo > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+/* La leyenda de la onda sólo tiene sentido con la forma «llamada». */
+.escena[data-forma]:not([data-forma="llamada"]) .leyenda { display: none; }
+.tarjeta h2 { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.18; letter-spacing: -.01em; margin: 0 0 14px; font-weight: 400; }
+.cita { margin: 0 0 14px; padding: 0; list-style: none; background: var(--muted); border: 1px solid var(--border); border-radius: 10px; }
+.cita li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 12px 14px; }
+.cita li + li { border-top: 1px solid var(--border); }
+.cita .t { font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); padding-top: 3px; }
+.cita .quien { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
+.cita .quien i { width: 8px; height: 8px; border-radius: 2px; }
+.cita p { margin: 2px 0 0; font-size: 15px; }
+.cita mark { background: color-mix(in srgb, var(--viz-3) 12%, transparent); color: inherit; text-decoration: underline; text-decoration-color: var(--viz-3); text-underline-offset: 3px; }
+.lecturas { margin: 0 0 14px; }
+.lecturas div { display: grid; grid-template-columns: 40% 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.lecturas dt { color: var(--muted-foreground); margin: 0; }
+.lecturas dt .id { display: block; font-family: var(--font-mono); font-size: 10.5px; }
+.lecturas dd { margin: 0; }
+.tarjeta .cifra .n { font-size: 34px; }
+.tarjeta .contexto { margin: 4px 0 0; font-size: 14px; color: var(--muted-foreground); }
+.oir { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); font: 500 13px var(--font-mono); cursor: pointer; }
+.oir::before { content: ""; border-left: 8px solid var(--viz-3); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+
+/* ── Consulta densa y tabla ── */
+.bloque { max-width: 1240px; margin: 0 auto; padding: 56px 24px 8px; }
+.bloque h2 { font-size: 24px; font-weight: 400; margin: 0 0 4px; letter-spacing: -.01em; }
+.bloque .sub { color: var(--muted-foreground); margin: 0 0 18px; font-size: 14px; }
+.transcripcion { margin: 0; padding: 0; list-style: none; max-width: 80ch; }
+.transcripcion li { display: grid; grid-template-columns: 52px 92px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.transcripcion .t { font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
+.desliza { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--muted-foreground); font-size: 12px; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+footer { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; color: var(--muted-foreground); font-size: 12px; }
+
+@media (max-width: 860px) {
+  .direccion { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 14px; min-height: 0; }
+  .corte { padding-bottom: 8px; }
+  .direccion .lado { gap: 10px; align-self: stretch; }
+  .direccion h1 { font-size: 27px; }
+  .bajada { font-size: 14px; }
+  .estados { font-size: 12.5px; gap: 2px 14px; }
+  .kpis { gap: 8px; }
+  .kpi .n { font-size: 24px; }
+  .kpi .nota, .kpi .resto { font-size: 11.5px; }
+  .kpi .nota { display: none; }
+  .figura { padding: 10px 12px 8px; border-radius: 10px; }
+  #grafico-direccion { height: 24dvh; }
+  .direccion .figura .sub { display: none; }
+  .momentos { display: none; }
+  .historia { display: flex; flex-direction: column; padding: 0; }
+  .escena { order: -1; height: auto; padding: 10px 16px 8px; background: var(--background); border-bottom: 1px solid var(--border); z-index: 3; }
+  .escena .figura { border: 0; padding: 0; }
+  #grafico { height: 38dvh; }
+  .leyenda, .pie { display: none; }
+  .pasos { padding: 4dvh 16px 45dvh; position: relative; z-index: 1; }
+  .paso { min-height: 60dvh; }
+  .tarjeta { opacity: 1; max-width: none; background: var(--card); border: 1px solid var(--border); border-left: 2px solid var(--border); border-radius: 8px; padding: 14px; }
+  .paso.activo .tarjeta { border-left-color: var(--foreground); }
+  .tarjeta h2 { font-size: 21px; }
+  .tarjeta .cifra .n { font-size: 28px; }
+  .bloque, footer { padding-left: 16px; padding-right: 16px; }
+  .transcripcion li { grid-template-columns: 44px 1fr; }
+  .transcripcion li .quien { grid-column: 2; }
+  .transcripcion li p { grid-column: 2; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Todo se pinta desde #datos. El HTML sólo trae los contenedores. -->
+<header class="direccion" data-modo="direccion" id="direccion"></header>
+<main class="historia"><div class="pasos" id="pasos"></div><div class="escena" id="escena"></div></main>
+<section class="bloque" id="consulta" aria-labelledby="consulta-titulo"></section>
+<section class="bloque" id="tabla" aria-labelledby="tabla-titulo"></section>
+<footer>
+  Fuente: datos de ejemplo, inventados para ilustrar la forma. La llamada, sus frases, montos y cifras
+  no existen. Plantilla <span class="mono">entidad</span> de la skill historias-con-datos; la onda se
+  genera a partir de los turnos porque el ejemplo no trae audio.
+  <noscript><p>Activa JavaScript para ver la ficha.</p></noscript>
+</footer>
+
+<!-- ═══ DATOS DE EJEMPLO ═══ Para otra entidad se cambia SÓLO este bloque (y los tokens).
+     `pasos` es el guion como datos puros: la pantalla lo pinta y el video lo lee en el mismo orden. -->
+<script type="application/json" id="datos">
+{
+  "ejemplo": true,
+  "entidad": { "tipo": "Llamada", "id": "EJEMPLO-0001", "fecha": "3 oct 2026, 4:20 p.m.", "duracion": 372, "grupo": "Campaña de ejemplo", "agente": "Agente 0007" },
+  "audio": null,
+  "titular": { "motivo": "Cargo duplicado en factura", "cifra": "$480" },
+  "bajada": "El ajuste se refleja en la siguiente factura, en un máximo de diez días; el cliente volverá a llamar si no aparece.",
+  "estados": [
+    { "etq": "Resolución aparente", "valor": "resuelta", "id": "A09", "tono": "positivo" },
+    { "etq": "Cliente", "valor": "negativo", "id": "A05", "tono": "riesgo" },
+    { "etq": "Riesgo de baja", "valor": "medio", "id": "A12", "tono": "caution" }
+  ],
+  "respuestas": [
+    { "etq": "Calidad", "id": "A13", "clave": "calidad", "nota": "Meta 85; la mediana del grupo es 74.", "paso": 7 },
+    { "etq": "Avisos obligatorios", "id": "A15", "clave": "avisos", "acento": "riesgo", "nota": "Faltó: aviso de privacidad.", "paso": 8 },
+    { "etq": "Mismo motivo", "id": "A02", "clave": "mismoMotivo", "nota": "Llamadas del periodo con este motivo.", "paso": 1 }
+  ],
+  "cifras": {
+    "calidad": { "n": 72, "N": 100, "escala": true, "contexto": "de calidad general" },
+    "avisos": { "n": 1, "N": 2, "contexto": "avisos obligatorios dichos", "acento": "riesgo" },
+    "mismoMotivo": { "n": 64, "N": 48210, "contexto": "llamadas del grupo con este mismo motivo" },
+    "mismoProducto": { "n": 1920, "N": 48210, "contexto": "llamadas del grupo sobre este producto" },
+    "negativo": { "n": 15430, "N": 48210, "contexto": "llamadas del grupo con cliente negativo", "acento": "riesgo" },
+    "cancelar": { "n": 6210, "N": 48210, "contexto": "llamadas del grupo con intención de cancelar", "acento": "riesgo" },
+    "compromiso": { "n": 9870, "N": 48210, "contexto": "llamadas del grupo que cierran con un compromiso" },
+    "aparente": { "n": 30100, "N": 48210, "contexto": "llamadas del grupo con resolución aparente «resuelta»" }
+  },
+  "calidad": { "general": 72, "piso": 70, "meta": 85, "dimensiones": [
+    { "nombre": "Resolución del motivo", "s": 88 }, { "nombre": "Claridad en la información", "s": 80 },
+    { "nombre": "Tiempo de atención", "s": 70 }, { "nombre": "Manejo de emociones", "s": 58 } ] },
+  "turnos": [
+    { "a": 0, "b": 6, "q": "agente", "texto": "Gracias por llamar, le atiende el agente de ejemplo. ¿En qué le puedo ayudar?" },
+    { "a": 7, "b": 20, "q": "cliente", "texto": "Hola. Revisando mi factura de este mes veo que me cobraron dos veces el mismo cargo de 480 pesos." },
+    { "a": 21, "b": 29, "q": "agente", "texto": "Lamento la molestia. ¿Me confirma el número de cuenta para revisarlo?" },
+    { "a": 30, "b": 36, "q": "cliente", "texto": "Sí, es la cuenta de ejemplo que termina en 0000." },
+    { "a": 48, "b": 54, "q": "agente", "texto": "Gracias por esperar, ya tengo su cuenta en pantalla." },
+    { "a": 63, "b": 80, "q": "agente", "texto": "Aparece el cargo del plan adicional de datos, y se aplicó dos veces en el mismo periodo." },
+    { "a": 81, "b": 99, "q": "cliente", "texto": "Ese plan ni siquiera lo pedí. Y es la segunda vez que me pasa." },
+    { "a": 100, "b": 116, "q": "agente", "texto": "Entiendo. Voy a revisar desde cuándo está activo en su línea." },
+    { "a": 120, "b": 141, "q": "cliente", "texto": "Ya me cansé, cada mes es lo mismo y nadie me lo resuelve." },
+    { "a": 142, "b": 160, "q": "agente", "texto": "Tiene razón en molestarse. Lo voy a dejar resuelto en esta llamada." },
+    { "a": 168, "b": 186, "q": "agente", "texto": "El plan se activó el mes pasado; lo doy de baja desde hoy." },
+    { "a": 190, "b": 208, "q": "cliente", "texto": "Más les vale, porque si no me lo quitan me cambio de compañía." },
+    { "a": 209, "b": 228, "q": "agente", "texto": "Queda dado de baja. Ahora reviso el cobro duplicado." },
+    { "a": 250, "b": 274, "q": "agente", "texto": "Le levanto la aclaración por 480 pesos; el ajuste se refleja en su siguiente factura, en un máximo de diez días." },
+    { "a": 275, "b": 289, "q": "cliente", "texto": "Está bien, pero si no aparece vuelvo a llamar." },
+    { "a": 290, "b": 312, "q": "agente", "texto": "Le dejo el folio de ejemplo para que lo cite si necesita volver a comunicarse." },
+    { "a": 318, "b": 334, "q": "cliente", "texto": "Va, lo anoto." },
+    { "a": 340, "b": 351, "q": "agente", "texto": "¿Hay algo más en lo que le pueda ayudar?" },
+    { "a": 352, "b": 357, "q": "cliente", "texto": "No, es todo, gracias." },
+    { "a": 358, "b": 370, "q": "agente", "texto": "Gracias a usted, que tenga buen día." }
+  ],
+  "sentimiento": { "id": "A06", "inicio": { "t": 7, "valor": "neutral" }, "critico": { "t": 120 }, "cierre": { "t": 352, "valor": "neutral" } },
+  "pasos": [
+    { "etq": "Motivo", "t": 7, "turnos": [1], "subrayar": ["me cobraron dos veces el mismo cargo de 480 pesos"],
+      "frase": "Le cobraron dos veces el mismo cargo",
+      "lecturas": [["Motivo", "A02", "Cargo duplicado en factura"], ["Submotivo", "A03", "Cargo de un servicio no contratado"], ["Monto", "X02", "$480"]],
+      "cifra": "mismoMotivo" },
+    { "etq": "Producto", "t": 63, "turnos": [5, 6], "subrayar": ["plan adicional de datos", "ni siquiera lo pedí"],
+      "frase": "Un plan adicional de datos que el cliente dice no haber pedido",
+      "lecturas": [["Producto", "X01", "Plan adicional de datos"], ["Contratación", "A21", "No solicitada, según el cliente"]],
+      "cifra": "mismoProducto" },
+    { "etq": "Sentimiento", "t": 120, "turnos": [8], "subrayar": ["Ya me cansé, cada mes es lo mismo"], "entera": true, "sentimiento": true, "riesgo": true,
+      "frase": "Frustración alta a los dos minutos",
+      "lecturas": [["Cliente", "A05", "Negativo"], ["Inicio y cierre", "A06", "Neutral → neutral"], ["Detonante", "A07", "Cobro repetido de un servicio no contratado"]],
+      "cifra": "negativo" },
+    { "etq": "Riesgo", "t": 190, "turnos": [11], "subrayar": ["si no me lo quitan me cambio de compañía"], "riesgo": true,
+      "frase": "Intención de cancelar, condicionada",
+      "lecturas": [["Riesgo de baja", "A12", "Medio"], ["Condición", "A31", "Que le quiten el plan no solicitado"]],
+      "cifra": "cancelar" },
+    { "etq": "Compromiso", "t": 250, "turnos": [13, 14], "subrayar": ["el ajuste se refleja en su siguiente factura, en un máximo de diez días", "si no aparece vuelvo a llamar"],
+      "frase": "Ajuste de $480 en la siguiente factura, a más tardar en diez días",
+      "lecturas": [["Compromiso", "X04", "Ajuste en la siguiente factura"], ["Plazo", "X05", "Máximo diez días"], ["Siguiente paso", "X06", "El cliente vuelve a llamar si no aparece"]],
+      "cifra": "compromiso" },
+    { "etq": "Cierre", "t": 340, "turnos": [17, 18], "subrayar": ["¿Hay algo más en lo que le pueda ayudar?", "No, es todo"],
+      "frase": "Resolución aparente: resuelta, con un ajuste pendiente",
+      "lecturas": [["Resolución aparente", "A09", "Resuelta"], ["Sentimiento al cierre", "A06", "Neutral"]],
+      "cifra": "aparente" },
+    { "etq": "Calidad", "t": 142, "turnos": [9], "forma": "calidad", "foco": "general",
+      "titulo": "Calidad general y sus dimensiones, de 0 a 100",
+      "frase": "Calidad {calidad.general} de 100: sobre el piso de {calidad.piso}, debajo de la meta de {calidad.meta}",
+      "lecturas": [["Piso", "", "{calidad.piso} / 100"], ["Meta", "", "{calidad.meta} / 100"]],
+      "cifra": "calidad" },
+    { "etq": "Calidad", "t": 120, "turnos": [8, 9], "forma": "calidad", "foco": "Manejo de emociones",
+      "titulo": "Calidad general y sus dimensiones, de 0 a 100",
+      "frase": "Lo más bajo: manejo de emociones, y faltó el aviso de privacidad",
+      "lecturas": [["Manejo de emociones", "A13", "58 / 100"], ["Aviso faltante", "A15", "Aviso de privacidad"]],
+      "cifra": "avisos" }
+  ]
+}
+</script>
+<script src="../vendor/echarts-6.1.0.min.js"></script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("datos").textContent);
+  const DUR = D.entidad.duracion;
+  const nf = new Intl.NumberFormat("es-MX");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const estrecho = matchMedia("(max-width: 560px)");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+  // `{calidad.meta}` en un texto se rellena desde los datos: ninguna cifra tecleada.
+  const rellenar = (s) => String(s).replace(/\{([\w.]+)\}/g, (m, p) => { const v = p.split(".").reduce((o, k) => o?.[k], D); return v == null ? m : typeof v === "number" ? nf.format(v) : v; });
+  const pct = (n, N) => (N ? ((n / N) * 100).toFixed(n / N < 0.01 ? 2 : 1) : "0.0") + " %";
+  // n / N (%) con nombre: una entidad no es un flujo. Una escala (0–100) se escribe 72 / 100, sin «%».
+  const metrica = (k) => D.cifras[k] || { n: 0, N: 0 };
+  const resto = (m) => `/ ${nf.format(m.N)}` + (m.escala ? "" : ` (${pct(m.n, m.N)})`);
+  const cifraHTML = (k, cls = "") => { const m = metrica(k);
+    return `<p class="cifra ${cls}" data-metric="${k}"${m.acento ? ` data-acento="${m.acento}"` : ""}><span class="marca"></span><span class="n">${nf.format(m.n)}</span><span class="resto">${resto(m)}</span></p>`; };
+
+  // ── Guion: los pasos completan su estado de gráfico desde los datos ─────────────
+  const ventana = (t, antes = 20, despues = 40) => { let a = Math.floor(Math.max(0, t - antes) / 10) * 10, b = a + antes + despues;
+    if (b > DUR) { b = DUR; a = Math.max(0, Math.floor((DUR - antes - despues) / 10) * 10); } return [a, b]; };
+  let numero = 0;
+  const PASOS = D.pasos.map((p, i) => {
+    const turnos = (p.turnos || []).map((k) => D.turnos[k]);
+    const rango = turnos.length ? [Math.min(...turnos.map((x) => x.a)), Math.max(...turnos.map((x) => x.b))] : null;
+    const forma = p.forma || "llamada";
+    const paso = { ...p, i: i + 1, id: `paso-${i + 1}`, frase: rellenar(p.frase), turnosV: turnos, forma };
+    if (forma === "llamada") {
+      paso.n = ++numero;
+      const v = p.entera ? [0, DUR] : ventana(p.t);
+      paso.estado = { forma, ventana: v, resalte: p.entera ? null : rango, marca: p.entera ? null : { t: p.t, etq: p.etq }, foco: paso.n, riesgo: !!p.riesgo, sentimiento: !!p.sentimiento };
+      paso.titulo = p.titulo || (p.entera ? `La llamada entera · ${p.etq.toLowerCase()}` : `La llamada · de ${mmss(v[0])} a ${mmss(v[1])}`);
+    } else {
+      paso.estado = { forma, foco: p.foco };
+      paso.titulo = p.titulo || p.etq;
+    }
+    return paso;
+  });
+  const MOMENTOS = PASOS.filter((p) => p.n);
+
+  // ── Modo dirección ─────────────────────────────────────────────
+  const E = D.entidad, T = { positivo: "var(--signal-positive)", riesgo: "var(--viz-3)", caution: "var(--signal-caution)" };
+  document.getElementById("direccion").innerHTML = `
+    <div class="corte mono"><span class="datos"><span>${esc(E.tipo)} ${esc(E.id)}</span><span>${esc(E.fecha)}</span><span>${mmss(E.duracion)}</span><span>${esc(E.grupo)}</span><span>${esc(E.agente)}</span></span>${D.ejemplo ? '<span class="ejemplo">Datos de ejemplo</span>' : ""}</div>
+    <div class="lado">
+      <h1>${esc(D.titular.motivo)}: ${esc(D.titular.cifra)}</h1>
+      <p class="bajada">${esc(D.bajada)}</p>
+      <ul class="estados">${D.estados.map((s) => `<li><span class="punto" style="background:${T[s.tono] || "var(--viz-mute)"}"></span>${esc(s.etq)} <b>${esc(s.valor)}</b><span class="id">· ${esc(s.id)}</span></li>`).join("")}</ul>
+      <dl class="kpis">${D.respuestas.map((r) => `<div class="kpi"><dt class="mono">${esc(r.etq)} · ${esc(r.id)}</dt><dd>${cifraHTML(r.clave)}</dd><p class="nota">${esc(r.nota)} <a class="enlace" href="#paso-${r.paso}">Ver por qué ↓</a></p></div>`).join("")}</dl>
+      <a class="enlace" href="#paso-1">Ver la llamada, paso a paso ↓</a>
+    </div>
+    <figure class="figura" style="margin:0">
+      <div class="cab"><span class="titulo">La llamada, de 0:00 a ${mmss(DUR)}</span><span class="sub mono">${MOMENTOS.length} momentos con cita</span></div>
+      <div id="grafico-direccion" class="grafico" role="img" aria-label="La llamada entera con sus ${MOMENTOS.length} momentos numerados. Datos de ejemplo." data-estado='${JSON.stringify({ forma: "llamada", ventana: [0, DUR] })}'></div>
+      <ul class="momentos">${MOMENTOS.map((m) => `<li><a href="#${m.id}"><span class="rombo${m.riesgo ? " riesgo" : ""}"><b>${m.n}</b></span>${esc(m.etq)} <span class="t">${mmss(m.t)}</span></a></li>`).join("")}</ul>
+    </figure>`;
+
+  // ── Pasos ──────────────────────────────────────────────────────
+  const COLOR = { agente: "var(--viz-1)", cliente: "var(--viz-2)" };
+  const marcar = (texto, frases = []) => frases.reduce((h, f) => h.replace(esc(f), `<mark>${esc(f)}</mark>`), esc(texto));
+  document.getElementById("pasos").innerHTML = PASOS.map((p) => `
+    <section class="paso" id="${p.id}" data-titulo="${esc(p.titulo)}" data-resaltar='${JSON.stringify(p.estado)}'>
+      <div class="tarjeta">
+        <p class="rotulo mono"><span>${p.n ? `<span class="rombo${p.riesgo ? " riesgo" : ""}"><b>${p.n}</b></span>` : ""}${mmss(p.t)} · ${esc(p.etq)}</span><span>${String(p.i).padStart(2, "0")} / ${String(PASOS.length).padStart(2, "0")}</span></p>
+        <h2>${esc(p.frase)}</h2>
+        ${p.turnosV.length ? `<ul class="cita">${p.turnosV.map((x) => `<li><span class="t">${mmss(x.a)}</span><div><span class="quien"><i style="background:${COLOR[x.q]}"></i>${esc(x.q)}</span><p>${marcar(x.texto, p.subrayar)}</p></div></li>`).join("")}</ul>` : ""}
+        ${p.lecturas?.length ? `<dl class="lecturas">${p.lecturas.map(([c, id, v]) => `<div><dt>${esc(c)}${id ? `<span class="id">${esc(id)}</span>` : ""}</dt><dd>${esc(rellenar(v))}</dd></div>`).join("")}</dl>` : ""}
+        ${p.cifra ? `${cifraHTML(p.cifra)}<p class="contexto">${esc(metrica(p.cifra).contexto || "")}</p>` : ""}
+        ${D.audio ? `<button class="oir" type="button" data-t="${p.t}">Oír en ${mmss(p.t)}</button>` : ""}
+      </div>
+    </section>`).join("");
+
+  document.getElementById("escena").innerHTML = `
+    <figure class="figura" style="margin:0">
+      <div class="cab"><span><span class="titulo" id="titulo-escena">${esc(PASOS[0].titulo)}</span><br><span class="sub mono" id="contador">paso 1 de ${PASOS.length}</span></span>${D.ejemplo ? '<span class="ejemplo sub">Ejemplo</span>' : ""}</div>
+      <div id="grafico" class="grafico" role="img" aria-label="La llamada en el tiempo. Datos de ejemplo." data-estado='${JSON.stringify(PASOS[0].estado)}'></div>
+      <ul class="leyenda"><li><i style="background:var(--viz-1)"></i>Agente</li><li><i style="background:var(--viz-2)"></i>Cliente</li><li><i style="background:var(--viz-mute)"></i>Sin voz</li><li><span class="rombo"><b></b></span>Momento</li></ul>
+      <p class="pie" id="pie-escena"></p>
+    </figure>`;
+
+  // ── Consulta densa y tabla ─────────────────────────────────────
+  const momentoDe = (k) => MOMENTOS.find((m) => (m.turnos || []).includes(k));
+  document.getElementById("consulta").innerHTML = `
+    <h2 id="consulta-titulo">La llamada completa</h2><p class="sub">Para quien revisa o corrige. Transcripción de ejemplo, con los momentos marcados.</p>
+    <ol class="transcripcion">${D.turnos.map((x, k) => { const m = momentoDe(k); return `<li><span class="t">${mmss(x.a)}</span><span class="quien mono">${m ? `<span class="rombo${m.riesgo ? " riesgo" : ""}"><b>${m.n}</b></span> ` : ""}${esc(x.q)}</span><p style="margin:0">${esc(x.texto)}</p></li>`; }).join("")}</ol>`;
+  document.getElementById("tabla").innerHTML = `
+    <h2 id="tabla-titulo">Los mismos datos, en tabla</h2><p class="sub">Datos de ejemplo. Cada cifra de la página con su n, su N y su %.</p>
+    <div class="desliza"><table><thead><tr><th>Paso</th><th>Momento</th><th>Lo que afirma</th><th class="num">Cifra</th></tr></thead><tbody>
+    ${PASOS.map((p) => { const m = p.cifra ? metrica(p.cifra) : null; return `<tr><td>${p.i} · ${esc(p.etq)}</td><td class="num" style="text-align:left">${mmss(p.t)}</td><td>${esc(p.frase)}</td><td class="num">${m ? `${nf.format(m.n)} ${resto(m)}` : "—"}</td></tr>`; }).join("")}
+    </tbody></table></div>`;
+
+  // ── Tokens → rgba() (método de leerTokens() en echart.tsx) ─────────────────────
+  const lienzo = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  const sonda = document.createElement("span");
+  function token(n) {
+    sonda.style.color = `var(${n})`; document.body.appendChild(sonda);
+    const c = getComputedStyle(sonda).color; sonda.remove();
+    lienzo.clearRect(0, 0, 1, 1); lienzo.fillStyle = "#000"; lienzo.fillStyle = c; lienzo.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = lienzo.getImageData(0, 0, 1, 1).data;
+    return `rgba(${r}, ${g}, ${b}, ${Math.round((a / 255) * 1000) / 1000})`;
+  }
+  const colores = () => ({ fg: token("--foreground"), muted: token("--muted-foreground"), bg: token("--background"), ag: token("--viz-1"), cl: token("--viz-2"),
+    riesgo: token("--viz-3"), mute: token("--viz-mute"), pista: token("--viz-track"), pos: token("--signal-positive") });
+  const FUENTE = getComputedStyle(document.documentElement).getPropertyValue("--font-body").trim();
+  const MONO = getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim();
+  const animacion = () => ({ animation: !reduce.matches, animationDurationUpdate: reduce.matches ? 0 : 650, animationEasingUpdate: "cubicOut" });
+
+  // Onda: con audio real, sus amplitudes por bin; el ejemplo no trae audio y la genera de los turnos
+  // (determinista). Cada bin de 0.5 s lleva su hablante.
+  const ONDA = (() => {
+    let s = 20261003; const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    const out = [];
+    for (let t0 = 0; t0 < DUR; t0 += 0.5) {
+      const t = t0 + 0.25, x = D.turnos.find((k) => t >= k.a && t < k.b);
+      if (!x) { out.push([t0, t0 + 0.5, 0.03 + rnd() * 0.03, 2]); continue; }
+      const env = Math.pow(Math.sin(Math.PI * (t - x.a) / (x.b - x.a)), 0.35);
+      out.push([t0, t0 + 0.5, (0.3 + 0.7 * rnd()) * env, x.q === "agente" ? 0 : 1]);
+    }
+    return out;
+  })();
+
+  // ── Formas de una entidad. Agregar una = una función más. ──────────────────────
+  const FORMAS = {
+    // La llamada en el tiempo: onda por hablante, ventana de zoom, turno resaltado, segundo marcado,
+    // momentos numerados y, si el paso lo pide, el sentimiento sobre el mismo eje.
+    llamada(estado, c) {
+      const [a, b] = estado.ventana || [0, DUR], span = b - a;
+      const dentro = (t) => !estado.resalte || (t >= estado.resalte[0] - 0.25 && t <= estado.resalte[1] + 0.25);
+      const S = D.sentimiento;
+      const sentir = estado.sentimiento ? [
+        { t: S.inicio.t, y: 0.8, n: `Inicio · ${S.inicio.valor}`, k: false }, { t: S.critico.t, y: 0.28, n: "Punto crítico", k: true }, { t: S.cierre.t, y: 0.8, n: `Cierre · ${S.cierre.valor}`, k: false }] : [];
+      const fs = estrecho.matches ? 10.5 : 12;
+      return {
+        grid: { left: 6, right: 10, top: 28, bottom: 24 },
+        tooltip: { trigger: "item", confine: true, backgroundColor: c.fg, borderWidth: 0, padding: [6, 9], textStyle: { color: c.bg, fontSize: 12 }, extraCssText: "border-radius:6px;box-shadow:none;",
+          formatter: (p) => p.seriesId === "momentos" ? `${p.data.n} · ${esc(p.data.etq)} · ${mmss(p.value[0])}` : "" },
+        xAxis: { type: "value", min: a, max: b, interval: span > 120 ? 60 : span > 40 ? 10 : 5, axisLabel: { formatter: (v) => mmss(v), color: c.muted, fontFamily: MONO, fontSize: 10.5, hideOverlap: true },
+          axisLine: { lineStyle: { color: c.mute } }, axisTick: { show: false }, splitLine: { show: false } },
+        yAxis: [{ type: "value", min: -1.62, max: 1.12, show: false }, { type: "value", min: 0, max: 1, show: false }],
+        series: [
+          { id: "resalte", type: "line", data: [], silent: true, z: 0,
+            markArea: { silent: true, itemStyle: { color: estado.riesgo ? c.riesgo : c.pista, opacity: estado.riesgo ? 0.12 : 1 }, data: estado.resalte ? [[{ xAxis: estado.resalte[0] }, { xAxis: estado.resalte[1] }]] : [] } },
+          { id: "onda", type: "custom", clip: true, silent: true, z: 1, data: ONDA, renderItem: (p, api) => {
+            const t0 = api.value(0), t1 = api.value(1), v = Math.max(api.value(2), 0.03), q = api.value(3);
+            const p0 = api.coord([t0, v]), p1 = api.coord([t1, -v]), w = p1[0] - p0[0];
+            const op = estado.sentimiento ? 0.22 : estado.resalte ? (dentro((t0 + t1) / 2) ? 1 : 0.22) : 1;
+            return { type: "rect", shape: { x: p0[0] + w * 0.14, y: p0[1], width: Math.max(0.6, w * 0.72), height: p1[1] - p0[1] }, style: { fill: q === 0 ? c.ag : q === 1 ? c.cl : c.mute, opacity: op } }; } },
+          { id: "sentir", type: "line", yAxisIndex: 1, z: 4, symbol: "circle", silent: true, lineStyle: { color: c.muted, width: 1.5, type: "dashed" },
+            data: sentir.map((p) => ({ value: [p.t, p.y], symbolSize: p.k ? 15 : 10, itemStyle: { color: p.k ? c.riesgo : c.bg, borderColor: p.k ? c.riesgo : c.muted, borderWidth: 2 },
+              label: { show: true, position: p.k ? "bottom" : "top", distance: 9, align: p.k ? "center" : p.t < DUR / 2 ? "left" : "right", offset: p.k ? [0, 0] : [p.t < DUR / 2 ? -6 : 6, 0],
+                formatter: `${p.n} ${mmss(p.t)}`, color: c.fg, fontSize: fs, fontWeight: p.k ? 600 : 400, textBorderColor: c.bg, textBorderWidth: 3 } })) },
+          { id: "momentos", type: "scatter", z: 5, symbol: "diamond", symbolSize: estrecho.matches ? 17 : 21, cursor: "pointer",
+            data: MOMENTOS.map((m) => ({ value: [m.t, -1.34], n: m.n, etq: m.etq, itemStyle: { color: m.riesgo ? c.riesgo : c.fg, opacity: estado.foco == null || estado.foco === m.n ? 1 : 0.35 } })),
+            label: { show: true, position: "inside", formatter: (p) => p.data.n, color: c.bg, fontSize: 10, fontWeight: 600, fontFamily: MONO } },
+          { id: "marca", type: "line", data: [], silent: true, z: 3,
+            markLine: { symbol: "none", silent: true, animation: false, lineStyle: { color: estado.riesgo ? c.riesgo : c.fg, width: 1.5, type: "solid" },
+              label: { show: !!estado.marca, position: "end", formatter: estado.marca ? `${estado.marca.etq} · ${mmss(estado.marca.t)}` : "", color: c.fg, fontSize: fs, fontWeight: 500 },
+              data: estado.marca ? [{ xAxis: estado.marca.t }] : [] } },
+        ],
+      };
+    },
+
+    // Una medida contra su piso y su meta, con sus partes: barras horizontales; un acento + gris.
+    calidad(estado, c) {
+      const Q = D.calidad;
+      const filas = [{ n: "Calidad general", s: Q.general, general: true }, ...[...Q.dimensiones].sort((x, y) => y.s - x.s).map((d) => ({ n: d.nombre, s: d.s }))];
+      const color = (f) => (estado.foco === "general" ? (f.general ? c.fg : c.mute) : f.n === estado.foco ? c.riesgo : c.mute);
+      const fs = estrecho.matches ? 11 : 13;
+      return {
+        grid: { left: 16, right: estrecho.matches ? 74 : 64, top: 30, bottom: 20, containLabel: true },
+        tooltip: { trigger: "item", confine: true, backgroundColor: c.fg, borderWidth: 0, padding: [6, 9], textStyle: { color: c.bg, fontSize: 12 }, extraCssText: "border-radius:6px;box-shadow:none;",
+          formatter: (p) => `${esc(filas[p.dataIndex].n)} · ${filas[p.dataIndex].s} / 100` },
+        xAxis: { type: "value", min: 0, max: 100, interval: 25, axisLabel: { color: c.muted, fontFamily: MONO, fontSize: 10.5 }, axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false } },
+        yAxis: { type: "category", inverse: true, data: filas.map((f) => f.n), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: c.fg, fontSize: fs, margin: 10, width: estrecho.matches ? 110 : 190, overflow: "break" } },
+        series: [
+          { id: "pista", type: "bar", data: filas.map(() => 100), barWidth: 14, itemStyle: { color: c.pista, borderRadius: 3 }, silent: true, barGap: "-100%",
+            label: { show: true, position: "right", distance: 10, formatter: (p) => `${filas[p.dataIndex].s} / 100`, color: c.fg, fontFamily: MONO, fontSize: 11.5 } },
+          { id: "valor", type: "bar", barWidth: 14, data: filas.map((f) => ({ value: f.s, itemStyle: { color: color(f), borderRadius: 3 } })),
+            markLine: { symbol: "none", silent: true, label: { formatter: "{b}", position: "start", distance: 6, color: c.muted, fontSize: 10.5, fontFamily: MONO },
+              // Piso a la izquierda de su línea, meta a la derecha: cercanas, no se montan en angosto.
+              data: estado.foco === "general" ? [
+                { xAxis: Q.piso, name: `piso ${Q.piso}`, lineStyle: { color: c.muted, width: 1.5, type: "solid" }, label: { align: "right", padding: [0, 4, 0, 0] } },
+                { xAxis: Q.meta, name: `meta ${Q.meta}`, lineStyle: { color: c.pos, width: 2, type: "solid" }, label: { align: "left", padding: [0, 0, 0, 4] } }] : [] } },
+        ],
+      };
+    },
+  };
+
+  // ── Motor (el de la plantilla de agregados) ─────────────────────────────────────
+  const audio = D.audio ? new Audio(D.audio) : null;
+  const oir = (t) => { if (audio) { audio.currentTime = t; audio.play(); } else document.getElementById(MOMENTOS.find((m) => m.t === t)?.id || "paso-1")?.scrollIntoView({ block: "center" }); };
+  document.addEventListener("click", (e) => { const b = e.target.closest(".oir"); if (b) oir(+b.dataset.t); });
+
+  function grafico(el) {
+    const chart = echarts.init(el, null, { renderer: "svg" });
+    let estado = JSON.parse(el.dataset.estado), forma = null;
+    function pintar(nuevo) {
+      if (nuevo) estado = nuevo;
+      const f = estado.forma;
+      chart.setOption({ ...animacion(), textStyle: { fontFamily: FUENTE }, ...FORMAS[f](estado, colores()) }, f === forma ? { replaceMerge: ["series"] } : { notMerge: true });
+      forma = f;
+    }
+    chart.on("click", { seriesId: "momentos" }, (p) => oir(p.value[0]));
+    new ResizeObserver(() => chart.resize()).observe(el);
+    pintar();
+    return { pintar };
+  }
+  const graficos = [...document.querySelectorAll(".grafico")].map((el) => [el.id, grafico(el)]);
+  const escena = Object.fromEntries(graficos).grafico;
+  const repintar = () => graficos.forEach(([, g]) => g.pintar());
+  estrecho.addEventListener("change", repintar);
+  reduce.addEventListener("change", repintar);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repintar);
+
+  // El pie explica la codificación de la forma que está a la vista.
+  const PIE = {
+    llamada: "La onda está pintada por quién habla. Cada paso abre la ventana de su momento. La tabla al final tiene los mismos datos.",
+    calidad: `Piso ${D.calidad.piso} y meta ${D.calidad.meta} de la calidad general; las dimensiones no tienen meta propia. La tabla al final tiene los mismos datos.`,
+  };
+  const pasos = [...document.querySelectorAll(".paso")];
+  const contador = document.getElementById("contador"), tituloEscena = document.getElementById("titulo-escena"), elEscena = document.getElementById("grafico");
+  const vistos = new WeakSet();
+  function contar(cifra) {
+    if (!cifra || vistos.has(cifra)) return;
+    vistos.add(cifra);
+    const n = metrica(cifra.dataset.metric).n, out = cifra.querySelector(".n");
+    if (reduce.matches) { out.textContent = nf.format(n); return; }
+    const t0 = performance.now(), dur = 700;
+    const f = (t) => { const k = Math.min(1, (t - t0) / dur); out.textContent = nf.format(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+  function activar(sec) {
+    if (sec.classList.contains("activo")) return;
+    pasos.forEach((p) => p.classList.toggle("activo", p === sec));
+    contador.textContent = `paso ${pasos.indexOf(sec) + 1} de ${pasos.length}`;
+    tituloEscena.textContent = sec.dataset.titulo;
+    const forma = JSON.parse(sec.dataset.resaltar).forma;
+    document.getElementById("escena").dataset.forma = forma;
+    document.getElementById("pie-escena").textContent = PIE[forma] || "";
+    elEscena.setAttribute("aria-label", sec.querySelector("h2").textContent + ". Datos de ejemplo.");
+    escena.pintar(JSON.parse(sec.dataset.resaltar));
+    contar(sec.querySelector(".cifra[data-metric]"));
+  }
+  const movil = matchMedia("(max-width: 860px)");
+  let io;
+  function observar() {
+    io?.disconnect();
+    const linea = movil.matches ? 75 : 50;
+    io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && activar(e.target)), { rootMargin: `-${linea}% 0px -${99 - linea}% 0px` });
+    pasos.forEach((p) => io.observe(p));
+  }
+  observar();
+  movil.addEventListener("change", observar);
+  activar(document.getElementById(location.hash.slice(1)) || pasos[0]);
+})();
+</script>
+</body>
+</html>
