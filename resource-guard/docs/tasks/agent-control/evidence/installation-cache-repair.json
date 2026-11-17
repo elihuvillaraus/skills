@@ -1,0 +1,14 @@
+{
+  "cause": "Launcher -B was not inherited by background child; five Python cache files were written inside sealed bundle",
+  "recovered_cache_path": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/agent-control/build/runtime-cache-before-repair-20261117-124233",
+  "cache_files": [
+    "resource_capacity.cpython-314.pyc",
+    "resource_docker.cpython-314.pyc",
+    "resource_docker_actions.cpython-314.pyc",
+    "resource_storage.cpython-314.pyc",
+    "resource_worktrees.cpython-314.pyc"
+  ],
+  "signature_restored_before_restart": true,
+  "background_environment_guard": true,
+  "artifact_code_changed": false
+}

@@ -1,9 +1,33 @@
 {
   "installed_app": "/Users/elihuvillaraus/Applications/Recursos.app",
-  "installed_version": "0.7.1",
+  "installed_version": "0.8.0",
   "backup": "/Users/elihuvillaraus/Backups/Recursos/Recursos-0.7.1-before-agent-control-20261117-113836.app",
   "backup_binary_sha256": "f0503571f65d915d5a3f981816c1acf9edcc1b728ea1a1d094acdc60ffd6a773",
   "replacement_app": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/agent-control/build/Recursos.app",
-  "approved": false,
-  "installed": false
+  "approved": true,
+  "installed": true,
+  "approval": "Explicit user reply: S\u00ed, actualizar con respaldo (Recomendado)",
+  "approved_at": "2026-11-17T17:37:07.264735+00:00",
+  "installed_at": "2026-11-17T17:38:50.607377+00:00",
+  "installed_build": "10",
+  "retired_original": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/agent-control/build/Recursos-0.7.1-replaced-20261117-123850.app",
+  "phase": "installed_verified",
+  "cache_recovery_path": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/agent-control/build/runtime-cache-before-repair-20261117-124233",
+  "startup_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "verified_at": "2026-11-17T17:44:03.469526+00:00",
+  "engine_pid": 96962,
+  "app_pid": 96976,
+  "signature_verified": true,
+  "binary_and_six_modules_match": true,
+  "retained_known_jobs": [
+    "152074fa5aa5",
+    "3482b5b1cc0e",
+    "38b6446b1f4a",
+    "45a8ef538612",
+    "a10c1db0b3b7",
+    "d520e6c36ac1"
+  ],
+  "bundle_cache_absent": true
 }

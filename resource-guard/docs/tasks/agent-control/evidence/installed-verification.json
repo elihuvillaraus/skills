@@ -1,0 +1,79 @@
+{
+  "verified_at": "2026-11-17T17:44:03.469526+00:00",
+  "version": "0.8.0",
+  "build": "10",
+  "signature_verified_after_live_warmup": true,
+  "bundle_cache_absent": true,
+  "binary_and_six_modules_match": true,
+  "app_pid": 96976,
+  "app_start": "Tue Nov 17 12:42:33 2026",
+  "engine_pid": 96962,
+  "engine_start": "Tue Nov 17 12:42:33 2026",
+  "engine_nice": 10,
+  "capacity": {
+    "version": 1,
+    "measured_at": 1794937442.97663,
+    "decision": "defer",
+    "can_start": false,
+    "reasons": [
+      "La carga de 1 minuto alcanza o supera los n\u00facleos l\u00f3gicos."
+    ],
+    "policy": {
+      "cpu_defer_percent": 85,
+      "load_1m_per_core": 1,
+      "pressure_defer_levels": [
+        "warning",
+        "critical"
+      ],
+      "free_disk_defer_bytes": 10737418240,
+      "free_disk_defer_fraction": 0.05,
+      "max_age_seconds": 24,
+      "meaning": "Asesor\u00eda cooperativa: no reserva capacidad ni limita CPU o RAM."
+    },
+    "metrics": {
+      "cpu_percent": 65.97500859795942,
+      "cpu_interval_seconds": 14.70496416091919,
+      "load_1m": 19.14794921875,
+      "cores": 18,
+      "pressure": "normal",
+      "free_bytes": 154240765952,
+      "total_bytes": 1995165736960,
+      "system_measured_at": 1794937442.993648,
+      "cpu_measured_at": 1794937442.97663,
+      "pressure_measured_at": 1794937442.9936588,
+      "disk_measured_at": 1794937443.057646,
+      "measured_at": 1794937442.97663,
+      "disk_defer_threshold_bytes": 99758286848
+    }
+  },
+  "per_core_measurement": {
+    "status": "ok",
+    "measured_at": 1794937442.998494,
+    "interval_start": 1794937428.291479,
+    "interval_end": 1794937442.998494,
+    "duration_seconds": 14.707014799118042,
+    "reason": null
+  },
+  "cpu_breakdown": {
+    "status": "ok",
+    "source": "host_statistics.HOST_CPU_LOAD_INFO",
+    "measured_at": 1794937442.644265,
+    "reason": null,
+    "user_percent": 43.95225464190982,
+    "system_percent": 33.63395225464191,
+    "idle_percent": 22.413793103448278,
+    "interval_start": 1794937440.529621,
+    "interval_end": 1794937442.644265,
+    "duration_seconds": 2.1146440505981445
+  },
+  "retained_known_jobs": [
+    "152074fa5aa5",
+    "3482b5b1cc0e",
+    "38b6446b1f4a",
+    "45a8ef538612",
+    "a10c1db0b3b7",
+    "d520e6c36ac1"
+  ],
+  "process_inventory_count": 1216,
+  "old_engine_identity_alive": false
+}

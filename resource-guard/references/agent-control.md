@@ -52,3 +52,5 @@ python3 -B -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 Usar un timeout externo y ejecutar una sola suite a la vez. Las pruebas utilizan estado y procesos propios. Las comprobaciones de admisión, exclusión de turno y cancelación no deben seleccionar cargas reales del usuario. Para Swift, usar un trabajo de compilación reducido y comprobar capacidad antes de empezar.
+
+Al iniciar manualmente el motor dentro de una app firmada, exportar `PYTHONDONTWRITEBYTECODE=1` también para el proceso en segundo plano. `-B` solo en el lanzador no se hereda al daemon. El arranque nativo ya establece esa variable. Comprobar la firma después del arranque con `codesign --verify --deep --strict ~/Applications/Recursos.app`.

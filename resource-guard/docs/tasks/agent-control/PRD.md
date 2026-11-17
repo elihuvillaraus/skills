@@ -1,6 +1,6 @@
 # Recursos: ejecución cooperativa y monitor
 
-Rigor Tier: Beta. Estado: especificado, verificado localmente; instalación pendiente. 2026-11-17.
+Rigor Tier: Beta. Estado: especificado, instalado y verificado en ejecución. 2026-11-17.
 
 ## Intento
 El dueño quiere que un agente gestione Recursos.app mediante CLI o MCP y paneles tipo btop, manteniendo utilizable este Mac mientras otros agentes trabajan. Se amplía la CLI instalada y el resumen SwiftUI existente. No hace falta un servicio MCP adicional para este resultado.
@@ -70,6 +70,6 @@ Evaluador independiente revisa ambas historias, ejecuta pruebas y demuestra al m
 
 - La guarda de metadatos también tiene que admitir adquisición acotada/interrumpible para el ejecutor nuevo; `queue_guard(timeout=None)` conserva bloqueo legado por defecto. Prueba de lock retenido y señal durante admisión. No sostener la guarda de metadatos durante la limpieza. Ante imposibilidad de persistir el resultado, salida no cero y diagnóstico explícito; jamás afirmar éxito. Inicialización/validación y captura de identidad también cuentan para espera positiva. Finalización puede consumir su plazo de limpieza separado, siempre acotado.
 
-- [ ] Reemplazar app0.7.1 por0.8.0: solicitud de aprobación pendiente; no ejecutar por silencio.
+- [x] Reemplazada la app 0.7.1 por 0.8.0 con aprobación explícita, respaldo y verificación del motor en ejecución.
 
 Ratificación: CLI satisface el «CLI o MCP» autorizado. Umbrales son política inicial explícita y cooperativa, sin cierre automático ni modificación de cargas ajenas. Sin decisiones técnicas pendientes sobre el artefacto preparado.

@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-17T17:37:07.264111+00:00",
+  "engine": {
+    "pid": 1852,
+    "start": "Tue Nov 17 09:44:17 2026",
+    "command": "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/elihuvillaraus/Applications/Recursos.app/Contents/Resources/engine/scripts/recursos.py panel --port 8769"
+  },
+  "apps": [
+    {
+      "pid": 1845,
+      "start": "Tue Nov 17 09:44:17 2026",
+      "command": "/Users/elihuvillaraus/Applications/Recursos.app/Contents/MacOS/Recursos"
+    }
+  ],
+  "operations": [],
+  "active_mutations": false,
+  "signature_verified": true,
+  "backup_verified": true
+}
