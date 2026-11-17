@@ -1,0 +1,8 @@
+test_signal_during_sensor_read_never_launches_child_and_releases_slot (scripts.test_resource_capacity_temporal.AdmissionCancellationTests.test_signal_during_sensor_read_never_launches_child_and_releases_slot) ... ok
+test_counter_reset_and_clock_regression_are_not_zero_usage (scripts.test_resource_capacity_temporal.CoreObservationTests.test_counter_reset_and_clock_regression_are_not_zero_usage) ... ok
+test_first_window_and_long_gap_require_new_baseline (scripts.test_resource_capacity_temporal.CoreObservationTests.test_first_window_and_long_gap_require_new_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.386s
+
+OK

@@ -1,0 +1,50 @@
+{
+  "pid": 75848,
+  "start": "Tue Nov 17 11:34:50 2026",
+  "state_directory": "/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/recursos-monitor-review-cvt5y4so",
+  "version": "0.8.0",
+  "build": "10",
+  "capacity": {
+    "version": 1,
+    "measured_at": 1794933299.590014,
+    "decision": "allow",
+    "can_start": true,
+    "reasons": [],
+    "policy": {
+      "cpu_defer_percent": 85,
+      "load_1m_per_core": 1,
+      "pressure_defer_levels": [
+        "warning",
+        "critical"
+      ],
+      "free_disk_defer_bytes": 10737418240,
+      "free_disk_defer_fraction": 0.05,
+      "max_age_seconds": 24,
+      "meaning": "Asesor\u00eda cooperativa: no reserva capacidad ni limita CPU o RAM."
+    },
+    "metrics": {
+      "cpu_percent": 73.5404836342755,
+      "cpu_interval_seconds": 8.758839130401611,
+      "load_1m": 16.615234375,
+      "cores": 18,
+      "pressure": "normal",
+      "free_bytes": 205585129472,
+      "total_bytes": 1995165736960,
+      "system_measured_at": 1794933299.604162,
+      "cpu_measured_at": 1794933299.590014,
+      "pressure_measured_at": 1794933299.60417,
+      "disk_measured_at": 1794933299.6639411,
+      "measured_at": 1794933299.590014,
+      "disk_defer_threshold_bytes": 99758286848
+    }
+  },
+  "per_core_measurement": {
+    "status": "ok",
+    "measured_at": 1794933299.608433,
+    "interval_start": 1794933290.852751,
+    "interval_end": 1794933299.608433,
+    "duration_seconds": 8.755681991577148,
+    "reason": null
+  },
+  "process_count": 1021
+}

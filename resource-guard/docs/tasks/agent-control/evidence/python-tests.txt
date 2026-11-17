@@ -1,0 +1,52 @@
+..................................................F.F/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+..FF............................................................................................................................................................................................................................................................................................./Users/elihuvillaraus/.agents/skills/resource-guard/scripts/resource_worktrees.py:357: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/tmpfan__cq8/archivo/indice.jsonl' mode='r' encoding='UTF-8'>
+  entries = [json.loads(l) for l in open(ARCHIVE / "indice.jsonl")] if (ARCHIVE / "indice.jsonl").exists() else []
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../Users/elihuvillaraus/.agents/skills/resource-guard/scripts/resource_worktrees.py:357: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/tmp9rrc9t_7/archivo/indice.jsonl' mode='r' encoding='UTF-8'>
+  entries = [json.loads(l) for l in open(ARCHIVE / "indice.jsonl")] if (ARCHIVE / "indice.jsonl").exists() else []
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...........
+======================================================================
+FAIL: test_cancel_running_and_waiting_jobs (test_recursos.QueueTests.test_cancel_running_and_waiting_jobs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/test_recursos.py", line 155, in test_cancel_running_and_waiting_jobs
+    self.assertEqual(self.start("pass").wait(timeout=15), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_fifo_non_overlap_and_failure_exit_code (test_recursos.QueueTests.test_fifo_non_overlap_and_failure_exit_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/test_recursos.py", line 126, in test_fifo_non_overlap_and_failure_exit_code
+    self.assertEqual(a.wait(timeout=20), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_stale_owner_does_not_block_next_job (test_recursos.QueueTests.test_stale_owner_does_not_block_next_job)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/test_recursos.py", line 161, in test_stale_owner_does_not_block_next_job
+    self.assertEqual(self.start("pass").wait(timeout=15), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_timeout_kills_descendants_and_releases_slot (test_recursos.QueueTests.test_timeout_kills_descendants_and_releases_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/test_recursos.py", line 141, in test_timeout_kills_descendants_and_releases_slot
+    self.assertEqual(self.start("pass").wait(timeout=15), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 356 tests in 106.426s
+
+FAILED (failures=4)
+{"pid":42,"start":"first"}

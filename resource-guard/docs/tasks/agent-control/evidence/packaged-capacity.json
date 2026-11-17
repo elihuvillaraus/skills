@@ -1,0 +1,37 @@
+{
+  "exit_code": 0,
+  "capacity": {
+    "can_start": true,
+    "decision": "allow",
+    "measured_at": 1794932857.3364859,
+    "metrics": {
+      "cores": 18,
+      "cpu_interval_seconds": 1.055109977722168,
+      "cpu_measured_at": 1794932857.3364859,
+      "cpu_percent": 19.51219512195122,
+      "disk_defer_threshold_bytes": 99758286848,
+      "disk_measured_at": 1794932857.350187,
+      "free_bytes": 206135775232,
+      "load_1m": 10.45703125,
+      "measured_at": 1794932857.3364859,
+      "pressure": "normal",
+      "pressure_measured_at": 1794932857.336628,
+      "system_measured_at": 1794932857.336618,
+      "total_bytes": 1995165736960
+    },
+    "policy": {
+      "cpu_defer_percent": 85,
+      "free_disk_defer_bytes": 10737418240,
+      "free_disk_defer_fraction": 0.05,
+      "load_1m_per_core": 1,
+      "max_age_seconds": 24,
+      "meaning": "Asesor\u00eda cooperativa: no reserva capacidad ni limita CPU o RAM.",
+      "pressure_defer_levels": [
+        "warning",
+        "critical"
+      ]
+    },
+    "reasons": [],
+    "version": 1
+  }
+}

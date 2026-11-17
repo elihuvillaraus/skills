@@ -1,0 +1,17 @@
+Tarea 3482b5b1cc0e: en cola · resource-guard
+Tarea 3482b5b1cc0e: ejecutando · PID 33262 · log /Users/elihuvillaraus/Library/Application Support/resource-guard/jobs/3482b5b1cc0e.log
+warning: 'native': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/elihuvillaraus/.agents/skills/resource-guard/native/Tests/helper_roundtrip.py
+Building for debugging...
+[Planning deferred tasks]
+[1 / 9]
+[2 / 6] Recursos-product
+[4 / 8] Recursos-product
+[5 / 8] Recursos-product
+[7 / 8] Recursos-product
+[8 / 8] Recursos-product
+Build complete! (2.86 s)
+/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/recursos-app-mzz3ntmj/Recursos.app: replacing existing signature
+App creada: /Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/agent-control/build/Recursos Review.app
+
+Tarea 3482b5b1cc0e: passed · salida 0

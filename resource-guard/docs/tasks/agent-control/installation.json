@@ -1,0 +1,9 @@
+{
+  "installed_app": "/Users/elihuvillaraus/Applications/Recursos.app",
+  "installed_version": "0.7.1",
+  "backup": "/Users/elihuvillaraus/Backups/Recursos/Recursos-0.7.1-before-agent-control-20261117-113836.app",
+  "backup_binary_sha256": "f0503571f65d915d5a3f981816c1acf9edcc1b728ea1a1d094acdc60ffd6a773",
+  "replacement_app": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/agent-control/build/Recursos.app",
+  "approved": false,
+  "installed": false
+}

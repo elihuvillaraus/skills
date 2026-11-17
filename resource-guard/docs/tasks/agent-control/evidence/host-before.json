@@ -1,0 +1,33 @@
+{
+  "measured_at": 1794930878.469642,
+  "cpu": {
+    "cpu_percent": 24.517766497461928,
+    "cpu_breakdown": {
+      "status": "ok",
+      "source": "host_statistics.HOST_CPU_LOAD_INFO",
+      "measured_at": 1794930878.469225,
+      "reason": null,
+      "user_percent": 11.573604060913706,
+      "system_percent": 12.944162436548224,
+      "idle_percent": 75.48223350253807,
+      "interval_start": 1794930877.364033,
+      "interval_end": 1794930878.469225,
+      "duration_seconds": 1.105191946029663
+    }
+  },
+  "load": [
+    15.6474609375,
+    24.4140625,
+    25.2724609375
+  ],
+  "cores": 18,
+  "pressure": {
+    "status": "ok",
+    "source": "sysctl.kern.memorystatus_vm_pressure_level",
+    "measured_at": 1794930878.4696572,
+    "reason": null,
+    "raw_value": 1,
+    "level": "normal"
+  },
+  "disk_free_gib": 194.79
+}

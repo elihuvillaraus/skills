@@ -1,0 +1,39 @@
+Tarea 45a8ef538612: en cola · resource-guard
+Tarea 45a8ef538612: ejecutando · PID 76357 · log /Users/elihuvillaraus/Library/Application Support/resource-guard/jobs/45a8ef538612.log
+warning: 'native': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/elihuvillaraus/.agents/skills/resource-guard/native/Tests/helper_roundtrip.py
+Building for production...
+[Planning deferred tasks]
+[14 / 24] RecursosFileHelper-product
+[17 / 59]
+[23 / 92]
+[27 / 92]
+[32 / 92]
+[37 / 92]
+[40 / 92]
+[45 / 92]
+[47 / 92]
+[49 / 92]
+[54 / 92]
+[55 / 92]
+[59 / 92]
+[61 / 92]
+[63 / 92]
+[67 / 92]
+[68 / 92]
+[69 / 92]
+[70 / 92]
+[72 / 92]
+[74 / 92]
+[79 / 92]
+[82 / 92]
+[85 / 92] RecursosFileHelper-product
+[86 / 92]
+[88 / 92] Recursos-product
+[90 / 92] Recursos-product
+[91 / 92] Recursos-product
+Build complete! (19.83 s)
+/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/recursos-app-9t5n3xop/Recursos.app: replacing existing signature
+App creada: /Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/agent-control/build/Recursos.app
+
+Tarea 45a8ef538612: passed · salida 0

@@ -1,0 +1,7 @@
+Tarea 152074fa5aa5: en cola · resource-guard
+Capacidad: La carga de 1 minuto alcanza o supera los núcleos lógicos.
+Capacidad: La carga de 1 minuto alcanza o supera los núcleos lógicos.
+Capacidad: La carga de 1 minuto alcanza o supera los núcleos lógicos.
+Capacidad: La carga de 1 minuto alcanza o supera los núcleos lógicos.
+
+Tarea 152074fa5aa5: deferred · salida 75

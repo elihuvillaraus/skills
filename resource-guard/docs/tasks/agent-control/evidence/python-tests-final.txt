@@ -1,0 +1,16 @@
+...................................................../opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+......................................................................................................................................................................................................................................................................................................../Users/elihuvillaraus/.agents/skills/resource-guard/scripts/resource_worktrees.py:357: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/tmpdsdmttuz/archivo/indice.jsonl' mode='r' encoding='UTF-8'>
+  entries = [json.loads(l) for l in open(ARCHIVE / "indice.jsonl")] if (ARCHIVE / "indice.jsonl").exists() else []
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../Users/elihuvillaraus/.agents/skills/resource-guard/scripts/resource_worktrees.py:357: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/tmpa8cyefl2/archivo/indice.jsonl' mode='r' encoding='UTF-8'>
+  entries = [json.loads(l) for l in open(ARCHIVE / "indice.jsonl")] if (ARCHIVE / "indice.jsonl").exists() else []
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...........
+----------------------------------------------------------------------
+Ran 363 tests in 68.127s
+
+OK
+{"pid":42,"start":"first"}

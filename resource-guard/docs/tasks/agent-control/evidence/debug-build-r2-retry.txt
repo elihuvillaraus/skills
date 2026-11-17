@@ -1,0 +1,14 @@
+Tarea a10c1db0b3b7: en cola · resource-guard
+Tarea a10c1db0b3b7: ejecutando · PID 65308 · log /Users/elihuvillaraus/Library/Application Support/resource-guard/jobs/a10c1db0b3b7.log
+warning: 'native': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/elihuvillaraus/.agents/skills/resource-guard/native/Tests/helper_roundtrip.py
+Building for debugging...
+[1 / 3]
+[2 / 4] Recursos-product
+[4 / 6] Recursos-product
+[7 / 8] Recursos-product
+Build complete! (3.84 s)
+/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/recursos-app-peuj00l6/Recursos.app: replacing existing signature
+App creada: /Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/agent-control/build/Recursos Review R2.app
+
+Tarea a10c1db0b3b7: passed · salida 0

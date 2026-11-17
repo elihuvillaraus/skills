@@ -1,0 +1,11 @@
+{
+  "timestamp": 1794931645.884762,
+  "action": "prepare debug bundle",
+  "started": false,
+  "cpu_percent": 63.34576451784763,
+  "load1": 20.2060546875,
+  "cores": 18,
+  "pressure": "normal",
+  "exit_code": 75,
+  "reason": "load1 >= logical cores; root raw pre-build gate"
+}

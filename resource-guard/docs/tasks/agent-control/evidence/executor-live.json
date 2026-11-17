@@ -1,0 +1,64 @@
+{
+  "exit_code": 75,
+  "stdout": "Tarea 38b6446b1f4a: en cola \u00b7 resource-guard\nCapacidad: El uso de CPU est\u00e1 en 85% o m\u00e1s. La carga de 1 minuto alcanza o supera los n\u00facleos l\u00f3gicos.\n\nTarea 38b6446b1f4a: deferred \u00b7 salida 75\n",
+  "stderr": "",
+  "job": {
+    "id": "38b6446b1f4a",
+    "owner_pid": 61259,
+    "owner_start": "Tue Nov 17 11:15:37 2026",
+    "owner_command": "/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/elihuvillaraus/.local/bin/recursos ejecutar --timeout 3 --espera-max 0 --hilos 1 -- /opt/homebrew/opt/python@3.14/bin/python3.14 -B -c print(\"managed-smoke\")",
+    "cwd": "/Users/elihuvillaraus/.agents/skills/resource-guard",
+    "project": "resource-guard",
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-B",
+      "-c",
+      "print(\"managed-smoke\")"
+    ],
+    "display_command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B -c 'print(\"managed-smoke\")'",
+    "created": 1794932137.8602738,
+    "created_ns": 1794932137860276000,
+    "status": "deferred",
+    "timeout": 3.0,
+    "heap_mb": 4096,
+    "capacity": {
+      "version": 1,
+      "measured_at": 1794932142.890639,
+      "decision": "defer",
+      "can_start": false,
+      "reasons": [
+        "El uso de CPU est\u00e1 en 85% o m\u00e1s.",
+        "La carga de 1 minuto alcanza o supera los n\u00facleos l\u00f3gicos."
+      ],
+      "policy": {
+        "cpu_defer_percent": 85,
+        "load_1m_per_core": 1,
+        "pressure_defer_levels": [
+          "warning",
+          "critical"
+        ],
+        "free_disk_defer_bytes": 10737418240,
+        "free_disk_defer_fraction": 0.05,
+        "max_age_seconds": 24,
+        "meaning": "Asesor\u00eda cooperativa: no reserva capacidad ni limita CPU o RAM."
+      },
+      "metrics": {
+        "cpu_percent": 88.34128245892951,
+        "cpu_interval_seconds": 1.053213119506836,
+        "load_1m": 21.162109375,
+        "cores": 18,
+        "pressure": "normal",
+        "free_bytes": 207958708224,
+        "total_bytes": 1995165736960,
+        "system_measured_at": 1794932142.890773,
+        "cpu_measured_at": 1794932142.890639,
+        "pressure_measured_at": 1794932142.890781,
+        "disk_measured_at": 1794932142.900289,
+        "measured_at": 1794932142.890639,
+        "disk_defer_threshold_bytes": 99758286848
+      }
+    },
+    "exit_code": 75,
+    "finished": 1794932142.900447
+  }
+}

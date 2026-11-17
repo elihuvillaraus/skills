@@ -1,0 +1,302 @@
+warning: 'native': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/elihuvillaraus/.agents/skills/resource-guard/native/Tests/helper_roundtrip.py
+Building for debugging...
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[12 / 74]
+[42 / 75]
+[44 / 111]
+[47 / 111]
+[51 / 111]
+[52 / 111]
+[54 / 111]
+[57 / 111]
+[59 / 112] Recursos-product
+[63 / 172]
+[64 / 172]
+[66 / 172]
+[67 / 172]
+[69 / 172]
+[71 / 172]
+[73 / 172]
+[74 / 172]
+[76 / 172]
+[79 / 172]
+[81 / 172]
+[83 / 172]
+[85 / 172]
+[87 / 172]
+[89 / 172]
+[90 / 172]
+[91 / 172] RecursosFileHelper-product
+[95 / 172]
+[97 / 172]
+[98 / 172]
+[100 / 172]
+[101 / 172]
+[102 / 172]
+[104 / 172]
+[107 / 172]
+[109 / 172]
+[110 / 172]
+[111 / 172]
+[112 / 172]
+[114 / 172]
+[115 / 172]
+[118 / 172]
+[119 / 172] RecursosFileHelper-product
+[121 / 172] RecursosFileHelper-product
+[122 / 172] Recursos-product
+[126 / 172] Recursos-product
+[126 / 172] RecursosFileHelper-product
+[128 / 172] Recursos-product
+[129 / 172] Recursos-product
+[130 / 172] Recursos-product
+[131 / 172] Recursos-product
+[132 / 172] Recursos-product
+[134 / 172] Recursos-product
+[135 / 172] Recursos-product
+[136 / 172] Recursos-product
+[137 / 172] Recursos-product
+[138 / 172] Recursos-product
+[140 / 172] Recursos-product
+[141 / 172] Recursos-product
+[142 / 172] Recursos-product
+[143 / 172]
+[145 / 172]
+[147 / 173]
+[149 / 192] RecursosFileHelper-product
+[151 / 192] Recursos
+[158 / 192] Recursos
+[159 / 192] Recursos
+[160 / 192] Recursos
+[161 / 192] Recursos
+[162 / 192] Recursos
+[163 / 192] Recursos
+[164 / 192] RecursosTests-product
+[165 / 192] RecursosTests-product
+[167 / 192] Recursos
+[168 / 192] Recursos
+[170 / 192] Recursos
+[171 / 192] Recursos
+[172 / 192] Recursos
+[173 / 192] Recursos
+[173 / 192]
+[177 / 192] RecursosTests-product
+[182 / 193] RecursosTests-product
+[183 / 212]
+[184 / 212]
+[186 / 212]
+[187 / 212]
+[189 / 212] RecursosTests-product
+[191 / 212] RecursosTests-product
+[197 / 212] RecursosTests-product
+[198 / 212] RecursosTests-product
+[200 / 212] RecursosTests-product
+[201 / 212] RecursosTests-product
+[202 / 212] RecursosTests-product
+[203 / 212] RecursosTests-product
+[205 / 212] RecursosTests-product
+[206 / 212] AllIncludingTests
+[208 / 212] AllIncludingTests
+Build complete! (58.87 s)
+Test Suite 'All tests' started at 2026-11-17 11:02:53.602.
+Test Suite 'RecursosTests.xctest' started at 2026-11-17 11:02:53.605.
+Test Suite 'DockerNativeTests' started at 2026-11-17 11:02:53.605.
+Test Case '-[RecursosTests.DockerNativeTests testAllRuntimeOutcomesRemainDistinctAndActivityCoverageIsEvidence]' started.
+Test Case '-[RecursosTests.DockerNativeTests testAllRuntimeOutcomesRemainDistinctAndActivityCoverageIsEvidence]' passed (0.002 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testConcurrentExecuteClicksSubmitOnce]' started.
+Test Case '-[RecursosTests.DockerNativeTests testConcurrentExecuteClicksSubmitOnce]' passed (0.025 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testConcurrentSameIDDetailUsesLatestRequestGeneration]' started.
+Test Case '-[RecursosTests.DockerNativeTests testConcurrentSameIDDetailUsesLatestRequestGeneration]' passed (0.021 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testDiskMeasurementRequiresExplicitPostAndNeverSelects]' started.
+Test Case '-[RecursosTests.DockerNativeTests testDiskMeasurementRequiresExplicitPostAndNeverSelects]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testEligibilityIsClosedAndNeverUsesAgeOrCPU]' started.
+Test Case '-[RecursosTests.DockerNativeTests testEligibilityIsClosedAndNeverUsesAgeOrCPU]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testEnvelopeFreshnessChoosesExecutionWithoutCrossingStats]' started.
+Test Case '-[RecursosTests.DockerNativeTests testEnvelopeFreshnessChoosesExecutionWithoutCrossingStats]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testExactPendingStepsAndStartDecode]' started.
+Test Case '-[RecursosTests.DockerNativeTests testExactPendingStepsAndStartDecode]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testFailClosedExpiryAcknowledgmentAndStrictExecutePayload]' started.
+Test Case '-[RecursosTests.DockerNativeTests testFailClosedExpiryAcknowledgmentAndStrictExecutePayload]' passed (0.001 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testFreshDetailCannotEraseStatsOrAttachThemAcrossRestart]' started.
+Test Case '-[RecursosTests.DockerNativeTests testFreshDetailCannotEraseStatsOrAttachThemAcrossRestart]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testInitialProvenRefusalUnlocksReviewAndRetainsPriorResult]' started.
+Test Case '-[RecursosTests.DockerNativeTests testInitialProvenRefusalUnlocksReviewAndRetainsPriorResult]' passed (0.001 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testLateDetailDoesNotReplaceNewSelection]' started.
+Test Case '-[RecursosTests.DockerNativeTests testLateDetailDoesNotReplaceNewSelection]' passed (0.021 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testLegacySnapshotAndNullableMeasurements]' started.
+Test Case '-[RecursosTests.DockerNativeTests testLegacySnapshotAndNullableMeasurements]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testProvenRefusalDuringRecoveryCannotEraseEarlierAmbiguity]' started.
+Test Case '-[RecursosTests.DockerNativeTests testProvenRefusalDuringRecoveryCannotEraseEarlierAmbiguity]' passed (0.001 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testSameExecutionUsesCurrentVisibleActivityInsteadOfRetainedDetail]' started.
+Test Case '-[RecursosTests.DockerNativeTests testSameExecutionUsesCurrentVisibleActivityInsteadOfRetainedDetail]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testTerminalOperationRefreshesSelectedStateAndPreservesUnknownResult]' started.
+Test Case '-[RecursosTests.DockerNativeTests testTerminalOperationRefreshesSelectedStateAndPreservesUnknownResult]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testTimeoutRecoveryReusesExactTokensAndBlocksNewReview]' started.
+Test Case '-[RecursosTests.DockerNativeTests testTimeoutRecoveryReusesExactTokensAndBlocksNewReview]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testUnprovenHTTPFailureRemainsAmbiguousAndUnknownResultVisible]' started.
+Test Case '-[RecursosTests.DockerNativeTests testUnprovenHTTPFailureRemainsAmbiguousAndUnknownResultVisible]' passed (0.000 seconds).
+Test Case '-[RecursosTests.DockerNativeTests testVerifiedRetirementClearsSelectionWithoutInventingSuccessForUnknownSteps]' started.
+Test Case '-[RecursosTests.DockerNativeTests testVerifiedRetirementClearsSelectionWithoutInventingSuccessForUnknownSteps]' passed (0.000 seconds).
+Test Suite 'DockerNativeTests' passed at 2026-11-17 11:02:53.681.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.074 (0.076) seconds
+Test Suite 'HistoryTests' started at 2026-11-17 11:02:53.681.
+Test Case '-[RecursosTests.HistoryTests testHistoryBreaksAcrossMissingReadingsAndLongGaps]' started.
+Test Case '-[RecursosTests.HistoryTests testHistoryBreaksAcrossMissingReadingsAndLongGaps]' passed (0.000 seconds).
+Test Case '-[RecursosTests.HistoryTests testHistoryIsBoundedAndRejectsNonfiniteValues]' started.
+Test Case '-[RecursosTests.HistoryTests testHistoryIsBoundedAndRejectsNonfiniteValues]' passed (0.000 seconds).
+Test Case '-[RecursosTests.HistoryTests testHistoryRejectsDuplicateAndOutOfOrderObservations]' started.
+Test Case '-[RecursosTests.HistoryTests testHistoryRejectsDuplicateAndOutOfOrderObservations]' passed (0.000 seconds).
+Test Suite 'HistoryTests' passed at 2026-11-17 11:02:53.682.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'InventoryVisibilityTests' started at 2026-11-17 11:02:53.682.
+Test Case '-[RecursosTests.InventoryVisibilityTests testPauseStillStopsVisiblePanelAndExplicitUpdateStillWorks]' started.
+Test Case '-[RecursosTests.InventoryVisibilityTests testPauseStillStopsVisiblePanelAndExplicitUpdateStillWorks]' passed (0.000 seconds).
+Test Case '-[RecursosTests.InventoryVisibilityTests testVisiblePanelUpdatesWhileAnotherAppHasFocus]' started.
+Test Case '-[RecursosTests.InventoryVisibilityTests testVisiblePanelUpdatesWhileAnotherAppHasFocus]' passed (0.000 seconds).
+Test Suite 'InventoryVisibilityTests' passed at 2026-11-17 11:02:53.682.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'LiveCPUTests' started at 2026-11-17 11:02:53.682.
+Test Case '-[RecursosTests.LiveCPUTests testBarShowsCurrentCPUWithoutMemoryHealthSymbol]' started.
+Test Case '-[RecursosTests.LiveCPUTests testBarShowsCurrentCPUWithoutMemoryHealthSymbol]' passed (0.000 seconds).
+Test Case '-[RecursosTests.LiveCPUTests testGraphWindowExcludesOvernightSamplesAndFutureValues]' started.
+Test Case '-[RecursosTests.LiveCPUTests testGraphWindowExcludesOvernightSamplesAndFutureValues]' passed (0.000 seconds).
+Test Case '-[RecursosTests.LiveCPUTests testResumeRejectsWindowStartedBeforeResume]' started.
+Test Case '-[RecursosTests.LiveCPUTests testResumeRejectsWindowStartedBeforeResume]' passed (0.000 seconds).
+Test Case '-[RecursosTests.LiveCPUTests testStaleOrInvalidSamplesNeverAppearAsCurrentNumbers]' started.
+Test Case '-[RecursosTests.LiveCPUTests testStaleOrInvalidSamplesNeverAppearAsCurrentNumbers]' passed (0.000 seconds).
+Test Suite 'LiveCPUTests' passed at 2026-11-17 11:02:53.684.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ModelTests' started at 2026-11-17 11:02:53.684.
+Test Case '-[RecursosTests.ModelTests testActiveMaestroBlocksSimulatorAndDiagnosticShutdown]' started.
+Test Case '-[RecursosTests.ModelTests testActiveMaestroBlocksSimulatorAndDiagnosticShutdown]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testAgentChildActionKeepsBothIdentities]' started.
+Test Case '-[RecursosTests.ModelTests testAgentChildActionKeepsBothIdentities]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testAgentOwnAndChildCPUAreIndependent]' started.
+Test Case '-[RecursosTests.ModelTests testAgentOwnAndChildCPUAreIndependent]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testCapacityUsesLiveCoreCountWithoutClampingProcessCPU]' started.
+Test Case '-[RecursosTests.ModelTests testCapacityUsesLiveCoreCountWithoutClampingProcessCPU]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testExternalTestCancellationPreservesPIDAndIdentity]' started.
+Test Case '-[RecursosTests.ModelTests testExternalTestCancellationPreservesPIDAndIdentity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testFinishedJobsCannotBeCancelledAndFailedResultsStayFailed]' started.
+Test Case '-[RecursosTests.ModelTests testFinishedJobsCannotBeCancelledAndFailedResultsStayFailed]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testIdleSimulatorDiagnosticTargetsDeviceRatherThanServicePID]' started.
+Test Case '-[RecursosTests.ModelTests testIdleSimulatorDiagnosticTargetsDeviceRatherThanServicePID]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testPIDReuseChangesSelectionIdentity]' started.
+Test Case '-[RecursosTests.ModelTests testPIDReuseChangesSelectionIdentity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testSearchMatchesProjectCommandAndPID]' started.
+Test Case '-[RecursosTests.ModelTests testSearchMatchesProjectCommandAndPID]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testUnavailableGPUIsDistinctFromMeasuredZero]' started.
+Test Case '-[RecursosTests.ModelTests testUnavailableGPUIsDistinctFromMeasuredZero]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ModelTests testUnidentifiedProcessAndSystemDiagnosticsHaveNoDestructiveAction]' started.
+Test Case '-[RecursosTests.ModelTests testUnidentifiedProcessAndSystemDiagnosticsHaveNoDestructiveAction]' passed (0.000 seconds).
+Test Suite 'ModelTests' passed at 2026-11-17 11:02:53.687.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'MonitorTests' started at 2026-11-17 11:02:53.687.
+Test Case '-[RecursosTests.MonitorTests testCapacityAllowsOnlyFreshConsistentAllow]' started.
+Test Case '-[RecursosTests.MonitorTests testCapacityAllowsOnlyFreshConsistentAllow]' passed (0.000 seconds).
+Test Case '-[RecursosTests.MonitorTests testCapacityCannotAppearCurrentWhenPausedFailedFutureOrStale]' started.
+Test Case '-[RecursosTests.MonitorTests testCapacityCannotAppearCurrentWhenPausedFailedFutureOrStale]' passed (0.000 seconds).
+Test Case '-[RecursosTests.MonitorTests testCapacityDeferAndUnknownReasonsArePreserved]' started.
+Test Case '-[RecursosTests.MonitorTests testCapacityDeferAndUnknownReasonsArePreserved]' passed (0.000 seconds).
+Test Case '-[RecursosTests.MonitorTests testCooperativeExecutionStatusesAreTerminalAndLocalized]' started.
+Test Case '-[RecursosTests.MonitorTests testCooperativeExecutionStatusesAreTerminalAndLocalized]' passed (0.000 seconds).
+Test Case '-[RecursosTests.MonitorTests testCoreBarsRequireFreshSuccessfulIntervalAndKeepUnknownAsUnknown]' started.
+Test Case '-[RecursosTests.MonitorTests testCoreBarsRequireFreshSuccessfulIntervalAndKeepUnknownAsUnknown]' passed (0.000 seconds).
+Test Case '-[RecursosTests.MonitorTests testSnapshotWithoutCapacityRemainsDecodable]' started.
+Test Case '-[RecursosTests.MonitorTests testSnapshotWithoutCapacityRemainsDecodable]' passed (0.000 seconds).
+Test Suite 'MonitorTests' passed at 2026-11-17 11:02:53.688.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PresentationTests' started at 2026-11-17 11:02:53.688.
+Test Case '-[RecursosTests.PresentationTests testContextualInspectorAndFooterNeverConfuseDockerWithHostCPU]' started.
+Test Case '-[RecursosTests.PresentationTests testContextualInspectorAndFooterNeverConfuseDockerWithHostCPU]' passed (0.000 seconds).
+Test Case '-[RecursosTests.PresentationTests testDatesAcceptActualBackendFractionsWithoutShowingRawISO]' started.
+Test Case '-[RecursosTests.PresentationTests testDatesAcceptActualBackendFractionsWithoutShowingRawISO]' passed (0.004 seconds).
+Test Case '-[RecursosTests.PresentationTests testDurationDoesNotTurnMissingOrInvalidIntoZero]' started.
+Test Case '-[RecursosTests.PresentationTests testDurationDoesNotTurnMissingOrInvalidIntoZero]' passed (0.000 seconds).
+Test Case '-[RecursosTests.PresentationTests testProjectNamesAndHomePrefixKeepExactIdentity]' started.
+Test Case '-[RecursosTests.PresentationTests testProjectNamesAndHomePrefixKeepExactIdentity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.PresentationTests testSameDiskBytesUseTheSameScaleAcrossDockerAndStorage]' started.
+Test Case '-[RecursosTests.PresentationTests testSameDiskBytesUseTheSameScaleAcrossDockerAndStorage]' passed (0.002 seconds).
+Test Suite 'PresentationTests' passed at 2026-11-17 11:02:53.696.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'ProjectAlertTests' started at 2026-11-17 11:02:53.696.
+Test Case '-[RecursosTests.ProjectAlertTests testAlertSubjectDistinguishesPIDFolderAndMissingIdentity]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testAlertSubjectDistinguishesPIDFolderAndMissingIdentity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testCaptureAppearanceExplicitlyOverridesAndRestoresSystemScheme]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testCaptureAppearanceExplicitlyOverridesAndRestoresSystemScheme]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testKnownOriginPreservesCanonicalAndOriginalFolder]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testKnownOriginPreservesCanonicalAndOriginalFolder]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testObservationEpochChangesOnlyAtBoundary]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testObservationEpochChangesOnlyAtBoundary]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testOriginRetainsCanonicalPathAndUnknownReason]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testOriginRetainsCanonicalPathAndUnknownReason]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testPreferenceWarningDecodesWithoutBreakingOldSnapshots]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testPreferenceWarningDecodesWithoutBreakingOldSnapshots]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectAlertTests testProjectOwnCPUDoesNotRequireMeasuredCPU]' started.
+Test Case '-[RecursosTests.ProjectAlertTests testProjectOwnCPUDoesNotRequireMeasuredCPU]' passed (0.000 seconds).
+Test Suite 'ProjectAlertTests' passed at 2026-11-17 11:02:53.698.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'ProjectPresentationTests' started at 2026-11-17 11:02:53.698.
+Test Case '-[RecursosTests.ProjectPresentationTests testRootSharedAndUnknownOriginsStayDistinct]' started.
+Test Case '-[RecursosTests.ProjectPresentationTests testRootSharedAndUnknownOriginsStayDistinct]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectPresentationTests testSearchReachesNameCanonicalRepositoryAndProvider]' started.
+Test Case '-[RecursosTests.ProjectPresentationTests testSearchReachesNameCanonicalRepositoryAndProvider]' passed (0.000 seconds).
+Test Case '-[RecursosTests.ProjectPresentationTests testSortableMetricsKeepMissingValuesDistinctFromMeasuredZero]' started.
+Test Case '-[RecursosTests.ProjectPresentationTests testSortableMetricsKeepMissingValuesDistinctFromMeasuredZero]' passed (0.000 seconds).
+Test Suite 'ProjectPresentationTests' passed at 2026-11-17 11:02:53.699.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'SemanticTests' started at 2026-11-17 11:02:53.699.
+Test Case '-[RecursosTests.SemanticTests testCriticalPausedAndFailureKeepHistoricalSeverity]' started.
+Test Case '-[RecursosTests.SemanticTests testCriticalPausedAndFailureKeepHistoricalSeverity]' passed (0.000 seconds).
+Test Case '-[RecursosTests.SemanticTests testFreshnessBoundaryFutureClockAndRecovery]' started.
+Test Case '-[RecursosTests.SemanticTests testFreshnessBoundaryFutureClockAndRecovery]' passed (0.000 seconds).
+Test Case '-[RecursosTests.SemanticTests testJobsHaveSharedExplicitSemantics]' started.
+Test Case '-[RecursosTests.SemanticTests testJobsHaveSharedExplicitSemantics]' passed (0.000 seconds).
+Test Case '-[RecursosTests.SemanticTests testOptionalSchemaAndUnknownStatusesDecode]' started.
+Test Case '-[RecursosTests.SemanticTests testOptionalSchemaAndUnknownStatusesDecode]' passed (0.000 seconds).
+Test Case '-[RecursosTests.SemanticTests testPressureMappingRequiresSuccessfulKnownReading]' started.
+Test Case '-[RecursosTests.SemanticTests testPressureMappingRequiresSuccessfulKnownReading]' passed (0.000 seconds).
+Test Suite 'SemanticTests' passed at 2026-11-17 11:02:53.700.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'StorageTests' started at 2026-11-17 11:02:53.700.
+Test Case '-[RecursosTests.StorageTests testActualBackendFractionalTimestampsAndHistoryGaps]' started.
+Test Case '-[RecursosTests.StorageTests testActualBackendFractionalTimestampsAndHistoryGaps]' passed (0.003 seconds).
+Test Case '-[RecursosTests.StorageTests testActualGeneratedSimulatorLogPayloadAppearsInFolders]' started.
+Test Case '-[RecursosTests.StorageTests testActualGeneratedSimulatorLogPayloadAppearsInFolders]' passed (0.001 seconds).
+Test Case '-[RecursosTests.StorageTests testAllScanStatesAndFailedOperationDecode]' started.
+Test Case '-[RecursosTests.StorageTests testAllScanStatesAndFailedOperationDecode]' passed (0.001 seconds).
+Test Case '-[RecursosTests.StorageTests testExistingOperationsNeverReceivePermanentGeneratedAcknowledgmentKey]' started.
+Test Case '-[RecursosTests.StorageTests testExistingOperationsNeverReceivePermanentGeneratedAcknowledgmentKey]' passed (0.002 seconds).
+Test Case '-[RecursosTests.StorageTests testExpansionSendsOnlySelectedOpaqueFolderID]' started.
+Test Case '-[RecursosTests.StorageTests testExpansionSendsOnlySelectedOpaqueFolderID]' passed (0.001 seconds).
+Test Case '-[RecursosTests.StorageTests testFetchesEveryPageAndKeepsSearchAcrossPages]' started.
+Test Case '-[RecursosTests.StorageTests testFetchesEveryPageAndKeepsSearchAcrossPages]' passed (0.000 seconds).
+Test Case '-[RecursosTests.StorageTests testLargeFileAppearsInFoldersWithExactPathAndNoSelection]' started.
+Test Case '-[RecursosTests.StorageTests testLargeFileAppearsInFoldersWithExactPathAndNoSelection]' passed (0.000 seconds).
+Test Case '-[RecursosTests.StorageTests testNoCleanupPreselection]' started.
+Test Case '-[RecursosTests.StorageTests testNoCleanupPreselection]' passed (0.000 seconds).
+Test Case '-[RecursosTests.StorageTests testPermanentGeneratedRequiresExplicitAcknowledgmentAndExactPayload]' started.
+Test Case '-[RecursosTests.StorageTests testPermanentGeneratedRequiresExplicitAcknowledgmentAndExactPayload]' passed (0.001 seconds).
+Test Case '-[RecursosTests.StorageTests testPlanDeadlineUsesSameFractionalParserAndFailsClosed]' started.
+Test Case '-[RecursosTests.StorageTests testPlanDeadlineUsesSameFractionalParserAndFailsClosed]' passed (0.007 seconds).
+Test Case '-[RecursosTests.StorageTests testUnknownBytesRemainUnknownAndAllPagesSearchable]' started.
+Test Case '-[RecursosTests.StorageTests testUnknownBytesRemainUnknownAndAllPagesSearchable]' passed (0.000 seconds).
+Test Case '-[RecursosTests.StorageTests testVolumePersistenceWarningsRemainVisibleToView]' started.
+Test Case '-[RecursosTests.StorageTests testVolumePersistenceWarningsRemainVisibleToView]' passed (0.000 seconds).
+Test Suite 'StorageTests' passed at 2026-11-17 11:02:53.717.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.016 (0.017) seconds
+Test Suite 'VisibilityTests' started at 2026-11-17 11:02:53.717.
+Test Case '-[RecursosTests.VisibilityTests testVisibilityEventsRespectPauseWithoutConnectingToEngine]' started.
+Test Case '-[RecursosTests.VisibilityTests testVisibilityEventsRespectPauseWithoutConnectingToEngine]' passed (0.007 seconds).
+Test Suite 'VisibilityTests' passed at 2026-11-17 11:02:53.724.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'RecursosTests.xctest' passed at 2026-11-17 11:02:53.724.
+	 Executed 77 tests, with 0 failures (0 unexpected) in 0.113 (0.119) seconds
+Test Suite 'All tests' passed at 2026-11-17 11:02:53.724.
+	 Executed 77 tests, with 0 failures (0 unexpected) in 0.113 (0.122) seconds
+􀟈  Test run started.
+􀄵  Testing Library Version: 2084
+􀄵  Target Platform: arm64e-apple-macos14.0
+􁁛  Test run with 0 tests in 0 suites passed after 0.001 seconds.
