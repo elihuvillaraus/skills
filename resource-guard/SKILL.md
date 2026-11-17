@@ -9,6 +9,10 @@ Mantener el Mac utilizable mientras trabajan varios agentes. Usar Python 3 y su 
 
 ## Consultar
 
+Antes de iniciar una carga propia pesada, usar `recursos capacidad --json`: 0 permite considerar el arranque, 75 aconseja posponer y 69 indica evidencia insuficiente. Para coordinar la ejecución, usar `recursos ejecutar --timeout 900 --espera-max 120 --hilos 2 --cwd /ruta -- programa argumentos`. Comparte la cola con `test-safe`; nunca anidar ambos comandos. Los argumentos nativos de paralelismo siguen siendo necesarios: los hilos sugeridos y la prioridad no son un tope de CPU/RAM. No controlar cargas ajenas ni prometer que la máquina no pueda saturarse por comandos externos. Motivo: el 17-nov-2026 despertar una sesión coincidió con renders y compilaciones que saturaron el equipo; consultar capacidad antes del arranque evita repetirlo en las tareas coordinadas.
+
+`recursos inspeccionar PID --start 'inicio exacto' --json` expone el inspector protegido sin abrir la app. Ver [operación por agentes](references/agent-control.md) y [estado de entrega e instalación](docs/tasks/agent-control/progress.md). No asumir que una app o servidor de una versión anterior se actualizó al cambiar la CLI.
+
 ```bash
 recursos estado
 recursos sesiones

@@ -29,6 +29,7 @@ from resource_docker import docker_inventory_cached, configure as configure_dock
 import resource_storage
 import resource_docker_actions
 import resource_worktrees
+import resource_capacity
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("RESOURCE_GUARD_STATE", str(Path.home() / "Library/Application Support/resource-guard")))
@@ -407,10 +408,20 @@ def job_path(job_id):
 
 
 @contextlib.contextmanager
-def queue_guard():
+def queue_guard(timeout=None, cancelled=None):
     initialize()
     with (STATE / "queue.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        deadline = None if timeout is None else time.monotonic() + max(0, timeout)
+        while True:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if cancelled and cancelled():
+                    raise InterruptedError("Adquisición de metadatos cancelada.")
+                if deadline is not None and time.monotonic() >= deadline:
+                    raise TimeoutError("Tiempo agotado al adquirir la guarda de metadatos.")
+                time.sleep(min(.05, max(.001, deadline-time.monotonic())) if deadline is not None else .05)
         yield
 
 
@@ -424,11 +435,11 @@ def elapsed_seconds(value):
 PROCESS_FIELDS="pid=,ppid=,pgid=,%cpu=,rss=,etime=,lstart=,tty=,stat=,uid=,command="
 
 
-def parse_process_rows(output):
+def parse_process_rows(output, include_zombies=False):
     rows = []
     for line in output.splitlines():
         p = line.split(None, 14)
-        if len(p) != 15 or p[12].startswith("Z"):
+        if len(p) != 15 or (p[12].startswith("Z") and not include_zombies):
             continue
         rows.append({"pid": int(p[0]), "ppid": int(p[1]), "pgid": int(p[2]),
                      "cpu": float(p[3]), "rss_bytes": int(p[4]) * 1024,
@@ -438,14 +449,14 @@ def parse_process_rows(output):
 
 
 
-def process_rows():
-    return parse_process_rows(command(['ps','-axo',PROCESS_FIELDS]))
+def process_rows(timeout=10):
+    return parse_process_rows(command(['ps','-axo',PROCESS_FIELDS],timeout=timeout))
 
 
-def process_row(pid):
+def process_row(pid,timeout=10,include_zombies=False):
     if isinstance(pid,bool) or not isinstance(pid,int) or pid<=0:
         return None
-    rows=parse_process_rows(command(['ps','-p',str(pid),'-o',PROCESS_FIELDS]))
+    rows=parse_process_rows(command(['ps','-p',str(pid),'-o',PROCESS_FIELDS],timeout=timeout),include_zombies)
     return next((row for row in rows if row['pid']==pid),None)
 
 
@@ -633,9 +644,9 @@ def agent_sessions(rows, cached_only=False):
     return sorted(result,key=lambda r:-r['tree_cpu'])
 
 
-def same_process(pid, start, expected_command=None):
+def same_process(pid, start, expected_command=None, timeout=10):
     try:
-        p = process_row(pid)
+        p = process_row(pid,timeout=timeout)
         return bool(p and same_start(p["start"],start) and
                     (expected_command is None or p["command"] == expected_command))
     except (subprocess.SubprocessError, OSError):
@@ -848,7 +859,7 @@ def cpu_ticks():
 
 def hardware_metrics():
     global _core_previous
-    per_core=[]
+    per_core=[];core_record=dict(status='error',measured_at=time.time(),interval_start=None,interval_end=None,duration_seconds=None,reason='Per-core Mach counters unavailable.')
     try:
         lib=ctypes.CDLL('/usr/lib/libSystem.B.dylib')
         lib.mach_host_self.restype=ctypes.c_uint
@@ -862,11 +873,18 @@ def hardware_metrics():
         if lib.host_processor_info(lib.mach_host_self(),2,ctypes.byref(n),ctypes.byref(ptr),ctypes.byref(count))==0:
             current=[tuple(ptr[i*4:i*4+4]) for i in range(n.value)]
             lib.vm_deallocate(lib.mach_task_self(),ctypes.cast(ptr,ctypes.c_void_p).value,count.value*4)
-            for i,ticks in enumerate(current):
-                old=_core_previous[i] if _core_previous and len(_core_previous)==len(current) else None
-                delta=[(a-b)%2**32 for a,b in zip(ticks,old)] if old else []
-                per_core.append(100*(sum(delta)-delta[2])/sum(delta) if sum(delta) else None)
-            _core_previous=current
+            now=time.time();old_record=_core_previous
+            _core_previous=(now,current)
+            if old_record and len(old_record[1])==len(current):
+                duration=now-old_record[0]
+                deltas=[[(a-b)%2**32 for a,b in zip(ticks,old)] for ticks,old in zip(current,old_record[1])]
+                if 1<=duration<=24 and all(sum(delta)>0 and all(value<2**31 for value in delta) for delta in deltas):
+                    per_core=[100*(sum(delta)-delta[2])/sum(delta) for delta in deltas]
+                    core_record=dict(status='ok',measured_at=now,interval_start=old_record[0],interval_end=now,duration_seconds=duration,reason=None)
+                else:
+                    core_record=dict(status='error',measured_at=now,interval_start=old_record[0],interval_end=now,duration_seconds=duration,reason='Per-core counters reset, regressed, or exceeded the 24-second freshness window.')
+            else:
+                core_record=dict(status='unavailable',measured_at=now,interval_start=None,interval_end=now,duration_seconds=None,reason='Waiting for a per-core baseline.')
     except (OSError,AttributeError):
         pass
     groups=[]
@@ -888,7 +906,7 @@ def hardware_metrics():
                 break
     except (OSError,ValueError,subprocess.SubprocessError,plistlib.InvalidFileException):
         pass
-    return dict(per_core=per_core,core_groups=groups,gpu=gpu,measurement='CPU: deltas Mach; GPU: propiedad opcional del controlador. RAM ocupada incluye caché; RSS no es memoria exclusiva. Sin atribución de proceso a tipo de núcleo.')
+    return dict(per_core=per_core,per_core_measurement=core_record,core_groups=groups,gpu=gpu,measurement='CPU: deltas Mach; GPU: propiedad opcional del controlador. RAM ocupada incluye caché; RSS no es memoria exclusiva. Sin atribución de proceso a tipo de núcleo.')
 
 
 def measurement(source, status='ok', reason=None):
@@ -983,7 +1001,17 @@ def system_metrics():
     cpu,_cpu_previous=sample_cpu(_cpu_previous)
     breakdown=cpu['cpu_breakdown']
     memory=memory_metrics()
-    return {'cpu_percent':None if breakdown['status']!='ok' else breakdown['user_percent']+breakdown['system_percent'],'cpu_breakdown':breakdown,'cores':os.cpu_count(),'load':os.getloadavg(),'memory_pressure':read_memory_pressure(),'memory':memory,'total_bytes':memory['total_bytes'] or 0,'used_bytes':memory['occupied_including_cache_bytes'] or 0,'compressed_bytes':memory['compressed_bytes'] or 0,'swap_bytes':memory['swap_bytes'] or 0,**hardware_metrics()}
+    return {'measured_at':time.time(),'cpu_percent':None if breakdown['status']!='ok' else breakdown['user_percent']+breakdown['system_percent'],'cpu_breakdown':breakdown,'cores':os.cpu_count(),'load':os.getloadavg(),'memory_pressure':read_memory_pressure(),'memory':memory,'total_bytes':memory['total_bytes'] or 0,'used_bytes':memory['occupied_including_cache_bytes'] or 0,'compressed_bytes':memory['compressed_bytes'] or 0,'swap_bytes':memory['swap_bytes'] or 0,**hardware_metrics()}
+
+
+def capacity_assessment():
+    first, baseline=sample_cpu(None)
+    time.sleep(1.05)
+    system,_=sample_cpu(baseline)
+    system.update(measured_at=time.time(),cores=os.cpu_count(),memory_pressure=read_memory_pressure())
+    try: system['load']=list(os.getloadavg())
+    except (AttributeError,OSError): system['load']=None
+    return resource_capacity.assess(system,resource_capacity.disk_metrics(),time.time())
 
 
 def process_family(row):
@@ -1038,7 +1066,9 @@ def snapshot():
         agent["_busy_descendants"]=next((r["_busy_descendants"] for r in rows if r["pid"]==agent["pid"]),False)
         agent["_active_managed_test"]=any(j.get("status")=="running" and j.get("child_pid") in descendants for j in all_jobs)
     preferences=load_alert_preferences()
-    return {"timestamp": time.time(), "system": system_metrics(), "process_coverage": process_coverage(rows,os.cpu_count() or 1,started,finished), "jobs": all_jobs[:100],
+    system=system_metrics()
+    capacity=resource_capacity.assess(system,resource_capacity.disk_metrics(),time.time())
+    return {"timestamp": time.time(), "system": system, "capacity":capacity, "process_coverage": process_coverage(rows,os.cpu_count() or 1,started,finished), "jobs": all_jobs[:100],
             "agents": agents, "optimization": optimization_candidates(rows, agents, devices, all_jobs),
             "claude": [r for r in agents if r["provider"]=="Claude"], "browsers": browser_sessions(rows,cached_only=True),
             "tests": external_tests(rows, all_jobs,cached_only=True), "simulators": devices, "processes": top,
@@ -1061,38 +1091,140 @@ def vitest_command(cwd, args):
     raise ValueError("No se encuentra Vitest instalado en este proyecto. No instalar dependencias automáticamente.")
 
 
-def stop_group(child, grace=5):
+def stop_group(child, grace=5, expected=None):
     if child is None:
-        return
-    members = [r for r in process_rows() if r["pgid"] == child.pid]
-    if not members:
-        child.wait()
-        return
-    identities = {(r["pid"], r["start"]) for r in members}
+        return None
+    deadline=time.monotonic()+max(0,grace)
+    hard_deadline=deadline+2
+    owned={}
+    cleanup_error=None
+    def observe(timeout):
+        rows=process_rows(timeout=max(.05,min(.5,timeout)))
+        live={}
+        for row in rows:
+            if row.get("pgid")!=child.pid or row.get("state","").startswith("Z"):
+                continue
+            remaining=hard_deadline-time.monotonic()
+            if remaining<=.01: raise TimeoutError("Plazo agotado al validar miembros propios.")
+            try: session=os.getsid(row["pid"])
+            except ProcessLookupError: continue
+            if session!=child.pid:
+                raise RuntimeError("El identificador del grupo aparece en otra sesión; no se enviaron señales.")
+            fresh=process_row(row["pid"],timeout=min(.25,remaining))
+            try: confirmed_session=os.getsid(row["pid"])
+            except ProcessLookupError: continue
+            if (fresh and fresh.get("start")==row.get("start") and fresh.get("command")==row.get("command")
+                    and fresh.get("pgid")==child.pid and confirmed_session==session):
+                live[row["pid"]]=fresh
+                owned[row["pid"]]=fresh
+        return live
     try:
-        os.killpg(child.pid, signal.SIGTERM)
-    except ProcessLookupError:
-        return
-    deadline = time.monotonic() + grace
-    while time.monotonic() < deadline:
-        child.poll()
-        # Darwin can return EPERM for signal-0 probes of reaping/orphan groups.
-        # Inspect live members instead; zombies consume no execution resources.
-        live = [r for r in process_rows() if r["pgid"] == child.pid and (r["pid"], r["start"]) in identities]
-        if not live:
-            child.wait()
-            return
-        time.sleep(.1)
-    for row in live:
-        if same_process(row["pid"], row["start"], row["command"]):
-            with contextlib.suppress(ProcessLookupError):
-                os.kill(row["pid"], signal.SIGKILL)
-    child.wait()
+        if (not expected or expected.get("pgid")!=child.pid or expected.get("pid")!=child.pid
+                or expected.get("session_id")!=child.pid):
+            if child.poll() is None:
+                child.terminate()
+                with contextlib.suppress(subprocess.TimeoutExpired): child.wait(timeout=.5)
+                return "No hay identidad de lanzamiento para validar descendientes."
+            if expected is not None:
+                return "La identidad de lanzamiento no coincide; no se enviaron señales."
+            try:
+                rows=process_rows(timeout=.5)
+            except (OSError,subprocess.SubprocessError,ValueError) as exc:
+                return f"No se pudo verificar el grupo sin identidad de lanzamiento: {exc}"
+            if any(row.get("pgid")==child.pid and not row.get("state","").startswith("Z") for row in rows):
+                return "Hay miembros del grupo, pero falta la identidad de lanzamiento para validarlos."
+            return None
+        try:
+            initial=process_row(child.pid,timeout=.5)
+        except subprocess.CalledProcessError as exc:
+            if child.poll() is None or exc.returncode!=1:
+                raise
+            initial=None
+        try: launch_session=os.getsid(child.pid) if initial else None
+        except ProcessLookupError: launch_session=None
+        if (initial and initial.get("start")==expected.get("start") and initial.get("pgid")==child.pid
+                and launch_session==expected.get("session_id")):
+            owned[child.pid]=initial
+            with contextlib.suppress(ProcessLookupError): os.kill(child.pid,signal.SIGTERM)
+        elif initial and (initial.get("start")!=expected.get("start")
+                          or initial.get("pgid")!=child.pid
+                          or (launch_session is not None and launch_session!=expected.get("session_id"))):
+            if child.poll() is None:
+                child.terminate()
+                with contextlib.suppress(subprocess.TimeoutExpired): child.wait(timeout=.5)
+            return "La identidad del proceso de lanzamiento cambió; solo se terminó el hijo directo."
+        elif child.poll() is None:
+            child.terminate()
+            with contextlib.suppress(subprocess.TimeoutExpired): child.wait(timeout=.5)
+            return "No se pudo validar el proceso de lanzamiento; solo se terminó el hijo directo."
+        while time.monotonic()<deadline:
+            child.poll()
+            try:
+                live=observe(deadline-time.monotonic())
+            except (OSError,subprocess.SubprocessError,ValueError,RuntimeError) as exc:
+                cleanup_error=f"No se pudo verificar el grupo propio: {exc}"
+                time.sleep(min(.1,max(0,deadline-time.monotonic())))
+                continue
+            for pid,row in live.items():
+                identity=owned.get(pid)
+                remaining=hard_deadline-time.monotonic()
+                if identity and remaining>.01 and row.get("start")==identity.get("start") and same_process(pid,row["start"],row["command"],timeout=min(.25,remaining)):
+                    try: os.kill(pid,signal.SIGTERM)
+                    except ProcessLookupError: pass
+                    except OSError as exc: cleanup_error=f"No se pudo terminar el PID propio {pid}: {exc}"
+            if not live and child.poll() is not None:
+                with contextlib.suppress(subprocess.TimeoutExpired): child.wait(timeout=.1)
+                return cleanup_error
+            time.sleep(min(.1,max(0,deadline-time.monotonic())))
+        try:
+            live=observe(hard_deadline-time.monotonic())
+        except (OSError,subprocess.SubprocessError,ValueError,RuntimeError) as exc:
+            cleanup_error=f"No se pudo verificar la limpieza del grupo propio: {exc}"
+            live={}
+        for pid,row in live.items():
+            identity=owned.get(pid)
+            remaining=hard_deadline-time.monotonic()
+            if identity and remaining>.01 and row.get("start")==identity.get("start") and same_process(pid,row["start"],row["command"],timeout=min(.25,remaining)):
+                try: os.kill(pid,signal.SIGKILL)
+                except ProcessLookupError: pass
+                except OSError as exc: cleanup_error=f"No se pudo escalar el PID propio {pid}: {exc}"
+        while time.monotonic()<hard_deadline:
+            try: live=observe(hard_deadline-time.monotonic())
+            except (OSError,subprocess.SubprocessError,ValueError,RuntimeError) as exc:
+                cleanup_error=f"No se pudo comprobar el cierre del grupo propio: {exc}";break
+            if not live: break
+            time.sleep(min(.1,max(0,hard_deadline-time.monotonic())))
+        if live:
+            cleanup_error=cleanup_error or "Quedaron procesos propios tras SIGKILL."
+        if child.poll() is None:
+            with contextlib.suppress(subprocess.TimeoutExpired): child.wait(timeout=.25)
+        if child.poll() is None: cleanup_error=cleanup_error or "El hijo propio no terminó dentro del plazo."
+        return cleanup_error
+    except Exception as exc:
+        if child.poll() is None:
+            with contextlib.suppress(OSError): child.terminate()
+            with contextlib.suppress(subprocess.TimeoutExpired): child.wait(timeout=.25)
+        return f"Limpieza acotada con error: {exc}"
 
 
-def run_job(argv, cwd, timeout=1800, heap_mb=4096):
+def run_job(argv, cwd, timeout=1800, heap_mb=4096, *, require_capacity=False,
+            wait_max=None, threads=None):
     """One machine-wide FIFO slot, released on success, failure, signal or timeout."""
+    started_at=time.monotonic()
+    if os.environ.get("RESOURCE_GUARD_ACTIVE_JOB_STATE")==str(STATE.resolve()):
+        raise ValueError("No se permite anidar test-safe o recursos ejecutar en el mismo turno.")
+    if require_capacity:
+        if (isinstance(timeout,bool) or not isinstance(timeout,(int,float)) or not math.isfinite(timeout)
+                or timeout<=0 or timeout>7200 or isinstance(wait_max,bool)
+                or not isinstance(wait_max,(int,float)) or not math.isfinite(wait_max)
+                or wait_max<0 or wait_max>3600):
+            raise ValueError("timeout debe estar entre 0 y 7200; espera-max entre 0 y 3600 segundos.")
+        if (not isinstance(argv,(list,tuple)) or not argv or any(not isinstance(arg,str) or not arg for arg in argv)
+                or type(threads) is not int or not 1<=threads<=(os.cpu_count() or 1)
+                or not isinstance(cwd,(str,Path)) or not Path(cwd).is_dir()):
+            raise ValueError("Comando, carpeta de trabajo o número de hilos inválido.")
     initialize()
+    wait_deadline=started_at+wait_max if require_capacity else None
     owner = process_row(os.getpid())
     job_id = uuid.uuid4().hex[:12]
     job = {"id": job_id, "owner_pid": os.getpid(), "owner_start": owner["start"],
@@ -1105,15 +1237,22 @@ def run_job(argv, cwd, timeout=1800, heap_mb=4096):
     for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         old_handlers[sig] = signal.signal(sig, lambda signum, frame: requested.update(signal=signum))
     child, slot, acquired, code, status = None, None, False, 1, "failed"
+    launch_identity=None
+    capacity_result=None
     try:
-        with queue_guard():
+        with queue_guard(timeout=max(0,wait_deadline-time.monotonic()) if require_capacity else None,
+                         cancelled=lambda:bool(requested["signal"])):
             write_json(path, job)
         print(f"Tarea {job_id}: en cola · {job['project']}", flush=True)
         slot = (STATE / "runner.lock").open("a")
         waiting_message = None
         while not requested["signal"]:
+            if require_capacity and wait_max>0 and time.monotonic()>wait_deadline:
+                code,status=75,"deferred"
+                break
             rows = process_rows()
-            with queue_guard():
+            with queue_guard(timeout=max(.01,wait_deadline-time.monotonic()) if require_capacity else None,
+                             cancelled=lambda:bool(requested["signal"])):
                 reap_jobs(rows)
                 if (read_json(path) or {}).get("status") not in ACTIVE:
                     write_json(path, job)  # this owner is alive; undo a mistaken reap.
@@ -1127,62 +1266,127 @@ def run_job(argv, cwd, timeout=1800, heap_mb=4096):
                     except BlockingIOError:
                         pass
                 if acquired:
-                    job.update(status="running", started=time.time())
-                    write_json(path, job)
+                    if not require_capacity:
+                        job.update(status="running", started=time.time())
+                        write_json(path, job)
             if acquired:
+                if require_capacity:
+                    capacity_result=capacity_assessment()
+                    job["capacity"]=capacity_result
+                    if requested["signal"]:
+                        fcntl.flock(slot,fcntl.LOCK_UN);acquired=False
+                        code,status=128+requested["signal"],"cancelled"
+                        break
+                    if wait_max>0 and time.monotonic()>=wait_deadline:
+                        fcntl.flock(slot,fcntl.LOCK_UN);acquired=False
+                        print("Capacidad: venció espera-max durante la lectura.",flush=True)
+                        code,status=75,"deferred"
+                        break
+                    if capacity_result.get("decision")!="allow" or capacity_result.get("can_start") is not True:
+                        fcntl.flock(slot,fcntl.LOCK_UN);acquired=False
+                        print("Capacidad: "+" ".join(capacity_result.get("reasons",[])),flush=True)
+                        if wait_max==0 or time.monotonic()>=wait_deadline:
+                            code,status=75,"deferred"
+                            break
+                        time.sleep(min(3,max(0,wait_deadline-time.monotonic())))
+                        continue
+                    job.update(status="running",started=time.time(),capacity=capacity_result)
+                    with queue_guard(timeout=max(.01,wait_deadline-time.monotonic()),
+                                     cancelled=lambda:bool(requested["signal"])):
+                        write_json(path,job)
+                break
+            if require_capacity and wait_max==0:
+                code,status=75,"deferred"
                 break
             message = "Esperando pruebas externas: " + ", ".join(str(r["pid"]) for r in outside) if outside else "Esperando turno en la cola."
             if message != waiting_message:
                 print(message, flush=True)
                 waiting_message = message
-            time.sleep(.5)
+            time.sleep(min(.5,max(.01,wait_deadline-time.monotonic())) if require_capacity else .5)
         if requested["signal"]:
             code, status = 128 + requested["signal"], "cancelled"
-        else:
+        elif status!="deferred":
             env = os.environ.copy()
-            env["NODE_OPTIONS"] = (env.get("NODE_OPTIONS", "") + f" --max-old-space-size={heap_mb}").strip()
+            env["RESOURCE_GUARD_ACTIVE_JOB_STATE"]=str(STATE.resolve())
+            if not require_capacity:
+                env["NODE_OPTIONS"] = (env.get("NODE_OPTIONS", "") + f" --max-old-space-size={heap_mb}").strip()
+            else:
+                if threads is not None:
+                    for key in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","VECLIB_MAXIMUM_THREADS","NUMEXPR_NUM_THREADS"):
+                        env[key]=str(threads)
             log_path = STATE / "jobs" / (job_id + ".log")
             fd = os.open(log_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             with os.fdopen(fd, "wb") as log:
-                child = subprocess.Popen(argv, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT,
-                                         start_new_session=True, pass_fds=(slot.fileno(),))
-                # Lower scheduling priority; this is not a CPU percentage cap.
-                subprocess.run(["renice", "10", "-p", str(child.pid)], capture_output=True)
-                child_row = process_row(child.pid)
-                job.update(child_pid=child.pid, child_start=child_row["start"] if child_row else None, log=str(log_path))
-                write_json(path, job)
-                print(f"Tarea {job_id}: ejecutando · PID {child.pid} · log {log_path}", flush=True)
-                deadline = time.monotonic() + timeout
-                with log_path.open("rb") as reader:
-                    while True:
-                        chunk = reader.read()
-                        if chunk:
-                            sys.stdout.write(chunk.decode("utf-8", errors="replace"))
-                            sys.stdout.flush()
-                        result = child.poll()
-                        if requested["signal"]:
-                            code, status = 128 + requested["signal"], "cancelled"
-                            break
-                        if time.monotonic() >= deadline:
-                            code, status = 124, "timed_out"
-                            break
-                        if result is not None:
-                            code = result if result >= 0 else 128 - result
-                            status = "passed" if code == 0 else "failed"
-                            sys.stdout.write(reader.read().decode("utf-8", errors="replace"))
-                            break
-                        time.sleep(.1)
+                if requested["signal"]:
+                    code,status=128+requested["signal"],"cancelled"
+                elif require_capacity and wait_max>0 and time.monotonic()>=wait_deadline:
+                    code,status=75,"deferred"
+                else:
+                    child = subprocess.Popen(argv, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                             start_new_session=True, pass_fds=(slot.fileno(),))
+                    # Preserve an already-lower inherited priority; this is not a CPU cap.
+                    with contextlib.suppress(OSError):
+                        current_nice=os.getpriority(os.PRIO_PROCESS,child.pid)
+                        os.setpriority(os.PRIO_PROCESS,child.pid,max(current_nice,10))
+                    child_row = process_row(child.pid,timeout=1,include_zombies=True)
+                    if child_row and child_row.get("pgid")==child.pid:
+                        try: session_id=os.getsid(child.pid)
+                        except ProcessLookupError: session_id=None
+                        if session_id==child.pid:
+                            launch_identity=dict(pid=child.pid,start=child_row["start"],pgid=child_row["pgid"],session_id=session_id)
+                    job.update(child_pid=child.pid, child_start=child_row["start"] if child_row else None, log=str(log_path))
+                    write_json(path, job)
+                    print(f"Tarea {job_id}: ejecutando · PID {child.pid} · log {log_path}", flush=True)
+                    deadline = time.monotonic() + timeout
+                    with log_path.open("rb") as reader:
+                        while True:
+                            chunk = reader.read()
+                            if chunk:
+                                sys.stdout.write(chunk.decode("utf-8", errors="replace"))
+                                sys.stdout.flush()
+                            result = child.poll()
+                            if requested["signal"]:
+                                code, status = 128 + requested["signal"], "cancelled"
+                                break
+                            if time.monotonic() >= deadline:
+                                code, status = 124, "timed_out"
+                                break
+                            if result is not None:
+                                code = result if result >= 0 else 128 - result
+                                status = "passed" if code == 0 else "failed"
+                                sys.stdout.write(reader.read().decode("utf-8", errors="replace"))
+                                break
+                            time.sleep(.1)
+    except (OSError, subprocess.SubprocessError, TimeoutError, InterruptedError, ValueError) as exc:
+        if require_capacity and wait_deadline is not None and time.monotonic()>=wait_deadline:
+            status="deferred";code=75
+        elif status!="deferred":
+            status="failed";code=1
+        print(f"Error de tarea {job_id}: {exc}",file=sys.stderr,flush=True)
     finally:
-        stop_group(child)
+        try: cleanup_error=stop_group(child,expected=launch_identity)
+        except Exception as exc: cleanup_error=f"Limpieza acotada con error: {exc}"
+        if cleanup_error:
+            status="cleanup_failed";code=1
+            job["cleanup_error"]=cleanup_error
+            print(f"Limpieza incompleta de {job_id}: {cleanup_error}",file=sys.stderr,flush=True)
         job.update(status=status, exit_code=code, finished=time.time())
-        with queue_guard():
-            write_json(path, job)
-        if slot:
-            if acquired:
-                fcntl.flock(slot, fcntl.LOCK_UN)
-            slot.close()
-        for sig, handler in old_handlers.items():
-            signal.signal(sig, handler)
+        try:
+            with queue_guard(timeout=5 if require_capacity else None):
+                write_json(path, job)
+        except Exception as exc:
+            code=1;status="metadata_failed"
+            print(f"No se pudo persistir el resultado de {job_id}: {exc}",file=sys.stderr,flush=True)
+        try:
+            if slot:
+                if acquired: fcntl.flock(slot, fcntl.LOCK_UN)
+                slot.close()
+        except OSError as exc:
+            code=1;status="lock_release_failed"
+            print(f"No se pudo liberar la cola de {job_id}: {exc}",file=sys.stderr,flush=True)
+        finally:
+            for sig, handler in old_handlers.items():
+                with contextlib.suppress(ValueError,OSError): signal.signal(sig, handler)
         print(f"\nTarea {job_id}: {status} · salida {code}", flush=True)
     return code
 
@@ -1648,6 +1852,18 @@ def main(argv=None):
         return test_main(argv)
     parser = argparse.ArgumentParser(prog="recursos")
     sub = parser.add_subparsers(dest="action", required=True)
+    capacity=sub.add_parser("capacidad",help="Lectura breve de capacidad cooperativa, sin inventario de procesos.")
+    capacity.add_argument("--json",action="store_true")
+    inspect=sub.add_parser("inspeccionar",help="Inspección de solo lectura ligada a PID e inicio.")
+    inspect.add_argument("pid",type=int)
+    inspect.add_argument("--start",required=True)
+    inspect.add_argument("--json",action="store_true")
+    execute=sub.add_parser("ejecutar",help="Ejecutar un comando mediante la cola FIFO compartida.")
+    execute.add_argument("--timeout",type=float,default=900)
+    execute.add_argument("--espera-max",type=float,default=120)
+    execute.add_argument("--hilos",type=int,default=min(2,os.cpu_count() or 1))
+    execute.add_argument("--cwd",type=Path,default=Path.cwd())
+    execute.add_argument("comando",nargs=argparse.REMAINDER)
     for name in ("estado", "sesiones", "pruebas", "navegadores", "simuladores", "diagnosticos"):
         sub.add_parser(name).add_argument("--json", action="store_true")
     sub.add_parser("app", help="Abrir la app nativa de macOS.")
@@ -1680,7 +1896,39 @@ def main(argv=None):
     panel.add_argument("--background", action="store_true")
     panel.add_argument("--stop", action="store_true", help="Detener el panel local iniciado por esta herramienta.")
     args = parser.parse_args(argv)
-    if args.action == "app":
+    if args.action=="capacidad":
+        result=capacity_assessment()
+        if args.json:
+            print(json.dumps(result,ensure_ascii=False,separators=(",",":"),sort_keys=True))
+        else:
+            title={"allow":"Capacidad disponible para otra tarea.","defer":"Posponer trabajo pesado.","unknown":"Capacidad sin lectura suficiente."}[result["decision"]]
+            print(title)
+            for reason in result["reasons"]: print("- "+reason)
+            print("Lectura breve y cooperativa; no reserva capacidad ni mide cargas de cada proceso.")
+        return {"allow":0,"defer":75,"unknown":69}[result["decision"]]
+    elif args.action=="inspeccionar":
+        result=process_detail(args.pid,args.start)
+        if args.json: print(json.dumps(result,ensure_ascii=False,separators=(",",":"),sort_keys=True))
+        else:
+            print(f"{result['name']} · PID {result['pid']} · inicio {result['start']}")
+            print(f"CPU propia {result.get('own_cpu')}% · RAM residente {result.get('own_rss_bytes')} bytes")
+            print(result.get("activity","Actividad no determinada"))
+        return 0
+    elif args.action=="ejecutar":
+        argv=args.comando[1:] if args.comando[:1]==["--"] else args.comando
+        if not argv or not all(isinstance(part,str) and part for part in argv):
+            parser.error("ejecutar requiere un comando y sus argumentos después de --")
+        if (isinstance(args.timeout,bool) or not math.isfinite(args.timeout) or not 0<args.timeout<=7200
+                or isinstance(args.espera_max,bool) or not math.isfinite(args.espera_max)
+                or not 0<=args.espera_max<=3600):
+            parser.error("timeout debe ser >0 y <=7200; espera-max debe estar entre 0 y 3600 segundos")
+        cores=os.cpu_count() or 1
+        if not 1<=args.hilos<=cores: parser.error(f"hilos debe estar entre 1 y {cores}")
+        try: cwd=args.cwd.expanduser().resolve(strict=True)
+        except OSError as exc: parser.error("cwd no está disponible: "+str(exc))
+        if not cwd.is_dir(): parser.error("cwd debe ser un directorio")
+        return run_job(argv,cwd,args.timeout,require_capacity=True,wait_max=args.espera_max,threads=args.hilos)
+    elif args.action == "app":
         app = Path.home() / "Applications/Recursos.app"
         if not app.is_dir():
             raise ValueError("Compilar la app con: python3 " + str(ROOT / "native/build.py"))
