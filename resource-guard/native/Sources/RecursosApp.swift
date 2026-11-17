@@ -105,7 +105,7 @@ enum CaptureCoordinator {
         let originalSection = store.section, originalPaused = store.paused
         let originalSelection = store.selectedID
         defer { store.section = originalSection; store.paused = originalPaused; store.selectedID = originalSelection }
-        store.paused = true
+        store.paused = !arguments.contains("--capture-live")
         let allTargets: [(Section, String, NSAppearance.Name)] = [(.overview, "overview-light", .aqua), (.overview, "overview-dark", .darkAqua), (.overview, "overview-contrast", .accessibilityHighContrastAqua), (.overview, "overview-monochrome", .aqua), (.claude, "claude-light", .aqua), (.diagnostics, "diagnostics-dark", .darkAqua), (.tests, "tests-light", .aqua), (.agents, "agents-dark", .darkAqua), (.hardware, "hardware-light", .aqua), (.projects, "projects-light", .aqua), (.projects, "projects-dark", .darkAqua), (.alerts, "alerts-light", .aqua), (.alerts, "alerts-dark", .darkAqua), (.docker, "docker-dark", .darkAqua), (.storage, "storage-light", .aqua), (.storage, "storage-dark", .darkAqua), (.overview, "optimization-light", .aqua)]
         let reviewSections: [(Section, String)] = [(.overview,"overview"),(.projects,"projects"),(.docker,"docker"),(.storage,"storage"),(.hardware,"hardware"),(.agents,"agents"),(.alerts,"alerts")]
         let reviewTargets: [(Section, String, NSAppearance.Name)] = reviewSections.flatMap { section, name in [(section,name + "-light",.aqua),(section,name + "-dark",.darkAqua)] }

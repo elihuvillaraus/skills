@@ -72,12 +72,31 @@ struct SystemState: Decodable {
     let core_groups: [CoreGroup]?
     let gpu: GPUMetric?
     let measurement: String?
+    var measured_at: Double? = nil
+    var per_core_measurement: CoreMeasurement? = nil
     var memory_pressure: MemoryPressure? = nil
     var memory: MemoryMetric? = nil
     var cpu_breakdown: CPUBreakdown? = nil
 }
 struct CoreGroup: Decodable { let name: String; let cores: Int }
 struct GPUMetric: Decodable { let percent: Double?; let status: String }
+
+struct CoreMeasurement: Decodable {
+    let status: String
+    let measured_at: Double?
+    let interval_start: Double?
+    let interval_end: Double?
+    let duration_seconds: Double?
+    let reason: String?
+}
+
+struct CapacityRecord: Decodable {
+    let version: Int
+    let measured_at: Double
+    let decision: String
+    let can_start: Bool
+    let reasons: [String]
+}
 
 enum CPUCapacity {
     static func equivalents(_ cpu: Double) -> Double { cpu / 100 }
@@ -177,7 +196,8 @@ struct JobRecord: Decodable {
     var statusLabel: String {
         ["queued": "En espera", "running": "En ejecución", "passed": "Correcta",
          "failed": "Falló", "cancelled": "Cancelada", "abandoned": "Interrumpida",
-         "timed_out": "Tiempo agotado"][status] ?? status
+         "timed_out": "Tiempo agotado", "deferred": "Pospuesta",
+         "cleanup_failed": "Limpieza sin confirmar"][status] ?? status
     }
 }
 
@@ -207,6 +227,7 @@ struct Snapshot: Decodable {
     var alert_settings: AlertSettings? = nil
     var alert_preferences_warning: String? = nil
     var docker: DockerInventory? = nil
+    var capacity: CapacityRecord? = nil
 
     func count(_ section: Section) -> Int {
         switch section {

@@ -183,34 +183,7 @@ struct MainView: View {
             if let snapshot = store.snapshot {
                 if store.section == .overview {
                     ScrollView {
-                        VStack(alignment: .leading, spacing: 12) {
-                            HStack {
-                                StateLabel(presentation: store.memoryPresentation).font(.system(size: 12))
-                                Spacer()
-                                Button("Revisar acciones…") { store.showOptimization = true }.disabled(store.actionRunning)
-                            }
-                            MetricsStrip(system: store.displaySystem ?? snapshot.system)
-                            Text("RAM y procesos: tabla " + Date(timeIntervalSince1970: snapshot.timestamp).formatted(date: .omitted, time: .standard) + (store.now.timeIntervalSince1970 - snapshot.timestamp >= 24 ? " · datos retenidos" : ""))
-                                .font(.system(size: 10)).foregroundStyle(.secondary)
-                            CPUSplitView(cpu: store.displaySystem?.cpu_breakdown)
-                            HStack(alignment: .top, spacing: 22) {
-                                UsageHistoryChart(title: "CPU · equipo", value: store.currentCPU.map(Format.percent) ?? "—", samples: store.history, now: store.now)
-                                UsageHistoryChart(title: "GPU · global", value: store.currentGPU.map(Format.percent) ?? "—", samples: store.gpuHistory, now: store.now, tint: .teal, caption: "0–100% · GPU de tabla " + Date(timeIntervalSince1970: snapshot.timestamp).formatted(date: .omitted, time: .standard))
-                            }
-                            DisclosureGroup("Memoria, cobertura y sesiones") {
-                                VStack(alignment: .leading, spacing: 16) {
-                                    MemoryConditionView()
-                                    CPUCoverageView(snapshot: snapshot)
-                                    MemoryBreakdownView(memory: snapshot.system.memory)
-                                    MiniHistoryView(title: "Presión de memoria", samples: store.memoryHistory, pressure: true)
-                                    HStack {
-                                        CountLine(title: "Agentes", count: snapshot.agents?.count ?? snapshot.claude.count)
-                                        CountLine(title: "Pruebas", count: store.activeTests)
-                                        Button("Núcleos y GPU") { store.section = .hardware }.buttonStyle(.link)
-                                    }
-                                }.padding(.top, 10)
-                            }.font(.system(size: 12))
-                        }.padding(.trailing, 6)
+                        MonitorDashboardView(snapshot: snapshot)
                     }.frame(height: min(330, max(220, availableHeight - 370)))
                 }
                 if store.section == .storage {

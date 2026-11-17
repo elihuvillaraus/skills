@@ -16,31 +16,17 @@ struct CPUExplanationView: View {
 }
 
 struct HardwareView: View {
+    @EnvironmentObject private var store: ResourceStore
     let system: SystemState
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 MetricsStrip(system: system)
                 MemoryBreakdownView(memory: system.memory)
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Actividad por núcleo").font(.headline)
-                    Spacer()
-                    Text("0–100% de cada núcleo").font(.system(size: 12)).foregroundStyle(.secondary)
-                }
                 if let groups = system.core_groups, !groups.isEmpty {
                     Text(groups.map { "\($0.cores) \($0.name)" }.joined(separator: " · ")).font(.system(size: 13, weight: .medium))
                 }
-                if let values = system.per_core, !values.isEmpty {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 95), spacing: 16)], spacing: 16) {
-                        ForEach(values.indices, id: \.self) { index in
-                            VStack(alignment: .leading, spacing: 7) {
-                                HStack { Text("N\(index + 1)"); Spacer(); Text(values[index].map(Format.percent) ?? "Midiendo") }.font(.system(size: 11)).monospacedDigit()
-                                ProgressView(value: min(100, max(0, values[index] ?? 0)), total: 100)
-                                    .accessibilityLabel("Núcleo \(index + 1)")
-                            }
-                        }
-                    }
-                } else { Text("Preparando la medición por núcleo…").foregroundStyle(.secondary) }
+                CoreActivityView(system: system)
                 Text("Los números identifican núcleos del sistema. No indican a qué grupo pertenece cada uno.").font(.system(size: 12)).foregroundStyle(.secondary)
                 Divider()
                 HStack(alignment: .top, spacing: 30) {
@@ -52,6 +38,59 @@ struct HardwareView: View {
                 if let measurement = system.measurement { Text(measurement).font(.system(size: 12)).foregroundStyle(.secondary) }
             }.padding(.bottom, 12)
         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+struct CoreActivityView: View {
+    @EnvironmentObject private var store: ResourceStore
+    let system: SystemState
+    var compact = false
+
+    private var bars: [CoreActivityBar] {
+        CoreActivityPresentation.bars(system: system, now: store.now.timeIntervalSince1970, paused: store.paused, failed: store.error != nil)
+    }
+    private var valid: Bool { bars.contains { $0.value != nil } }
+    private var unavailableReason: String {
+        if store.paused { return "Lectura pausada" }
+        if store.error != nil { return "Lectura no disponible" }
+        if system.per_core_measurement?.status == "error" { return system.per_core_measurement?.reason ?? "Sensor no disponible" }
+        return "Sin lectura actual"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: compact ? 5 : 10) {
+            HStack {
+                Text("Actividad por núcleo").font(.system(size: compact ? 12 : 13, weight: .semibold))
+                Spacer(minLength: 4)
+                Text(valid ? "0–100%" : unavailableReason).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+            }
+            if bars.isEmpty {
+                Text(unavailableReason).font(.system(size: 12)).foregroundStyle(.secondary)
+            } else {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 76 : 95), spacing: compact ? 8 : 16)], spacing: compact ? 8 : 16) {
+                    ForEach(bars) { bar in
+                        VStack(alignment: .leading, spacing: compact ? 3 : 7) {
+                            HStack(spacing: 3) {
+                                Text("N\(bar.index + 1)").lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                                Spacer(minLength: 1)
+                                Text(bar.value.map(Format.percent) ?? "—").lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                            }.font(.system(size: 11)).monospacedDigit()
+                            if let value = bar.value {
+                                ProgressView(value: min(100, max(0, value)), total: 100)
+                                    .accessibilityLabel("Núcleo \(bar.index + 1), \(Format.percent(value))")
+                            } else {
+                                Capsule().fill(.quaternary).frame(height: 4)
+                                    .accessibilityLabel("Núcleo \(bar.index + 1), sin lectura actual")
+                            }
+                        }
+                    }
+                }
+            }
+            if let timestamp = system.per_core_measurement?.measured_at, timestamp.isFinite, timestamp > 0 {
+                Text("Observada " + Date(timeIntervalSince1970: timestamp).formatted(date: .omitted, time: .standard) + (valid ? " · intervalo \(Format.number(system.per_core_measurement?.duration_seconds ?? 0)) s" : " · no actual"))
+                    .font(.system(size: 11)).foregroundStyle(.secondary)
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
