@@ -1,0 +1,5 @@
+TMPDIR /private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T
+command ['nice', '-n', '15', 'python3', '-B', '/private/tmp/recursos-p1-final-qa-20261118/verify_listener.py', 'docs/tasks/disk-maintenance-20261117/build/Recursos-R4.app']
+Private unmodified bundle process: verified PID/start/listener, unauthenticated 403, authenticated v1
+Private manager had zero authorization before and after handshake
+exit 0

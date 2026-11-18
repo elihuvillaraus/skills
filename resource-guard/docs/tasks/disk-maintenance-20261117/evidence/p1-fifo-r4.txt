@@ -1,0 +1,6 @@
+TMPDIR /private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T
+command ['nice', '-n', '15', 'python3', '-B', '/private/tmp/recursos-p1-qa.JgU4GDHv/verify_fifo.py', 'docs/tasks/disk-maintenance-20261117/build/Recursos-R4.app']
+FIFO + staged motor: one pass, one lost 202, exact plan GET, persisted receipt
+untouched neighbor and source; regenerated target retained under cooldown
+reported apparent/allocated bytes: 271 8192
+exit 0

@@ -1,0 +1,44 @@
+{
+  "at": "2026-11-18T07:12:26.263716+00:00",
+  "source": "/Users/elihuvillaraus/Docs/SaaS/fitai/docs/tasks/human-master-v5",
+  "symlink": true,
+  "destination": "/Volumes/fitai-human-master-v5/human-master-v5",
+  "images": [
+    {
+      "image_path": "/Volumes/Baymax/fitai-human-master-v5.sparsebundle",
+      "image_type": "sparse bundle disk image",
+      "entities": [
+        {
+          "dev-entry": "/dev/disk15",
+          "mount-point": null,
+          "content-hint": "GUID_partition_scheme",
+          "volume-kind": null
+        },
+        {
+          "dev-entry": "/dev/disk15s1",
+          "mount-point": null,
+          "content-hint": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+          "volume-kind": null
+        },
+        {
+          "dev-entry": "/dev/disk15s2",
+          "mount-point": null,
+          "content-hint": "7C3457EF-0000-11AA-AA11-00306543ECAC",
+          "volume-kind": null
+        },
+        {
+          "dev-entry": "/dev/disk16",
+          "mount-point": null,
+          "content-hint": "EF57347C-0000-11AA-AA11-00306543ECAC",
+          "volume-kind": null
+        },
+        {
+          "dev-entry": "/dev/disk16s1",
+          "mount-point": "/Volumes/fitai-human-master-v5",
+          "content-hint": "41504653-0000-11AA-AA11-00306543ECAC",
+          "volume-kind": null
+        }
+      ]
+    }
+  ]
+}

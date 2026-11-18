@@ -1,0 +1,3568 @@
+{
+  "at": "2026-11-18T05:32:46.847635+00:00",
+  "argv": [
+    "/usr/sbin/taskpolicy",
+    "-b",
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/du",
+    "-x",
+    "-k",
+    "-d",
+    "1",
+    "/Users/elihuvillaraus/Docs/SaaS/bitpoli/target",
+    "/Users/elihuvillaraus/Docs/SaaS/fitai/web/.next",
+    "/Users/elihuvillaraus/.rustup",
+    "/Users/elihuvillaraus/.bun",
+    "/Users/elihuvillaraus/Library/Containers"
+  ],
+  "on_seconds": 0.1,
+  "off_seconds": 0.4,
+  "wall_seconds": 191.5346512920005,
+  "child_cpu_seconds": 16.449979,
+  "one_core_average_percent": 8.58851329983184,
+  "timeout": false,
+  "exit_code": 1,
+  "coverage": "partial",
+  "error_log": "docs/tasks/disk-maintenance-20261117/evidence/build-targets.errors.txt",
+  "rows": [
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers",
+      "du_allocated_bytes": 260030771200
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.docker.docker",
+      "du_allocated_bytes": 258154364928
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/target",
+      "du_allocated_bytes": 10547212288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/target/debug",
+      "du_allocated_bytes": 10547204096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.bun",
+      "du_allocated_bytes": 6337732608
+    },
+    {
+      "path": "/Users/elihuvillaraus/.bun/install",
+      "du_allocated_bytes": 6278578176
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/desktop.WhatsApp",
+      "du_allocated_bytes": 1739411456
+    },
+    {
+      "path": "/Users/elihuvillaraus/.rustup",
+      "du_allocated_bytes": 1413431296
+    },
+    {
+      "path": "/Users/elihuvillaraus/.rustup/toolchains",
+      "du_allocated_bytes": 1413427200
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/web/.next/dev",
+      "du_allocated_bytes": 1278300160
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/web/.next",
+      "du_allocated_bytes": 1278300160
+    },
+    {
+      "path": "/Users/elihuvillaraus/.bun/bin",
+      "du_allocated_bytes": 59113472
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dt.IDECacheDeleteAppExtension",
+      "du_allocated_bytes": 51376128
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Maps",
+      "du_allocated_bytes": 37339136
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.findmy.FindMyWidgetIntentsPeople",
+      "du_allocated_bytes": 6918144
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.freeform",
+      "du_allocated_bytes": 6270976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/coing.ClockifyDesktop",
+      "du_allocated_bytes": 5939200
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Chess",
+      "du_allocated_bytes": 3473408
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/developer.apple.wwdc-Release",
+      "du_allocated_bytes": 1982464
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MarkupUI.Markup",
+      "du_allocated_bytes": 1679360
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.anchorfree.hss-mac.HydraTunnelProvider",
+      "du_allocated_bytes": 1290240
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.weather",
+      "du_allocated_bytes": 806912
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mail.MailNotificationContentExtension",
+      "du_allocated_bytes": 589824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.stocks.detailintents",
+      "du_allocated_bytes": 483328
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Passwords",
+      "du_allocated_bytes": 348160
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Passwords-Settings.extension",
+      "du_allocated_bytes": 221184
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/org.sparkle-project.Downloader",
+      "du_allocated_bytes": 196608
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Screen-Time-Settings.extension",
+      "du_allocated_bytes": 155648
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FaceTime",
+      "du_allocated_bytes": 147456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Feedback.DraftingExtension",
+      "du_allocated_bytes": 131072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.Outlook.CalendarWidget",
+      "du_allocated_bytes": 122880
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.tips",
+      "du_allocated_bytes": 102400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.omnigroup.OmniSoftwareUpdate.OSUCheckService",
+      "du_allocated_bytes": 94208
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mobilephone",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Photos",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.shortcuts",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Home.HomeWidget.Interactive",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Home.HomeWidgetIntentsExtension",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.photoanalysisd",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Home.HomeWidget",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iCal",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.photolibraryd",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences.AppleIDSettings",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SafariPlatformSupport.Helper",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iBooksX",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Keynote",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GenerativePlaygroundApp",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.findmy",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FaceTime.FaceTimeNotificationExtension",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.errorreporting",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SiriNCService",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTimeAgent",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FaceTime.FaceTimeNotificationCenterService",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Numbers",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WorkflowKit.ShortcutsViewService",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CharacterPaletteIM",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppStore",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Stickies",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Siri",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.reminders",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.FedStatsPlugin.Static",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSharing",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.clock",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AddressBook",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Pages",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mediaanalysisd",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PassKit.PaymentAuthorizationUIExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.calendar.EventKitUIRemoteUIExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.QuickLookUIService",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.LookupViewService",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WorkflowUI.WidgetConfigurationExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dt.Devices",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.reminders.macOSIntentsExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreDevice.CoreDeviceService",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AccessibilitySettingsSearchExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.teams2",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AccessibilitySettingsWidgetExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriSuggestionsLightHousePlugin",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DataDetectorsViewService",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PhotosUIPrivate.PhotosPosterProvider",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.routined",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.stocks.widget",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Notes.WidgetExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/net.whatsapp.WhatsApp.ServiceExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/net.whatsapp.WhatsApp",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Internet-Accounts-Settings.extension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Notes.IntentsExtension",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mobileslideshow.photo-picker",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Home.HomeEnergyWidgets",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.weather.widget",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Photos.PhotosFileProvider",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.ODDIPoirotMetricsExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudSharing.SPIHelper",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iCal.CalendarWidgetExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TestFlight",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.sharing.ShareSheetUI",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.SiriTurnRestatementExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MailServiceAgent",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mediastream.mstreamd",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Photos.Migration",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.to-do-mac",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Notes.SpotlightIndexExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.screensharing.agent",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.podcasts.SpotlightIndexExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.ODDFeatureDigestsExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Safari.CacheDeleteExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.reminders.WidgetExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.SiriCoreMetricsWorker",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.findmy.FindMyWidgetPeople",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PeopleViewService.PeopleWidget-macOS",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Spotlight-Settings.extension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.shortcuts.ShortcutLiveActivityWidget",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PeopleViewService.SelectPerson-iOS",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AutoFillPanelService",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SiriMetrics.SiriTurnRestatementExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.notificationcenterui",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.aiml.mlpt.FedStats.MLHostPlugin",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.metrics.ExperimentationExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.StorageManagement.CloudStorageHelper",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.findmy.FindMyWidgetIntentsItems",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.ODDIPoirotExperimentationExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.Office365ServiceV2",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppleMediaServicesUI.UtilityExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.shortcuts.ShortcutsWidget",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.metrics.AssetMetricsExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.metrics.DevicePropertiesExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.helpviewer",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppleAccountUI.AAUIFollowUpExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.facetime.NotificationViewBridgeService",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.share.AirDrop.send",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TestFlight.ServiceExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MenuBarAgent",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.findmy.FindMyWidgetItems",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetIntentsExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ContinuityCaptureOnboardingUI",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.messages.AssistantExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Preview",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MobileAddressBook.RemoteCatalystPosterExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/net.whatsapp.WhatsApp.Intents",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.ui.helper",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CMViewSrvc",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.ODDIMetricsExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.lemon.lvoverseas",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.weather.WeatherIntents",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.anchorfree.hss-mac",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.preferences.sharing.SharingPrefsExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PaperKit.extension.ui",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.ODDIExperimentationExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.metrics.AssetMetrics",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/ru.keepcoder.Telegram",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppleMediaServicesUI.ComposeReviewExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CalendarWidget.IntentsExtension",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Family",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dt.ExternalViewService",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudPhotosConfiguration",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SmartNameSuggestionsService",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriPrivateLearningAnalytics.SiriUserSegmentation",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.WallpaperIntents",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.QuickTimePlayerX",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreDevice.remotepairingd",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.LinkPresentation.LinkSnapshotGeneratorService",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.LighthouseBitacoraFramework.BitacoraWorker",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.InferenceExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.speech.MacinTalkFramework.WardaSynthesizer.x86-64",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.calculator",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.photos.ImageConversionService",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PhotoBooth",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences.SpotlightIndexExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.calendar.CalendarIntentsExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.poirot.MessagesAnalyticsWorker",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.contacts.donation-agent",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.findmy.FindMyNotificationsServiceExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.speech.MacinTalkFramework.WardaSynthesizer",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.steipete.codexbar.widget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.media-indexer",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.speech.MacinTalkFramework.WardaSynthesizer.arm64",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.StorageManagement.MessagesHelper",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.tips.Widget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.d1v1b.ToWebP2",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.desktopsettings.DesktopSettingsIntents",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AMPDeviceDiscoveryAgent",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.visionapp.vision2.VIsionWidgetIntentHandler",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.podcasts.MacPodcastsStorageExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Safari.BrowserDataImportingService",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlaceholderSettingsSearchTermsIntents",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.parsec.SafariBrowsingAssistantWorker",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Keyboard-Settings.extension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudDocsDaemon.StorageManagement",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.controlcenter.ControlCenterSettingsIntents",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.anchorfree.hss-mac.hydra",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/ru.keepcoder.Telegram.TelegramShare",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AMPArtworkAgent",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FollowUpSettings.FollowUpSettingsExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/net.whatsapp.WhatsApp.WAAppKitBridgeService",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.messages.StorageManagementExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.clock.WorldClockWidget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ContactsUI.ContactPickerService",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Time-Machine-Settings-Intents.extension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.reminders.spotlightindexextension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.accessibility.axassetsd",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/fr.handbrake.HandBrake",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.BiometricsAndPasswordSettingsAppIntentsExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ExtensionsSettings.DefaultExtensionEnablement",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.speech.MacinTalkFramework.MacinTalkAUSP",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.printcenter",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.share.Messages.window",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.amp.devicesui",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Coverage-Settings.extension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Photos.PhotosReliveWidget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.unilog.SafariSearchUploadWorker",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.aerials",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSaver.Ventura",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TV.TVStorageExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Sound-Settings.SoundIntents",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SystemExtensions-Settings.extension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.visionapp.vision2.vision",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MailShortcutsExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AMSUIPaymentViewService",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DataDetectorsLocalSources",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FamilyControlsAgent",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SafariFoundation.CredentialProviderExtensionHelper",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CalendarWeatherKitService",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iCal.CalendarNotificationContentExtention-OSX",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Music.MusicCacheExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudKit.ShareBear",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.VoiceMemos.VoiceMemosSettingsWidget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Pass-Viewer",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.printcenter.PrintCenterWidget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mail.SpotlightIndexExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MediaMLPluginApp.MediaMLExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Batteries.BatteriesAvocadoWidgetExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MailCacheDelete",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMExtension.iOSFiles",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.UnilogAnalytics",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ManagedSettings.ManagedSettingsMacOSExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Dictionary",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.GMSSELFIngestor",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.journal.widgets",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/developer.apple.wwdc-Release.Developer-Widget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.tlphn.Telephone",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.NewDeviceOutreachMac.Extension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Music.MusicStorageExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Displays-Settings.extension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TV.TVCacheExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iCloudDriveCore.telemetry-disk-checker",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMExtension.Mail",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.batteryui.BatterySettingsIntents",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTimeSettingsFoundation.ScreenTimeSettingsDeviceActivityMonitorExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.texttospeech.SiriAUSP",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTimeAppIntentsExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Safari.SafariWidgetExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.teams2.widgetextension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.LinkedNotesUIService",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.UsageTrackingAgent",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreRoutine.helperservice",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences.SettingsImportExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.metrics.MetricsExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.UniversalAccess.UASettingsShortcuts",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.journal.widgets.secure",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AccountsUISettings.AppIntents",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.ODDI.MetricsExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PaperKit.Extension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mcx.ProfileHelper",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.PnROnDeviceWorker",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Safari.SafariLinkExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Spotlight-Settings.extension.SpotlightSettingsIntentsExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SiriSetup.SiriSetupSettingsIntents",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AvatarUI.AvatarPickerMemojiPicker",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.unilog.SearchUploadWorker",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ax.MauiTTSSupport.MauiAUSP",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.BluetoothFileExchange",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.BluetoothSettingsApp.BluetoothSettingsAppIntentsWidget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.openai.chat.Widgets",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.voicebankingd",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.notifications.NotificationsSettingsIntents",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudDocs.iCloudDriveFileProvider",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.VoiceMemos.RecordWidget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.podcasts.widget",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/eu.exelban.Stats.Widgets",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.contacts.ContactsCoreSpotlightExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dt.CoreDevice.Extensions.DeviceFS",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.legacy",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenContinuity",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ContactsUI.MonogramPosterExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MobileSMS.MessagesActionExtension",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Passwords.PasswordSettingsAppIntentsExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PressAndHold",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.languageassetd",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.macintosh",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.ookla.speedtest-macos",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mlhost.TelemetryWorker",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Game-Controller-Settings.AppIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ax.KonaTTSSupport.KonaSynthesizer",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Keynote.KeynoteNotificationServiceExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/fr.handbrake.HandBrakeXPCService",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.gradient",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.mouse",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mobiletimer-framework.MobileTimerIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iWork.Keynote.KeynoteNotificationServiceExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.controls.screenshot",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.analytics.SAMaintenance",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlatformSSO.AccessKey",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences.KeyboardSettingsExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.sonoma",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudSubscriptionFeatures.CSFFollowUpExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.image",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ExtensionsSettings.LegacyPluginEnablementExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.BKAgentService",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.StartupDisk.StartupDiskWidgetExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PassKitUIXPCService",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MobileSMS.spotlight",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.teams2.agent",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.teams2.respawn",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.aiml.mlpt.FedStats.MLHostPluginClassB",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wifi-settings-extension.intents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppleAccountIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.agent",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ClassKit-Settings.extension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.IOUIAgent",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.SAExtensionOrchestrator",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.trackpad",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.BiomeSELFIngestor",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.unilog.SiriUploadWorker",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.aiml.RepackagingWorker",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ClassroomDeviceExpert",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iBooksX.DiskSpaceEfficiency",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/fr.handbrake.sparkle-project.DownloaderService",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMExtension.OtherUsers",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudDocsDaemon.telemetry-disk-checker",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.sequoia",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.controls.display",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MediaExtensions-Settings",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CD-DVD-Settings.CDsAndDvDsSettingsIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.IFTranscriptSELFIngestor",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.teams2.notificationcenter",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.dynamic",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iBooks.iBooksSpotlightExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.aiml.UnilogTelemetryWorker",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlatformSSOToken",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SoftwareUpdateSettingsExtensionIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.calendar.CalendarFocusConfigurationExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSaver.Computer-Name",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.safari.SafariUsageRetentionExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Photos.PhotosReliveWidgetIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.agent.controls",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.donotdisturb.DoNotDisturbAppIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMExtension.Trash",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.NeptuneOneExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences.InternationalSettingsExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMExtension.Applications",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mlhost.CloudWorker",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AuthKitUI.AKAppSSOExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TextEdit",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CryptoTokenKit.pivtoken",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.fskit.msdos",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Desktop-Settings.extension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.macpaw.CleanMyMac5.FinderSyncExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Photos.StorageManagementExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.geod",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iCal.FaceTimeExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.speech.SpeechSynthesisServerXPC",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CaptiveNetworkAssistant",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.NetworkExtensionSettingsUI.VpnSettingsIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.diskspaced",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DifferentialPrivacy.TelemetryAggregator",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings.Storage.StorageSettingsIntentsExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.aiml.mlpt.FedStats.MLHostPluginClassA",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.family.FamilyIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.calculator.CalculatorWidget",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WindowManager.controls",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.appkit.xpc.ColorSampler",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMExtension.Developer",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SiriUI.SiriUISetupXPC",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.corerecents.recentsd",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PrefPaneSearchIntent",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.adobe.accmac.ACCFinderSync",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences.GeneralSettings",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Profiles-Settings.intents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FeedbackRemoteView",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CryptoTokenKit.ctkcard.ctkcardtoken",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FontBook",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.IFTelemetrySELFIngestor",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iWork.ExternalResourceValidator",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dock.controls",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.IconComposer",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.unilog.search.MacMailSearchLogProcessor",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.share.System.add-to-safari-reading-list",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ClassKit.ClassKitAppIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.share.Mail.compose",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AirPlayUIAgent",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GameCenter.Settings.SearchExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.fskit.ModuleEnablement",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.BiomeLibraryEventUploader",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.parsec.SafariAssistantWorker",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTime.ScreenTimeWebExtension",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.DateTimeIntents",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DeskCam",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CalendarFileHandler",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.photos.VideoConversionService",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iBooks.BooksThumbnail",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mail.MailQuickLookExtension",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.helpviewer.HelpViewer-Quicklook",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriTTSService.synthesizer",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.InternalFiltersXPC",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.tonelibraryd",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GamePolicyMenuExtraService",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.windowmanager.StageManagerEducation",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.video",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMExtension.AppleInternal",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.EmojiFunctionRowItem",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMExtension.CloudFiles",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.QuickLookThumbnailing.extension.ThumbnailExtension-macOS",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MediaLibraryService",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMFramework.UIHelper",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.spotlight.CSExattrCryptoService",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.LoginUserService",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.StickiesMigration",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.windowmanager.ShowDesktopEducation",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.tlphn.Telephone.ReceiptValidation",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.STMExtension.GarageBand",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSaver.iLife-Slideshow-Extension",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.tips.TipsAppQuicklook-macOS",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.RAQLPreviewExtension",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iWork.ExternalResourceAccessor",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.IPAInstaller",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AquaAppearanceHelper",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.fskit.exfat",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.OSDUIHelper",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSaver.Engine.legacyScreenSaver",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.RAQLThumbnailExtension",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.HydraQLThumbnailExtension",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.IconComposerThumbnailExtension",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.IconComposerQuickLookPreviewAppExtension",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SceneKitQLPreviewExtension",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iBooksX.BooksThumbnail",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.osanalytics.IPSExtension",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.QuickLookUIFramework.QLPreviewGenerationExtension",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSaver.Engine.legacyScreenSaver.x86-64",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SceneKitQLThumbnailExtension",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.d1v1b.ToWebP2.AVIFQuickLook",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/org.blenderfoundation.blender.thumbnailer",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FileDerivativeService.LegacyImporterHost.LegacyImporterHost",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.assessmentagent",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings.Storage",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.managedcorespotlightd",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/.rustup/update-hashes",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.FedStatsPlugin.Dynamic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dp.PrivateFederatedLearning.DPMLRuntimePluginClassB",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.readdle.SparkDesktop.share",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.TransferResetIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.generativeassistanttools.settingsextension.GenerativeAssistantSettingsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Network-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SonicKit.diagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Mouse-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.tgondeviceinferenceproviderservice",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.journal",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppleMediaServices.EngagementDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PDFImporter",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.PFLMLHostPlugins.OBCEngagePlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.PFLMLHostPlugins.SiriMASPFLCK",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WirelessCoexManager.diagnosticextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AuthKit.AKDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.HomeEnergyDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ControlCenter-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.share.System.set-account-picture",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.PRIMLCKPreemptivePing",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.eventMetaDataExtractor.eventMetaDataExtractorPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Stickers.UserGenerated.MessagesExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dt.Instruments.InstrumentsShareExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.share.System.add-to-iphoto",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.PICSDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings.SecurityPrefQADirector.SecurityPrivacyIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.intelligenceflow.IntelligenceFlowRuntime.IntelligenceFlowCustomerDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Home.HomeAppMessagesExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mobiletimer.AlarmIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.CoreSensingDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiskSpaceDiagnostics.diagnosticextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlaygroundsMac.CompilerExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AvatarUI.AvatarPosterExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriSignals.MusicAppSelectionPFLPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.weather.WeatherAppIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.BluetoothSettings",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.extensionkit.AppExtensionManagement",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ConfigurationProfiles.FollowUp",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Time-Machine-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FaceTime.RemotePeoplePicker",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.EnhancedLogging.FollowUpExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MediaPlayer.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.ca-package",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.osx-tailspin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.weather.diagnosticextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriVideoAppIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.ScreenSaverIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.LockScreenIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.AssistantSettingsControls",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.transcriptBackgroundPoster.DynamicExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iBooks.engagementExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TelephonyUtilities.PhoneIntentHandler",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences.SharingSettingsIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.diagnosticextensions.osx.timemachine",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Profiles-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.intelligenceflow.IntelligenceFlowRuntime.IntelligenceFlowDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AvatarUI.AvatarPickerMemojiEditor",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AskTo.AskToTestResponseUIExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriContactsIntents.ContactsIntentExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/io.tailscale.ipn.macsys.share-extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WalletSettingsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Users-Groups-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.eventkit.CalendarDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dp.PrivateFederatedLearning.DPMLRuntimePlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings.PrivacySecurity.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriGeo.SiriGeoAppIntentExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MADViewServiceExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Sound-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iBooksX.SharingExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.zeolite.ZeoliteExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.share.System.set-desktop-image",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.OnDeviceAnalytics.SpeakerIdSamplingExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Focus-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.summarization.SummarizationTool",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.anchorfree.hss-mac.WireGuardTunnelProvider",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriNotebookAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dt.DVTFeedbackReporting.DVTFeedbackReportingDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DEC.AppPredictionInternal.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriPhotosAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PeopleMessageService.LegacyMessageService",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.diagnosticextensions.osx.getmobilityinfo",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mlhost.SampleWorker",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.zeolite.ZeoliteEvalExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.intelligenceplatform.IntelligencePlatform.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ClassKit.diagnosticextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.OfficeExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.BluetoothDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.WiFi",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GenerativePlaygroundApp.remoteUIExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.TransliterationIM",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.StorageDESSD",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MediaMLPluginApp.MediaMLPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriAppLaunchIntents.AppLaunchIntentExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.BlackPowderInferenceExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriTTSService.STSDiagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.fskit.ftp",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TransparencyUI.FollowUpExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.google.GeminiMacOS.WidgetExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AskToMessagesHost.AskToExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Batteries",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wifi-settings-extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.ClippingsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.AudiovisualExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSaver.Monterey",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriVideoIntents.VideoIntentExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.PFLMLHostPlugins.PrivateEvolutionPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.PFLMLHostPlugins.AVCPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PeopleViewService",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.HeadGestures.diagnosticextension.HeadGesturesDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudDocsDaemon.diagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppSSOKerberos.KerberosExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.VPNAppIntentWidget",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.screensaver.AlbumArtwork",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriPhoneAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.HydraQLPreviewExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PeopleMessageService.AskToBuy",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.passdesigner.quicklookpreview",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SecurityImprovements-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AskToMessagesHost.AskToMessagesExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Home.HomeWidgetSingleAccessoryIntent",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.icloud.SPOwner.SearchPartyDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.Kotoeri.RomajiTyping",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.NetworkInfo.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.TCIM",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.networkquality.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SoftwareUpdate.SoftwareUpdateSettingsWidget",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Translate.TranslationAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.accessibility.NameRecognitionNotificationsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlaygroundsMac.DocumentCheckerExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ContactsUI.ContactViewViewService",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTimeSettingsResponseExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.podcasts.PodcastsNotificationExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SmartReplies.SmartRepliesMLRuntimePlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Photos.PhotosSiriExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ImageIO.imageimporter",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.aiml.mlpt.PriML.FedStats.Plugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mobiletimer.StopwatchIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.aiml.mlpt.PriML.FedStats.PluginClassB",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.askpermission.AskToResponseExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.NetworkSettingsIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Shell",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WorkflowKit.ShortcutsIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.Korean",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Touch-ID-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.uxautomation.UIActionIntentsExt",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CTLazuliSupport.diagnosticextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.preferencepane.security.AdvertisingExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WatchFaceAlert.ThumbnailExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.OneDrive.FinderSync",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SensitiveContentAnalysis.SCARemoteView.Extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mobileslideshow.photospicker",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Appearance-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudSharingUI.invite",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.onenote.mac",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.WallpaperMac",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreCDPUI.CDPFollowUpExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.games.ChallengesMessageExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.omniSearch.SearchToolDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DeviceActivityUI.DeviceActivityReportService",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.HydraUSDAppIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CommerceKit.AskPermissionExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.gms.GenerativePartnerPrototypeExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Speech.SpeechEncryptedLogsDiagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GenerativeFunctions.GenerativeExperiencesSafetyInferenceProvider",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.diagnosticextensions.osx.installlog",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.share.Mail.compose-back-to-sender",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreHapticsTools.QLPreviewExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.CalendarExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PhotoLibraryServices.PhotosDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Translation.TranslationAPIExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.passdesigner",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.proactive.AppleIntelligenceReportingSELFIngestor",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreEmbeddedSpeechRecognition.SpeechProfileDiagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreRoutine.RTDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ContactsUI.ContactsViewService",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreHapticsTools.QLThumbnailExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.IntelligentRoutingDiagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.RelativeMotion.TempestDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PDFKit.PDFExtensionView",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.VoiceMemos.SpotlightIndexExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.intelligenceflow.IntelligenceFlowAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.GenerativeAgentsDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.das.DASDaemon.DuetDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.MiLoDiagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.VisionInferenceProvider",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.ConnectivityDE",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.family.FAFollowupExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WordOfTheDay",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.ventura",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriTimeInternal.AlarmIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iCloudQuota.ICQFollowup",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CD-DVD-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.agent.WallpaperIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences.AboutSettingsIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ExtensionsPreferences",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.HIDSensingDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TransparencySettingsIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TranslationUIServices.TranslationUIService",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.IMDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlaygroundsMac.SourceControlExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.AppleBtcDiagnosis",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.ConnectivityWiFiDE",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.VideoSubscriberAccount.VideoSubscriberAccountUIFramework.AuthenticationExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.ContactExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreSpotlight.ImportExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AlchemistInferenceProvider",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GenerativeFunctions.GenerativeExperiencesRuntime.GenerativeModelsDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WritingTools.WritingToolsAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Date-Time-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PassbookUIService.PeerPaymentMessagesExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.shortcuts",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.NetworkExtensionSettingsUI.NESettingsUIExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.shortcuts.QuickLookExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.PFLMLHostPlugins.SiriMASPFLPush",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Game-Controller-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AskToViewExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PeopleMessageService.ScreenTime",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudDocs.MobileDocumentsFileProviderManaged",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ImagePlayground.NonUIExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MarkupUI.MarkupPhotoExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dp.PrivateFederatedLearning.DPMLRuntimePluginNonDnU",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.cloudos.PCCAgentClientExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.podcasts.MacQuicklookExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.pfl.Vermillion",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.HomeKitEvents.HomeKitEventsDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Notifications-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Classroom-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dt.DVTFeedbackReporting.XCCFeedbackReportingDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.diagnosticextensions.osx.syslog",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.shortcuts.ThumbnailExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSaver.Drift",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriCrisisAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.AirDropHandoffIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AvatarUI.AvatarPickerPosePicker",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Home.PrivacySettingsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.parsec.HashtagImagesApp.HashtagImagesExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FaceTime.IntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DoNotDisturb.Intents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PDFKit.PDFImporter",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GenerativePlaygroundApp.GenerativePlaygroundAppIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.findmy.FindMyUIAdaptor.Extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.ToolKit.shortcuts",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.lighthouse.IEMetricsWorker",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Home.HomeUIUserList",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.LighthouseBitacoraFramework.LighthouseBitacoraPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.AppearanceIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.car.PnRCarPlayOnDeviceWorker",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.ImageExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.transcriptBackgroundPoster.GradientExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Startup-Disk-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.InferenceProviderService",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.shortcuts.Run-Workflow",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.generativeassistanttools.GenerativeAssistantExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.ScreenTime",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.omniSearch.SearchToolExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.StorageDESDXC",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.LoginItemsIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SystemProfiler.AboutExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriGeo.SiriGeoIntentExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mapkit.private.RemoteUI",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.HostInferenceProviderService",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.diagnosticextensions.osx.systemprofile",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Family-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppleMediaServices.FollowUpExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Maps.MapsIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.NewDeviceOutreach.NewDeviceOutreachIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Safari.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Software-Update-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Game-Center-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Safari.SafariQuickLookPreview",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GenerativePlaygroundApp.MessagesExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.UIUnderstanding.diagnosticextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.diagnosticextensions.osx.filevault",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.cloudml.inference.PrivateMLClientInferenceProviderService",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.freeform.USDRendererExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.PrinterScannerIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.VietnameseIM",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PhotosIntelligence.PhotosStoryDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.inference.SiriInference.SiriInferenceRuntimeDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mobiletimer.TimerIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WiFiVelocity.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.messages.ShareExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Animoji.StickersApp.MessagesExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.sysdiagnose",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.generativepartnerservice.GenerativePartnerSettingsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SuggestedActions.SuggestedActionsRemoteUI",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.LoginItems-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSaver-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriPrivateLearningAnalytics.SiriUserSegments.Plugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.aiml.InstrumentationStreams.RepackagingPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Photos.MacMusicPickerExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppleMediaServicesUI.SpyglassPurchases",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudSharingUI.CreateiCloudLinkExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iWork.Pages.PagesNotificationServiceExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ibooks.BookLibraryCore.BooksAskPermissionExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.BiometricKit.BioLogDiagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AVConference.Diagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.ChineseHandwriting",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.StoreKit.SKAskPermissionExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.SCIM",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wallpaper.extension.monterey",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ImagePlayground.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AskToExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WorkflowUI.CatalystContentExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.parsec.CoreParsec.SearchPoirotExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.findmy.FindMyCoreFollowUpExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.PFLMLHostPlugins.FedAutoEvalPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.freeform.sharingextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreMotionFoundationModelExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriIdentityInternal.IdentityIntentExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.PackageExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/dev.agentastic.Agentastic.OpenWithCodeEdit",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.podcasts",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TextToSpeechVoiceBankingSupport.VoiceBankingDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Flurry",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriNotificationsAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iWork.Numbers.NumbersNotificationServiceExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FamilyExtensionHost.FamilyOutOfProcessUIExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppStoreDaemon.ASDAskPermissionExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Accessibility-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mail.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.biome.BiomeStreams.BiomeLighthousePlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.Kotoeri.KanaTyping",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.google.GeminiMacOS.FinderSync",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.wifiqa.NPTKit.NPTWiFiDiagnosticsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.AudioAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.FontExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.intelligenceplatform.IntelligencePlatform.IntelligencePlatformDataActionsAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TransparencyUI.SWTFollowUpExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.journal.JournalShareExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Translation.TranslationAPISupportExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriTimeInternal.TimerIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.HomeAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.tips.TipsQuicklook",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.DMCDiagnostics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Lock-Screen-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Battery-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Home.HomeDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.VisionAppIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenSaver.Hello",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.diagnosticextensions.osx.spotlight",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.anchorfree.hss-mac.wireguard",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.priml.PFLMLHostPlugins.SiriAutoEvalPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Localization-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.TestFileGeneratorDE",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.systempreferences.DisplaysSettingsIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.WebExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FaceTime.ShareExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MobileSMS.MessagesPluginNotificationExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.passdesigner.passrenderextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Numbers.NumbersNotificationServiceExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.VoiceMemos.VoiceMemosIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.HomeKit.HomeKitCustomerDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iphonesimulator.ShareExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.NetworkEndpointPickerUI.DDUIExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlaygroundsMac.ExecutionExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Trackpad-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CoreEmbeddedSpeechRecognition.SpeechAudioDiagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.messages.SiriMessagesAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.HeadphoneSettings",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriSettingsIntents.SettingsIntentExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.aiml.mlpt.PriML.FedStats.PluginNonDnU",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTimeSwift.ScreenTimeDeviceActivityMonitorExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Print-Scan-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Transfer-Reset-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.passdesigner.quicklookthumbnail",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.OnDeviceAnalytics.SiriAttentionAndInvocationExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iBooksX.CacheDelete",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.settings-intents.UsersGroupsIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlaygroundsMac.LinkerExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.NetworkExtension.IKEv2Provider",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.dt.DVTProvisioningProfileQuicklookExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siriplugin.FileSearch",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AuthKitUI.AKFollowUpServerUIExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.gamecenter.settings.device-expert-extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ProactiveShareSheetLocalTrainer.ProactiveShareSheetLocalTrainerPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.siri.SiriPlaybackControlAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Wallpaper-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MailShareExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.gamecenter.GameCenterUIService.GameCenterMessageExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.MediaRemoteAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mobiletimer.WorldClockIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudDocs.iCloudDriveFileProviderManaged",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GameCenter.Settings.DeviceExpertExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.inputmethod.TYIM",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.macpaw.CleanMyMac5.AppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.microsoft.onenote.mac.shareextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CalendarUI.SpotlightEventPreview",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppleMediaServicesUI.EngagementViewExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ibooks.BookLibrary.BooksDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.replayKit.RPBroadcastActivityExtension-macOS",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlaygroundsMac.AssetCatalogCompilerExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PowerlogCore.DEPowerlogEPL",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.WorkflowUI.AddShortcutExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GameCenterDiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Posters.NullPoster",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Notes.SharingExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Pages.PagesNotificationServiceExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.VisualGeneration.inference",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.GenerativePlaygroundApp.DiagnosticExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.mobiletimer.ClockAppIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AirDrop-Handoff-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.messages.ReplyExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ActionKit.BundledIntentHandler",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.OFDPreview",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.icloud.apps.messages.business.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.reminders.sharingextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.OFDThumbnail",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.findmy.FindMyIntents",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.AirPlay",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Siri-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTimeUI.ScreenTimeFollowUpExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.FileProviderDaemon.diagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.external.searchpartner",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iCloudDriveCore.diagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.calls.PhoneAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.iBooks.BooksNotificationContentExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.replayKit.RPVideoEditorExtension-macOS",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.quicklook.thumbnail.TextExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.AppIntents.diagnosticextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.PlaygroundsMac.SourceKitExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ExclavesInferenceProvider",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Notes.QuickLookExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.DiagnosticExtensions.BluetoothHeadset",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Arabesque",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.contacts.ContactsAppIntentsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ap.PromotedContentPrediction.APOdmlSearchResultsExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.CloudSharingUI.CopyLink",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.ScreenTimeUI.ScreenTimeReportExtension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.adattributionkit.AAKPriMLPlugin",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.Sharing-Settings.extension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.reminders.quicklookextension",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.apple.SpeechEngine.SpeechEngineDiagnostic",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/target/tmp",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.rustup/downloads",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.rustup/tmp",
+      "du_allocated_bytes": 0
+    }
+  ],
+  "limitation": "du assigned blocks may be shared by APFS; denied/missing scopes unknown; parents and children overlap"
+}

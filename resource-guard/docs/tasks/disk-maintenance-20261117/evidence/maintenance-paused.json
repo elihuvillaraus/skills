@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-18T04:43:40.139826+00:00",
+  "label": "agency.marketinc.worktrees-mantener",
+  "previous_state": "not running",
+  "disabled": true,
+  "unloaded": true,
+  "configuration_preserved": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/disk-maintenance-20261117/baseline/agency.marketinc.worktrees-mantener.plist.before",
+  "source_script_preserved": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/disk-maintenance-20261117/baseline/worktrees-mantener.sh.before",
+  "prior_disabled_state": "\n\tdisabled services = {\n\t\t\"com.docker.helper\" => enabled\n\t\t\"com.microsoft.teams2.agent\" => enabled\n\t\t\"com.ollama.ollama\" => enabled\n\t\t\"com.apple.ManagedClientAgent.enrollagent\" => disabled\n\t\t\"com.zeus.agent\" => disabled\n\t\t\"com.apple.Siri.agent\" => enabled\n\t\t\"com.macpaw.CleanMyMac5.Updater\" => enabled\n\t\t\"com.macpaw.CleanMyMac5.Menu\" => enabled\n\t\t\"homebrew.mxcl.postgresql@16\" => enabled\n\t\t\"com.t3tools.t3code.service\" => enabled\n\t\t\"com.apple.FolderActionsDispatcher\" => disabled\n\t\t\"com.macpaw.CleanMyMac5.HealthMonitor\" => enabled\n\t\t\"com.openai.chat-helper\" => enabled\n\t\t\"com.apple.appleseed.seedusaged.postinstall\" => disabled\n\t\t\"com.apple.ScriptMenuApp\" => disabled\n\t\t\"com.logi.cp-dev-mgr\" => enabled\n\t}\n",
+  "reason": "Existing scheduled general Docker prune and forced worktree removal conflict with current protections; pause future mutations during requested cleanup redesign",
+  "restore_commands": [
+    [
+      "launchctl",
+      "enable",
+      "gui/501/agency.marketinc.worktrees-mantener"
+    ],
+    [
+      "launchctl",
+      "bootstrap",
+      "gui/501",
+      "/Users/elihuvillaraus/Library/LaunchAgents/agency.marketinc.worktrees-mantener.plist"
+    ]
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "scope": "direct main-repository pack files only; not worktree shares or loose objects",
+  "rows": [
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/fitai",
+      "pack_allocated_bytes": 1584611328,
+      "pack_files": 24
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/sellia",
+      "pack_allocated_bytes": 1050447872,
+      "pack_files": 21
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/zeus",
+      "pack_allocated_bytes": 798937088,
+      "pack_files": 27
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/baby-copilot",
+      "pack_allocated_bytes": 529371136,
+      "pack_files": 3
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/horus",
+      "pack_allocated_bytes": 502374400,
+      "pack_files": 141
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/chatia",
+      "pack_allocated_bytes": 449028096,
+      "pack_files": 12
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/spatial",
+      "pack_allocated_bytes": 404652032,
+      "pack_files": 3
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/atenea",
+      "pack_allocated_bytes": 385384448,
+      "pack_files": 12
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/speechlytics",
+      "pack_allocated_bytes": 263262208,
+      "pack_files": 51
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/walloy",
+      "pack_allocated_bytes": 212918272,
+      "pack_files": 3
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/pitonisa",
+      "pack_allocated_bytes": 115105792,
+      "pack_files": 6
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/controlai",
+      "pack_allocated_bytes": 92299264,
+      "pack_files": 6
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/pipeline",
+      "pack_allocated_bytes": 86564864,
+      "pack_files": 3
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/horus-legacy-project",
+      "pack_allocated_bytes": 32964608,
+      "pack_files": 42
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/airide",
+      "pack_allocated_bytes": 21000192,
+      "pack_files": 3
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/comp-trial",
+      "pack_allocated_bytes": 19972096,
+      "pack_files": 3
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/pdg",
+      "pack_allocated_bytes": 17199104,
+      "pack_files": 6
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/skills-repo",
+      "pack_allocated_bytes": 663552,
+      "pack_files": 3
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/mrticket",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/truesights",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/cge",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/clawrvise",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/argus-canario",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/safetyfi",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/crm",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/argus",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/inmi",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/windmill",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/bitpoli",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/yatziri",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/Kokoro-FastAPI",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/pixel-agents",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/ktulu",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/blueprintai",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/midas",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/nutria",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/hg",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/brain",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/bim",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/richme",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    },
+    {
+      "repository": "/Users/elihuvillaraus/Docs/SaaS/vps-ops",
+      "pack_allocated_bytes": 0,
+      "pack_files": 0
+    }
+  ],
+  "elapsed_seconds": 0.09113895799964666
+}

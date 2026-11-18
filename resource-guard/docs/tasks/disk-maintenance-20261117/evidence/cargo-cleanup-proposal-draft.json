@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "owner_uid": 501,
+  "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/target",
+  "parent": {
+    "device": 16777231,
+    "inode": 495992627,
+    "uid": 501
+  },
+  "operation": "purge_generated",
+  "window": {
+    "local_start": "04:00",
+    "timezone": "America/New_York"
+  },
+  "expires_at": "2026-12-18T07:00:36.678952Z",
+  "cooldown_seconds": 604800,
+  "generation": "f7115fc22acd545000656368d8055caa",
+  "enabled": true,
+  "digest": "e9e2b2b3f3eea1c975c6d702b1da6673a2904d9407745843432c415d70943509"
+}

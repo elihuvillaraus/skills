@@ -1,0 +1,435 @@
+{
+  "at": "2026-11-18T07:04:33.467873+00:00",
+  "argv": [
+    "/usr/sbin/taskpolicy",
+    "-b",
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/du",
+    "-x",
+    "-k",
+    "-d",
+    "1",
+    "/Users/elihuvillaraus/Library/Group Containers",
+    "/Users/elihuvillaraus/Library/Logs",
+    "/Users/elihuvillaraus/Library/CloudStorage",
+    "/Library"
+  ],
+  "on_seconds": 0.1,
+  "off_seconds": 0.4,
+  "wall_seconds": 65.32732537500124,
+  "child_cpu_seconds": 6.43652,
+  "one_core_average_percent": 9.852722368552774,
+  "timeout": false,
+  "exit_code": 1,
+  "coverage": "partial",
+  "error_log": "docs/tasks/disk-maintenance-20261117/evidence/library-remainder.errors.txt",
+  "rows": [
+    {
+      "path": "/Library",
+      "du_allocated_bytes": 13615271936
+    },
+    {
+      "path": "/Library/Application Support",
+      "du_allocated_bytes": 7185887232
+    },
+    {
+      "path": "/Library/Developer",
+      "du_allocated_bytes": 2584432640
+    },
+    {
+      "path": "/Library/Frameworks",
+      "du_allocated_bytes": 1893609472
+    },
+    {
+      "path": "/Library/Java",
+      "du_allocated_bytes": 648097792
+    },
+    {
+      "path": "/Library/Audio",
+      "du_allocated_bytes": 592777216
+    },
+    {
+      "path": "/Library/Fonts",
+      "du_allocated_bytes": 449224704
+    },
+    {
+      "path": "/Library/Logs",
+      "du_allocated_bytes": 98422784
+    },
+    {
+      "path": "/Library/Apple",
+      "du_allocated_bytes": 63918080
+    },
+    {
+      "path": "/Library/SystemExtensions",
+      "du_allocated_bytes": 52191232
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs",
+      "du_allocated_bytes": 16871424
+    },
+    {
+      "path": "/Library/PrivilegedHelperTools",
+      "du_allocated_bytes": 14901248
+    },
+    {
+      "path": "/Library/WebServer",
+      "du_allocated_bytes": 10928128
+    },
+    {
+      "path": "/Library/Documentation",
+      "du_allocated_bytes": 10653696
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/CoreSimulator",
+      "du_allocated_bytes": 7475200
+    },
+    {
+      "path": "/Library/Keychains",
+      "du_allocated_bytes": 3395584
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/DiagnosticReports",
+      "du_allocated_bytes": 3260416
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/horus",
+      "du_allocated_bytes": 2641920
+    },
+    {
+      "path": "/Library/Ruby",
+      "du_allocated_bytes": 1892352
+    },
+    {
+      "path": "/Library/User Template",
+      "du_allocated_bytes": 1323008
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/zoom.us",
+      "du_allocated_bytes": 1286144
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/Claude",
+      "du_allocated_bytes": 1204224
+    },
+    {
+      "path": "/Library/Preferences",
+      "du_allocated_bytes": 954368
+    },
+    {
+      "path": "/Library/Scripts",
+      "du_allocated_bytes": 749568
+    },
+    {
+      "path": "/Library/Extensions",
+      "du_allocated_bytes": 643072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/com.pais.handy",
+      "du_allocated_bytes": 413696
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Group Containers",
+      "du_allocated_bytes": 270336
+    },
+    {
+      "path": "/Library/PreferencePanes",
+      "du_allocated_bytes": 249856
+    },
+    {
+      "path": "/Library/ColorSync",
+      "du_allocated_bytes": 237568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/atenea",
+      "du_allocated_bytes": 208896
+    },
+    {
+      "path": "/Library/Printers",
+      "du_allocated_bytes": 188416
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Group Containers/group.com.docker",
+      "du_allocated_bytes": 163840
+    },
+    {
+      "path": "/Library/Parallels",
+      "du_allocated_bytes": 155648
+    },
+    {
+      "path": "/Library/Catacomb",
+      "du_allocated_bytes": 147456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/AppAnalytics",
+      "du_allocated_bytes": 122880
+    },
+    {
+      "path": "/Library/Updates",
+      "du_allocated_bytes": 110592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/Unreal Engine",
+      "du_allocated_bytes": 90112
+    },
+    {
+      "path": "/Library/Receipts",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Group Containers/2DC432GLL2.com.openai.sky.CUAService",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/maestro",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Library/SystemMigration",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Library/Image Capture",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Library/LaunchDaemons",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/ContentDelivery",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/Homebrew",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/CrashReporter",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Library/LaunchAgents",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Library/Managed Preferences",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/Zed",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/vnc",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/Sync",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/zeus-agent",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Library/Tailscale",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Group Containers/BJ4HAAB9B3.ZoomClient3rd",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/Google",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/ZoomSDK",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Library/OSAnalytics",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Library/Caches",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/Assistant",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/SiriTTSService",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/SF Symbols",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/com.apple.CloudTelemetry",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/ZoomPhone",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/Baseband",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/PrivacyPreservingMeasurement",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/gym",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/GitHub Desktop",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/HTTPie",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Logs/com.apple.WebDriver",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/CloudStorage",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/StartupItems",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Video",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/ColorPickers",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/StagedDriverExtensions",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/QuickLook",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/AppStore",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Security",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Compositions",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Google",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/StagedExtensions",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Perl",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/InstallerSandboxes",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/CoreAnalytics",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/ScriptingAdditions",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/KernelCollections",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Speech",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/DriverExtensions",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Components",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/CoreMediaIO",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Keyboard Layouts",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Internet Plug-Ins",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Sandbox",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/SystemProfiler",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/User Pictures",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Contextual Menu Items",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Graphics",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Screen Savers",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Input Methods",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/OpenDirectory",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/Filesystems",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Library/GPUBundles",
+      "du_allocated_bytes": 0
+    }
+  ],
+  "limitation": "du assigned blocks may be shared by APFS; denied/missing scopes unknown; parents and children overlap"
+}

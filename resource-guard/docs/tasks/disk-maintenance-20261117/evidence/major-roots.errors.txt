@@ -1,0 +1,25 @@
+du: /Users/elihuvillaraus/Library/Application Support/Firefox: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/discord: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/MobileSync: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/Google/Chrome: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/CallHistoryTransactions: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/CloudDocs: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/com.apple.sharedfilelist: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/Knowledge: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/FileProvider: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/AddressBook: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/FaceTime: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/Microsoft Edge: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/DifferentialPrivacy: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/com.apple.avfoundation/Frecents: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/CallHistoryDB: Operation not permitted
+du: /Users/elihuvillaraus/Library/Application Support/BraveSoftware/Brave-Browser: Operation not permitted
+du: /Users/elihuvillaraus/Library/Caches/familycircled: Operation not permitted
+du: /Users/elihuvillaraus/Library/Caches/com.apple.HomeKit: Operation not permitted
+du: /Users/elihuvillaraus/Library/Caches/CloudKit: Operation not permitted
+du: /Users/elihuvillaraus/Library/Caches/com.apple.Safari: Operation not permitted
+du: /Users/elihuvillaraus/Library/Caches/com.apple.containermanagerd: Operation not permitted
+du: /Users/elihuvillaraus/Library/Caches/com.apple.Safari.SafeBrowsing: Operation not permitted
+du: /Users/elihuvillaraus/Library/Caches/FamilyCircle: Operation not permitted
+du: /Users/elihuvillaraus/Library/Caches/com.apple.homed: Operation not permitted
+du: /Users/elihuvillaraus/Library/Caches/com.apple.ap.adprivacyd: Operation not permitted

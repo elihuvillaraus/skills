@@ -1,0 +1,1200 @@
+{
+  "at": "2026-11-18T04:57:44.999727+00:00",
+  "argv": [
+    "/usr/sbin/taskpolicy",
+    "-b",
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/du",
+    "-x",
+    "-k",
+    "-d",
+    "1",
+    "/Users/elihuvillaraus/.claude-swap-backup",
+    "/Users/elihuvillaraus/Library/Application Support",
+    "/Users/elihuvillaraus/Library/Caches",
+    "/Users/elihuvillaraus/Library/Developer",
+    "/Users/elihuvillaraus/Docs"
+  ],
+  "on_seconds": 0.1,
+  "off_seconds": 0.4,
+  "wall_seconds": 360.06152866699995,
+  "child_cpu_seconds": 45.390123,
+  "one_core_average_percent": 12.606212934783905,
+  "timeout": true,
+  "exit_code": -15,
+  "coverage": "partial",
+  "error_log": "docs/tasks/disk-maintenance-20261117/evidence/major-roots.errors.txt",
+  "rows": [
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support",
+      "du_allocated_bytes": 94260113408
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Steam",
+      "du_allocated_bytes": 23727185920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Epic",
+      "du_allocated_bytes": 21935325184
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Developer",
+      "du_allocated_bytes": 12537470976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Claude",
+      "du_allocated_bytes": 12386963456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Developer/CoreSimulator",
+      "du_allocated_bytes": 10563268608
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches",
+      "du_allocated_bytes": 10178719744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Code",
+      "du_allocated_bytes": 6925709312
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/ms-playwright",
+      "du_allocated_bytes": 6166302720
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/resource-guard",
+      "du_allocated_bytes": 4947099648
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Kiro",
+      "du_allocated_bytes": 4716519424
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Microsoft",
+      "du_allocated_bytes": 4074393600
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Google",
+      "du_allocated_bytes": 4066693120
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/orca",
+      "du_allocated_bytes": 3158028288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Developer/Xcode",
+      "du_allocated_bytes": 1956179968
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Zed",
+      "du_allocated_bytes": 1475956736
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/net.whatsapp.WhatsApp",
+      "du_allocated_bytes": 1157427200
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/zoom.us",
+      "du_allocated_bytes": 1036599296
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/MMM",
+      "du_allocated_bytes": 869892096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/BrowserClaw",
+      "du_allocated_bytes": 761778176
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Feral Interactive",
+      "du_allocated_bytes": 739049472
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Caches",
+      "du_allocated_bytes": 654004224
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Garmin",
+      "du_allocated_bytes": 644100096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/zen",
+      "du_allocated_bytes": 578285568
+    },
+    {
+      "path": "/Users/elihuvillaraus/.claude-swap-backup",
+      "du_allocated_bytes": 555872256
+    },
+    {
+      "path": "/Users/elihuvillaraus/.claude-swap-backup/sessions",
+      "du_allocated_bytes": 555831296
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/pnpm",
+      "du_allocated_bytes": 529375232
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Agentastic.dev",
+      "du_allocated_bytes": 462471168
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/dotslash",
+      "du_allocated_bytes": 380796928
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/resource-guard",
+      "du_allocated_bytes": 357593088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/zen",
+      "du_allocated_bytes": 305311744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/claude-cli-nodejs",
+      "du_allocated_bytes": 303812608
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Adobe",
+      "du_allocated_bytes": 280309760
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/copilot",
+      "du_allocated_bytes": 264351744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/Code",
+      "du_allocated_bytes": 256237568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Postman",
+      "du_allocated_bytes": 222822400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/zeus-agent",
+      "du_allocated_bytes": 190971904
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/JetBrains",
+      "du_allocated_bytes": 172269568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/zeus-bridge",
+      "du_allocated_bytes": 157573120
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Codex",
+      "du_allocated_bytes": 142991360
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.adobe.dunamis",
+      "du_allocated_bytes": 131608576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/obs-studio",
+      "du_allocated_bytes": 129441792
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/Cuentas",
+      "du_allocated_bytes": 109633536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/firestore",
+      "du_allocated_bytes": 99708928
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/Codex",
+      "du_allocated_bytes": 90288128
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Blender",
+      "du_allocated_bytes": 87392256
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/GeoServices",
+      "du_allocated_bytes": 82034688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/sh.voicebox.app",
+      "du_allocated_bytes": 70434816
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/node-gyp",
+      "du_allocated_bytes": 66924544
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/org.swift.swiftpm",
+      "du_allocated_bytes": 61542400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Blackmagic Design",
+      "du_allocated_bytes": 59760640
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Docker Desktop",
+      "du_allocated_bytes": 49070080
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Antigravity IDE",
+      "du_allocated_bytes": 44994560
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/t3code-v2",
+      "du_allocated_bytes": 42500096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/Homebrew",
+      "du_allocated_bytes": 38543360
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/svm",
+      "du_allocated_bytes": 36601856
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.helpd",
+      "du_allocated_bytes": 32952320
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/CEF",
+      "du_allocated_bytes": 32374784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/HTTPie",
+      "du_allocated_bytes": 25092096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.spotlight",
+      "du_allocated_bytes": 24641536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/LogiOptionsPlus",
+      "du_allocated_bytes": 23400448
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/CleanMyMac_5",
+      "du_allocated_bytes": 22884352
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Developer/DeveloperDiskImages",
+      "du_allocated_bytes": 18006016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/WordCraft",
+      "du_allocated_bytes": 17825792
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.tinyapp.TablePlus",
+      "du_allocated_bytes": 17633280
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.parsecd",
+      "du_allocated_bytes": 17547264
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Logi",
+      "du_allocated_bytes": 15839232
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.wallpaper",
+      "du_allocated_bytes": 15429632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/bitpoli-respaldos",
+      "du_allocated_bytes": 15253504
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Pika",
+      "du_allocated_bytes": 12984320
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.icloudmailagent",
+      "du_allocated_bytes": 12849152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/bun",
+      "du_allocated_bytes": 11714560
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/desktop",
+      "du_allocated_bytes": 10833920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/networkserviceproxy",
+      "du_allocated_bytes": 8429568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.meta.endo",
+      "du_allocated_bytes": 6823936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.pais.handy",
+      "du_allocated_bytes": 6410240
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.appstoreagent",
+      "du_allocated_bytes": 5849088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/maestro-studio",
+      "du_allocated_bytes": 5795840
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/draw.io",
+      "du_allocated_bytes": 5124096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.dt.Xcode",
+      "du_allocated_bytes": 4964352
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/GitHub Desktop",
+      "du_allocated_bytes": 4640768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Animoji",
+      "du_allocated_bytes": 4632576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Hatch",
+      "du_allocated_bytes": 4521984
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.ap.promotedcontentd",
+      "du_allocated_bytes": 3637248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.siri.inference",
+      "du_allocated_bytes": 3276800
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.AppleMediaServices",
+      "du_allocated_bytes": 3276800
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.ProtectedCloudStorage",
+      "du_allocated_bytes": 3198976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/React Native DevTools",
+      "du_allocated_bytes": 3039232
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/ComfyUI",
+      "du_allocated_bytes": 2678784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.control-center.tips",
+      "du_allocated_bytes": 2519040
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/python",
+      "du_allocated_bytes": 2183168
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.python",
+      "du_allocated_bytes": 2023424
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/coing.ClockifyDesktop",
+      "du_allocated_bytes": 2007040
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.sbd",
+      "du_allocated_bytes": 1896448
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/LM Studio",
+      "du_allocated_bytes": 1892352
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/CrashReporter",
+      "du_allocated_bytes": 1667072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Videoconferencia",
+      "du_allocated_bytes": 1466368
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.amsengagementd",
+      "du_allocated_bytes": 1388544
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.campo",
+      "du_allocated_bytes": 1298432
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.AMPLibraryAgent",
+      "du_allocated_bytes": 1159168
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Stats",
+      "du_allocated_bytes": 1081344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.iTunesCloud",
+      "du_allocated_bytes": 1060864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/AppExit",
+      "du_allocated_bytes": 1024000
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Craft Fonts",
+      "du_allocated_bytes": 1024000
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.itunescloudd",
+      "du_allocated_bytes": 970752
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.openai.sky.CUAService",
+      "du_allocated_bytes": 741376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/bruno",
+      "du_allocated_bytes": 700416
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/Google",
+      "du_allocated_bytes": 552960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.AuthenticationServicesCore.AuthenticationServicesAgent",
+      "du_allocated_bytes": 487424
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/SyncServices",
+      "du_allocated_bytes": 475136
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Clockify Desktop",
+      "du_allocated_bytes": 458752
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/org.sparkle-project.DownloaderService",
+      "du_allocated_bytes": 458752
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.controlcenter",
+      "du_allocated_bytes": 454656
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.storekitagent",
+      "du_allocated_bytes": 417792
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.anthropic.claudefordesktop",
+      "du_allocated_bytes": 413696
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.amsaccountsd",
+      "du_allocated_bytes": 405504
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.shazamd",
+      "du_allocated_bytes": 401408
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.tipsd",
+      "du_allocated_bytes": 401408
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.iCloudNotificationAgent",
+      "du_allocated_bytes": 303104
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.translationd",
+      "du_allocated_bytes": 258048
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.managedappdistributionagent",
+      "du_allocated_bytes": 253952
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.appleaccountd",
+      "du_allocated_bytes": 237568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.DeviceCheckInternal",
+      "du_allocated_bytes": 233472
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.bugsnag.Bugsnag",
+      "du_allocated_bytes": 229376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.assistantd",
+      "du_allocated_bytes": 229376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.Family-Settings.extension",
+      "du_allocated_bytes": 229376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Ollama",
+      "du_allocated_bytes": 221184
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.games",
+      "du_allocated_bytes": 221184
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.visualintelligenced",
+      "du_allocated_bytes": 184320
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.duetexpertd",
+      "du_allocated_bytes": 180224
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.remindd",
+      "du_allocated_bytes": 176128
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.geoanalyticsd",
+      "du_allocated_bytes": 172032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/go",
+      "du_allocated_bytes": 163840
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.onevcat.Kingfisher.ImageCache.default",
+      "du_allocated_bytes": 163840
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Microsoft AU Daemon",
+      "du_allocated_bytes": 155648
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.FeatureAccessAgent",
+      "du_allocated_bytes": 151552
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.proactive.eventtracker",
+      "du_allocated_bytes": 143360
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.akd",
+      "du_allocated_bytes": 131072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.feedbacklogger",
+      "du_allocated_bytes": 131072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/io.tailscale.ipn.macsys",
+      "du_allocated_bytes": 126976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.google.antigravity-ide",
+      "du_allocated_bytes": 126976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/dev.warp.Warp-Stable",
+      "du_allocated_bytes": 102400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.meta.endo",
+      "du_allocated_bytes": 102400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.appintents.LiveEntityService",
+      "du_allocated_bytes": 94208
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/ConversationCache",
+      "du_allocated_bytes": 90112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/us.zoom.xos",
+      "du_allocated_bytes": 86016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.google.GoogleUpdater",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.dt.xcodebuild",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.akd",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.microsoft.autoupdate.fba",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.textunderstandingd",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/SESStorage",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Logitech",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.MediaPlayer",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.callintelligenced",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Music",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.cmuxterm.app",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Dock",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/org.graalvm.polyglot",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/GameKit",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/App Store",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/iCloud",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/turso",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.windowmanager",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.feralinteractive.ageofempires2",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.MediaPlaybackCore.PlaybackEventStreams",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.cache_delete",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/ArtCraft Launcher",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/GridCraft",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/cmux",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.readdle.SparkDesktop.helper",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.transcend.JetDriveToolbox-v2",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/TV",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/DeckCraft",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/VectorCraft",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/DaisyDisk",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/.claude-swap-backup/cache",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/.claude-swap-backup/configs",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Muse",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.NewDeviceOutreach",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.AssistiveControl",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/icdd",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/ZoomUpdater",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/cask",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/io.sentry",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.anthropic.claudefordesktop.ShipIt",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.backgroundtaskmanagementagent",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/google-heartbeat-storage",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/zoxide",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.appleintelligencereporting.processing",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.vercel.cli",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Chromium",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/turborepo",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/ai.storyteller.artcraft-launcher",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.google.antigravity-ide.ShipIt",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.pais.handy",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.vercel.cli",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/tailcat",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/Docker Desktop",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.madda.ghostex.host.editor",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/Workspaces",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/ngrok",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Claude-3p",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/DiskImages",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/prisma-dev-nodejs",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/rvnc",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/vitest",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/segment",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/lifecycle",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/appium-webdriveragent-nodejs",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.mitchellh.ghostty",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/org.videolan.vlc",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.operasoftware.Opera",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Bridge-Bifrost",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/workflow",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Unreal Engine",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.SFSymbols",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/CleanMyMac_5_HealthMonitor",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Arc",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Sentry",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Vivaldi",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Categories",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.madda.ghostex.host",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.RemoteManagementAgent",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/ConfigurationProfiles",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/vscode-sqltools",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/qpl_config_checksums",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/eas-cli",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.VideoConference",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Developer/CoreDevice",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Developer/DVTDownloads",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.claude-swap-backup/credentials",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Xcode",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/gpui-shell",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/electron-react-boilerplate",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.replayd",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Mozilla",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/depot",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Spotlight",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/ControlCenter",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.exchangesync",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/docker-secrets-engine",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.mobileAssetDesktop",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/ArtCraft",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/icloudmailagent",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/locationaccessstored",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/homeenergyd",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/appplaceholdersyncd",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/tipsd",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.productdocuments",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/kotlin",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/identityservicesd",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/drizzle-studio",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/privatecloudcomputed",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.desktop.photos",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/Instruments",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.dt.Xcode.ITunesSoftwareService",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.ContextStoreAgent",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/contactsd",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/pgadmin",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.itunes.altool",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.logitech.logiaipromptbuilder",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.meta.prototypes.endo.tokens",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/stickersd",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/r-reticulate",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/AskPermission",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.docker.install",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/io.sentry",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/summary-events",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/com.apple.avfoundation",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/net.dannote.open-pencil",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/IntelligenceFlow",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/BraveSoftware",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/OpenAI",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Application Support/codemod",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.AvatarKit",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/Firefox",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/Mozilla",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/dev.biomejs.biome",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/docker-secrets-engine",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.businessservicesd",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/hatch-image-thumbnail-cache",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/TemporaryItems",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.sirittsd",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.nsurlsessiond",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/org.webkit.Playwright",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.bird",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.macpaw.CleanMyMac5.Updater",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/JNA",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Caches/com.apple.iTunesCloud",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Developer/XCTestDevices",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Developer/XCPGDevices",
+      "du_allocated_bytes": 0
+    }
+  ],
+  "limitation": "du assigned blocks may be shared by APFS; denied/missing scopes unknown; parents and children overlap"
+}

@@ -1,0 +1,285 @@
+{
+  "at": "2026-11-18T04:49:41.006196+00:00",
+  "scope": "/Users/elihuvillaraus",
+  "argv": [
+    "/usr/sbin/taskpolicy",
+    "-b",
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/du",
+    "-x",
+    "-k",
+    "-d",
+    "1",
+    "/Users/elihuvillaraus"
+  ],
+  "on_seconds": 0.05,
+  "off_seconds": 0.45,
+  "wall_seconds": 300.24783754200325,
+  "child_cpu_seconds": 11.727489,
+  "one_core_average_percent": 3.9059362079033724,
+  "timeout": true,
+  "exit_code": -15,
+  "coverage": "partial",
+  "error_log": "home-du-errors.txt",
+  "rows": [
+    {
+      "path": "/Users/elihuvillaraus/.copilot",
+      "du_allocated_bytes": 5665812480
+    },
+    {
+      "path": "/Users/elihuvillaraus/.local",
+      "du_allocated_bytes": 4509433856
+    },
+    {
+      "path": "/Users/elihuvillaraus/.gemini",
+      "du_allocated_bytes": 3604361216
+    },
+    {
+      "path": "/Users/elihuvillaraus/.expo",
+      "du_allocated_bytes": 2260484096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.browserclaw",
+      "du_allocated_bytes": 1531252736
+    },
+    {
+      "path": "/Users/elihuvillaraus/.virtualenvs",
+      "du_allocated_bytes": 1001357312
+    },
+    {
+      "path": "/Users/elihuvillaraus/.t3",
+      "du_allocated_bytes": 913309696
+    },
+    {
+      "path": "/Users/elihuvillaraus/.kintsugi",
+      "du_allocated_bytes": 285622272
+    },
+    {
+      "path": "/Users/elihuvillaraus/.docker",
+      "du_allocated_bytes": 279224320
+    },
+    {
+      "path": "/Users/elihuvillaraus/.config",
+      "du_allocated_bytes": 217161728
+    },
+    {
+      "path": "/Users/elihuvillaraus/.fx",
+      "du_allocated_bytes": 149458944
+    },
+    {
+      "path": "/Users/elihuvillaraus/Music",
+      "du_allocated_bytes": 121647104
+    },
+    {
+      "path": "/Users/elihuvillaraus/.foundry",
+      "du_allocated_bytes": 72073216
+    },
+    {
+      "path": "/Users/elihuvillaraus/nltk_data",
+      "du_allocated_bytes": 66686976
+    },
+    {
+      "path": "/Users/elihuvillaraus/.node-gyp",
+      "du_allocated_bytes": 60178432
+    },
+    {
+      "path": "/Users/elihuvillaraus/.horus",
+      "du_allocated_bytes": 56791040
+    },
+    {
+      "path": "/Users/elihuvillaraus/fitai-backups",
+      "du_allocated_bytes": 54026240
+    },
+    {
+      "path": "/Users/elihuvillaraus/.qwen",
+      "du_allocated_bytes": 45752320
+    },
+    {
+      "path": "/Users/elihuvillaraus/.engram",
+      "du_allocated_bytes": 9469952
+    },
+    {
+      "path": "/Users/elihuvillaraus/.logseq",
+      "du_allocated_bytes": 7696384
+    },
+    {
+      "path": "/Users/elihuvillaraus/.browseros",
+      "du_allocated_bytes": 3874816
+    },
+    {
+      "path": "/Users/elihuvillaraus/.waveterm",
+      "du_allocated_bytes": 3375104
+    },
+    {
+      "path": "/Users/elihuvillaraus/.thumbnails",
+      "du_allocated_bytes": 2830336
+    },
+    {
+      "path": "/Users/elihuvillaraus/.hyperframes",
+      "du_allocated_bytes": 2207744
+    },
+    {
+      "path": "/Users/elihuvillaraus/_t",
+      "du_allocated_bytes": 1175552
+    },
+    {
+      "path": "/Users/elihuvillaraus/.mongodb",
+      "du_allocated_bytes": 249856
+    },
+    {
+      "path": "/Users/elihuvillaraus/.vscode-shared",
+      "du_allocated_bytes": 188416
+    },
+    {
+      "path": "/Users/elihuvillaraus/walloy-certs-2026",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/mi-primer-sitio",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/.sigstore",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/.vnc",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cursor",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Pictures",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/.rest-client",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/.app-store",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/.grok",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/.gnupg",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/.openclaude",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/playwright-cli",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/.fastlane",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/.kimi-code",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/.snapai",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.windsurf",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.th-client",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/go",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.codexbar",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.media",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.ghost",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.railway",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.mux",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.yarn",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.openhands",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.trae",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.redocly",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.mcpjam",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.agentastic",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.zcompdump-Morph-M5-Pro-5.9.lock",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.nwui",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.qoder",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.roo",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.rovodev",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.hawtjni",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.neovate",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.continue",
+      "du_allocated_bytes": 0
+    }
+  ],
+  "limitation": "Assigned du blocks can be shared by APFS clones; incomplete or denied paths are not zero; parent and child rows overlap"
+}

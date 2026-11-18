@@ -1,0 +1,197 @@
+{
+  "at": "2026-11-18T05:13:42.651279+00:00",
+  "argv": [
+    "/usr/sbin/taskpolicy",
+    "-b",
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/du",
+    "-x",
+    "-k",
+    "-d",
+    "1",
+    "/Users/elihuvillaraus/UnrealEngine",
+    "/Users/elihuvillaraus/Docs/SaaS"
+  ],
+  "on_seconds": 0.1,
+  "off_seconds": 0.4,
+  "wall_seconds": 600.2793234579949,
+  "child_cpu_seconds": 72.986793,
+  "one_core_average_percent": 12.158805100856906,
+  "timeout": true,
+  "exit_code": -15,
+  "coverage": "partial",
+  "error_log": "docs/tasks/disk-maintenance-20261117/evidence/projects-depth.errors.txt",
+  "rows": [
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitiq-assets",
+      "du_allocated_bytes": 51457773568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/atenea",
+      "du_allocated_bytes": 45300449280
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/chatia-wt",
+      "du_allocated_bytes": 35757600768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/walloy",
+      "du_allocated_bytes": 20191535104
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/chatia",
+      "du_allocated_bytes": 15303405568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-metahuman",
+      "du_allocated_bytes": 14888972288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/ai-content-machine",
+      "du_allocated_bytes": 14190694400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/mrticket",
+      "du_allocated_bytes": 3943870464
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/inmi",
+      "du_allocated_bytes": 1575432192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/argus",
+      "du_allocated_bytes": 1475756032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/cge",
+      "du_allocated_bytes": 901791744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/iris-rebrand",
+      "du_allocated_bytes": 830394368
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/safetyfi",
+      "du_allocated_bytes": 495517696
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/chatia-main-merge",
+      "du_allocated_bytes": 413585408
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/.marcus-capture",
+      "du_allocated_bytes": 220020736
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/pipeline",
+      "du_allocated_bytes": 179585024
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-backups",
+      "du_allocated_bytes": 149188608
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/jev-lab",
+      "du_allocated_bytes": 98435072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/marcus-argos",
+      "du_allocated_bytes": 94916608
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/horus-v1-data",
+      "du_allocated_bytes": 90329088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/yiyo",
+      "du_allocated_bytes": 22761472
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/truesights",
+      "du_allocated_bytes": 20058112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/clawrvise",
+      "du_allocated_bytes": 13611008
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/consejeros",
+      "du_allocated_bytes": 5750784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/evidence",
+      "du_allocated_bytes": 4370432
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/.horus",
+      "du_allocated_bytes": 4018176
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/.mar-114-qa",
+      "du_allocated_bytes": 2662400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/prd0-evidencia",
+      "du_allocated_bytes": 1290240
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/juegofinanzas",
+      "du_allocated_bytes": 1138688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/.agents",
+      "du_allocated_bytes": 397312
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/windmill",
+      "du_allocated_bytes": 389120
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bundle",
+      "du_allocated_bytes": 237568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/crm",
+      "du_allocated_bytes": 225280
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/argus-canario",
+      "du_allocated_bytes": 176128
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/ai-dev-tasks-main",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/UnrealEngine/UnrealTrace",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/UnrealEngine",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/moneyquest",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/test",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/mar-325-worktrees",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/agentmail",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/mar-24-worktrees",
+      "du_allocated_bytes": 0
+    }
+  ],
+  "limitation": "du assigned blocks may be shared by APFS; denied/missing scopes unknown; parents and children overlap"
+}

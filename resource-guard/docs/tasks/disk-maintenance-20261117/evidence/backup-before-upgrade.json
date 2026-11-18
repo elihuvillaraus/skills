@@ -1,0 +1,20 @@
+{
+  "source": "/Users/elihuvillaraus/Applications/Recursos.app",
+  "backup": "/Users/elihuvillaraus/Backups/Recursos/Recursos-0.8.0-before-disk-cleanup-20261118-034946.app",
+  "signature_verified": true,
+  "files": {
+    "Contents/Info.plist": "78ffac8840b47cc6ff101ea47c086c9846f1b8820539c75036ea992812a3669a",
+    "Contents/_CodeSignature/CodeResources": "ebb36cbd1247820701f013c1cc379edb56869b3be5cfe6d1c3d8289547b7a0e7",
+    "Contents/MacOS/Recursos": "85c963c2394960c6879a175b44991ceffa7e1a29727411262d7887e35dca3cb4",
+    "Contents/Resources/AppIcon.icns": "43edaa50fe9f080766b638f1ad1fb3aa3874f0af9d950eeafe2c0dd5c43a9754",
+    "Contents/Helpers/RecursosFileHelper": "f41d4f05fae820b8e883eb75eead678a7bde95ff443dcfb67af3c38587171357",
+    "Contents/Resources/engine/scripts/resource_worktrees.py": "f901f31fe3eddfcc8acf1181c2bdac8310ff99049c61911eeecfff28af79fbd2",
+    "Contents/Resources/engine/scripts/resource_storage.py": "4e1a529e3bc6b8f1c261125c5361f88df9c0fa0d5c1c1b1c88c1b1763dafb5f2",
+    "Contents/Resources/engine/scripts/resource_docker_actions.py": "ee10c8cef4742456ca0a5a69945a650c69aba4e33daf8176332967153e01d539",
+    "Contents/Resources/engine/scripts/recursos.py": "e055c05c0a9500ff1cb5846cc32bb0cd97a5f1db293cb71eb0f5cca2e92678cd",
+    "Contents/Resources/engine/scripts/resource_docker.py": "9a3f0a59a81ebe55394f265bbb35c09ccf22d84181c607bd8d035e9af19af431",
+    "Contents/Resources/engine/scripts/resource_capacity.py": "efbbef8ddf214660847e80161aa2fd0ba7f45ec4ec79c3222e4d02570f82a794",
+    "Contents/Resources/engine/assets/panel.html": "94ed1c6284ccad1b730fde2968001a676d4dbf6cd44ca8ee3148a6b318ec53b9"
+  },
+  "installed_changed": false
+}

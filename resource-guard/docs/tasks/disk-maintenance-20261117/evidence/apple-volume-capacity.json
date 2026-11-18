@@ -1,0 +1,18 @@
+{
+  "NSURLVolumeTotalCapacityKey": {
+    "ok": true,
+    "value": 1995165736960
+  },
+  "NSURLVolumeAvailableCapacityKey": {
+    "ok": true,
+    "value": 141256069120
+  },
+  "NSURLVolumeAvailableCapacityForImportantUsageKey": {
+    "ok": true,
+    "value": 274426311772
+  },
+  "NSURLVolumeAvailableCapacityForOpportunisticUsageKey": {
+    "ok": true,
+    "value": 265331032064
+  }
+}

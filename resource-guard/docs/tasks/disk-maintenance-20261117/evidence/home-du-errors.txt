@@ -1,0 +1,1 @@
+du: /Users/elihuvillaraus/Pictures/Photos Library.photoslibrary: Operation not permitted

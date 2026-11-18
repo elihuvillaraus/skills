@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-18T08:44:40.066749+00:00",
+  "installed_version": "0.8.0",
+  "installed_build": "10",
+  "cleanup_approval_exists": false,
+  "cleanup_job_plist_exists": false,
+  "protected_paths": {
+    "/Users/elihuvillaraus/Library/Application Support/MobileSync": {
+      "enumerable": false,
+      "errno": 1
+    },
+    "/Users/elihuvillaraus/Library/Application Support/Google/Chrome": {
+      "enumerable": false,
+      "errno": 1
+    }
+  },
+  "agency.marketinc.disk-audit": {
+    "exit": 0,
+    "loaded": true,
+    "summary": [
+      "state = not running",
+      "runs = 1",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 21600 seconds"
+    ]
+  },
+  "agency.marketinc.worktrees-mantener": {
+    "exit": 113,
+    "loaded": false
+  }
+}

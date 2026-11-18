@@ -1,0 +1,7 @@
+{
+  "scripts/resource_cleanup_policy.py": "2b1872021edb41ce9ecbf2719c535420af205958748bf68c42d0200389c6045f",
+  "scripts/resource_storage.py": "1b48b8b87bcecb7dae4ddc8b869f97b1d6322cfbb13b8549313030129dfe6632",
+  "scripts/resource_disk_cleanup.py": "c62be656eccb079968797e79c002192945cd78487d1d4d4ffab6867de7621ec2",
+  "scripts/recursos.py": "5f4f9f242437fdb0eea73f836b73d3e25b14a6099bcb7cd07a14592251cb98c1",
+  "native/build.py": "0c35959507a26aa36037fa9dbad5b5c006cdc647a5b2e71ac3d90cc93fd9e07b"
+}

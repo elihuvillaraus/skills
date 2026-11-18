@@ -1,0 +1,52 @@
+[
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.git/objects/00",
+    "entries": 8,
+    "is_lower_bound": false
+  },
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.git/objects/40",
+    "entries": 11,
+    "is_lower_bound": false
+  },
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.git/objects/80",
+    "entries": 10,
+    "is_lower_bound": false
+  },
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.git/objects/94",
+    "entries": 10,
+    "is_lower_bound": false
+  },
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/atenea/.git/objects/ff",
+    "entries": 9,
+    "is_lower_bound": false
+  },
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.git/objects/00",
+    "entries": 25,
+    "is_lower_bound": false
+  },
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.git/objects/40",
+    "entries": 18,
+    "is_lower_bound": false
+  },
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.git/objects/80",
+    "entries": 29,
+    "is_lower_bound": false
+  },
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.git/objects/94",
+    "entries": 22,
+    "is_lower_bound": false
+  },
+  {
+    "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.git/objects/ff",
+    "entries": 20,
+    "is_lower_bound": false
+  }
+]

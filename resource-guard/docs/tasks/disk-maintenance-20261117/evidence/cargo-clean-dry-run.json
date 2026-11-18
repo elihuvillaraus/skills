@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "stderr_tail": "     Summary 49313 files, 10.8GiB total\nwarning: no files deleted due to --dry-run\n",
+  "stdout_tail": "",
+  "dry_run": true
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "scripts/recursos.py": "c4041bdefe4f0e65491ca0189d247e268eeeeb8733c88df43fd88451399cf7f8",
+    "scripts/resource_disk_audit.py": "cd224acefce484b2ab70b86446dda603bcbcaaf47f63d72c8089461050120920",
+    "scripts/test_resource_disk_audit.py": "85bc5f3a1aa503e6bcec526e19da18b81797af63692d8180220a764825fbe992",
+    "scripts/install_disk_audit.py": "4a8bd442c1694723afa20a93f4972d3664399df4e39dac51b332f03dee607121"
+  },
+  "mirror": "/Users/elihuvillaraus/Docs/SaaS/skills-repo/resource-guard",
+  "docs_copied": 67
+}

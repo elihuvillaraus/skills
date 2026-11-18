@@ -1,0 +1,292 @@
+12	/Users/elihuvillaraus/.claude-swap-backup/cache
+542804	/Users/elihuvillaraus/.claude-swap-backup/sessions
+12	/Users/elihuvillaraus/.claude-swap-backup/configs
+0	/Users/elihuvillaraus/.claude-swap-backup/credentials
+542844	/Users/elihuvillaraus/.claude-swap-backup
+64	/Users/elihuvillaraus/Library/Application Support/com.apple.callintelligenced
+1852	/Users/elihuvillaraus/Library/Application Support/com.apple.sbd
+0	/Users/elihuvillaraus/Library/Application Support/Xcode
+2460	/Users/elihuvillaraus/Library/Application Support/com.apple.control-center.tips
+68	/Users/elihuvillaraus/Library/Application Support/Logitech
+1432	/Users/elihuvillaraus/Library/Application Support/Videoconferencia
+0	/Users/elihuvillaraus/Library/Application Support/gpui-shell
+0	/Users/elihuvillaraus/Library/Application Support/electron-react-boilerplate
+72	/Users/elihuvillaraus/Library/Application Support/SESStorage
+0	/Users/elihuvillaraus/Library/Application Support/com.apple.replayd
+64	/Users/elihuvillaraus/Library/Application Support/Music
+92	/Users/elihuvillaraus/Library/Application Support/com.apple.appintents.LiveEntityService
+8	/Users/elihuvillaraus/Library/Application Support/com.apple.backgroundtaskmanagementagent
+1441364	/Users/elihuvillaraus/Library/Application Support/Zed
+153880	/Users/elihuvillaraus/Library/Application Support/zeus-bridge
+464	/Users/elihuvillaraus/Library/Application Support/SyncServices
+126408	/Users/elihuvillaraus/Library/Application Support/obs-studio
+20	/Users/elihuvillaraus/Library/Application Support/com.readdle.SparkDesktop.helper
+4848	/Users/elihuvillaraus/Library/Application Support/com.apple.dt.Xcode
+4	/Users/elihuvillaraus/Library/Application Support/ngrok
+0	/Users/elihuvillaraus/Library/Application Support/Mozilla
+8232	/Users/elihuvillaraus/Library/Application Support/networkserviceproxy
+0	/Users/elihuvillaraus/Library/Application Support/depot
+4	/Users/elihuvillaraus/Library/Application Support/Claude-3p
+8	/Users/elihuvillaraus/Library/Application Support/google-heartbeat-storage
+4	/Users/elihuvillaraus/Library/Application Support/DiskImages
+0	/Users/elihuvillaraus/Library/Application Support/Spotlight
+152	/Users/elihuvillaraus/Library/Application Support/Microsoft AU Daemon
+0	/Users/elihuvillaraus/Library/Application Support/ControlCenter
+23171080	/Users/elihuvillaraus/Library/Application Support/Steam
+160	/Users/elihuvillaraus/Library/Application Support/go
+16	/Users/elihuvillaraus/Library/Application Support/VectorCraft
+4	/Users/elihuvillaraus/Library/Application Support/prisma-dev-nodejs
+3552	/Users/elihuvillaraus/Library/Application Support/com.apple.ap.promotedcontentd
+12	/Users/elihuvillaraus/Library/Application Support/Muse
+743924	/Users/elihuvillaraus/Library/Application Support/BrowserClaw
+0	/Users/elihuvillaraus/Library/Application Support/com.apple.exchangesync
+4524	/Users/elihuvillaraus/Library/Application Support/Animoji
+1848	/Users/elihuvillaraus/Library/Application Support/LM Studio
+128	/Users/elihuvillaraus/Library/Application Support/com.apple.akd
+2616	/Users/elihuvillaraus/Library/Application Support/ComfyUI
+22852	/Users/elihuvillaraus/Library/Application Support/LogiOptionsPlus
+1012304	/Users/elihuvillaraus/Library/Application Support/zoom.us
+4	/Users/elihuvillaraus/Library/Application Support/rvnc
+97372	/Users/elihuvillaraus/Library/Application Support/firestore
+4	/Users/elihuvillaraus/Library/Application Support/vitest
+17408	/Users/elihuvillaraus/Library/Application Support/WordCraft
+3971380	/Users/elihuvillaraus/Library/Application Support/Google
+24	/Users/elihuvillaraus/Library/Application Support/GridCraft
+3978900	/Users/elihuvillaraus/Library/Application Support/Microsoft
+12096644	/Users/elihuvillaraus/Library/Application Support/Claude
+8	/Users/elihuvillaraus/Library/Application Support/zoxide
+448	/Users/elihuvillaraus/Library/Application Support/Clockify Desktop
+0	/Users/elihuvillaraus/Library/Application Support/docker-secrets-engine
+6260	/Users/elihuvillaraus/Library/Application Support/com.pais.handy
+6664	/Users/elihuvillaraus/Library/Application Support/com.meta.endo
+8	/Users/elihuvillaraus/Library/Application Support/com.apple.appleintelligencereporting.processing
+68	/Users/elihuvillaraus/Library/Application Support/com.apple.MediaPlayer
+24064	/Users/elihuvillaraus/Library/Application Support/com.apple.spotlight
+4	/Users/elihuvillaraus/Library/Application Support/segment
+40	/Users/elihuvillaraus/Library/Application Support/App Store
+0	/Users/elihuvillaraus/Library/Application Support/com.apple.mobileAssetDesktop
+2968	/Users/elihuvillaraus/Library/Application Support/React Native DevTools
+139640	/Users/elihuvillaraus/Library/Application Support/Codex
+0	/Users/elihuvillaraus/Library/Application Support/ArtCraft
+0	/Users/elihuvillaraus/Library/Application Support/icloudmailagent
+43940	/Users/elihuvillaraus/Library/Application Support/Antigravity IDE
+217600	/Users/elihuvillaraus/Library/Application Support/Postman
+0	/Users/elihuvillaraus/Library/Application Support/locationaccessstored
+0	/Users/elihuvillaraus/Library/Application Support/homeenergyd
+0	/Users/elihuvillaraus/Library/Application Support/appplaceholdersyncd
+4	/Users/elihuvillaraus/Library/Application Support/lifecycle
+0	/Users/elihuvillaraus/Library/Application Support/tipsd
+6763388	/Users/elihuvillaraus/Library/Application Support/Code
+0	/Users/elihuvillaraus/Library/Application Support/com.apple.productdocuments
+8	/Users/elihuvillaraus/Library/Application Support/com.vercel.cli
+10580	/Users/elihuvillaraus/Library/Application Support/desktop
+52	/Users/elihuvillaraus/Library/Application Support/com.cmuxterm.app
+36	/Users/elihuvillaraus/Library/Application Support/turso
+0	/Users/elihuvillaraus/Library/Application Support/kotlin
+0	/Users/elihuvillaraus/Library/Application Support/identityservicesd
+14896	/Users/elihuvillaraus/Library/Application Support/bitpoli-respaldos
+128524	/Users/elihuvillaraus/Library/Application Support/com.adobe.dunamis
+4	/Users/elihuvillaraus/Library/Application Support/appium-webdriveragent-nodejs
+4416	/Users/elihuvillaraus/Library/Application Support/Hatch
+684	/Users/elihuvillaraus/Library/Application Support/bruno
+12	/Users/elihuvillaraus/Library/Application Support/com.apple.NewDeviceOutreach
+20	/Users/elihuvillaraus/Library/Application Support/com.transcend.JetDriveToolbox-v2
+20	/Users/elihuvillaraus/Library/Application Support/TV
+31616	/Users/elihuvillaraus/Library/Application Support/CEF
+168232	/Users/elihuvillaraus/Library/Application Support/JetBrains
+47920	/Users/elihuvillaraus/Library/Application Support/Docker Desktop
+1628	/Users/elihuvillaraus/Library/Application Support/CrashReporter
+298156	/Users/elihuvillaraus/Library/Application Support/zen
+12	/Users/elihuvillaraus/Library/Application Support/com.apple.AssistiveControl
+0	/Users/elihuvillaraus/Library/Application Support/drizzle-studio
+20	/Users/elihuvillaraus/Library/Application Support/DeckCraft
+15468	/Users/elihuvillaraus/Library/Application Support/Logi
+41504	/Users/elihuvillaraus/Library/Application Support/t3code-v2
+0	/Users/elihuvillaraus/Library/Application Support/privatecloudcomputed
+273740	/Users/elihuvillaraus/Library/Application Support/Adobe
+8	/Users/elihuvillaraus/Library/Application Support/Chromium
+35744	/Users/elihuvillaraus/Library/Application Support/svm
+4	/Users/elihuvillaraus/Library/Application Support/com.mitchellh.ghostty
+12680	/Users/elihuvillaraus/Library/Application Support/Pika
+0	/Users/elihuvillaraus/Library/Application Support/com.apple.desktop.photos
+4	/Users/elihuvillaraus/Library/Application Support/org.videolan.vlc
+0	/Users/elihuvillaraus/Library/Application Support/Instruments
+68784	/Users/elihuvillaraus/Library/Application Support/sh.voicebox.app
+4	/Users/elihuvillaraus/Library/Application Support/com.operasoftware.Opera
+629004	/Users/elihuvillaraus/Library/Application Support/Garmin
+451632	/Users/elihuvillaraus/Library/Application Support/Agentastic.dev
+0	/Users/elihuvillaraus/Library/Application Support/com.apple.dt.Xcode.ITunesSoftwareService
+4	/Users/elihuvillaraus/Library/Application Support/Bridge-Bifrost
+21421216	/Users/elihuvillaraus/Library/Application Support/Epic
+12	/Users/elihuvillaraus/Library/Application Support/icdd
+4605976	/Users/elihuvillaraus/Library/Application Support/Kiro
+392	/Users/elihuvillaraus/Library/Application Support/com.apple.shazamd
+32	/Users/elihuvillaraus/Library/Application Support/com.apple.MediaPlaybackCore.PlaybackEventStreams
+224	/Users/elihuvillaraus/Library/Application Support/com.bugsnag.Bugsnag
+0	/Users/elihuvillaraus/Library/Application Support/com.apple.ContextStoreAgent
+0	/Users/elihuvillaraus/Library/Application Support/contactsd
+0	/Users/elihuvillaraus/Library/Application Support/pgadmin
+12	/Users/elihuvillaraus/Library/Application Support/ZoomUpdater
+4	/Users/elihuvillaraus/Library/Application Support/workflow
+5004	/Users/elihuvillaraus/Library/Application Support/draw.io
+4	/Users/elihuvillaraus/Library/Application Support/Unreal Engine
+4	/Users/elihuvillaraus/Library/Application Support/com.apple.SFSymbols
+0	/Users/elihuvillaraus/Library/Application Support/com.apple.itunes.altool
+100	/Users/elihuvillaraus/Library/Application Support/dev.warp.Warp-Stable
+4532	/Users/elihuvillaraus/Library/Application Support/GitHub Desktop
+1000	/Users/elihuvillaraus/Library/Application Support/AppExit
+36	/Users/elihuvillaraus/Library/Application Support/com.apple.windowmanager
+0	/Users/elihuvillaraus/Library/Application Support/com.logitech.logiaipromptbuilder
+0	/Users/elihuvillaraus/Library/Application Support/com.meta.prototypes.endo.tokens
+24504	/Users/elihuvillaraus/Library/Application Support/HTTPie
+0	/Users/elihuvillaraus/Library/Application Support/stickersd
+0	/Users/elihuvillaraus/Library/Application Support/r-reticulate
+0	/Users/elihuvillaraus/Library/Application Support/AskPermission
+4	/Users/elihuvillaraus/Library/Application Support/CleanMyMac_5_HealthMonitor
+1000	/Users/elihuvillaraus/Library/Application Support/Craft Fonts
+0	/Users/elihuvillaraus/Library/Application Support/com.docker.install
+15068	/Users/elihuvillaraus/Library/Application Support/com.apple.wallpaper
+0	/Users/elihuvillaraus/Library/Application Support/io.sentry
+0	/Users/elihuvillaraus/Library/Application Support/summary-events
+3200	/Users/elihuvillaraus/Library/Application Support/com.apple.siri.inference
+4	/Users/elihuvillaraus/Library/Application Support/Arc
+216	/Users/elihuvillaraus/Library/Application Support/Ollama
+58360	/Users/elihuvillaraus/Library/Application Support/Blackmagic Design
+4	/Users/elihuvillaraus/Library/Application Support/Sentry
+40	/Users/elihuvillaraus/Library/Application Support/iCloud
+444	/Users/elihuvillaraus/Library/Application Support/com.apple.controlcenter
+4	/Users/elihuvillaraus/Library/Application Support/Vivaldi
+8	/Users/elihuvillaraus/Library/Application Support/turborepo
+24	/Users/elihuvillaraus/Library/Application Support/cmux
+0	/Users/elihuvillaraus/Library/Application Support/com.apple.avfoundation
+17220	/Users/elihuvillaraus/Library/Application Support/com.tinyapp.TablePlus
+0	/Users/elihuvillaraus/Library/Application Support/net.dannote.open-pencil
+16	/Users/elihuvillaraus/Library/Application Support/DaisyDisk
+85344	/Users/elihuvillaraus/Library/Application Support/Blender
+4	/Users/elihuvillaraus/Library/Application Support/Categories
+28	/Users/elihuvillaraus/Library/Application Support/ArtCraft Launcher
+186496	/Users/elihuvillaraus/Library/Application Support/zeus-agent
+4	/Users/elihuvillaraus/Library/Application Support/com.madda.ghostex.host
+1960	/Users/elihuvillaraus/Library/Application Support/coing.ClockifyDesktop
+0	/Users/elihuvillaraus/Library/Application Support/IntelligenceFlow
+36	/Users/elihuvillaraus/Library/Application Support/com.feralinteractive.ageofempires2
+1056	/Users/elihuvillaraus/Library/Application Support/Stats
+1036	/Users/elihuvillaraus/Library/Application Support/com.apple.iTunesCloud
+4	/Users/elihuvillaraus/Library/Application Support/com.apple.RemoteManagementAgent
+5660	/Users/elihuvillaraus/Library/Application Support/maestro-studio
+4	/Users/elihuvillaraus/Library/Application Support/ConfigurationProfiles
+0	/Users/elihuvillaraus/Library/Application Support/BraveSoftware
+52	/Users/elihuvillaraus/Library/Application Support/Dock
+216	/Users/elihuvillaraus/Library/Application Support/com.apple.games
+0	/Users/elihuvillaraus/Library/Application Support/OpenAI
+3124	/Users/elihuvillaraus/Library/Application Support/com.apple.ProtectedCloudStorage
+3084012	/Users/elihuvillaraus/Library/Application Support/orca
+8	/Users/elihuvillaraus/Library/Application Support/ai.storyteller.artcraft-launcher
+0	/Users/elihuvillaraus/Library/Application Support/codemod
+721728	/Users/elihuvillaraus/Library/Application Support/Feral Interactive
+4	/Users/elihuvillaraus/Library/Application Support/vscode-sqltools
+22348	/Users/elihuvillaraus/Library/Application Support/CleanMyMac_5
+638676	/Users/elihuvillaraus/Library/Application Support/Caches
+4831152	/Users/elihuvillaraus/Library/Application Support/resource-guard
+92050892	/Users/elihuvillaraus/Library/Application Support
+0	/Users/elihuvillaraus/Library/Caches/com.apple.AvatarKit
+0	/Users/elihuvillaraus/Library/Caches/Firefox
+371872	/Users/elihuvillaraus/Library/Caches/dotslash
+180	/Users/elihuvillaraus/Library/Caches/com.apple.visualintelligenced
+232	/Users/elihuvillaraus/Library/Caches/com.apple.appleaccountd
+32180	/Users/elihuvillaraus/Library/Caches/com.apple.helpd
+80	/Users/elihuvillaraus/Library/Caches/com.google.GoogleUpdater
+80112	/Users/elihuvillaraus/Library/Caches/GeoServices
+0	/Users/elihuvillaraus/Library/Caches/Mozilla
+248	/Users/elihuvillaraus/Library/Caches/com.apple.managedappdistributionagent
+408	/Users/elihuvillaraus/Library/Caches/com.apple.storekitagent
+140	/Users/elihuvillaraus/Library/Caches/com.apple.proactive.eventtracker
+80	/Users/elihuvillaraus/Library/Caches/com.apple.dt.xcodebuild
+8	/Users/elihuvillaraus/Library/Caches/com.google.antigravity-ide.ShipIt
+0	/Users/elihuvillaraus/Library/Caches/dev.biomejs.biome
+80	/Users/elihuvillaraus/Library/Caches/com.apple.akd
+148	/Users/elihuvillaraus/Library/Caches/com.apple.FeatureAccessAgent
+258156	/Users/elihuvillaraus/Library/Caches/copilot
+2132	/Users/elihuvillaraus/Library/Caches/python
+296692	/Users/elihuvillaraus/Library/Caches/claude-cli-nodejs
+124	/Users/elihuvillaraus/Library/Caches/io.tailscale.ipn.macsys
+48	/Users/elihuvillaraus/Library/Caches/GameKit
+80	/Users/elihuvillaraus/Library/Caches/com.microsoft.autoupdate.fba
+540	/Users/elihuvillaraus/Library/Caches/Google
+0	/Users/elihuvillaraus/Library/Caches/docker-secrets-engine
+8	/Users/elihuvillaraus/Library/Caches/com.pais.handy
+100	/Users/elihuvillaraus/Library/Caches/com.meta.endo
+88172	/Users/elihuvillaraus/Library/Caches/Codex
+0	/Users/elihuvillaraus/Library/Caches/com.apple.businessservicesd
+228	/Users/elihuvillaraus/Library/Caches/com.apple.DeviceCheckInternal
+37640	/Users/elihuvillaraus/Library/Caches/Homebrew
+516968	/Users/elihuvillaraus/Library/Caches/pnpm
+5712	/Users/elihuvillaraus/Library/Caches/com.apple.appstoreagent
+4	/Users/elihuvillaraus/Library/Caches/qpl_config_checksums
+8	/Users/elihuvillaraus/Library/Caches/com.vercel.cli
+0	/Users/elihuvillaraus/Library/Caches/hatch-image-thumbnail-cache
+0	/Users/elihuvillaraus/Library/Caches/TemporaryItems
+4	/Users/elihuvillaraus/Library/Caches/eas-cli
+168	/Users/elihuvillaraus/Library/Caches/com.apple.geoanalyticsd
+8	/Users/elihuvillaraus/Library/Caches/tailcat
+11440	/Users/elihuvillaraus/Library/Caches/bun
+392	/Users/elihuvillaraus/Library/Caches/com.apple.tipsd
+948	/Users/elihuvillaraus/Library/Caches/com.apple.itunescloudd
+0	/Users/elihuvillaraus/Library/Caches/com.apple.sirittsd
+0	/Users/elihuvillaraus/Library/Caches/com.apple.nsurlsessiond
+8	/Users/elihuvillaraus/Library/Caches/Docker Desktop
+0	/Users/elihuvillaraus/Library/Caches/org.webkit.Playwright
+564732	/Users/elihuvillaraus/Library/Caches/zen
+4	/Users/elihuvillaraus/Library/Caches/com.apple.VideoConference
+88	/Users/elihuvillaraus/Library/Caches/ConversationCache
+84	/Users/elihuvillaraus/Library/Caches/us.zoom.xos
+724	/Users/elihuvillaraus/Library/Caches/com.openai.sky.CUAService
+60100	/Users/elihuvillaraus/Library/Caches/org.swift.swiftpm
+3200	/Users/elihuvillaraus/Library/Caches/com.apple.AppleMediaServices
+172	/Users/elihuvillaraus/Library/Caches/com.apple.remindd
+224	/Users/elihuvillaraus/Library/Caches/com.apple.assistantd
+1976	/Users/elihuvillaraus/Library/Caches/com.apple.python
+1268	/Users/elihuvillaraus/Library/Caches/com.apple.campo
+17136	/Users/elihuvillaraus/Library/Caches/com.apple.parsecd
+12548	/Users/elihuvillaraus/Library/Caches/com.apple.icloudmailagent
+224	/Users/elihuvillaraus/Library/Caches/com.apple.Family-Settings.extension
+0	/Users/elihuvillaraus/Library/Caches/com.apple.bird
+396	/Users/elihuvillaraus/Library/Caches/com.apple.amsaccountsd
+80	/Users/elihuvillaraus/Library/Caches/com.apple.textunderstandingd
+65356	/Users/elihuvillaraus/Library/Caches/node-gyp
+1132	/Users/elihuvillaraus/Library/Caches/com.apple.AMPLibraryAgent
+128	/Users/elihuvillaraus/Library/Caches/com.apple.feedbacklogger
+52	/Users/elihuvillaraus/Library/Caches/org.graalvm.polyglot
+12	/Users/elihuvillaraus/Library/Caches/cask
+176	/Users/elihuvillaraus/Library/Caches/com.apple.duetexpertd
+8	/Users/elihuvillaraus/Library/Caches/com.madda.ghostex.host.editor
+0	/Users/elihuvillaraus/Library/Caches/com.macpaw.CleanMyMac5.Updater
+0	/Users/elihuvillaraus/Library/Caches/JNA
+12	/Users/elihuvillaraus/Library/Caches/io.sentry
+1130300	/Users/elihuvillaraus/Library/Caches/net.whatsapp.WhatsApp
+160	/Users/elihuvillaraus/Library/Caches/com.onevcat.Kingfisher.ImageCache.default
+448	/Users/elihuvillaraus/Library/Caches/org.sparkle-project.DownloaderService
+252	/Users/elihuvillaraus/Library/Caches/com.apple.translationd
+6021780	/Users/elihuvillaraus/Library/Caches/ms-playwright
+476	/Users/elihuvillaraus/Library/Caches/com.apple.AuthenticationServicesCore.AuthenticationServicesAgent
+296	/Users/elihuvillaraus/Library/Caches/com.apple.iCloudNotificationAgent
+32	/Users/elihuvillaraus/Library/Caches/com.apple.cache_delete
+404	/Users/elihuvillaraus/Library/Caches/com.anthropic.claudefordesktop
+124	/Users/elihuvillaraus/Library/Caches/com.google.antigravity-ide
+1356	/Users/elihuvillaraus/Library/Caches/com.apple.amsengagementd
+0	/Users/elihuvillaraus/Library/Caches/com.apple.iTunesCloud
+12	/Users/elihuvillaraus/Library/Caches/com.anthropic.claudefordesktop.ShipIt
+349212	/Users/elihuvillaraus/Library/Caches/resource-guard
+9940156	/Users/elihuvillaraus/Library/Caches
+1910332	/Users/elihuvillaraus/Library/Developer/Xcode
+10315692	/Users/elihuvillaraus/Library/Developer/CoreSimulator
+4	/Users/elihuvillaraus/Library/Developer/CoreDevice
+0	/Users/elihuvillaraus/Library/Developer/XCTestDevices
+17584	/Users/elihuvillaraus/Library/Developer/DeveloperDiskImages
+4	/Users/elihuvillaraus/Library/Developer/DVTDownloads
+0	/Users/elihuvillaraus/Library/Developer/XCPGDevices
+12243624	/Users/elihuvillaraus/Library/Developer
+849504	/Users/elihuvillaraus/Docs/MMM
+250232	/Users/elihuvillaraus/Docs/Code
+107064	/Users/elihuvillaraus/Docs/Cuentas
+8	/Users/elihuvillaraus/Docs/Workspaces

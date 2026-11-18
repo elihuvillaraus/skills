@@ -1,0 +1,101 @@
+{
+  "scope": "Spotlight indexed home files >=1GiB; not a complete filesystem inventory",
+  "indexed_matches": 20,
+  "files": [
+    {
+      "path": "/Users/elihuvillaraus/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw",
+      "apparent_bytes": 429496729600,
+      "allocated_bytes": 257850556416
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/respaldos/cifrado-identificadores/postgres-rekey-2026-11-17.dump.gpg",
+      "apparent_bytes": 12004171276,
+      "allocated_bytes": 12004171776
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitiq-assets/MLDeformerSample/Content/Characters/Emil/GeomCache/MLD_Train/GC_upperBody_Clothing_7000.uasset",
+      "apparent_bytes": 9816451547,
+      "allocated_bytes": 9816453120
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitiq-assets/MLDeformerSample/Content/Characters/Emil/GeomCache/MLD_Train/GC_lowerCostume_7500.uasset",
+      "apparent_bytes": 9624654353,
+      "allocated_bytes": 9624657920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitiq-assets/MLDeformerSample/Content/Characters/Emil/GeomCache/MLD_Train/GC_upperBodyFlesh_5kGreedyROM.uasset",
+      "apparent_bytes": 8461951378,
+      "allocated_bytes": 8461955072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitiq-assets/MutableSample/DerivedDataCache/Compressed.ddp",
+      "apparent_bytes": 5963805373,
+      "allocated_bytes": 5963808768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Android/sdk/system-images/android-34/google_apis/arm64-v8a/system.img",
+      "apparent_bytes": 4306501632,
+      "allocated_bytes": 4306501632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitiq-assets/MLDeformerSample/Content/Characters/Emil/GeomCache/Sequence/GC_Emil_Musculoskeletal_cinematic.uasset",
+      "apparent_bytes": 3208016972,
+      "allocated_bytes": 3208019968
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/spatial/data/inegi/raw/794551163061_s.zip",
+      "apparent_bytes": 2900136941,
+      "allocated_bytes": 2900140032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitiq-assets/MLDeformerSample/Content/Characters/Ada_MH/Animation/MLD_Train/AS_Ada_train.uasset",
+      "apparent_bytes": 1978928204,
+      "allocated_bytes": 1978929152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Downloads/metricas_Salud_Inteligente_20251216.csv",
+      "apparent_bytes": 1830953120,
+      "allocated_bytes": 1830957056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/Sites/MarketINC/hostings/inmotion-respaldos-2026-10-22/yachtfit.net/backup-10.22.2026_20-25-15_yachtfit.tar.gz",
+      "apparent_bytes": 1779983006,
+      "allocated_bytes": 1779986432
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/Sites/MarketINC/hostings/inmotion-respaldos-2026-10-22/old.marketinc.mx/docroot.tar.gz",
+      "apparent_bytes": 1651956212,
+      "allocated_bytes": 1651957760
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitiq-assets/MLDeformerSample/Content/Characters/Emil/GeomCache/MLD_test/GC_Emil_cinematic.uasset",
+      "apparent_bytes": 1592433813,
+      "allocated_bytes": 1592434688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitiq-assets/MLDeformerSample/DerivedDataCache/Compressed.ddp",
+      "apparent_bytes": 1483143354,
+      "allocated_bytes": 1483145216
+    },
+    {
+      "path": "/Users/elihuvillaraus/Documents/MarketINC \ud83d\udda5/Ventas/Documentos para venta/Templates/Video/3d-saas-product-promo-2025-12-16-04-06-03-utc.zip",
+      "apparent_bytes": 2855708078,
+      "allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Documents/MarketINC \ud83d\udda5/La Madrilen\u0303a/Boone\u00b4s/2023/Reportes/VF_BOONES Tipografi\u0301a_ppt.pptx",
+      "apparent_bytes": 1728912056,
+      "allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Library/Mobile Documents/F6266T9T75~com~apple~iMovie/Documents/Sesion planeacion estrategica FxM.mp4",
+      "apparent_bytes": 2610181935,
+      "allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Desktop/Grabacio\u0301n de pantalla 2025-05-27 a la(s) 18.01.10.mov",
+      "apparent_bytes": 9642839320,
+      "allocated_bytes": 0
+    }
+  ]
+}

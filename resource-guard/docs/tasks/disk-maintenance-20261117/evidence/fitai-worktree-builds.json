@@ -1,0 +1,3730 @@
+{
+  "at": "2026-11-18T06:42:13.922894+00:00",
+  "argv": [
+    "/usr/sbin/taskpolicy",
+    "-b",
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/du",
+    "-x",
+    "-k",
+    "-d",
+    "1",
+    "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next",
+    "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules",
+    "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules"
+  ],
+  "on_seconds": 0.1,
+  "off_seconds": 0.4,
+  "wall_seconds": 258.40923291699437,
+  "child_cpu_seconds": 7.925077,
+  "one_core_average_percent": 3.06687068048597,
+  "timeout": false,
+  "exit_code": 0,
+  "coverage": "complete",
+  "error_log": "docs/tasks/disk-maintenance-20261117/evidence/fitai-worktree-builds.errors.txt",
+  "rows": [
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules",
+      "du_allocated_bytes": 2764996608
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules",
+      "du_allocated_bytes": 1257213952
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/.bun",
+      "du_allocated_bytes": 1257201664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next",
+      "du_allocated_bytes": 848936960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next/dev",
+      "du_allocated_bytes": 675487744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@babel",
+      "du_allocated_bytes": 231587840
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-skia-android",
+      "du_allocated_bytes": 224690176
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-skia-apple-tvos",
+      "du_allocated_bytes": 218660864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-skia-apple-ios",
+      "du_allocated_bytes": 218648576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@types",
+      "du_allocated_bytes": 190394368
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next/server",
+      "du_allocated_bytes": 164450304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-image",
+      "du_allocated_bytes": 140058624
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@sentry",
+      "du_allocated_bytes": 112189440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-skia-apple-macos",
+      "du_allocated_bytes": 90447872
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@clerk",
+      "du_allocated_bytes": 68366336
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/viem",
+      "du_allocated_bytes": 61775872
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@expo",
+      "du_allocated_bytes": 57364480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/hermes-compiler",
+      "du_allocated_bytes": 49090560
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@react-native",
+      "du_allocated_bytes": 46743552
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/date-fns",
+      "du_allocated_bytes": 39878656
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-modules-core",
+      "du_allocated_bytes": 39866368
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lucide-react-native",
+      "du_allocated_bytes": 34865152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-camera",
+      "du_allocated_bytes": 34783232
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native",
+      "du_allocated_bytes": 34099200
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-image-manipulator",
+      "du_allocated_bytes": 33599488
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-sqlite",
+      "du_allocated_bytes": 31531008
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-mcp",
+      "du_allocated_bytes": 26001408
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/canvaskit-wasm",
+      "du_allocated_bytes": 25583616
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/typescript",
+      "du_allocated_bytes": 23949312
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@shopify",
+      "du_allocated_bytes": 22601728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-worklets",
+      "du_allocated_bytes": 19779584
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@better-auth",
+      "du_allocated_bytes": 19738624
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-modules-macros",
+      "du_allocated_bytes": 18497536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@modelcontextprotocol",
+      "du_allocated_bytes": 18165760
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@jest",
+      "du_allocated_bytes": 18128896
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-devtools-core",
+      "du_allocated_bytes": 17055744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/core-js",
+      "du_allocated_bytes": 14880768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-video",
+      "du_allocated_bytes": 13115392
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@opentelemetry",
+      "du_allocated_bytes": 13029376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-reanimated",
+      "du_allocated_bytes": 12558336
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/better-auth",
+      "du_allocated_bytes": 11767808
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@emotion",
+      "du_allocated_bytes": 11186176
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/es-abstract",
+      "du_allocated_bytes": 10899456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-file-system",
+      "du_allocated_bytes": 10035200
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@base-org",
+      "du_allocated_bytes": 9895936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-router",
+      "du_allocated_bytes": 9752576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@noxcturnal",
+      "du_allocated_bytes": 9711616
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-screens",
+      "du_allocated_bytes": 9433088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/web-streams-polyfill",
+      "du_allocated_bytes": 9150464
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ox",
+      "du_allocated_bytes": 9113600
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@libsql",
+      "du_allocated_bytes": 8843264
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@typescript-eslint",
+      "du_allocated_bytes": 8663040
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@revenuecat",
+      "du_allocated_bytes": 8613888
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fb-dotslash",
+      "du_allocated_bytes": 8433664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-dom",
+      "du_allocated_bytes": 8175616
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-svg",
+      "du_allocated_bytes": 8126464
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lightningcss-darwin-arm64",
+      "du_allocated_bytes": 8028160
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/i18n-js",
+      "du_allocated_bytes": 7733248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next/static",
+      "du_allocated_bytes": 7692288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@expo-google-fonts",
+      "du_allocated_bytes": 7585792
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-gesture-handler",
+      "du_allocated_bytes": 7278592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-react-compiler",
+      "du_allocated_bytes": 7254016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/zod",
+      "du_allocated_bytes": 6291456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@noble",
+      "du_allocated_bytes": 5943296
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/istanbul-lib-instrument",
+      "du_allocated_bytes": 5480448
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@sinclair",
+      "du_allocated_bytes": 5402624
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro",
+      "du_allocated_bytes": 5390336
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-web",
+      "du_allocated_bytes": 5324800
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/browser-tabs-lock",
+      "du_allocated_bytes": 5165056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lodash",
+      "du_allocated_bytes": 5091328
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@react-navigation",
+      "du_allocated_bytes": 5066752
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/zxing-wasm",
+      "du_allocated_bytes": 4837376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@kingstinct",
+      "du_allocated_bytes": 4685824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo",
+      "du_allocated_bytes": 4464640
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jsdom",
+      "du_allocated_bytes": 4464640
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@scure",
+      "du_allocated_bytes": 4456448
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@zxcvbn-ts",
+      "du_allocated_bytes": 4399104
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/caniuse-lite",
+      "du_allocated_bytes": 4345856
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/test-exclude",
+      "du_allocated_bytes": 4325376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-config",
+      "du_allocated_bytes": 4288512
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@gorhom",
+      "du_allocated_bytes": 4222976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-plugin-react-hooks",
+      "du_allocated_bytes": 4116480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-runtime",
+      "du_allocated_bytes": 4087808
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-config",
+      "du_allocated_bytes": 4018176
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint",
+      "du_allocated_bytes": 3948544
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/kysely",
+      "du_allocated_bytes": 3551232
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-util",
+      "du_allocated_bytes": 3485696
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/xml2js",
+      "du_allocated_bytes": 3465216
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-font",
+      "du_allocated_bytes": 3420160
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ai",
+      "du_allocated_bytes": 3407872
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-dev-menu",
+      "du_allocated_bytes": 3203072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-notifications",
+      "du_allocated_bytes": 3198976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-html-reporters",
+      "du_allocated_bytes": 3198976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-view-shot",
+      "du_allocated_bytes": 3153920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@asamuzakjp",
+      "du_allocated_bytes": 3076096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/handlebars",
+      "du_allocated_bytes": 3055616
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tldts",
+      "du_allocated_bytes": 3043328
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-modules-jsi",
+      "du_allocated_bytes": 2998272
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/chrome-launcher",
+      "du_allocated_bytes": 2891776
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@tanstack",
+      "du_allocated_bytes": 2859008
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/chromium-edge-launcher",
+      "du_allocated_bytes": 2854912
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-worker",
+      "du_allocated_bytes": 2838528
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-updates",
+      "du_allocated_bytes": 2838528
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ajv-formats",
+      "du_allocated_bytes": 2568192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-babel-transformer",
+      "du_allocated_bytes": 2469888
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/terser",
+      "du_allocated_bytes": 2433024
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-syntax-hermes-parser",
+      "du_allocated_bytes": 2367488
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-plugin-react",
+      "du_allocated_bytes": 2359296
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/regenerate-unicode-properties",
+      "du_allocated_bytes": 2293760
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@coinbase",
+      "du_allocated_bytes": 2277376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@legendapp",
+      "du_allocated_bytes": 2244608
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/test-renderer",
+      "du_allocated_bytes": 2121728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-resolve",
+      "du_allocated_bytes": 2121728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/victory-native",
+      "du_allocated_bytes": 1925120
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-plugin-import",
+      "du_allocated_bytes": 1900544
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/abitype",
+      "du_allocated_bytes": 1863680
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/node-forge",
+      "du_allocated_bytes": 1851392
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@swc",
+      "du_allocated_bytes": 1851392
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@unrs",
+      "du_allocated_bytes": 1777664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/preact",
+      "du_allocated_bytes": 1773568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-dev-launcher",
+      "du_allocated_bytes": 1757184
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-modules-autolinking",
+      "du_allocated_bytes": 1703936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@eslint",
+      "du_allocated_bytes": 1683456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-reconciler",
+      "du_allocated_bytes": 1646592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/undici",
+      "du_allocated_bytes": 1630208
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@floating-ui",
+      "du_allocated_bytes": 1609728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@testing-library",
+      "du_allocated_bytes": 1564672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fbjs",
+      "du_allocated_bytes": 1511424
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stacktrace-js",
+      "du_allocated_bytes": 1486848
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@ai-sdk",
+      "du_allocated_bytes": 1474560
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/flow-parser",
+      "du_allocated_bytes": 1433600
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-nitro-modules",
+      "du_allocated_bytes": 1421312
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/css-tree",
+      "du_allocated_bytes": 1347584
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/uglify-js",
+      "du_allocated_bytes": 1343488
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/noxcturnal",
+      "du_allocated_bytes": 1310720
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/yaml",
+      "du_allocated_bytes": 1298432
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@stripe",
+      "du_allocated_bytes": 1265664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/csstype",
+      "du_allocated_bytes": 1265664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/glob",
+      "du_allocated_bytes": 1224704
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/npm-package-arg",
+      "du_allocated_bytes": 1196032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/plist",
+      "du_allocated_bytes": 1175552
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-source-map",
+      "du_allocated_bytes": 1142784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ajv",
+      "du_allocated_bytes": 1142784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/hermes-parser",
+      "du_allocated_bytes": 1134592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-widgets",
+      "du_allocated_bytes": 1122304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-test-renderer",
+      "du_allocated_bytes": 1073152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@eslint-community",
+      "du_allocated_bytes": 1073152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/esquery",
+      "du_allocated_bytes": 1060864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-snapshot",
+      "du_allocated_bytes": 1024000
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stacktrace-gps",
+      "du_allocated_bytes": 987136
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-symbolicate",
+      "du_allocated_bytes": 987136
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/zx",
+      "du_allocated_bytes": 974848
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@react-native-picker",
+      "du_allocated_bytes": 950272
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/better-call",
+      "du_allocated_bytes": 946176
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next/build",
+      "du_allocated_bytes": 921600
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@jridgewell",
+      "du_allocated_bytes": 913408
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/type-fest",
+      "du_allocated_bytes": 884736
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-safe-area-context",
+      "du_allocated_bytes": 876544
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/core-js-compat",
+      "du_allocated_bytes": 868352
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-health-connect",
+      "du_allocated_bytes": 868352
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lru-cache",
+      "du_allocated_bytes": 864256
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cosmiconfig",
+      "du_allocated_bytes": 864256
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/parse5",
+      "du_allocated_bytes": 856064
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/source-map",
+      "du_allocated_bytes": 843776
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@radix-ui",
+      "du_allocated_bytes": 831488
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-image-picker",
+      "du_allocated_bytes": 819200
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-sharing",
+      "du_allocated_bytes": 802816
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-splash-screen",
+      "du_allocated_bytes": 798720
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-file-map",
+      "du_allocated_bytes": 798720
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/neo-async",
+      "du_allocated_bytes": 770048
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/entities",
+      "du_allocated_bytes": 761856
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@parcel",
+      "du_allocated_bytes": 753664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-server",
+      "du_allocated_bytes": 745472
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@istanbuljs",
+      "du_allocated_bytes": 741376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-circus",
+      "du_allocated_bytes": 729088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/2g",
+      "du_allocated_bytes": 708608
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/pngjs",
+      "du_allocated_bytes": 704512
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/gifted-charts-core",
+      "du_allocated_bytes": 704512
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cross-fetch",
+      "du_allocated_bytes": 692224
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expect",
+      "du_allocated_bytes": 692224
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-mmkv",
+      "du_allocated_bytes": 671744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/dom-serializer",
+      "du_allocated_bytes": 655360
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/es-iterator-helpers",
+      "du_allocated_bytes": 651264
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-asset",
+      "du_allocated_bytes": 647168
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/zod-to-json-schema",
+      "du_allocated_bytes": 638976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ts-jest",
+      "du_allocated_bytes": 634880
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-build-properties",
+      "du_allocated_bytes": 634880
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/crypto-js",
+      "du_allocated_bytes": 634880
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/mdn-data",
+      "du_allocated_bytes": 622592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/uri-js",
+      "du_allocated_bytes": 598016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/normalize-package-data",
+      "du_allocated_bytes": 577536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/acorn",
+      "du_allocated_bytes": 577536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/css-select",
+      "du_allocated_bytes": 577536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-preset-expo",
+      "du_allocated_bytes": 577536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lightningcss",
+      "du_allocated_bytes": 577536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-symbols",
+      "du_allocated_bytes": 573440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-crypto",
+      "du_allocated_bytes": 569344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/path-scurry",
+      "du_allocated_bytes": 569344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jsx-ast-utils",
+      "du_allocated_bytes": 561152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-gifted-charts",
+      "du_allocated_bytes": 548864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/flow-estree",
+      "du_allocated_bytes": 548864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jimp-compact",
+      "du_allocated_bytes": 548864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-import-resolver-node",
+      "du_allocated_bytes": 540672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tsconfig-paths",
+      "du_allocated_bytes": 528384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-haste-map",
+      "du_allocated_bytes": 524288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/body-parser",
+      "du_allocated_bytes": 524288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-auth-session",
+      "du_allocated_bytes": 516096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@adraffy",
+      "du_allocated_bytes": 499712
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-macros",
+      "du_allocated_bytes": 495616
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-runner",
+      "du_allocated_bytes": 495616
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/pressto",
+      "du_allocated_bytes": 495616
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cssstyle",
+      "du_allocated_bytes": 487424
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/magic-string",
+      "du_allocated_bytes": 487424
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/js-yaml",
+      "du_allocated_bytes": 487424
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-purchases",
+      "du_allocated_bytes": 487424
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-web-browser",
+      "du_allocated_bytes": 475136
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@csstools",
+      "du_allocated_bytes": 462848
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/whatwg-encoding",
+      "du_allocated_bytes": 462848
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/postcss",
+      "du_allocated_bytes": 458752
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tabbable",
+      "du_allocated_bytes": 458752
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-shape",
+      "du_allocated_bytes": 450560
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@isaacs",
+      "du_allocated_bytes": 450560
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/yargs",
+      "du_allocated_bytes": 450560
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/node-addon-api",
+      "du_allocated_bytes": 442368
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-secure-store",
+      "du_allocated_bytes": 442368
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-drawer-layout",
+      "du_allocated_bytes": 430080
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-linking",
+      "du_allocated_bytes": 425984
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tldts-core",
+      "du_allocated_bytes": 421888
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jose",
+      "du_allocated_bytes": 421888
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@bcoe",
+      "du_allocated_bytes": 421888
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-message-util",
+      "du_allocated_bytes": 409600
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/swr",
+      "du_allocated_bytes": 409600
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/istanbul-reports",
+      "du_allocated_bytes": 405504
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/iconv-lite",
+      "du_allocated_bytes": 405504
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/pure-rand",
+      "du_allocated_bytes": 401408
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-each",
+      "du_allocated_bytes": 393216
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-array",
+      "du_allocated_bytes": 385024
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/prompts",
+      "du_allocated_bytes": 385024
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/hermes-estree",
+      "du_allocated_bytes": 380928
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-blur",
+      "du_allocated_bytes": 380928
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/browserslist",
+      "du_allocated_bytes": 376832
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/bignumber.js",
+      "du_allocated_bytes": 376832
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@sinonjs",
+      "du_allocated_bytes": 376832
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ts-api-utils",
+      "du_allocated_bytes": 368640
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/express",
+      "du_allocated_bytes": 364544
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-resolver",
+      "du_allocated_bytes": 364544
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-format",
+      "du_allocated_bytes": 360448
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/barcode-detector",
+      "du_allocated_bytes": 352256
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/resolve",
+      "du_allocated_bytes": 348160
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-document-picker",
+      "du_allocated_bytes": 344064
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-local-authentication",
+      "du_allocated_bytes": 344064
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-selection",
+      "du_allocated_bytes": 339968
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/make-plural",
+      "du_allocated_bytes": 335872
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-transform-plugins",
+      "du_allocated_bytes": 335872
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-localization",
+      "du_allocated_bytes": 335872
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/esprima",
+      "du_allocated_bytes": 331776
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jackspeak",
+      "du_allocated_bytes": 323584
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/minipass",
+      "du_allocated_bytes": 323584
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/domutils",
+      "du_allocated_bytes": 319488
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-jest",
+      "du_allocated_bytes": 315392
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/qs",
+      "du_allocated_bytes": 315392
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tough-cookie",
+      "du_allocated_bytes": 315392
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-device",
+      "du_allocated_bytes": 307200
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/decimal.js",
+      "du_allocated_bytes": 303104
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/baseline-browser-mapping",
+      "du_allocated_bytes": 299008
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-speech",
+      "du_allocated_bytes": 299008
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/sf-symbols-typescript",
+      "du_allocated_bytes": 299008
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-linear-gradient",
+      "du_allocated_bytes": 290816
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/json5",
+      "du_allocated_bytes": 290816
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-expo",
+      "du_allocated_bytes": 290816
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/dnssd-advertise",
+      "du_allocated_bytes": 282624
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/xmlbuilder",
+      "du_allocated_bytes": 282624
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ansi-escapes",
+      "du_allocated_bytes": 282624
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-modules-cli",
+      "du_allocated_bytes": 278528
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-application",
+      "du_allocated_bytes": 270336
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-status-bar",
+      "du_allocated_bytes": 270336
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-watcher",
+      "du_allocated_bytes": 270336
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/semver",
+      "du_allocated_bytes": 270336
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-apple-authentication",
+      "du_allocated_bytes": 266240
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-polyfill-corejs3",
+      "du_allocated_bytes": 266240
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react",
+      "du_allocated_bytes": 266240
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/zod-validation-error",
+      "du_allocated_bytes": 262144
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-mock",
+      "du_allocated_bytes": 262144
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ora",
+      "du_allocated_bytes": 258048
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-network",
+      "du_allocated_bytes": 258048
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-haptics",
+      "du_allocated_bytes": 253952
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-cli",
+      "du_allocated_bytes": 249856
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-scale",
+      "du_allocated_bytes": 249856
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-module-utils",
+      "du_allocated_bytes": 249856
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/inline-style-prefixer",
+      "du_allocated_bytes": 249856
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/zustand",
+      "du_allocated_bytes": 249856
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-mesh-gradient",
+      "du_allocated_bytes": 245760
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tr46",
+      "du_allocated_bytes": 245760
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/serve-static",
+      "du_allocated_bytes": 245760
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-constants",
+      "du_allocated_bytes": 241664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/image-size",
+      "du_allocated_bytes": 241664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-glass-effect",
+      "du_allocated_bytes": 241664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/compressible",
+      "du_allocated_bytes": 241664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/mime-db",
+      "du_allocated_bytes": 241664
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-time-format",
+      "du_allocated_bytes": 237568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fast-uri",
+      "du_allocated_bytes": 237568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-linear-gradient",
+      "du_allocated_bytes": 237568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/undici-types",
+      "du_allocated_bytes": 233472
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/promise",
+      "du_allocated_bytes": 233472
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/connect",
+      "du_allocated_bytes": 233472
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/whatwg-url-minimum",
+      "du_allocated_bytes": 233472
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-dev-client",
+      "du_allocated_bytes": 229376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-keep-awake",
+      "du_allocated_bytes": 229376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-changed-files",
+      "du_allocated_bytes": 229376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@better-fetch",
+      "du_allocated_bytes": 225280
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-environment-node",
+      "du_allocated_bytes": 221184
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/css-in-js-utils",
+      "du_allocated_bytes": 221184
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/xcode",
+      "du_allocated_bytes": 217088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/globals",
+      "du_allocated_bytes": 217088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-transition",
+      "du_allocated_bytes": 217088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/finalhandler",
+      "du_allocated_bytes": 217088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@react-native-healthkit",
+      "du_allocated_bytes": 217088
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@xmldom",
+      "du_allocated_bytes": 212992
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/exponential-backoff",
+      "du_allocated_bytes": 212992
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/event-target-shim",
+      "du_allocated_bytes": 212992
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/compression",
+      "du_allocated_bytes": 208896
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/log-symbols",
+      "du_allocated_bytes": 208896
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/es-module-lexer",
+      "du_allocated_bytes": 204800
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/object-inspect",
+      "du_allocated_bytes": 204800
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/electron-to-chromium",
+      "du_allocated_bytes": 204800
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ws",
+      "du_allocated_bytes": 196608
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-scope",
+      "du_allocated_bytes": 192512
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/big-integer",
+      "du_allocated_bytes": 192512
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-validate",
+      "du_allocated_bytes": 192512
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-polyfill-corejs2",
+      "du_allocated_bytes": 192512
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-watch-typeahead",
+      "du_allocated_bytes": 192512
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/argparse",
+      "du_allocated_bytes": 188416
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/send",
+      "du_allocated_bytes": 188416
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/source-map-js",
+      "du_allocated_bytes": 188416
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/rrweb-cssom",
+      "du_allocated_bytes": 184320
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fsevents",
+      "du_allocated_bytes": 184320
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eventsource",
+      "du_allocated_bytes": 180224
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-structured-headers",
+      "du_allocated_bytes": 180224
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fdir",
+      "du_allocated_bytes": 180224
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/structured-headers",
+      "du_allocated_bytes": 180224
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tinyglobby",
+      "du_allocated_bytes": 172032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stylis",
+      "du_allocated_bytes": 172032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/foreground-child",
+      "du_allocated_bytes": 172032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/saxes",
+      "du_allocated_bytes": 172032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-leak-detector",
+      "du_allocated_bytes": 172032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/multitars",
+      "du_allocated_bytes": 172032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/get-tsconfig",
+      "du_allocated_bytes": 172032
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/commander",
+      "du_allocated_bytes": 167936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cjs-module-lexer",
+      "du_allocated_bytes": 167936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/signal-exit",
+      "du_allocated_bytes": 167936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-interpolate",
+      "du_allocated_bytes": 167936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/agent-cli-detector",
+      "du_allocated_bytes": 167936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/prop-types",
+      "du_allocated_bytes": 167936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/node-domexception",
+      "du_allocated_bytes": 163840
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@humanfs",
+      "du_allocated_bytes": 163840
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/math-intrinsics",
+      "du_allocated_bytes": 159744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lighthouse-logger",
+      "du_allocated_bytes": 159744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stream-buffers",
+      "du_allocated_bytes": 159744
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/regexpu-core",
+      "du_allocated_bytes": 155648
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/yargs-parser",
+      "du_allocated_bytes": 155648
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/node-fetch",
+      "du_allocated_bytes": 151552
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fs-extra",
+      "du_allocated_bytes": 151552
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/css-what",
+      "du_allocated_bytes": 151552
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/synckit",
+      "du_allocated_bytes": 147456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-cache",
+      "du_allocated_bytes": 147456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-image-loader",
+      "du_allocated_bytes": 147456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/nanostores",
+      "du_allocated_bytes": 147456
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/whatwg-url",
+      "du_allocated_bytes": 143360
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/express-rate-limit",
+      "du_allocated_bytes": 143360
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ua-parser-js",
+      "du_allocated_bytes": 143360
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/dotenv",
+      "du_allocated_bytes": 139264
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/whatwg-url-without-unicode",
+      "du_allocated_bytes": 139264
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/qrcode.react",
+      "du_allocated_bytes": 139264
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/simple-plist",
+      "du_allocated_bytes": 139264
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/object.assign",
+      "du_allocated_bytes": 139264
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@humanwhocodes",
+      "du_allocated_bytes": 135168
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-runtime",
+      "du_allocated_bytes": 131072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/napi-postinstall",
+      "du_allocated_bytes": 131072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@formkit",
+      "du_allocated_bytes": 131072
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/input-otp",
+      "du_allocated_bytes": 126976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tslib",
+      "du_allocated_bytes": 126976
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/exit-x",
+      "du_allocated_bytes": 122880
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/scheduler",
+      "du_allocated_bytes": 122880
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/minimist",
+      "du_allocated_bytes": 122880
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/doctrine",
+      "du_allocated_bytes": 122880
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@pkgjs",
+      "du_allocated_bytes": 118784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eventsource-parser",
+      "du_allocated_bytes": 118784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-zoom",
+      "du_allocated_bytes": 118784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@react-native-masked-view",
+      "du_allocated_bytes": 118784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/its-fine",
+      "du_allocated_bytes": 118784
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-manifests",
+      "du_allocated_bytes": 114688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/resolve-workspace-root",
+      "du_allocated_bytes": 114688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/picomatch",
+      "du_allocated_bytes": 114688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/es-to-primitive",
+      "du_allocated_bytes": 114688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/bs-logger",
+      "du_allocated_bytes": 114688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/pretty-format",
+      "du_allocated_bytes": 114688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@vercel",
+      "du_allocated_bytes": 114688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/nth-check",
+      "du_allocated_bytes": 114688
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/abort-controller",
+      "du_allocated_bytes": 110592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fetch-nodeshim",
+      "du_allocated_bytes": 110592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-eas-client",
+      "du_allocated_bytes": 110592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-time",
+      "du_allocated_bytes": 110592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@webgpu",
+      "du_allocated_bytes": 110592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/isows",
+      "du_allocated_bytes": 110592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/domhandler",
+      "du_allocated_bytes": 110592
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/source-map-support",
+      "du_allocated_bytes": 106496
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-core",
+      "du_allocated_bytes": 106496
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/execa",
+      "du_allocated_bytes": 106496
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/pkg-dir",
+      "du_allocated_bytes": 102400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/nanoid",
+      "du_allocated_bytes": 102400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/nwsapi",
+      "du_allocated_bytes": 102400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-watch-select-projects",
+      "du_allocated_bytes": 102400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-url-polyfill",
+      "du_allocated_bytes": 102400
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stacktrace-parser",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/rimraf",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-json-reporter",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-checkbox",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/badgin",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/regexp.prototype.flags",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eventemitter3",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/xmlchars",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/espree",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/hoist-non-react-statics",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/validate.js",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/buffer",
+      "du_allocated_bytes": 98304
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-updates-interface",
+      "du_allocated_bytes": 94208
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/toqr",
+      "du_allocated_bytes": 94208
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/string.prototype.matchall",
+      "du_allocated_bytes": 94208
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-diff",
+      "du_allocated_bytes": 94208
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/rou3",
+      "du_allocated_bytes": 94208
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/es-errors",
+      "du_allocated_bytes": 90112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/bplist-creator",
+      "du_allocated_bytes": 90112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-color",
+      "du_allocated_bytes": 90112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/object.entries",
+      "du_allocated_bytes": 90112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-plugin-expo",
+      "du_allocated_bytes": 90112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-ease",
+      "du_allocated_bytes": 90112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/function.prototype.name",
+      "du_allocated_bytes": 86016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/string.prototype.trim",
+      "du_allocated_bytes": 86016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/object.values",
+      "du_allocated_bytes": 86016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/call-bind-apply-helpers",
+      "du_allocated_bytes": 86016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/v8-to-istanbul",
+      "du_allocated_bytes": 86016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/chalk",
+      "du_allocated_bytes": 86016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/regjsparser",
+      "du_allocated_bytes": 86016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/idb-keyval",
+      "du_allocated_bytes": 86016
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-transform-worker",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/sandbox-cli-detector",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/array-includes",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-refresh",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/sprintf-js",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/array.prototype.findlast",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-import-resolver-typescript",
+      "du_allocated_bytes": 81920
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-generator-function",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@ungap",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-drag",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/shell-quote",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cliui",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-json-utils",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/symbol-tree",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/array.prototype.findlastindex",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/globalthis",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/human-signals",
+      "du_allocated_bytes": 77824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next/types",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/string.prototype.trimend",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/string.prototype.trimstart",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/use-sync-external-store",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/array.prototype.flat",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fast-json-stable-stringify",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/wrap-ansi",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/wrap-ansi-cjs",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/has-symbols",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/restore-cursor",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/mime",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/which-typed-array",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/array.prototype.flatmap",
+      "du_allocated_bytes": 73728
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/rtl-detect",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/istanbul-lib-source-maps",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/has-proto",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/sax",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/reflect.getprototypeof",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ignore",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/function-bind",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/get-intrinsic",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/path-to-regexp",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/esutils",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/arraybuffer.prototype.slice",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/array.prototype.tosorted",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/whatwg-fetch",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/package-json-from-dist",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lan-network",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/braces",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/object.fromentries",
+      "du_allocated_bytes": 69632
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/flatted",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/has-tostringtag",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@openpanel",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-config-expo",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-symbol",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/istanbul-lib-report",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/json-stable-stringify-without-jsonify",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/load-json-file",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lodash.merge",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/optionator",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-regex",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/for-each",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/expo-dev-menu-interface",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/micromatch",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/emoji-regex",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/es-object-atoms",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/object.groupby",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/router",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/define-data-property",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/prelude-ls",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/wordwrap",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-number-object",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/async-function",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-negative-zero",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/emittery",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-date-object",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/regenerate",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/dunder-proto",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/safer-buffer",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/deepmerge",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/internal-slot",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/set-proto",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-weakset",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-map",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/libsql",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/get-proto",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/generator-function",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/memoize-one",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-boolean-object",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/alien-signals",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/open",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/debug",
+      "du_allocated_bytes": 61440
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/which-boxed-primitive",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/anser",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/styleq",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-typed-array",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/call-bind",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fastest-levenshtein",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-async-function",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eslint-visitor-keys",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/unbox-primitive",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/string.prototype.repeat",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/istanbul-lib-coverage",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-core-module",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/side-channel",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/get-symbol-description",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/unrs-resolver",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ipaddr.js",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/error-stack-parser",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/object-keys",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-set",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@oxc-project",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-string",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/mkdirp",
+      "du_allocated_bytes": 57344
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-bigint",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/formdata-polyfill",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/asap",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/agent-base",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/node-releases",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/js-base64",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/side-channel-list",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/error-ex",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/query-string",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-istanbul",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-weakref",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/typed-array-length",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/which-builtin-type",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-finalizationregistry",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/postcss-value-parser",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/estraverse",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/set-function-length",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/marky",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-native-is-edge-to-edge",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/https-proxy-agent",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-callable",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-weakmap",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/available-typed-arrays",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/graceful-fs",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-matcher-utils",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/functions-have-names",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-array-buffer",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/punycode",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/escalade",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/gensync",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/proxy-from-env",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@pkgr",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/call-bound",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/side-channel-weakmap",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-shared-array-buffer",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/typed-array-byte-offset",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/safe-array-concat",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/negotiator",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/has-bigints",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/es-shim-unscopables",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/safe-regex-test",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/js-cookie",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-data-view",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/which-collection",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/gopd",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/type-detect",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/set-cookie-parser",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fetch-blob",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cli-spinners",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/dequal",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/side-channel-map",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/typed-array-buffer",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/dedent",
+      "du_allocated_bytes": 49152
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jsesc",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/hosted-git-info",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stack-utils",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-freeze",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ci-info",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/data-view-byte-offset",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/regenerator-runtime",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/own-keys",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/y18n",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/safe-buffer",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/write-file-atomic",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-timer",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/flat-cache",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/es-define-property",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/data-view-buffer",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/typed-array-byte-length",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/json-schema-traverse",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/html-escaper",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/color-convert",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/array-buffer-byte-length",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/minimatch",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stop-iteration-iterator",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/safe-push-apply",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/promise-limit",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/data-view-byte-length",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/bplist-parser",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/defu",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/es-set-tostringtag",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fast-deep-equal",
+      "du_allocated_bytes": 45056
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/strip-ansi",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/possible-typed-array-names",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/depd",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/detect-libc",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/set-function-name",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/slugify",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/hasown",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-react-native-web",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/mime-types",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/supports-preserve-symlinks-flag",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/raw-body",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/define-properties",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/unicode-match-property-value-ecmascript",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stackframe",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/acorn-jsx",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/update-browserslist-db",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-path",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cross-spawn",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/domelementtype",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/string-width",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/string-width-cjs",
+      "du_allocated_bytes": 40960
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/pkce-challenge",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/has-property-descriptors",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/std-env",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/keyv",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/webidl-conversions",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/iterator.prototype",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-bun-module",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/levn",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/get-package-type",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cors",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@standard-schema",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/whatwg-mimetype",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/import-fresh",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/http-proxy-agent",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/deep-is",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/type-check",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/json-schema",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/isexe",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/wcwidth",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lodash.memoize",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-is",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/loose-envify",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/content-disposition",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/copy-to-clipboard",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/require-directory",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-minify-terser",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/progress",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/d3-dispatch",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/spdx-correct",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stack-generator",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/await-lock",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/type-is",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/accepts",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/queue",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cookie",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/to-regex-range",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-jest-hoist",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/yallist",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/flow-enums-runtime",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/w3c-xmlserializer",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/resolve-pkg-maps",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-docblock",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/async-limiter",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/invariant",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/proxy-addr",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/glob-to-regexp",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/esrecurse",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/find-root",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/co",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lodash.throttle",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@stardazed",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/node-int64",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/vlq",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/clsx",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/picocolors",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/http-errors",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/clone",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/js-tokens",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fs.realpath",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/concat-map",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/get-stream",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/spdx-expression-parse",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/use-latest-callback",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/on-finished",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/react-fast-compare",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-docker",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/hyphenate-style-name",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/bser",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/getenv",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/pirates",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/content-type",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/import-local",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lodash.debounce",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/imurmurhash",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-polyfill-regenerator",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/bytes",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/base64-js",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/file-entry-cache",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/color",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jsonfile",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/toggle-selection",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/arg",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/regjsgen",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-promise",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/xml-name-validator",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/throat",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ob1",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/spdx-license-ids",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fill-range",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/get-caller-file",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/word-wrap",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/json-buffer",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/validate-npm-package-license",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@rtsao",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/collect-v8-coverage",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/convert-source-map",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/statuses",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/make-error",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/etag",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/nullthrows",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/data-uri-to-buffer",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-plugin-transform-flow-enums",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/kleur",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/which",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-resolve-dependencies",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-preset-current-node-syntax",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/internmap",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/setprototypeof",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/callsites",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/destroy",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/detect-newline",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/on-headers",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/shebang-regex",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/redent",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/parse-png",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/json-parse-even-better-errors",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-wsl",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/supports-hyperlinks",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/toidentifier",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/make-dir",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/mimic-fn",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/makeerror",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/base-64",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/escape-string-regexp",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/indent-string",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/strip-json-comments",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/warn-once",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/range-parser",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/color-string",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/balanced-match",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/path-exists",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/char-regex",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/html-encoding-sniffer",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/define-lazy-prop",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jsc-safe-url",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/sisteransi",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/merge-descriptors",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-glob",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/npm-run-path",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/string-length",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/leven",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-fullwidth-code-point",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/inherits",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/anymatch",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/color-name",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/p-locate",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fresh",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/strip-ansi-cjs",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/strip-indent",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/p-limit",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-stream",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/onetime",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/find-up",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ansi-regex",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/has-flag",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/supports-color",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/vary",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/path-key",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/throttleit",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/unpipe",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/proc-log",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/resolve-cwd",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/stable-hash",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/brace-expansion",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/defaults",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ieee754",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/slash",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/eastasianwidth",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/lines-and-columns",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/split-on-first",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ansi-styles",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cookie-signature",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/forwarded",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/data-urls",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/standard-navigation",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-number",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/yocto-queue",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/utils-merge",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/environment",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-generator-fn",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/parseurl",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/terminal-link",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/p-try",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/camelcase",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/resolve-from",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/locate-path",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/walker",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/normalize-path",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/metro-cache-key",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-regex-util",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-environment-jsdom",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/glob-parent",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/media-typer",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fbjs-css-vars",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fb-watchman",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/simple-swizzle",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/path-is-absolute",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/spdx-exceptions",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/path-type",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ms",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/strip-final-newline",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/filter-obj",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/min-indent",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tmpl",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@neon-rs",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/parse-json",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-potential-custom-element-name",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/encodeurl",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/strict-uri-encode",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/once",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/unicode-match-property-ecmascript",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/ee-first",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/setimmediate",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/pify",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/parent-module",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/strip-bom",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/universalify",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/babel-preset-jest",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/merge-stream",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/path-parse",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/@nolyfill",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/serialize-error",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/jest-get-type",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/unicode-canonical-property-names-ecmascript",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-arrayish",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/object-assign",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/unicode-property-aliases-ecmascript",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/tagged-tag",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/fast-levenshtein",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/escape-html",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/isarray",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/wrappy",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/decode-uri-component",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/is-extglob",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/cli-cursor",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/validate-npm-package-name",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/buffer-from",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/shebang-command",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/require-from-string",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/read-pkg",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/inflight",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/.vite",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/natural-compare",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/boolbase",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next/cache",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next/diagnostics",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/server-only",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/client-only",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/.next/node_modules",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@types",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@stripe",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/.bin",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@ai-sdk",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@sentry",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@hookform",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@eslint",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@aws-sdk",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@tailwindcss",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@better-auth",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@libsql",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@react-pdf",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@radix-ui",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@hugeicons",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@vitest",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/web/node_modules/@clerk",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai-wt/integrate-prd19/mobile/node_modules/.bin",
+      "du_allocated_bytes": 0
+    }
+  ],
+  "limitation": "du assigned blocks may be shared by APFS; denied/missing scopes unknown; parents and children overlap"
+}

@@ -1,0 +1,138 @@
+{
+  "temp": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T",
+  "same_user_scope_parent": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn",
+  "direct_entries_seen": 4000,
+  "direct_coverage_complete": false,
+  "top_direct_files": [
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-adf00f087ec5084f4617fe75de1cbcf9-83a2f13a307334c9ee604d318a301f34",
+      "apparent_bytes": 2949186,
+      "allocated_bytes": 2953216
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-adf00f087ec5084f4617fe75de1cbcf9-1279f1c084ae774a6b76817373208e8f",
+      "apparent_bytes": 2949160,
+      "allocated_bytes": 2953216
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-737e76edcb968c9429037d9c676c026b-83a2f13a307334c9ee604d318a301f34",
+      "apparent_bytes": 2896266,
+      "allocated_bytes": 2899968
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-b1b004a711ff64dc1e291b15b2e20fba-83a2f13a307334c9ee604d318a301f34",
+      "apparent_bytes": 2896456,
+      "allocated_bytes": 2899968
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/metro-file-map-expo-1415f23577424edc26d3d50010a423ed-83a2f13a307334c9ee604d318a301f34",
+      "apparent_bytes": 2896372,
+      "allocated_bytes": 2899968
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/kotlin-daemon.2026-11-17.10-24-30-788.01.log",
+      "apparent_bytes": 1114954,
+      "allocated_bytes": 1118208
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/kotlin-daemon.2026-11-17.10-24-30-788.02.log",
+      "apparent_bytes": 1049006,
+      "allocated_bytes": 1052672
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/adb.501.log",
+      "apparent_bytes": 941163,
+      "allocated_bytes": 987136
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.Md6QSA",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.4GaUCG",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.7gQ88l",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.eR7i0c",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.5Tp7MC",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.o8tDKk",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.bdEPCW",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.UKc5YI",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.8QKvos",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.q2ZIjN",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.FlkuGQ",
+      "apparent_bytes": 248531,
+      "allocated_bytes": 249856
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.qM5u0E",
+      "apparent_bytes": 162041,
+      "allocated_bytes": 163840
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.TjvedK",
+      "apparent_bytes": 162041,
+      "allocated_bytes": 163840
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.r8XuaQ",
+      "apparent_bytes": 162041,
+      "allocated_bytes": 163840
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.0zThji",
+      "apparent_bytes": 162041,
+      "allocated_bytes": 163840
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.Ysc6de",
+      "apparent_bytes": 162041,
+      "allocated_bytes": 163840
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/.com.google.Chrome.ZSiwCf",
+      "apparent_bytes": 162041,
+      "allocated_bytes": 163840
+    }
+  ],
+  "subdirectories_not_sized": true,
+  "sibling_X_entries": [
+    "com.google.Chrome.code_sign_clone",
+    "com.microsoft.teams2.helper.code_sign_clone"
+  ]
+}

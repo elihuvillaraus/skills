@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-11-18T06:17:57.854070+00:00",
+  "label": "agency.marketinc.disk-audit",
+  "plist": "/Users/elihuvillaraus/Library/LaunchAgents/agency.marketinc.disk-audit.plist",
+  "arguments": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/recursos.py",
+    "disco",
+    "auditar",
+    "--periodico"
+  ],
+  "interval": 21600,
+  "nice": 15,
+  "low_priority_io": true,
+  "run_at_load": true,
+  "service_summary": "\tpath = /Users/elihuvillaraus/Library/Application Support/resource-guard/maintenance/disk-audit-9eda2d0a80be18fbcf2dc866/agency.marketinc.disk-audit.plist\n\tstate = not running\n\tprogram = /opt/homebrew/opt/python@3.14/bin/python3.14\n\truns = 1\n\tlast exit code = 0\n\t\tstate = active\n\t\tstate = active\n\trun interval = 21600 seconds",
+  "cleanup_enabled": false,
+  "old_maintenance_reenabled": false
+}

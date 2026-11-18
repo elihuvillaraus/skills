@@ -1,0 +1,14 @@
+{
+  "root": "/Users/elihuvillaraus/Docs/SaaS/fitai",
+  "node_modules_directories": [
+    "/Users/elihuvillaraus/Docs/SaaS/fitai/mobile/node_modules",
+    "/Users/elihuvillaraus/Docs/SaaS/fitai/docs/tasks/exercise-video-proto/node_modules"
+  ],
+  "count": 2,
+  "seen_entries": 100000,
+  "remaining_directory_scopes": 36,
+  "seconds": 5.631958124999073,
+  "complete": false,
+  "errors": [],
+  "dependency_contents_not_walked": true
+}

@@ -1,0 +1,58 @@
+................F..................................../opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+..FF..................................Limpieza incompleta de d3d01fd39e5b: No se pudo verificar el grupo propio: Command '['ps', '-axo', 'pid=,ppid=,pgid=,%cpu=,rss=,etime=,lstart=,tty=,stat=,uid=,command=']' timed out after 0.5 seconds
+F......................................................................................................................................................................................................................................................................................../Users/elihuvillaraus/.agents/skills/resource-guard/scripts/resource_worktrees.py:357: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/tmpe7pq5vfl/archivo/indice.jsonl' mode='r' encoding='UTF-8'>
+  entries = [json.loads(l) for l in open(ARCHIVE / "indice.jsonl")] if (ARCHIVE / "indice.jsonl").exists() else []
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../Users/elihuvillaraus/.agents/skills/resource-guard/scripts/resource_worktrees.py:357: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/tmpwt7n5ewh/archivo/indice.jsonl' mode='r' encoding='UTF-8'>
+  entries = [json.loads(l) for l in open(ARCHIVE / "indice.jsonl")] if (ARCHIVE / "indice.jsonl").exists() else []
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...........
+======================================================================
+FAIL: test_origin_dedup_budget_and_single_stalled_worker (test_project_resources.AdversarialTests.test_origin_dedup_budget_and_single_stalled_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/test_project_resources.py", line 92, in test_origin_dedup_budget_and_single_stalled_worker
+    self.assertLess(time.monotonic()-start,.05)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.06865637499868171 not less than 0.05
+
+======================================================================
+FAIL: test_stale_owner_does_not_block_next_job (test_recursos.QueueTests.test_stale_owner_does_not_block_next_job)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/test_recursos.py", line 161, in test_stale_owner_does_not_block_next_job
+    self.assertEqual(self.start("pass").wait(timeout=15), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_timeout_kills_descendants_and_releases_slot (test_recursos.QueueTests.test_timeout_kills_descendants_and_releases_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/test_recursos.py", line 138, in test_timeout_kills_descendants_and_releases_slot
+    self.assertEqual(result, 124, p.stdout.read() if result != 124 else "")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 124 : Tarea eee60514111c: en cola · resource-guard-test-xscsgweo
+Tarea eee60514111c: ejecutando · PID 98572 · log /var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/resource-guard-test-xscsgweo/state/jobs/eee60514111c.log
+Limpieza incompleta de eee60514111c: No se pudo verificar el grupo propio: Command '['ps', '-axo', 'pid=,ppid=,pgid=,%cpu=,rss=,etime=,lstart=,tty=,stat=,uid=,command=']' timed out after 0.5 seconds
+
+Tarea eee60514111c: cleanup_failed · salida 1
+
+
+======================================================================
+FAIL: test_timeout_terminates_child_created_during_term (test_resource_capacity.CLIAndQueueTests.test_timeout_terminates_child_created_during_term)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/test_resource_capacity.py", line 285, in test_timeout_terminates_child_created_during_term
+    self.assertEqual(code,124)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: 1 != 124
+
+----------------------------------------------------------------------
+Ran 386 tests in 152.638s
+
+FAILED (failures=4)
+{"pid":42,"start":"first"}

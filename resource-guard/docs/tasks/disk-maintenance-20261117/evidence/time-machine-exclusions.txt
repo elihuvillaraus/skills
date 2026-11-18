@@ -1,0 +1,6 @@
+[Included]  /Users/elihuvillaraus/Docs/SaaS
+[Excluded]  /Users/elihuvillaraus/Docs/SaaS/bitpoli/target
+[Excluded]  /Users/elihuvillaraus/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw
+[Excluded]  /Users/elihuvillaraus/Library/Caches
+[Included]  /Users/elihuvillaraus/.claude-swap-backup
+[Included]  /Users/elihuvillaraus/.cargo

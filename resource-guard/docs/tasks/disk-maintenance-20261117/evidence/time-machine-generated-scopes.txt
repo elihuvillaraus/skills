@@ -1,0 +1,7 @@
+[Included]  /Users/elihuvillaraus/Docs/SaaS/fitai/web/node_modules
+[Included]  /Users/elihuvillaraus/Docs/SaaS/fitai/web/.next
+[Included]  /Users/elihuvillaraus/Docs/SaaS/atenea/node_modules
+[Included]  /Users/elihuvillaraus/Docs/SaaS/bitpoli/apps/mobile/node_modules
+[Excluded]  /Users/elihuvillaraus/Docs/SaaS/bitpoli/target
+[Included]  /Users/elihuvillaraus/.cache
+[Included]  /Users/elihuvillaraus/.rustup

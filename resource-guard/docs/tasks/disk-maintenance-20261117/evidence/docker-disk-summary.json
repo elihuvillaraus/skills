@@ -1,0 +1,6 @@
+{
+  "context": "desktop-linux",
+  "local_endpoint": true,
+  "status": "unavailable",
+  "reason": "Command '['/usr/local/bin/docker', 'system', 'df', '--format', '{{json .}}']' timed out after 10 seconds"
+}

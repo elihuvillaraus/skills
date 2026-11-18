@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-18T07:12:26.353869+00:00",
+  "files": [
+    {
+      "source": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/fitai-swap-review-2b4jilhq/mobile/lib/plan/swapCandidates.ts",
+      "recovery_copy": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/disk-maintenance-20261117/baseline/retained-temp-source/mobile/lib/plan/swapCandidates.ts",
+      "bytes": 6288,
+      "sha256": "ccea5de42fb2a4e8bb8b20265546ff985bee57c24be25c51f125a547c186ead0"
+    },
+    {
+      "source": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/fitai-swap-review-2b4jilhq/mobile/app/workout/swap.tsx",
+      "recovery_copy": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/disk-maintenance-20261117/baseline/retained-temp-source/mobile/app/workout/swap.tsx",
+      "bytes": 3350,
+      "sha256": "3f1a6d399887085d6d74571e90479e72f5b520900c2b4629fedfc696c8dc01a7"
+    },
+    {
+      "source": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/fitai-swap-review-2b4jilhq/mobile/app/workout/complete/[sessionId].tsx",
+      "recovery_copy": "/Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/disk-maintenance-20261117/baseline/retained-temp-source/mobile/app/workout/complete/[sessionId].tsx",
+      "bytes": 53935,
+      "sha256": "ffcd9000f0e6a431429a3555fa50ca70d26fce87b84679d27a959cf6b0465846"
+    }
+  ],
+  "source_deleted": false
+}

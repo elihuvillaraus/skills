@@ -1,0 +1,6 @@
+{
+  "coverage": "readable current-user open-deleted files only",
+  "size_is_logical_not_exclusive_physical": true,
+  "large_files": [],
+  "unique_logical_bytes": 0
+}

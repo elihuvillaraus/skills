@@ -1,0 +1,5 @@
+TMPDIR /private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T
+command ['nice', '-n', '15', 'python3', '-B', 'native/build.py', '--repack-from', '/Users/elihuvillaraus/Applications/Recursos.app', '--output', 'docs/tasks/disk-maintenance-20261117/build/Recursos-R4.app']
+/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/T/recursos-app-80gaks7t/Recursos.app: replacing existing signature
+App creada: /Users/elihuvillaraus/.agents/skills/resource-guard/docs/tasks/disk-maintenance-20261117/build/Recursos-R4.app
+exit 0

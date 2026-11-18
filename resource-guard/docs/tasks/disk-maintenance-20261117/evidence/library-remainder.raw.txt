@@ -1,0 +1,101 @@
+4	/Users/elihuvillaraus/Library/Group Containers/BJ4HAAB9B3.ZoomClient3rd
+160	/Users/elihuvillaraus/Library/Group Containers/group.com.docker
+48	/Users/elihuvillaraus/Library/Group Containers/2DC432GLL2.com.openai.sky.CUAService
+264	/Users/elihuvillaraus/Library/Group Containers
+0	/Users/elihuvillaraus/Library/Logs/Assistant
+16	/Users/elihuvillaraus/Library/Logs/ContentDelivery
+0	/Users/elihuvillaraus/Library/Logs/SiriTTSService
+7300	/Users/elihuvillaraus/Library/Logs/CoreSimulator
+8	/Users/elihuvillaraus/Library/Logs/Zed
+0	/Users/elihuvillaraus/Library/Logs/SF Symbols
+1256	/Users/elihuvillaraus/Library/Logs/zoom.us
+4	/Users/elihuvillaraus/Library/Logs/Google
+1176	/Users/elihuvillaraus/Library/Logs/Claude
+36	/Users/elihuvillaraus/Library/Logs/maestro
+404	/Users/elihuvillaraus/Library/Logs/com.pais.handy
+3184	/Users/elihuvillaraus/Library/Logs/DiagnosticReports
+16	/Users/elihuvillaraus/Library/Logs/Homebrew
+8	/Users/elihuvillaraus/Library/Logs/vnc
+0	/Users/elihuvillaraus/Library/Logs/com.apple.CloudTelemetry
+204	/Users/elihuvillaraus/Library/Logs/atenea
+16	/Users/elihuvillaraus/Library/Logs/CrashReporter
+0	/Users/elihuvillaraus/Library/Logs/ZoomPhone
+0	/Users/elihuvillaraus/Library/Logs/Baseband
+0	/Users/elihuvillaraus/Library/Logs/PrivacyPreservingMeasurement
+88	/Users/elihuvillaraus/Library/Logs/Unreal Engine
+120	/Users/elihuvillaraus/Library/Logs/AppAnalytics
+0	/Users/elihuvillaraus/Library/Logs/gym
+0	/Users/elihuvillaraus/Library/Logs/GitHub Desktop
+0	/Users/elihuvillaraus/Library/Logs/HTTPie
+8	/Users/elihuvillaraus/Library/Logs/Sync
+0	/Users/elihuvillaraus/Library/Logs/com.apple.WebDriver
+8	/Users/elihuvillaraus/Library/Logs/zeus-agent
+2580	/Users/elihuvillaraus/Library/Logs/horus
+4	/Users/elihuvillaraus/Library/Logs/ZoomSDK
+16476	/Users/elihuvillaraus/Library/Logs
+0	/Users/elihuvillaraus/Library/CloudStorage
+62420	/Library/Apple
+24	/Library/Image Capture
+56	/Library/Receipts
+7017468	/Library/Application Support
+0	/Library/StartupItems
+2523860	/Library/Developer
+10404	/Library/Documentation
+0	/Library/Video
+932	/Library/Preferences
+4	/Library/OSAnalytics
+3316	/Library/Keychains
+0	/Library/ColorPickers
+0	/Library/StagedDriverExtensions
+232	/Library/ColorSync
+0	/Library/QuickLook
+0	/Library/AppStore
+0	/Library/Security
+144	/Library/Catacomb
+0	/Library/Compositions
+0	/Library/Google
+0	/Library/StagedExtensions
+0	/Library/Perl
+14552	/Library/PrivilegedHelperTools
+0	/Library/InstallerSandboxes
+0	/Library/CoreAnalytics
+632908	/Library/Java
+0	/Library/ScriptingAdditions
+0	/Library/KernelCollections
+108	/Library/Updates
+152	/Library/Parallels
+0	/Library/Speech
+628	/Library/Extensions
+0	/Library/DriverExtensions
+10672	/Library/WebServer
+0	/Library/Components
+184	/Library/Printers
+578884	/Library/Audio
+28	/Library/SystemMigration
+0	/Library/CoreMediaIO
+0	/Library/Keyboard Layouts
+96116	/Library/Logs
+0	/Library/Internet Plug-Ins
+0	/Library/Sandbox
+0	/Library/SystemProfiler
+0	/Library/User Pictures
+244	/Library/PreferencePanes
+1292	/Library/User Template
+732	/Library/Scripts
+8	/Library/Tailscale
+16	/Library/LaunchAgents
+0	/Library/Contextual Menu Items
+1849228	/Library/Frameworks
+24	/Library/LaunchDaemons
+0	/Library/Graphics
+438696	/Library/Fonts
+50968	/Library/SystemExtensions
+0	/Library/Screen Savers
+12	/Library/Managed Preferences
+0	/Library/Input Methods
+1848	/Library/Ruby
+0	/Library/OpenDirectory
+0	/Library/Filesystems
+0	/Library/GPUBundles
+4	/Library/Caches
+13296164	/Library

@@ -1,0 +1,393 @@
+{
+  "at": "2026-11-18T05:25:19.662995+00:00",
+  "argv": [
+    "/usr/sbin/taskpolicy",
+    "-b",
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/du",
+    "-x",
+    "-k",
+    "-d",
+    "1",
+    "-I",
+    "node_modules",
+    "-I",
+    ".git",
+    "-I",
+    "target",
+    "-I",
+    ".next",
+    "-I",
+    ".next-*",
+    "-I",
+    ".venv",
+    "/Users/elihuvillaraus/Docs/SaaS/fitai",
+    "/Users/elihuvillaraus/Docs/SaaS/bitpoli",
+    "/Users/elihuvillaraus/.cache",
+    "/Users/elihuvillaraus/.cargo",
+    "/Users/elihuvillaraus/.npm",
+    "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/X"
+  ],
+  "on_seconds": 0.1,
+  "off_seconds": 0.4,
+  "wall_seconds": 185.87268945899996,
+  "child_cpu_seconds": 21.971417,
+  "one_core_average_percent": 11.820680630355048,
+  "timeout": false,
+  "exit_code": 0,
+  "coverage": "complete",
+  "error_log": "docs/tasks/disk-maintenance-20261117/evidence/focused-excluding-builds.errors.txt",
+  "rows": [
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai",
+      "du_allocated_bytes": 138483134464
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/docs",
+      "du_allocated_bytes": 123184750592
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/X/com.google.Chrome.code_sign_clone",
+      "du_allocated_bytes": 120268111872
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/X",
+      "du_allocated_bytes": 120268111872
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache",
+      "du_allocated_bytes": 36745150464
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli",
+      "du_allocated_bytes": 18279247872
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/apps",
+      "du_allocated_bytes": 17745059840
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/bitpoli-zk",
+      "du_allocated_bytes": 12876890112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/mobile",
+      "du_allocated_bytes": 10153340928
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/hyperframes",
+      "du_allocated_bytes": 7382040576
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/bitpoli-mobile-rust",
+      "du_allocated_bytes": 4746760192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.claude",
+      "du_allocated_bytes": 4608077824
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cargo",
+      "du_allocated_bytes": 3136569344
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/huggingface",
+      "du_allocated_bytes": 2757410816
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/codebase-memory-mcp",
+      "du_allocated_bytes": 2499883008
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cargo/git",
+      "du_allocated_bytes": 1695031296
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/codex-runtimes",
+      "du_allocated_bytes": 1578487808
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/puppeteer",
+      "du_allocated_bytes": 1540923392
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cargo/registry",
+      "du_allocated_bytes": 1413238784
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/watch",
+      "du_allocated_bytes": 1116966912
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/torch",
+      "du_allocated_bytes": 792317952
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/uv",
+      "du_allocated_bytes": 512282624
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/ghostex",
+      "du_allocated_bytes": 371896320
+    },
+    {
+      "path": "/Users/elihuvillaraus/.npm",
+      "du_allocated_bytes": 262684672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/spikes",
+      "du_allocated_bytes": 198627328
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/prisma",
+      "du_allocated_bytes": 185114624
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/contracts",
+      "du_allocated_bytes": 165691392
+    },
+    {
+      "path": "/Users/elihuvillaraus/.npm/_cacache",
+      "du_allocated_bytes": 161431552
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/design",
+      "du_allocated_bytes": 154931200
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/docs",
+      "du_allocated_bytes": 132636672
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/node",
+      "du_allocated_bytes": 131719168
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/cycles",
+      "du_allocated_bytes": 125095936
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/web",
+      "du_allocated_bytes": 123019264
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.codebase-memory",
+      "du_allocated_bytes": 117272576
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/zig",
+      "du_allocated_bytes": 52416512
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/gh",
+      "du_allocated_bytes": 48984064
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.playwright-cli",
+      "du_allocated_bytes": 45412352
+    },
+    {
+      "path": "/Users/elihuvillaraus/.npm/sentry-cli",
+      "du_allocated_bytes": 43413504
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/garmin",
+      "du_allocated_bytes": 36655104
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/crates",
+      "du_allocated_bytes": 33787904
+    },
+    {
+      "path": "/Users/elihuvillaraus/.npm/_libvips",
+      "du_allocated_bytes": 32616448
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.beads",
+      "du_allocated_bytes": 24522752
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/opencode",
+      "du_allocated_bytes": 21786624
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cargo/bin",
+      "du_allocated_bytes": 21647360
+    },
+    {
+      "path": "/Users/elihuvillaraus/.npm/_prebuilds",
+      "du_allocated_bytes": 19533824
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/images",
+      "du_allocated_bytes": 14090240
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/project",
+      "du_allocated_bytes": 10792960
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cargo/advisory-dbs",
+      "du_allocated_bytes": 6381568
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/mobile2",
+      "du_allocated_bytes": 4984832
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/video",
+      "du_allocated_bytes": 3756032
+    },
+    {
+      "path": "/Users/elihuvillaraus/.npm/_npx",
+      "du_allocated_bytes": 3747840
+    },
+    {
+      "path": "/Users/elihuvillaraus/.npm/_logs",
+      "du_allocated_bytes": 1937408
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/vscode-ripgrep",
+      "du_allocated_bytes": 1462272
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/.playwright-cli",
+      "du_allocated_bytes": 1433600
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/mesa_shader_cache",
+      "du_allocated_bytes": 1413120
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/mmdr",
+      "du_allocated_bytes": 778240
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/services",
+      "du_allocated_bytes": 741376
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/logs",
+      "du_allocated_bytes": 602112
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/pkg",
+      "du_allocated_bytes": 405504
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/third_party",
+      "du_allocated_bytes": 323584
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/migrations",
+      "du_allocated_bytes": 122880
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.github",
+      "du_allocated_bytes": 90112
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/circuits",
+      "du_allocated_bytes": 65536
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/php2shell-checker",
+      "du_allocated_bytes": 53248
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/prd39-llm",
+      "du_allocated_bytes": 36864
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.agent",
+      "du_allocated_bytes": 32768
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/control-rig",
+      "du_allocated_bytes": 28672
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/scripts",
+      "du_allocated_bytes": 24576
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/evaluations",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.impeccable",
+      "du_allocated_bytes": 20480
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/patches",
+      "du_allocated_bytes": 16384
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/ghostty",
+      "du_allocated_bytes": 12288
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/.claude",
+      "du_allocated_bytes": 8192
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.trae",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/.vscode",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/docker",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/scripts",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/bitpoli/.impeccable",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/paperclip",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/chrome-devtools-mcp",
+      "du_allocated_bytes": 4096
+    },
+    {
+      "path": "/Users/elihuvillaraus/Docs/SaaS/fitai/renders",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/starship",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/claude",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.cache/trunk",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.npm/_locks",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/Users/elihuvillaraus/.npm/node-sass",
+      "du_allocated_bytes": 0
+    },
+    {
+      "path": "/private/var/folders/0l/1z2yxd3j7_jb6rnlh4dx7dw40000gn/X/com.microsoft.teams2.helper.code_sign_clone",
+      "du_allocated_bytes": 0
+    }
+  ],
+  "limitation": "du assigned blocks may be shared by APFS; denied/missing scopes unknown; parents and children overlap"
+}

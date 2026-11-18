@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>PYTHONDONTWRITEBYTECODE</key>
+		<string>1</string>
+		<key>RESOURCE_GUARD_STATE</key>
+		<string>/Users/elihuvillaraus/Library/Application Support/resource-guard</string>
+	</dict>
+	<key>Label</key>
+	<string>agency.marketinc.disk-audit</string>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>Nice</key>
+	<integer>15</integer>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/opt/python@3.14/bin/python3.14</string>
+		<string>-B</string>
+		<string>/Users/elihuvillaraus/.agents/skills/resource-guard/scripts/recursos.py</string>
+		<string>disco</string>
+		<string>auditar</string>
+		<string>--periodico</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>21600</integer>
+</dict>
+</plist>
