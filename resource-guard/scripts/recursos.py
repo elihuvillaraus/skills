@@ -1661,13 +1661,88 @@ def action(data):
     raise ValueError("Acción no permitida.")
 
 
+def maintenance_capacity_check(remaining):
+    # The established capacity sample sleeps 1.05 s and its sysctl is bounded at 2 s.
+    if remaining < 3.1:
+        return {"decision": "unknown", "can_start": False}
+    return capacity_assessment()
+
+
+def _refuse_unlocked_panel(state_fd):
+    try:
+        descriptor = os.open("panel.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=state_fd)
+    except FileNotFoundError:
+        return
+    with os.fdopen(descriptor, "rb") as handle:
+        info = os.fstat(descriptor)
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                or stat.S_IMODE(info.st_mode) != 0o600 or info.st_nlink != 1 or info.st_size > 4096):
+            raise OSError("Panel state is unsafe; the previous writer cannot be verified.")
+        recorded = json.loads(handle.read(4097))
+    if not isinstance(recorded, dict):
+        raise ValueError("Panel state cannot identify its previous writer.")
+    pid, start = recorded.get("pid"), recorded.get("start")
+    if type(pid) is not int or not 0 < pid < 2**31 or normalized_start(start) is None:
+        raise ValueError("Panel state cannot identify its previous writer.")
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return
+    except PermissionError as exc:
+        raise OSError("The previous panel writer could not be verified.") from exc
+    # A live old engine never took panel.lock. PID reuse must prove a different start.
+    try:
+        observed = process_row(pid, timeout=2, include_zombies=True)
+    except subprocess.CalledProcessError:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return
+        raise
+    if observed is None or not normalized_start(observed["start"]) or same_start(observed["start"], start):
+        raise ValueError("A previous panel writer is still running or could not be verified.")
+
+
 def serve_panel(port, open_browser=False):
+    STATE.mkdir(parents=True, exist_ok=True, mode=0o700)
+    state_fd = resource_storage.open_directory(STATE.absolute())
+    try:
+        info = os.fstat(state_fd)
+        if info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o700:
+            raise OSError("Panel state directory must be private and owned by the current user.")
+        lock = os.open("panel.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600, dir_fd=state_fd)
+        try:
+            info = os.fstat(lock)
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                    or stat.S_IMODE(info.st_mode) != 0o600 or info.st_nlink != 1):
+                raise OSError("Unsafe panel lock.")
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise ValueError("A panel already owns this Recursos state.") from exc
+            current = os.stat("panel.lock", dir_fd=state_fd, follow_symlinks=False)
+            if (current.st_dev, current.st_ino) != (info.st_dev, info.st_ino):
+                raise OSError("Panel lock identity changed.")
+            _refuse_unlocked_panel(state_fd)
+            _serve_panel(port, open_browser)
+        finally:
+            os.close(lock)
+    finally:
+        os.close(state_fd)
+
+
+def _serve_panel(port, open_browser):
+    from resource_disk_audit import backup_sample
     initialize()
     token = secrets.token_urlsafe(32)
     cache = {"at": 0, "state": None}
     cache_lock = threading.Lock()
     cpu_reader = CPUReader()
-    storage = resource_storage.StorageService(resource_storage.default_roots(), STATE / "storage", None, None)
+    storage = resource_storage.StorageService(
+        resource_storage.default_roots(), STATE / "storage", None, None,
+        maintenance_state=STATE, capacity_check=maintenance_capacity_check,
+        backup_check=lambda remaining: backup_sample(timeout=min(remaining, 2)),
+    )
 
     docker_service = resource_docker_actions.DockerService(STATE / "docker")
 
@@ -1803,6 +1878,7 @@ def serve_panel(port, open_browser=False):
         pass
     finally:
         server.server_close()
+        storage.shutdown()
 
 
 def print_state(data, section=None):
@@ -1851,6 +1927,9 @@ def main(argv=None):
     if Path(sys.argv[0]).name == "test-safe":
         return test_main(argv)
     if argv[:1] == ["disco"]:
+        if argv[1:2] == ["limpieza"]:
+            from resource_disk_cleanup import main as cleanup_main
+            return cleanup_main(argv[2:], STATE, capacity_check=maintenance_capacity_check)
         from resource_disk_audit import main as disk_main
         return disk_main(argv[1:], STATE)
     parser = argparse.ArgumentParser(prog="recursos")

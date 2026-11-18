@@ -1,4 +1,5 @@
 """Bounded, explicit storage observations. No filesystem mutation in this module's inventory path."""
+from contextlib import ExitStack, contextmanager
 import copy
 import datetime
 import json
@@ -14,15 +15,23 @@ import stat
 import threading
 import time
 
+import resource_cleanup_policy as cleanup_policy
+
 MAX_ENTRIES=500000
 MAX_OBJECTS=10000
 MAX_SECONDS=120
 MAX_DEPTH=64
 MAX_APPROVAL_BYTES=64*1024*1024
 MAX_APPROVAL_ENTRIES=500000
+MAINTENANCE_SCAN_SECONDS = 35
+MAINTENANCE_SCAN_STEPS = 250000
+MAINTENANCE_PLAN_SECONDS = 35
+MAINTENANCE_MANIFEST_ENTRIES = 100000
+MAINTENANCE_EXECUTE_SECONDS = 70
 LARGE_FILE_BYTES=64*1024*1024
 CATEGORIES=('folders','development','worktrees','docker')
 _ACK_UNSET=object()
+PURGE_GENERATED_CONFIRMATION = "Permanently delete selected generated items without Trash"
 GENERATED={'node_modules','.next','.nuxt','.expo','.turbo','dist','build','coverage','__pycache__','.venv','venv','target'}
 MARKERS={'package.json','pyproject.toml','Cargo.toml','go.mod','Package.swift','pom.xml','.git','requirements.txt'}
 FLAGS=os.O_RDONLY|os.O_DIRECTORY|getattr(os,'O_NOFOLLOW',0)
@@ -36,6 +45,80 @@ def coverage(status='complete',processed=0,pending=None,reasons=None,skipped=0,t
 
 class StorageError(Exception):
     def __init__(self,status,message,**details):super().__init__(message);self.status=status;self.details=details
+
+
+class MaintenanceGuard:
+    def __init__(self, service, context, seconds, *, plan_id=None, cancelled=None, deadline=None):
+        self.service = service
+        self.context = context
+        self.plan_id = plan_id
+        self.cancelled = cancelled
+        self.deadline = time.monotonic() + seconds
+        if deadline is not None:
+            self.deadline = min(self.deadline, deadline)
+        self.run = cleanup_policy.read_intent(service._maintenance_state, uid=service._maintenance_uid)
+        self.check()
+
+    @property
+    def approval(self):
+        return self.context.document
+
+    def check(self, *, reload_intent=False):
+        if self.cancelled is not None and self.cancelled():
+            raise OSError("Cancelled by user")
+        if reload_intent:
+            self.run = cleanup_policy.read_intent(self.service._maintenance_state, uid=self.service._maintenance_uid)
+        cleanup_policy.check_approval(self.context)
+        observed_at = time.monotonic()
+        now = self.service._maintenance_clock()
+        closing = cleanup_policy.eligible(self.approval, self.run, now=now, plan_id=self.plan_id)
+        self.deadline = min(self.deadline, observed_at + (closing - now).total_seconds())
+        self.remaining()
+
+    def remaining(self):
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise OSError("Maintenance deadline reached")
+        return remaining
+
+    def probes(self):
+        self.check(reload_intent=True)
+        capacity = self.service._capacity_check
+        backup = self.service._backup_check
+        available = capacity(self.remaining()) if capacity else None
+        decision = available.get("decision") if isinstance(available, dict) else None
+        if decision != "allow" or available.get("can_start") is not True:
+            reason = "capacity_defer" if decision == "defer" else "capacity_unknown"
+            raise cleanup_policy.PolicyError(reason)
+        sampled = backup(self.remaining()) if backup else None
+        status = sampled.get("status") if isinstance(sampled, dict) else None
+        if status != "inactive":
+            reason = "backup_active" if status == "active" else "backup_unknown"
+            raise cleanup_policy.PolicyError(reason)
+        self.check(reload_intent=True)
+
+    def matches(self, selection):
+        return all(self.approval[key] == selection[key] for key in ("generation", "path", "parent", "digest"))
+
+    def bind(self, parent):
+        cleanup_policy.bind_parent(self.approval, parent, markers=MARKERS)
+        try:
+            cleanup_policy.check_directory_path(parent, Path(self.approval["path"]).parent)
+        except OSError as exc:
+            raise cleanup_policy.PolicyError("parent_changed") from exc
+
+    def child(self, parent, name):
+        child = cleanup_policy.open_child(parent, name, uid=self.service._maintenance_uid,
+                                          generated=GENERATED, deadline=self.deadline)
+        if child is not None:
+            try:
+                cleanup_policy.check_directory_path(child, Path(self.approval["path"]))
+                self.remaining()
+            except BaseException:
+                os.close(child)
+                raise
+        return child
+
 
 
 def default_roots():
@@ -103,11 +186,20 @@ def bounded_command(argv, timeout=5, env=None, pass_fds=()):
 
 
 class StorageService:
-    def __init__(self,roots,state_dir,process_provider,command_runner):
+    def __init__(self,roots,state_dir,process_provider,command_runner, *,
+                 maintenance_state=None, home=None, uid=None, clock=None,
+                 capacity_check=None, backup_check=None):
         self._lock=threading.RLock();self._history_lock=threading.Lock();self._worker=None;self._accepting=False
         self._scans={};self._catalog={};self._anchors={};self._volumes={};self._histories={};self._warnings=[];self._restart=True
         self._process_provider=process_provider or activity_snapshot;self._command_runner=command_runner or bounded_command
-        self.state_dir=Path(state_dir);self._created=time.monotonic();self._receipt_inventory=opaque()
+        self.state_dir=Path(state_dir)
+        self._maintenance_state = Path(maintenance_state) if maintenance_state is not None else self.state_dir.parent
+        self._maintenance_home = Path(home) if home is not None else Path.home()
+        self._maintenance_uid = os.geteuid() if uid is None else uid
+        self._maintenance_clock = clock or (lambda: datetime.datetime.now(datetime.timezone.utc))
+        self._capacity_check, self._backup_check = capacity_check, backup_check
+        self._shutting_down = False
+        self._created=time.monotonic();self._receipt_inventory=opaque()
         for title,path in roots.items():
             # Configuration is trusted; canonicalize once, never resolve a submitted pathname.
             canonical=os.path.realpath(os.fspath(path));category='development' if any(x in title.lower() for x in ('development','cache','tool','chrome','claude')) else 'folders'
@@ -212,15 +304,152 @@ class StorageService:
         with self._lock:
             ids=[self._resolve(i) for i in root_ids] if root_ids else self._initial_ids[:32]
             if any(i not in self._catalog for i in ids):raise StorageError(400,'Unknown server-issued root ID')
-            if self._accepting or self._worker and self._worker.is_alive():
-                active=next((x for x in self._scans.values() if x['state'] in ('queued','running')),None)
-                raise StorageError(409,'A storage job is already active',scan_id=active['scan_id'] if active else None)
-            ident=opaque();item=dict(scan_id=ident,state='queued',started_at=utc(),finished_at=None,current_root=None,coverage=coverage('partial',pending=ids),total_objects=0,objects=[],offset=0,next_offset=None,error=None)
-            self._scans={k:v for k,v in self._scans.items() if time.monotonic()-v['_created']<1800}
-            self._scans=dict(list(self._scans.items())[-1:]);item.update(_created=time.monotonic(),_cancel=threading.Event());self._scans[ident]=item
-            response=self._page(item,0,200)
-            self._worker=threading.Thread(target=self._run_scan,args=(ident,ids,categories),daemon=True,name='resource-storage');self._worker.start()
-            return response
+            return self._queue_scan(ids, self._run_scan, ids, categories)
+
+    def shutdown(self):
+        with self._recovery._accept_lock, self._lock:
+            self._shutting_down = True
+            for item in self._scans.values():
+                item["_cancel"].set()
+            for operation in self._recovery.operations.values():
+                if operation["state"] in ("queued", "running"):
+                    operation["_cancel"] = True
+            worker = self._worker
+        if worker is not None:
+            worker.join()
+
+    def _check_idle(self):
+        if self._shutting_down or self._accepting or self._worker and self._worker.is_alive():
+            active = next((item for item in self._scans.values() if item["state"] in ("queued", "running")), None)
+            raise StorageError(409, "A storage job is already active", scan_id=active["scan_id"] if active else None)
+
+    def _queue_scan(self, pending, worker, *args, maintenance=False):
+        self._check_idle()
+        ident = opaque()
+        item = dict(scan_id=ident, state="queued", started_at=utc(), finished_at=None,
+                    current_root=None, coverage=coverage("partial", pending=pending), total_objects=0,
+                    objects=[], offset=0, next_offset=None, error=None,
+                    _created=time.monotonic(), _cancel=threading.Event(), _scheduled_scan=maintenance)
+        self._scans = {key: old for key, old in self._scans.items() if time.monotonic() - old["_created"] < 1800}
+        self._scans = dict(list(self._scans.items())[-1:])
+        self._scans[ident] = item
+        response = self._page(item, 0, 200)
+        self._worker = threading.Thread(target=worker, args=(ident, *args), daemon=True, name="resource-storage")
+        self._worker.start()
+        return response
+
+    @contextmanager
+    def _maintenance_guard(self, seconds, **options):
+        with cleanup_policy.read_approval(self._maintenance_state, home=self._maintenance_home,
+                                          uid=self._maintenance_uid, generated=GENERATED) as context:
+            if context is None:
+                raise cleanup_policy.PolicyError("disabled")
+            yield MaintenanceGuard(self, context, seconds, **options)
+
+    def start_maintenance_scan(self):
+        with self._lock:
+            self._check_idle()
+            if self._recovery.corrupt:
+                raise StorageError(409, self._recovery.corrupt, reason="invalid_state")
+        started = time.monotonic()
+        try:
+            with self._maintenance_guard(MAINTENANCE_SCAN_SECONDS, deadline=started + MAINTENANCE_SCAN_SECONDS) as guard:
+                with self._lock:
+                    return self._queue_scan([guard.approval["path"]], self._run_maintenance_scan,
+                                            guard.approval["digest"], guard.deadline, maintenance=True)
+        except cleanup_policy.PolicyError as exc:
+            raise StorageError(409, str(exc), reason=exc.code) from exc
+        except OSError as exc:
+            raise StorageError(409, str(exc)) from exc
+
+    def _run_maintenance_scan(self, ident, digest, deadline):
+        with self._lock:
+            item = self._scans[ident]
+            item["state"] = "running"
+        ctx = dict(item=item, rows={}, positions={}, entries=0, scope_entries=0,
+                   scope_budget=MAINTENANCE_SCAN_STEPS, seen=set(), identities={},
+                   reasons=set(), pending=set(), skipped=0, categories=(), single_target=True)
+        try:
+            with self._maintenance_guard(MAINTENANCE_SCAN_SECONDS, deadline=deadline,
+                                         cancelled=item["_cancel"].is_set) as guard:
+                if guard.approval["digest"] != digest:
+                    raise cleanup_policy.PolicyError("disabled")
+                guard.probes()
+                path = Path(guard.approval["path"])
+                with self._lock:
+                    item["current_root"] = str(path)
+                parent, chain = open_chain(path.parent)
+                try:
+                    guard.bind(parent)
+                    child = guard.child(parent, path.name)
+                    if child is None:
+                        guard.check()
+                        self._verify_maintenance_parent(guard, parent, path.parent, chain_key(chain, full_mode=True))
+                        with self._lock:
+                            item.update(state="absent", finished_at=utc(), current_root=None, coverage=coverage())
+                        return
+                    try:
+                        observed = os.fstat(child)
+                        parent_row = self._emit(ctx, self._row(path.parent))
+                        parent_row.update(entry_type="directory",
+                                          coverage=coverage("partial", reasons=["Project context only"]))
+                        self._publish(ctx, parent_row)
+                        row = self._emit(ctx, self._row(path, "generated", parent_row["id"]))
+                        row.update(source="project_generated", supported_operations=["purge_generated"])
+                        ctx.update(device=observed.st_dev, deadline=guard.deadline, phase_guard=guard)
+                        _, _, complete = self._walk(ctx, child, path, parent_id=parent_row["id"])
+                        guard.check()
+                        self._verify_maintenance_parent(guard, parent, path.parent, chain_key(chain, full_mode=True))
+                        cleanup_policy.check_directory_path(child, path)
+                        current = os.stat(path.name, dir_fd=parent, follow_symlinks=False)
+                        if selection_identity(observed) != selection_identity(current):
+                            raise OSError("Approved child changed during scan")
+                        selection = {key: guard.approval[key] for key in ("generation", "path", "parent", "digest")}
+                        selection.update(object_id=row["id"], identity=selection_identity(observed))
+                    finally:
+                        os.close(child)
+                finally:
+                    os.close(parent)
+                if not complete:
+                    row["supported_operations"] = []
+                    self._publish(ctx, row)
+                with self._lock:
+                    item.update(state="complete" if complete else "partial", finished_at=utc(), current_root=None,
+                                coverage=coverage("complete" if complete else "partial", ctx["entries"],
+                                                  sorted(ctx["pending"])[:32], sorted(ctx["reasons"])[:32],
+                                                  ctx["skipped"], not complete))
+                    if complete:
+                        item["_maintenance"] = selection
+        except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+            with self._lock:
+                for row in item["objects"]:
+                    row["supported_operations"] = []
+                item.update(state="cancelled" if item["_cancel"].is_set() else "failed",
+                            finished_at=utc(), current_root=None,
+                            error=str(exc)[:300], coverage=coverage("partial", ctx["entries"], reasons=[str(exc)[:300]]))
+
+    @staticmethod
+    def _verify_maintenance_parent(guard, receiver, parent_path, expected_chain):
+        # Verify the actual syscall receiver even if a caller supplied a stale or different fd.
+        guard.bind(receiver)
+        live, chain = open_chain(parent_path)
+        try:
+            if chain_key(chain, full_mode=True) != expected_chain or directory_identity(os.fstat(live)) != directory_identity(os.fstat(receiver)):
+                raise OSError("Approved parent is no longer linked by its original path")
+        finally:
+            os.close(live)
+
+    def _maintenance_volumes(self, previous=()):
+        path = Path("/System/Volumes/Data")
+        try:
+            sample = self._volume(path) if path.is_dir() else None
+        except OSError:
+            sample = None
+        if not sample or sample["mount_path"] != str(path):
+            return []
+        if previous and previous[0]["device"] == sample["device"]:
+            sample["id"] = previous[0]["id"]
+        return [sample]
 
     @staticmethod
     def _page(item,offset,limit):
@@ -269,6 +498,10 @@ class StorageService:
             ctx['item']['coverage']=coverage('partial',ctx['entries'],sorted(ctx['pending'])[:32],sorted(ctx['reasons'])[:32],ctx['skipped'],bool(ctx['pending']))
 
     def _stopped(self,ctx,path):
+        guard = ctx.get("phase_guard")
+        if guard is not None and ctx["entries"] % 128 == 0:
+            guard.check()
+            ctx["deadline"] = guard.deadline
         reason=None
         if ctx['item']['_cancel'].is_set():reason='Cancelled by user'
         elif time.monotonic()>ctx['deadline']:reason='Time budget reached'
@@ -288,12 +521,15 @@ class StorageService:
         self._publish(ctx,row)
 
     def _walk(self,ctx,fd,path,depth=0,project=False,parent_id=None):
-        row=ctx['rows'].get(str(path)) or self._emit(ctx,self._row(path,parent_id=parent_id))
-        if row is None:return 0,0,False
+        inventory = not ctx.get("single_target") or depth == 0
+        row = (ctx["rows"].get(str(path)) or self._emit(ctx, self._row(path, parent_id=parent_id))) if inventory else None
+        if inventory and row is None:return 0,0,False
         if self._stopped(ctx,path):return 0,0,False
-        row['entry_type']='directory'
-        own=os.fstat(fd);ctx['identities'][row['id']]=(own.st_dev,own.st_ino);allocated=own.st_blocks*512;apparent=own.st_size;complete=True;local=[]
-        row['volume_id']=next((v['id'] for v in self._volumes.values() if v['device']==own.st_dev),None)
+        own=os.fstat(fd);allocated=own.st_blocks*512;apparent=own.st_size;complete=True;local=[]
+        if row is not None:
+            row["entry_type"] = "directory"
+            ctx["identities"][row["id"]] = own.st_dev, own.st_ino
+            row["volume_id"] = next((v["id"] for v in self._volumes.values() if v["device"] == own.st_dev), None)
         try:
             names=set()
             # Bounded list only for classification and fair sibling order. scandir is fd-relative.
@@ -318,19 +554,22 @@ class StorageService:
                         ctx['skipped']+=1;complete=False;local.append('Mount boundary skipped');continue
                     key=(before.st_dev,before.st_ino)
                     if stat.S_ISDIR(before.st_mode):
-                        childrow=ctx['rows'].get(str(childpath)) or self._emit(ctx,self._row(childpath,parent_id=row['id']))
-                        if childrow and project and name in GENERATED:childrow.update(kind='generated',source='project_generated',supported_operations=['trash_generated','purge_generated'])
+                        if not ctx.get("single_target"):
+                            childrow = ctx["rows"].get(str(childpath)) or self._emit(ctx, self._row(childpath, parent_id=row["id"]))
+                            if childrow and project and name in GENERATED:
+                                childrow.update(kind="generated", source="project_generated",
+                                                supported_operations=["trash_generated", "purge_generated"])
                         if depth>=MAX_DEPTH:
                             complete=False;ctx['pending'].add(str(childpath));local.append('Depth limit reached');continue
                         child=os.open(name,FLAGS,dir_fd=fd)
                         try:
                             after=os.fstat(child)
                             if (after.st_dev,after.st_ino)!=(before.st_dev,before.st_ino):raise OSError('Directory identity changed')
-                            a,b,ok=self._walk(ctx,child,childpath,depth+1,project and name not in GENERATED,row['id'])
+                            a,b,ok=self._walk(ctx,child,childpath,depth+1,project and name not in GENERATED,row["id"] if row else None)
                         finally:os.close(child)
                         allocated+=a;apparent+=b;complete=complete and ok
                     else:
-                        self._file_row(ctx,childpath,before,row['id'])
+                        if not ctx.get("single_target"):self._file_row(ctx,childpath,before,row["id"])
                         if key not in ctx['seen']:
                             allocated+=before.st_blocks*512;apparent+=before.st_size;ctx['seen'].add(key)
                         if stat.S_ISLNK(before.st_mode):
@@ -340,11 +579,16 @@ class StorageService:
         except OSError as exc:complete=False;local.append(str(exc)[:200])
         if any(value>2**63-1 for value in (allocated,apparent)):
             allocated=apparent=None;complete=False;local.append('Accounting overflow')
-        row.update(allocated_bytes=allocated,apparent_bytes=apparent,measured_at=utc(),coverage=coverage('complete' if complete else 'partial',ctx['entries'],reasons=list(dict.fromkeys(local))[:32]))
         if not complete:
-            ctx['reasons'].add('Incomplete folder scopes');ctx['pending'].add(str(path))
-            if row['kind']=='generated':row['supported_operations']=[]
-        self._publish(ctx,row)
+            ctx["reasons"].add("Incomplete folder scopes")
+            ctx["pending"].add(str(path))
+        if row is not None:
+            row.update(allocated_bytes=allocated, apparent_bytes=apparent, measured_at=utc(),
+                       coverage=coverage("complete" if complete else "partial", ctx["entries"],
+                                         reasons=list(dict.fromkeys(local))[:32]))
+            if not complete and row["kind"] == "generated":
+                row["supported_operations"] = []
+            self._publish(ctx, row)
         return allocated or 0,apparent or 0,complete
 
     def _discover(self,ctx,fd,path,depth=0,parent_id=None):
@@ -543,8 +787,11 @@ class StorageService:
         """Single strict transport boundary. Paths are route names, never filesystem targets."""
         import urllib.parse
         if len(query)>2048:raise StorageError(400,'Query too large')
-        try:values=urllib.parse.parse_qs(query,strict_parsing=True,keep_blank_values=True,max_num_fields=3,errors='strict')
-        except (ValueError,UnicodeError):raise StorageError(400,'Invalid query')
+        try:
+            values = urllib.parse.parse_qs(query, strict_parsing=True, keep_blank_values=True,
+                                          max_num_fields=3, errors="strict") if query else {}
+        except (ValueError, UnicodeError):
+            raise StorageError(400, "Invalid query")
         if any(len(v)!=1 for v in values.values()):raise StorageError(400,'Duplicate query field')
         def fields(expected):
             if not isinstance(body,dict) or set(body)!=set(expected):raise StorageError(400,'Invalid JSON fields')
@@ -560,6 +807,9 @@ class StorageService:
                 answer.append(int(value))
             self._pagination(*answer);return answer
         if method=='GET':
+            if path == "/api/storage/maintenance/capabilities":
+                if values:raise StorageError(400, "Unexpected query")
+                return 200, {"maintenance_contract": 1}
             if path=='/api/storage/volumes':
                 if values:raise StorageError(400,'Unexpected query')
                 return 200,self.volumes()
@@ -569,10 +819,15 @@ class StorageService:
                 return 200,self.scan(text(values['id'][0]),offset,limit)
             if path=='/api/storage/trash':return 200,self.trash_receipts(*page(('offset','limit')))
             if path=='/api/storage/operation':
-                if set(values)!={'id'}:raise StorageError(400,'Invalid operation query')
-                return 200,self.operation(text(values['id'][0]))
+                if set(values) == {"plan_id"}:
+                    return 200, self._recovery.operation_by_plan(text(values["plan_id"][0]))
+                if set(values) != {"id"}:raise StorageError(400, "Invalid operation query")
+                return 200, self.operation(text(values["id"][0]))
         elif method=='POST':
             if values:raise StorageError(400,'Unexpected query')
+            if path == "/api/storage/maintenance/scan":
+                fields(())
+                return 202, self.start_maintenance_scan()
             if path=='/api/storage/scans':
                 fields(('root_ids','categories'))
                 roots=body['root_ids']
@@ -609,6 +864,14 @@ def identity(info):
     return dict(device=info.st_dev,inode=info.st_ino,mode=stat.S_IFMT(info.st_mode),permissions=stat.S_IMODE(info.st_mode),flags=getattr(info,'st_flags',0),uid=info.st_uid,nlink=info.st_nlink,size=info.st_size,blocks=info.st_blocks,mtime=info.st_mtime_ns,ctime=info.st_ctime_ns)
 
 
+def directory_identity(info):
+    return info.st_dev, info.st_ino, info.st_mode, info.st_uid
+
+
+def selection_identity(info):
+    return [*directory_identity(info), info.st_ctime_ns]
+
+
 def open_chain(path):
     parts=Path(path).parts
     if not parts or parts[0]!='/' or any(x in ('.','..') for x in parts):raise OSError('Noncanonical absolute path')
@@ -625,18 +888,26 @@ def open_chain(path):
     except BaseException:os.close(fd);raise
 
 
-def tree_measure(parent,name,device,limit=MAX_ENTRIES,manifest=None,approved=None,manifest_budget=None):
-    seen=set();count=0;deadline=time.monotonic()+MAX_SECONDS;fingerprint=hashlib.sha256()
+def tree_measure(parent, name, device, limit=MAX_ENTRIES, manifest=None, approved=None,
+                 manifest_budget=None, *, deadline=None, guard=None, root_identity=None):
+    seen = set()
+    count = 0
+    deadline = min(deadline, time.monotonic() + MAX_SECONDS) if deadline is not None else time.monotonic() + MAX_SECONDS
+    fingerprint = hashlib.sha256()
     def walk(fd,name,depth,relative):
         nonlocal count
         count+=1
         if count>limit or depth>MAX_DEPTH or time.monotonic()>deadline:raise OSError('Recovery measurement incomplete')
+        if guard is not None and (count - 1) % 128 == 0:
+            guard.check()
         before=os.stat(name,dir_fd=fd,follow_symlinks=False)
         if before.st_dev!=device or before.st_uid!=os.geteuid():raise OSError('Mount boundary or foreign-owned generated content')
-        if depth and (name=='.git' or name.startswith('.env') or name in {'.npmrc','.yarnrc','.yarnrc.yml','.pypirc','.netrc','.ssh','.aws','.gnupg'}):raise OSError('Protected repository or credential content inside generated target')
+        if depth and protected_generated_name(name):raise OSError('Protected repository or credential content inside generated target')
         if stat.S_ISLNK(before.st_mode) and depth==0:raise OSError('Selected generated root is a symlink')
         if not (stat.S_ISDIR(before.st_mode) or stat.S_ISREG(before.st_mode) or stat.S_ISLNK(before.st_mode)):raise OSError('Unsupported generated entry type')
         observed=identity(before)
+        if depth == 0 and root_identity is not None and observed != root_identity:
+            raise OSError("Approved generated child changed before measurement")
         if approved is not None and approved.get(relative)!=observed:raise OSError('Unapproved or changed descendant preserved: '+relative)
         if manifest is not None:
             cost=sys.getsizeof(relative)+sys.getsizeof(observed)+sum(sys.getsizeof(value) for value in observed.values())+96
@@ -664,16 +935,20 @@ def tree_measure(parent,name,device,limit=MAX_ENTRIES,manifest=None,approved=Non
 
 
 def protected_generated_name(name):
+    name = name.casefold()
     return name=='.git' or name.startswith('.env') or name in {'.npmrc','.yarnrc','.yarnrc.yml','.pypirc','.netrc','.ssh','.aws','.gnupg'}
 
 
-def purge_entry(parent,name,expected,device,depth=0,budget=None,manifest=None,relative='',own_links=None):
+def purge_entry(parent,name,expected,device,depth=0,budget=None,manifest=None,relative='',own_links=None, *, before_effect=None):
     if budget is None:budget=[0,time.monotonic()+MAX_SECONDS]
     if own_links is None:own_links={}
     if manifest is None:
         manifest={};tree_measure(parent,name,device,manifest=manifest,manifest_budget=[MAX_APPROVAL_ENTRIES,MAX_APPROVAL_BYTES])
     budget[0]+=1
-    if depth>MAX_DEPTH or budget[0]>MAX_ENTRIES or time.monotonic()>budget[1]:raise OSError('Purge budget exhausted; partial outcome')
+    if depth > MAX_DEPTH or budget[0] > MAX_ENTRIES:
+        raise OSError("Purge budget exhausted; partial outcome")
+    if time.monotonic() >= budget[1]:
+        raise OSError("Purge deadline reached; partial outcome")
     if depth and protected_generated_name(name):raise OSError('Protected descendant preserved: '+relative)
     approved=manifest.get(relative)
     if approved is None:raise OSError('New unapproved descendant preserved: '+relative)
@@ -689,7 +964,8 @@ def purge_entry(parent,name,expected,device,depth=0,budget=None,manifest=None,re
             with os.scandir(fd) as entries:
                 for entry in entries:
                     child=relative+'/'+entry.name if relative else entry.name
-                    purge_entry(fd,entry.name,manifest.get(child),device,depth+1,budget,manifest,child,own_links)
+                    purge_entry(fd,entry.name,manifest.get(child),device,depth+1,budget,manifest,child,own_links,before_effect=before_effect)
+            if before_effect is not None:before_effect(parent, relative, fd)
             current=identity(os.stat(name,dir_fd=parent,follow_symlinks=False))
             if any(current[field]!=approved[field] for field in ('device','inode','mode','permissions','uid','flags')):raise OSError('Purge directory replaced')
             os.rmdir(name,dir_fd=parent)
@@ -700,6 +976,7 @@ def purge_entry(parent,name,expected,device,depth=0,budget=None,manifest=None,re
             if stat.S_ISREG(before.st_mode) and before.st_nlink>1:
                 held=os.open(name,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0),dir_fd=parent)
                 if identity(os.fstat(held))!=adjusted:raise OSError('Hardlink changed before unlink')
+            if before_effect is not None:before_effect(parent, relative)
             if identity(os.stat(name,dir_fd=parent,follow_symlinks=False))!=adjusted:raise OSError('Purge entry replaced')
             os.unlink(name,dir_fd=parent)
             if held is not None:
@@ -820,26 +1097,39 @@ class LibprocReader:
         return path,device,inode
 
 
-def activity_snapshot(reader=None):
+def activity_snapshot(reader=None, *, deadline=None):
     result=dict(started_at=utc(),finished_at=None,enumeration='failed',scope='all-current-effective-uid-processes',effective_uid=os.geteuid(),processes=[],collector_children=[],reasons=[])
     try:
         reader=reader or LibprocReader();before=reader.enumerate();identities={}
-        for pid in before:identities[pid]=reader.bsd(pid)
         for pid in before:
+            check_deadline(deadline)
+            identities[pid]=reader.bsd(pid)
+        for pid in before:
+            check_deadline(deadline)
             uid,start=identities[pid];path,device,inode=reader.cwd(pid)
             if reader.bsd(pid)!=(uid,start):
                 result['enumeration']='changed';raise OSError('Process identity changed around cwd observation')
             result['processes'].append(dict(pid=pid,uid=uid,start=start,executable=None,cwd=path,cwd_device=device,cwd_inode=inode,status='resolved',method='libproc-identity',reason=None))
-        after=reader.enumerate();afteridentities={pid:reader.bsd(pid) for pid in after}
+        after=reader.enumerate();afteridentities={}
+        for pid in after:
+            check_deadline(deadline)
+            afteridentities[pid]=reader.bsd(pid)
         if identities!=afteridentities:result['enumeration']='changed';raise OSError('Process membership or start identity changed')
         result['enumeration']='complete'
     except (OSError,ValueError,OverflowError,struct.error) as exc:result['reasons'].append(str(exc)[:400])
     result['finished_at']=utc();return result
 
 
-def activity_evidence(provider,path):
+def check_deadline(deadline):
+    if deadline is not None and time.monotonic() >= deadline:
+        raise OSError("Maintenance deadline reached")
+
+
+def activity_evidence(provider,path, *, deadline=None):
     for _ in range(3):
-        snapshot=provider()
+        check_deadline(deadline)
+        snapshot = provider(deadline=deadline) if deadline is not None and provider is activity_snapshot else provider()
+        check_deadline(deadline)
         if isinstance(snapshot,dict) and snapshot.get('enumeration')=='complete':break
     values=[]
     if not isinstance(snapshot,dict) or snapshot.get('enumeration')!='complete' or snapshot.get('scope')!='all-current-effective-uid-processes' or snapshot.get('effective_uid')!=os.geteuid() or snapshot.get('reasons'):raise OSError('Complete current-user process activity unavailable')
@@ -861,6 +1151,7 @@ def activity_evidence(provider,path):
     finally:
         if targetfd is not None:os.close(targetfd)
     for process in processes:
+        check_deadline(deadline)
         if not isinstance(process,dict) or process.get('status')!='resolved' or process.get('uid')!=os.geteuid() or type(process.get('pid')) is not int or process['pid'] in ids or not process.get('start'):raise OSError('Unresolved process identity')
         ids.add(process['pid']);cwd=process.get('cwd')
         if not isinstance(cwd,str) or not cwd.startswith('/') or type(process.get('cwd_device')) is not int or type(process.get('cwd_inode')) is not int:raise OSError('Unknown process cwd')
@@ -899,60 +1190,351 @@ def closed_simulator_file(path):
     except subprocess.TimeoutExpired:
         child.terminate();child.communicate();raise OSError('Exact-file handle inspection timed out')
 
-def chain_key(chain):return [{key:item[key] for key in ('device','inode','mode','uid')} for item in chain]
+def chain_key(chain, *, full_mode=False):
+    fields = ("device", "inode", "mode", "uid")
+    if full_mode:
+        return [{key: item[key] for key in (*fields, "permissions")} for item in chain]
+    return [{key: item[key] for key in fields} for item in chain]
+
 
 def same_object(a,b):return all(a[k]==b[k] for k in ('device','inode','mode','permissions','flags','uid','nlink','size','blocks','mtime'))
 
+def _journal_bytes(document):
+    return json.dumps(document, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode()
+
+
+def _unique_journal_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate recovery journal key")
+    return obj
+
+
+def _invalid_journal_number(value):
+    raise ValueError("Invalid recovery journal number")
+
+
+def _valid_public_id(value):
+    return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,128}", value) is not None
+
+
 class Recovery:
     def __init__(self,service):
-        self.service=service;self.plans={};self.operations={};self.corrupt=None;self._manifests={};self._accept_lock=threading.Lock();self._planning_lock=threading.Lock();self._load()
+        self.service=service;self.plans={};self.operations={};self.corrupt=None;self._manifests={};self._accept_lock=threading.Lock();self._planning_lock=threading.Lock()
+        self._maintenance_public = {}
+        self._load()
+
+    def _read_journal(self):
+        try:
+            parent, _ = open_chain(self.service.state_dir)
+        except FileNotFoundError:
+            return None
+        try:
+            try:
+                child = os.open("recovery.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+            except FileNotFoundError:
+                return None
+            with os.fdopen(child, "rb") as handle:
+                info = os.fstat(child)
+                if (info.st_uid != os.geteuid() or not stat.S_ISREG(info.st_mode)
+                        or stat.S_IMODE(info.st_mode) != 0o600 or info.st_nlink != 1 or info.st_size > 1048576):
+                    raise OSError("Unsafe recovery journal")
+                raw = handle.read(1048577)
+                after = os.fstat(child)
+                stable = ("st_dev", "st_ino", "st_uid", "st_mode", "st_nlink",
+                          "st_size", "st_mtime_ns", "st_ctime_ns")
+                if len(raw) != info.st_size or any(getattr(info, key) != getattr(after, key) for key in stable):
+                    raise OSError("Recovery journal changed while reading")
+        finally:
+            os.close(parent)
+        value = json.loads(raw, object_pairs_hook=_unique_journal_fields, parse_constant=_invalid_journal_number)
+        if not isinstance(value, dict):
+            raise ValueError("Malformed recovery journal")
+        return value
+
     def _load(self):
         try:
-            fd,unused=open_chain(self.service.state_dir)
-            try:
-                child=os.open('recovery.json',os.O_RDONLY|getattr(os,'O_NOFOLLOW',0),dir_fd=fd)
+            document = self._read_journal()
+            if document is None:
+                return
+            version = document.get("version")
+            if type(version) is not int:
+                raise ValueError("Invalid recovery journal version")
+            if version == 2 and set(document) == {"version", "operations", "digest"}:
+                payload = {key: document[key] for key in ("version", "operations")}
+                if document["digest"] != hashlib.sha256(_journal_bytes(payload)).hexdigest():
+                    raise ValueError("Recovery journal checksum mismatch")
+            elif version != 1 or set(document) != {"version", "operations"}:
+                raise ValueError("Malformed recovery journal envelope")
+
+            operations = document["operations"]
+            if not isinstance(operations, dict) or len(operations) > 100:
+                raise ValueError("Malformed recovery journal operations")
+            plans = set()
+            for ident, operation in operations.items():
+                self._validate_journal_operation(ident, operation, version, plans)
+
+            self.operations = operations
+            reconciled = False
+            for operation in operations.values():
+                if operation["_kind"] == "scheduled":
+                    changed = self._reconcile_maintenance(operation)
+                    reconciled = reconciled or changed
+                else:
+                    self._reconcile_manual(operation)
+            if reconciled:
+                self._persist()
+                if self.corrupt:
+                    raise OSError(self.corrupt)
+            for ident, operation in operations.items():
+                if operation["_kind"] == "scheduled":
+                    self._maintenance_public[ident] = self._public(operation)
+        except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError, RecursionError) as exc:
+            self.operations = {}
+            self._maintenance_public.clear()
+            self.corrupt = "Recovery journal unavailable or inconsistent: " + str(exc)[:300]
+
+    def _validate_journal_operation(self, ident, operation, version, plans):
+        if not isinstance(operation, dict):
+            raise ValueError("Invalid operation journal")
+        common = {"operation_id", "state", "results", "volumes_before", "volumes_after",
+                  "_plan", "_digest", "_action", "_created", "_cancel", "_targets"}
+        action = operation.get("_action")
+        targets = operation.get("_targets")
+        plan_id = operation.get("_plan")
+        if (not common <= operation.keys() or not _valid_public_id(ident) or operation["operation_id"] != ident
+                or action not in ("trash_generated", "remove_worktree", "purge_receipts", "purge_generated")
+                or operation["state"] not in ("queued", "running", "complete", "partial", "failed", "cancelled")
+                or type(operation["_cancel"]) is not bool
+                or any(not isinstance(operation[key], list) for key in ("results", "volumes_before", "volumes_after"))
+                or not isinstance(operation["_created"], str)
+                or not isinstance(operation["_digest"], str) or not re.fullmatch("[a-f0-9]{64}", operation["_digest"])
+                or not isinstance(targets, list) or not 1 <= len(targets) <= 32):
+            raise ValueError("Invalid operation journal")
+        if not _valid_public_id(plan_id) or plan_id in plans:
+            raise ValueError("Missing or duplicate recovery plan identity")
+        plans.add(plan_id)
+
+        # Version 1 predates scheduled cleanup. Accept only its manual writer's record shape.
+        kind = "manual" if version == 1 else operation.get("_kind")
+        if kind not in ("manual", "scheduled"):
+            raise ValueError("Invalid recovery operation kind")
+        allowed = common | ({"_kind"} if version == 2 else set())
+        if action == "purge_generated":
+            allowed.add("_approval")
+        if kind == "scheduled":
+            allowed.update(("plan_id", "_maintenance", "effect_status"))
+        else:
+            allowed.add("error")
+        if operation.keys() - allowed:
+            raise ValueError("Unexpected recovery fields for operation kind")
+
+        for target in targets:
+            self._validate_journal_target(target, kind)
+        if action == "purge_generated":
+            self._validate_irreversible_approval(operation)
+        if version == 1:
+            operation["_kind"] = "manual"
+        if kind == "scheduled":
+            self._validate_maintenance(operation)
+
+    @staticmethod
+    def _validate_journal_target(target, kind):
+        if not isinstance(target, dict) or not {"object_id", "path", "checkpoint", "reason"} <= target.keys():
+            raise ValueError("Invalid target journal")
+        evidence, row = target.get("evidence"), target.get("row")
+        native = target.get("native_result", {})
+        path = target["path"]
+        if (not isinstance(evidence, dict) or not isinstance(row, dict) or not isinstance(native, dict)
+                or not isinstance(path, str) or row.get("path") != path or evidence.get("path") != path
+                or not isinstance(evidence.get("identity"), dict)
+                or not _valid_public_id(target["object_id"]) or row.get("id") != target["object_id"]
+                or target["checkpoint"] not in ("planned", "stage_intent", "staged_verified", "trash_intent",
+                                                "trash_done", "purge_intent", "purge_done", "git_remove_intent",
+                                                "git_remove_done", "failed", "partial", "unknown")):
+            raise ValueError("Invalid target journal")
+        for recorded in (path, target.get("staged_path"), native.get("resulting_path")):
+            if recorded is not None and (not isinstance(recorded, str) or not recorded.startswith("/")
+                                         or len(recorded) > 4096 or "\0" in recorded):
+                raise ValueError("Invalid recorded path")
+        if "receipt" in target:
+            receipt = target["receipt"]
+            if (not isinstance(receipt, dict) or not isinstance(receipt.get("identity"), dict)
+                    or not _valid_public_id(receipt.get("receipt_id"))
+                    or not isinstance(receipt.get("actual_trash_path"), str)
+                    or not receipt["actual_trash_path"].startswith("/") or len(receipt["actual_trash_path"]) > 4096
+                    or "\0" in receipt["actual_trash_path"] or "chain" not in receipt
+                    or receipt.get("status") not in ("ready", "unavailable", "purged", "unknown")):
+                raise ValueError("Invalid receipt journal")
+        if kind == "manual":
+            fields = {"object_id", "path", "row", "evidence", "checkpoint", "reason", "approval",
+                      "execution_activity", "staged_path", "parent_identity", "stage_identity", "staged_identity",
+                      "native_result", "receipt"}
+            chain = evidence.get("chain")
+            chain_fields = {"device", "inode", "uid", "mode"}
+            manual_operations = {
+                ("generated", "device_simulator_log"): ([], ["trash_generated", "purge_generated"]),
+                ("generated", "project_generated"): ([], ["trash_generated", "purge_generated"]),
+                ("worktree", "git_registry"): ([], ["remove_worktree"]),
+                ("generated", "recursos_receipt"): (["purge_receipts"],),
+            }
+            classification = (row.get("kind"), row.get("source"))
+            if (target.keys() - fields or not isinstance(chain, list) or len(chain) != len(Path(path).parent.parts)
+                    or any(not isinstance(item, dict) or set(item) != chain_fields
+                           or any(type(value) is not int or value < 0 for value in item.values()) for item in chain)
+                    or row.get("supported_operations") not in manual_operations.get(classification, ())):
+                raise ValueError("Invalid manual recovery evidence")
+
+    def _reconcile_manual(self, operation):
+        if operation["state"] in ("complete", "partial", "failed", "cancelled"):
+            return
+        for target in operation["_targets"]:
+            state = target["checkpoint"]
+            if state == "planned":
+                target.update(checkpoint="failed", reason="Cancelled at restart before mutation")
+            elif state in ("stage_intent", "staged_verified"):
+                reconcile_staging(target)
+            elif state == "purge_intent":
                 try:
-                    info=os.fstat(child)
-                    if info.st_uid!=os.geteuid() or not stat.S_ISREG(info.st_mode) or info.st_size>1048576:raise OSError('Unsafe recovery journal')
-                    value=json.loads(os.read(child,1048577))
-                finally:os.close(child)
-            finally:os.close(fd)
-            if set(value)!={'version','operations'} or value['version']!=1 or not isinstance(value['operations'],dict) or len(value['operations'])>100:raise ValueError('Malformed recovery journal')
-            self.operations=value['operations']
-            for key,operation in self.operations.items():
-                if not isinstance(operation,dict) or operation.get('operation_id')!=key or not isinstance(operation.get('_targets'),list) or not 1<=len(operation['_targets'])<=32 or not isinstance(operation.get('_digest'),str) or not re.fullmatch('[a-f0-9]{64}',operation['_digest']) or operation.get('_action') not in ('trash_generated','remove_worktree','purge_receipts','purge_generated') or operation.get('state') not in ('queued','running','complete','partial','failed','cancelled'):raise ValueError('Invalid operation journal')
-                for target in operation['_targets']:
-                    if not isinstance(target,dict) or not isinstance(target.get('evidence'),dict) or not isinstance(target.get('row'),dict) or target.get('checkpoint') not in ('planned','stage_intent','staged_verified','trash_intent','trash_done','purge_intent','purge_done','git_remove_intent','git_remove_done','failed','partial','unknown'):raise ValueError('Invalid target journal')
-                    if not isinstance(target.get('native_result',{}),dict):raise ValueError('Invalid native result journal')
-                    for path in (target.get('path'),target.get('staged_path'),target.get('native_result',{}).get('resulting_path')):
-                        if path is not None and (not isinstance(path,str) or not path.startswith('/') or len(path)>4096 or '\0' in path):raise ValueError('Invalid recorded path')
-                    if target.get('receipt'):
-                        receipt=target['receipt']
-                        if not isinstance(receipt,dict) or not isinstance(receipt.get('identity'),dict) or not isinstance(receipt.get('actual_trash_path'),str) or not receipt['actual_trash_path'].startswith('/') or len(receipt['actual_trash_path'])>4096 or receipt.get('status') not in ('ready','unavailable','purged','unknown'):raise ValueError('Invalid receipt journal')
-                if operation['state'] not in ('complete','partial','failed','cancelled'):
-                    for target in operation['_targets']:
-                        state=target.get('checkpoint')
-                        if state=='planned':target.update(checkpoint='failed',reason='Cancelled at restart before mutation')
-                        elif state in ('stage_intent','staged_verified'):
-                            reconcile_staging(target)
-                        elif state=='purge_intent':
-                            try:
-                                parent,currentchain=open_chain(Path(target['path']).parent)
-                                try:
-                                    if chain_key(currentchain)!=target['evidence']['chain']:raise OSError('Receipt parent changed')
-                                    try:current=identity(os.stat(Path(target['path']).name,dir_fd=parent,follow_symlinks=False))
-                                    except FileNotFoundError:current=None
-                                finally:os.close(parent)
-                                if current is None:target.update(checkpoint='purge_done',reason=None)
-                                elif chain_key([current])==chain_key([target['evidence']['identity']]):target.update(checkpoint='partial',reason='Interrupted purge; existing root requires a fresh review')
-                                else:raise OSError('Receipt root was replaced')
-                            except OSError:target.update(checkpoint='unknown',reason='Receipt path cannot be reconciled')
-                        elif state=='git_remove_intent':reconcile_git(target,self.service._command_runner)
-                        elif state not in ('trash_done','purge_done','git_remove_done','failed','partial','unknown'):target.update(checkpoint='unknown',reason='Interrupted external effect; no automatic retry')
-                    operation['state']='partial';self._results(operation)
-        except FileNotFoundError:pass
-        except (OSError,ValueError,TypeError,KeyError) as exc:
-            self.operations={};self.corrupt='Recovery journal unavailable or inconsistent: '+str(exc)[:300]
+                    parent, currentchain = open_chain(Path(target["path"]).parent)
+                    try:
+                        if chain_key(currentchain) != target["evidence"]["chain"]:
+                            raise OSError("Receipt parent changed")
+                        try:
+                            current = identity(os.stat(Path(target["path"]).name, dir_fd=parent, follow_symlinks=False))
+                        except FileNotFoundError:
+                            current = None
+                    finally:
+                        os.close(parent)
+                    if current is None:
+                        target.update(checkpoint="purge_done", reason=None)
+                    elif chain_key([current]) == chain_key([target["evidence"]["identity"]]):
+                        target.update(checkpoint="partial", reason="Interrupted purge; existing root requires a fresh review")
+                    else:
+                        raise OSError("Receipt root was replaced")
+                except OSError:
+                    target.update(checkpoint="unknown", reason="Receipt path cannot be reconciled")
+            elif state == "git_remove_intent":
+                reconcile_git(target, self.service._command_runner)
+            elif state not in ("trash_done", "purge_done", "git_remove_done", "failed", "partial", "unknown"):
+                target.update(checkpoint="unknown", reason="Interrupted external effect; no automatic retry")
+        operation["state"] = "partial"
+        self._results(operation)
+
+    def _validate_maintenance(self, operation):
+        selection = operation["_maintenance"]
+        target = operation["_targets"][0]
+        evidence = target["evidence"]
+        row = target["row"]
+        expected_fields = {"generation", "path", "parent", "digest", "object_id", "identity"}
+        target_fields = {"object_id", "path", "row", "evidence", "checkpoint", "reason", "approval"}
+        if (not isinstance(selection, dict) or set(selection) != expected_fields
+                or operation["_action"] != "purge_generated" or len(operation["_targets"]) != 1
+                or not _valid_public_id(selection["generation"]) or not _valid_public_id(selection["object_id"])
+                or not isinstance(selection["digest"], str) or not re.fullmatch("[a-f0-9]{64}", selection["digest"])
+                or operation.get("plan_id") != operation["_plan"]
+                or target.get("object_id") != selection["object_id"] or target.get("path") != selection["path"]
+                or row.get("id") != selection["object_id"] or row.get("path") != selection["path"]
+                or row.get("kind") != "generated" or row.get("source") != "project_generated"
+                or row.get("entry_type") != "directory" or evidence.get("path") != selection["path"]
+                or row.get("supported_operations") != ["purge_generated"]
+                or not target_fields <= target.keys()
+                or target.keys() - target_fields - {"execution_activity"}):
+            raise ValueError("Invalid scheduled operation journal")
+        path = Path(selection["path"])
+        if (path.anchor != "/" or str(path) != selection["path"] or ".." in path.parts
+                or path.name not in GENERATED or any(ord(character) < 32 for character in selection["path"])):
+            raise ValueError("Invalid scheduled target path")
+
+        checked = evidence["identity"]
+        chain = evidence["chain"]
+        chain_fields = {"device", "inode", "uid", "mode", "permissions"}
+        if (not isinstance(chain, list) or len(chain) != len(path.parent.parts)
+                or any(not isinstance(item, dict) or set(item) != chain_fields
+                       or any(type(value) is not int or value < 0 for value in item.values())
+                       or item["mode"] != stat.S_IFDIR for item in chain)):
+            raise ValueError("Invalid scheduled parent chain")
+        parent = chain[-1]
+        tree_digest = evidence.get("tree_digest")
+        if (not isinstance(selection["identity"], list)
+                or any(type(value) is not int for value in selection["identity"])
+                or not isinstance(selection["parent"], dict)
+                or any(type(value) is not int or value < 0 for value in selection["parent"].values())
+                or any(type(checked[key]) is not int for key in (*chain_fields, "ctime"))
+                or checked["mode"] != stat.S_IFDIR or checked["uid"] != parent["uid"]
+                or checked["device"] != parent["device"]
+                or selection["identity"] != [checked["device"], checked["inode"],
+                                      checked["mode"] | checked["permissions"], checked["uid"], checked["ctime"]]
+                or selection["parent"] != {key: parent[key] for key in ("device", "inode", "uid")}
+                or not isinstance(tree_digest, str) or not re.fullmatch("[a-f0-9]{64}", tree_digest)
+                or any(type(evidence.get(key)) is not int or evidence[key] < 0
+                       for key in ("allocated_bytes", "apparent_bytes"))):
+            raise ValueError("Scheduled journal evidence disagrees with the selected target")
+        self._validate_maintenance_checkpoint(operation, target)
+
+    @staticmethod
+    def _validate_irreversible_approval(operation):
+        approval = operation["_approval"]
+        stamp = approval["approved_at"]
+        if not isinstance(stamp, str) or not stamp.endswith("Z"):
+            raise ValueError("Invalid recovery approval timestamp")
+        parsed = datetime.datetime.fromisoformat(stamp[:-1] + "+00:00")
+        if parsed.isoformat().replace("+00:00", "Z") != stamp:
+            raise ValueError("Invalid recovery approval timestamp")
+        agreed = dict(irreversible_acknowledged=True, confirmation=PURGE_GENERATED_CONFIRMATION, approved_at=stamp)
+        selected = []
+        for target in operation["_targets"]:
+            target_approval = target["approval"]
+            entry = {key: target[key] for key in ("object_id", "path")}
+            selected.append(entry)
+            if target_approval["irreversible_acknowledged"] is not True or target_approval != dict(agreed, **entry):
+                raise ValueError("Invalid irreversible target approval")
+        if approval["irreversible_acknowledged"] is not True or approval != dict(agreed, selected=selected):
+            raise ValueError("Invalid irreversible operation approval")
+
+    def _validate_maintenance_checkpoint(self, operation, target):
+        state = operation["state"]
+        checkpoint = target["checkpoint"]
+        reason = target["reason"]
+        allowed = {
+            "queued": {"planned"},
+            "running": {"planned", "failed", "purge_intent", "purge_done", "unknown"},
+            "complete": {"purge_done"},
+            "partial": {"unknown"},
+            "failed": {"failed"},
+            "cancelled": {"planned", "failed"},
+        }
+        if checkpoint not in allowed[state]:
+            raise ValueError("Invalid scheduled state and checkpoint combination")
+        if checkpoint in {"failed", "unknown"} or (state == "cancelled" and checkpoint == "planned"):
+            if not isinstance(reason, str) or not reason:
+                raise ValueError("A scheduled outcome requires a reason")
+        elif reason is not None:
+            raise ValueError("Unexpected reason for scheduled checkpoint")
+        snapshot = dict(operation)
+        if state in ("queued", "running"):
+            self._results(snapshot)
+            expected = [] if checkpoint == "planned" else snapshot["results"]
+            if "effect_status" in operation or _journal_bytes(operation["results"]) != _journal_bytes(expected):
+                raise ValueError("Scheduled in-flight result disagrees with its checkpoint")
+        else:
+            self._finish_maintenance(snapshot)
+            if (operation.get("effect_status") != snapshot["effect_status"] or state != snapshot["state"]
+                    or _journal_bytes(operation["results"]) != _journal_bytes(snapshot["results"])):
+                raise ValueError("Scheduled terminal result disagrees with its checkpoint")
+
+    def _reconcile_maintenance(self, operation):
+        if operation["state"] not in ("queued", "running"):
+            return False
+        target = operation["_targets"][0]
+        if target["checkpoint"] == "planned":
+            operation["_cancel"] = False
+            target.update(checkpoint="failed", reason="Interrupted before the first effect")
+        elif target["checkpoint"] == "purge_intent":
+            target.update(checkpoint="unknown", reason="Interrupted after durable purge intent")
+        self._finish_maintenance(operation)
+        return True
+
     def _persist(self,reserve=False):
         if self.corrupt:raise OSError(self.corrupt)
         self._last_replaced=False
@@ -962,7 +1544,9 @@ class Recovery:
             info=os.fstat(parent)
             if info.st_uid!=os.geteuid():raise OSError('Recovery state directory owner mismatch')
             os.fchmod(parent,0o700)
-            data=json.dumps(dict(version=1,operations=self.operations),separators=(',',':'),ensure_ascii=True).encode()
+            # _cancel can change during manual acceptance, so hash and write the same snapshot.
+            payload = dict(version=2, operations=copy.deepcopy(self.operations))
+            data = _journal_bytes(dict(payload, digest=hashlib.sha256(_journal_bytes(payload)).hexdigest()))
             if len(data)>1048576:raise OSError('Recovery journal budget exceeded')
             try:reservefd=os.open('.recovery-reserve',os.O_RDWR|getattr(os,'O_NOFOLLOW',0),dir_fd=parent)
             except FileNotFoundError:
@@ -999,13 +1583,32 @@ class Recovery:
                         if (current.st_dev,current.st_ino)==(unfinished.st_dev,unfinished.st_ino):os.unlink('.recovery-reserve',dir_fd=parent)
                     except FileNotFoundError:pass
             os.close(parent)
-    def _fresh(self,row,operation,manifest=None,approved=None,manifest_budget=None):
-        path=row['path'];parent,chain=open_chain(Path(path).parent)
+    def _fresh(self, row, operation, manifest=None, approved=None, manifest_budget=None, *,
+               guard=None, selection=None):
+        path = row["path"]
+        candidate = Path(path)
+        child = None
+        if guard is not None:
+            guard.check()
+            if not guard.matches(selection) or path != selection["path"]:
+                raise cleanup_policy.PolicyError("disabled")
+        parent, chain = open_chain(candidate.parent)
         try:
-            info=os.stat(Path(path).name,dir_fd=parent,follow_symlinks=False)
+            if guard is None:
+                info = os.stat(candidate.name, dir_fd=parent, follow_symlinks=False)
+            else:
+                guard.bind(parent)
+                child = guard.child(parent, candidate.name)
+                if child is None:
+                    raise OSError("Approved child is absent; create a new scan")
+                info = os.fstat(child)
+                if selection_identity(info) != selection["identity"]:
+                    raise OSError("Approved child changed since scan; create a new scan")
+            deadline = guard.deadline if guard is not None else None
             if info.st_uid!=os.geteuid() or stat.S_ISLNK(info.st_mode):raise OSError('Selected object is not current-user owned or is a symlink')
             if path in ('/',str(Path.home())) or info.st_dev!=os.fstat(parent).st_dev:raise OSError('Protected root or mount')
-            result=dict(path=path,identity=identity(info),chain=chain_key(chain),activity=activity_evidence(self.service._process_provider,path))
+            result = dict(path=path, identity=identity(info), chain=chain_key(chain, full_mode=guard is not None),
+                          activity=activity_evidence(self.service._process_provider, path, deadline=deadline))
             if operation=='remove_worktree':
                 if row['kind']!='worktree' or not row.get('git') or row['git'].get('main'):raise OSError('Only linked worktrees are eligible')
                 git=git_evidence(path,row['git']['common_dir'],self.service._command_runner)
@@ -1024,11 +1627,15 @@ class Recovery:
                     prospective=str(Path(path).parent/('.recursos-escrow-'+'x'*32)/('x'*32))
                     payload=dict(version=1,operation='trash',request_id='x'*32,escrow_path=prospective,expected_device=info.st_dev,expected_inode=info.st_ino)
                     if len(prospective.encode('utf-8'))>2048 or len(json.dumps(payload,separators=(',',':')).encode())>4096:raise OSError('Selected path exceeds the native helper request bound')
-                allocated,apparent,tree_digest=tree_measure(parent,Path(path).name,info.st_dev,manifest=manifest,approved=approved,manifest_budget=manifest_budget);result.update(allocated_bytes=allocated,apparent_bytes=apparent,tree_digest=tree_digest)
+                options = {} if guard is None else dict(limit=MAINTENANCE_MANIFEST_ENTRIES, deadline=guard.deadline,
+                                                        guard=guard, root_identity=result["identity"])
+                allocated, apparent, tree_digest = tree_measure(parent, candidate.name, info.st_dev, manifest=manifest,
+                                                                approved=approved, manifest_budget=manifest_budget, **options)
+                result.update(allocated_bytes=allocated, apparent_bytes=apparent, tree_digest=tree_digest)
                 if stat.S_ISDIR(info.st_mode):
-                    context=generated_context(path,self.service._command_runner)
+                    context=generated_context(path,self.service._command_runner, deadline=guard.deadline if guard else None)
                     result['generated_context']=context
-                    result['activity']=dict(target=result['activity'],context=activity_evidence(self.service._process_provider,context['path']))
+                    result['activity']=dict(target=result['activity'],context=activity_evidence(self.service._process_provider,context['path'],deadline=deadline))
             else:
                 receipt=row.get('_receipt')
                 if not receipt or receipt['status']!='ready' or identity(info)!=receipt['identity']:raise OSError('Trash receipt is stale or unknown')
@@ -1036,10 +1643,20 @@ class Recovery:
                 allocated,apparent,tree_digest=tree_measure(parent,Path(path).name,info.st_dev,manifest=manifest,approved=approved,manifest_budget=manifest_budget);result.update(allocated_bytes=allocated,apparent_bytes=apparent,tree_digest=tree_digest)
             again=os.stat(Path(path).name,dir_fd=parent,follow_symlinks=False)
             if identity(again)!=result['identity']:raise OSError('Selected object changed during inspection')
-            result['activity']=activity_evidence(self.service._process_provider,path)
-            if result.get('generated_context'):result['activity']=dict(target=result['activity'],context=activity_evidence(self.service._process_provider,result['generated_context']['path']))
+            result["activity"] = activity_evidence(self.service._process_provider, path, deadline=deadline)
+            if result.get("generated_context"):
+                context_activity = activity_evidence(self.service._process_provider, result["generated_context"]["path"],
+                                                     deadline=deadline)
+                result["activity"] = dict(target=result["activity"], context=context_activity)
+            if guard is not None:
+                guard.check()
+                self.service._verify_maintenance_parent(guard, parent, candidate.parent, result["chain"])
+                cleanup_policy.check_directory_path(child, candidate)
             return result
-        finally:os.close(parent)
+        finally:
+            if child is not None:
+                os.close(child)
+            os.close(parent)
     @staticmethod
     def _purge_measure(parent,name,device):
         total=[0,0];seen=set();count=[0];fingerprint=hashlib.sha256();deadline=time.monotonic()+MAX_SECONDS
@@ -1067,6 +1684,8 @@ class Recovery:
                 budget=[MAX_APPROVAL_ENTRIES-sum(item['entries'] for item in self._manifests.values()),MAX_APPROVAL_BYTES-sum(item['bytes'] for item in self._manifests.values())]
             return self._create_plan(scan_id,object_ids,operation,budget)
     def _create_plan(self,scan_id,object_ids,operation,manifest_budget):
+        started = time.monotonic()
+        selection = None
         if not isinstance(object_ids,list) or not 1<=len(object_ids)<=32 or len(set(object_ids))!=len(object_ids) or not all(isinstance(i,str) for i in object_ids) or operation not in ('trash_generated','remove_worktree','purge_receipts','purge_generated'):raise StorageError(400,'Invalid recovery selection')
         if operation=='purge_receipts':
             with self.service._lock:
@@ -1076,6 +1695,13 @@ class Recovery:
             with self.service._lock:
                 scan=self.service._get_scan(scan_id)
                 if scan['state'] in ('queued','running'):raise StorageError(409,'Wait for scan completion')
+                if scan.get("_scheduled_scan"):
+                    selection = copy.deepcopy(scan.get("_maintenance"))
+                    if scan["state"] != "complete" or selection is None:
+                        raise StorageError(409, "Maintenance target scan is incomplete or absent")
+                    if operation != "purge_generated" or object_ids != [selection["object_id"]]:
+                        raise StorageError(400, "Maintenance accepts only the exact approved generated child")
+                    manifest_budget[0] = min(manifest_budget[0], MAINTENANCE_MANIFEST_ENTRIES)
                 available={r['id']:copy.deepcopy(r) for r in scan['objects']}
         if any(i not in available for i in object_ids):raise StorageError(400,'Unknown server-issued selected ID')
         rows=[available[i] for i in object_ids]
@@ -1087,20 +1713,36 @@ class Recovery:
         for row in rows:
             try:
                 manifest={} if operation in ('purge_generated','purge_receipts') else None
-                evidence.append(self._fresh(row,operation,manifest=manifest,manifest_budget=manifest_budget))
+                if selection is None:
+                    observation = self._fresh(row, operation, manifest=manifest, manifest_budget=manifest_budget)
+                else:
+                    with self.service._maintenance_guard(MAINTENANCE_PLAN_SECONDS,
+                                                         deadline=started + MAINTENANCE_PLAN_SECONDS,
+                                                         cancelled=scan["_cancel"].is_set) as guard:
+                        observation = self._fresh(row, operation, manifest=manifest, manifest_budget=manifest_budget,
+                                                  guard=guard, selection=selection)
+                evidence.append(observation)
                 if manifest is not None:manifests[row['id']]=manifest
             except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as exc:evidence.append(None);reasons.append(row['path']+': '+str(exc)[:400])
         if len({(x['identity']['device'],x['identity']['inode']) for x in evidence if x})!=sum(x is not None for x in evidence):raise StorageError(400,'Duplicate filesystem identities')
-        ident=opaque();nonce=opaque();confirmation={'trash_generated':'Move selected generated items to Trash','remove_worktree':'Permanently remove selected linked worktrees','purge_receipts':'Permanently delete selected Recursos Trash receipts','purge_generated':'Permanently delete selected generated items without Trash'}[operation]
+        ident=opaque();nonce=opaque();confirmation={'trash_generated':'Move selected generated items to Trash','remove_worktree':'Permanently remove selected linked worktrees','purge_receipts':'Permanently delete selected Recursos Trash receipts','purge_generated':PURGE_GENERATED_CONFIRMATION}[operation]
         public=dict(plan_id=ident,nonce=nonce,operation=operation,expires_at=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=60)).isoformat().replace('+00:00','Z'),objects=[{k:v for k,v in row.items() if not k.startswith('_')} for row in rows],exact_effect=confirmation+('. This is irreversible, bypasses Trash and cannot be restored.' if operation=='purge_generated' else '')+'. Concurrent external writers cannot be frozen; uncertain evidence blocks the operation.',irreversible=operation!='trash_generated',allocation_estimate_bytes=sum(x['allocated_bytes'] for x in evidence) if all(evidence) and all(x['allocated_bytes'] is not None for x in evidence) else None,estimate_warning=('Permanent deletion bypasses Trash and cannot be undone. Observed volume recovery may differ from allocated bytes.' if operation=='purge_generated' else 'Same-volume Trash does not free capacity. APFS allocation is not exclusive or guaranteed reclaimable.'),confirmation=confirmation,blocked_reasons=reasons)
         with self.service._lock:
             self.plans={k:v for k,v in self.plans.items() if v['_deadline']>time.monotonic()}
             if len(self.plans)>=100:raise StorageError(409,'Too many active review plans')
-            self.plans[ident]=dict(public=public,_deadline=time.monotonic()+60,rows=rows,evidence=evidence)
+            self.plans[ident]=dict(public=public,_deadline=time.monotonic()+60,rows=rows,evidence=evidence,maintenance=selection)
             if manifests and not reasons:self._manifests[ident]=dict(maps=manifests,entries=initial_budget[0]-manifest_budget[0],bytes=initial_budget[1]-manifest_budget[1])
         return copy.deepcopy(public)
     @staticmethod
     def _public(operation):return copy.deepcopy({k:v for k,v in operation.items() if not k.startswith('_')})
+    def _reject_maintenance_acceptance(self, plan_id, reason, message=None):
+        # Retire the ephemeral plan before confirming that this plan cannot start.
+        with self.service._lock:
+            self.plans.pop(plan_id, None)
+            self._manifests.pop(plan_id, None)
+        return StorageError(409, message or reason, reason=reason, accepted=False,
+                            plan_id=plan_id, phase="preacceptance")
+
     def execute_plan(self,plan_id,nonce,confirmation,irreversible_acknowledged=_ACK_UNSET):
         def check_ack(action):
             if action=='purge_generated':
@@ -1113,22 +1755,78 @@ class Recovery:
                     if operation.get('_plan')==plan_id:
                         check_ack(operation['_action'])
                         if operation['_digest']!=digest:raise StorageError(403,'Invalid plan nonce')
+                        if operation["_kind"] == "scheduled":
+                            if confirmation != operation["_approval"]["confirmation"]:
+                                raise StorageError(403, "Review nonce or action confirmation does not match")
+                            return self._maintenance_operation(operation["operation_id"])
                         return self._public(operation)
+                if self.corrupt:
+                    raise StorageError(409, self.corrupt, reason="invalid_state")
                 plan=self.plans.get(plan_id)
                 if not plan:raise StorageError(404,'Unknown review plan')
-                public=plan['public'];check_ack(public['operation'])
-                if nonce!=public['nonce'] or confirmation!=public['confirmation']:raise StorageError(403,'Review nonce or action confirmation does not match')
-                if plan['_deadline']<time.monotonic():
-                    self.plans.pop(plan_id,None);self._manifests.pop(plan_id,None);raise StorageError(410,'Review plan expired')
-                if public['blocked_reasons']:raise StorageError(409,'Review plan is blocked',blocked_reasons=public['blocked_reasons'])
-                if self.service._accepting or self.service._worker and self.service._worker.is_alive():raise StorageError(409,'A storage job is already active')
-                if len(self.operations)>=100:raise StorageError(409,'Recovery journal operation limit reached; existing receipts remain protected')
-                ident=opaque();operation=dict(operation_id=ident,state='queued',results=[],volumes_before=[],volumes_after=[],_plan=plan_id,_digest=digest,_action=public['operation'],_created=utc(),_cancel=False,_targets=[dict(object_id=row['id'],path=row['path'],row=row,evidence=evidence,checkpoint='planned',reason=None) for row,evidence in zip(plan['rows'],plan['evidence'])])
+                public=plan["public"]
+                selection = plan.get("maintenance")
+                check_ack(public["operation"])
+                if nonce != public["nonce"] or confirmation != public["confirmation"]:
+                    raise StorageError(403, "Review nonce or action confirmation does not match")
+                if plan["_deadline"] <= time.monotonic():
+                    if selection is not None:
+                        raise self._reject_maintenance_acceptance(plan_id, "expired", "Review plan expired")
+                    self.plans.pop(plan_id, None)
+                    self._manifests.pop(plan_id, None)
+                    raise StorageError(410, "Review plan expired")
+                if public["blocked_reasons"]:
+                    if selection is not None:
+                        raise self._reject_maintenance_acceptance(plan_id, "plan_blocked", "Review plan is blocked")
+                    raise StorageError(409, "Review plan is blocked", blocked_reasons=public["blocked_reasons"])
+                try:
+                    self.service._check_idle()
+                except StorageError as exc:
+                    if selection is not None:
+                        raise self._reject_maintenance_acceptance(plan_id, "engine_busy", str(exc)) from exc
+                    raise
+                if len(self.operations) >= 100:
+                    message = "Recovery journal operation limit reached; existing receipts remain protected"
+                    if selection is not None:
+                        raise self._reject_maintenance_acceptance(plan_id, "engine_journal_full", message)
+                    raise StorageError(409, message)
+                ident=opaque();operation=dict(operation_id=ident,state='queued',results=[],volumes_before=[],volumes_after=[],_kind='manual',_plan=plan_id,_digest=digest,_action=public['operation'],_created=utc(),_cancel=False,_targets=[dict(object_id=row['id'],path=row['path'],row=row,evidence=evidence,checkpoint='planned',reason=None) for row,evidence in zip(plan['rows'],plan['evidence'])])
                 if public['operation']=='purge_generated':
                     operation['_approval']=dict(irreversible_acknowledged=True,confirmation=confirmation,approved_at=utc(),selected=[dict(object_id=row['id'],path=row['path']) for row in plan['rows']])
                     for target in operation['_targets']:target['approval']=dict(irreversible_acknowledged=True,confirmation=confirmation,approved_at=operation['_approval']['approved_at'],object_id=target['object_id'],path=target['path'])
-                self.operations[ident]=operation
+                if selection is not None:
+                    operation.update(_kind="scheduled", plan_id=plan_id, _maintenance=selection)
+                    if any(item["_kind"] == "scheduled" and item["state"] in {"queued", "running", "partial"}
+                           for item in self.operations.values()):
+                        raise StorageError(409, "An earlier scheduled operation requires reconciliation")
                 self.service._accepting=True
+            deadline = None
+            if selection is not None:
+                accepted_phase = time.monotonic()
+                try:
+                    with self.service._maintenance_guard(MAINTENANCE_EXECUTE_SECONDS, plan_id=plan_id,
+                                                         deadline=accepted_phase + MAINTENANCE_EXECUTE_SECONDS) as guard:
+                        if not guard.matches(selection):
+                            raise cleanup_policy.PolicyError("policy_changed")
+                        try:
+                            parent, _ = open_chain(Path(selection["path"]).parent)
+                        except OSError as exc:
+                            raise cleanup_policy.PolicyError("parent_changed") from exc
+                        try:
+                            guard.bind(parent)
+                        finally:
+                            os.close(parent)
+                        guard.probes()
+                        if plan["_deadline"] <= time.monotonic():
+                            raise cleanup_policy.PolicyError("expired")
+                        deadline = guard.deadline
+                except Exception as exc:
+                    with self.service._lock:
+                        self.service._accepting = False
+                    reason = exc.code if isinstance(exc, cleanup_policy.PolicyError) else "gate_unavailable"
+                    raise self._reject_maintenance_acceptance(plan_id, reason) from exc
+            with self.service._lock:
+                self.operations[ident] = operation
             try:
                 self._persist(reserve=True)
             except (OSError,ValueError) as exc:
@@ -1136,14 +1834,21 @@ class Recovery:
                     self.service._accepting=False
                     if getattr(self,'_last_replaced',False):
                         operation.update(state='failed',error='Accepted journal directory flush failed; no mutation started')
-                        self.corrupt=operation['error'];self._results(operation);self.plans.pop(plan_id,None);self._manifests.pop(plan_id,None);return self._public(operation)
-                    self.operations.pop(ident,None)
+                        self.corrupt=operation['error'];self._results(operation);self.plans.pop(plan_id,None);self._manifests.pop(plan_id,None)
+                        if selection is None:
+                            return self._public(operation)
+                    else:
+                        self.operations.pop(ident,None)
                 raise StorageError(507,'Recovery journal could not be durably accepted: '+str(exc)[:300])
             with self.service._lock:
                 self.plans.pop(plan_id,None)
                 if plan_id in self._manifests:self._manifests[ident]=self._manifests.pop(plan_id)
-                response=self._public(operation)
-                self.service._worker=threading.Thread(target=self._run,args=(ident,),daemon=True,name='resource-recovery')
+                response = self._public(operation)
+                args = (ident,)
+                if selection is not None:
+                    self._maintenance_public[ident] = response
+                    args = (ident, deadline)
+                self.service._worker=threading.Thread(target=self._run,args=args,daemon=True,name='resource-recovery')
                 self.service._accepting=False;self.service._worker.start();return response
     def _checkpoint(self,operation,target,state,**values):
         previous=target['checkpoint'];target.update(checkpoint=state,**values);self._results(operation)
@@ -1156,51 +1861,177 @@ class Recovery:
     @staticmethod
     def _results(operation):
         operation['results']=[dict(object_id=t['object_id'],path=t['path'],status='succeeded' if t['checkpoint'] in ('trash_done','purge_done','git_remove_done') else ('skipped' if t['checkpoint']=='planned' else 'failed'),reason=t.get('reason'),receipt_id=t.get('receipt',{}).get('receipt_id'),recovery_path=t.get('native_result',{}).get('resulting_path',t.get('staged_path')) if t['checkpoint'] in ('stage_intent','staged_verified','trash_intent','unknown','partial') else None) for t in operation['_targets']]
-    def _run(self,ident):
-        operation=self.operations[ident];operation['state']='running'
+    def _finish_maintenance(self, operation):
+        target = operation["_targets"][0]
+        checkpoint = target["checkpoint"]
+        if checkpoint == "purge_done":
+            state, effect = "complete", "applied"
+        elif checkpoint in {"planned", "failed"}:
+            state, effect = ("cancelled" if operation.get("_cancel") else "failed"), "none"
+        else:
+            state, effect = "partial", "unknown"
+        operation.update(state=state, effect_status=effect)
+        self._results(operation)
+        operation["results"][0].update(effect_status=effect,
+                                       apparent_bytes=target["evidence"]["apparent_bytes"],
+                                       allocated_bytes=target["evidence"]["allocated_bytes"])
+
+    @staticmethod
+    def _directory_namespace(fd):
+        info = os.fstat(fd)
+        return info.st_mtime_ns, info.st_ctime_ns
+
+    def _purge_receiver(self, guard, receiver, path, relative, chain, manifest, parent_namespace, directory_fd):
+        guard.check()
+        if not relative:
+            self.service._verify_maintenance_parent(guard, receiver, path.parent, chain)
+            if self._directory_namespace(receiver) != parent_namespace:
+                raise OSError("Approved child's parent entries changed during purge")
+            cleanup_policy.check_directory_path(directory_fd, path)
+            guard.check()
+            return
+        live, current_chain = open_chain(path.parent)
         try:
-            operation['volumes_before']=self.service.volumes()['volumes'];self._persist()
-            for target in operation['_targets']:
-                if operation['_cancel']:
-                    for remaining in operation['_targets']:
-                        if remaining['checkpoint']=='planned':remaining['reason']='Cancelled before this target; no effect'
-                    break
-                try:
-                    manifest=self._manifests.get(ident,{}).get('maps',{}).get(target['object_id'])
-                    if operation['_action'] in ('purge_generated','purge_receipts') and manifest is None:raise OSError('Approved manifest unavailable; new review required')
-                    fresh=self._fresh(target['row'],operation['_action'],approved=manifest)
-                    if {k:v for k,v in fresh.items() if k!='activity'}!={k:v for k,v in target['evidence'].items() if k!='activity'}:raise OSError('Evidence changed since review; create a new plan')
-                    target['execution_activity']=fresh['activity']
-                    if operation['_action']=='trash_generated':self._trash(operation,target)
-                    elif operation['_action'] in ('purge_receipts','purge_generated'):
-                        parent,currentchain=open_chain(Path(target['path']).parent)
-                        try:
-                            if chain_key(currentchain)!=fresh['chain']:raise OSError('Approved purge parent chain changed')
-                            self._checkpoint(operation,target,'purge_intent')
-                            final=self._fresh(target['row'],operation['_action'],approved=manifest)
-                            if {k:v for k,v in final.items() if k!='activity'}!={k:v for k,v in target['evidence'].items() if k!='activity'}:raise OSError('Approved purge evidence changed after durable intent')
-                            target['execution_activity']=final['activity']
-                            purge_entry(parent,Path(target['path']).name,fresh['identity'],fresh['identity']['device'],manifest=manifest)
-                            self._checkpoint(operation,target,'purge_done')
-                            for old in self.operations.values():
-                                for earlier in old['_targets']:
-                                    if earlier.get('receipt',{}).get('receipt_id')==target['object_id']:earlier['receipt']['status']='purged'
-                            self._persist()
-                        finally:os.close(parent)
-                    else:self._remove_worktree(operation,target)
-                except Exception as exc:
-                    uncertain=target['checkpoint'] in ('stage_intent','staged_verified','trash_intent','purge_intent','git_remove_intent','unknown')
-                    try:self._checkpoint(operation,target,'unknown' if uncertain else 'failed',reason=str(exc)[:500])
-                    except OSError:target.update(checkpoint='unknown',reason='Outcome checkpoint failed; manual reconciliation required');self.corrupt=target['reason']
-                    if uncertain or self.corrupt:break
-            operation['volumes_after']=self.service.volumes()['volumes']
-            done=sum(t['checkpoint'] in ('trash_done','purge_done','git_remove_done') for t in operation['_targets'])
-            operation['state']='complete' if done==len(operation['_targets']) else ('cancelled' if operation['_cancel'] and not done else ('partial' if done or any(t['checkpoint']=='unknown' for t in operation['_targets']) else 'failed'))
-            self._results(operation);self._persist()
-        except Exception as exc:
-            operation.update(state='partial',error='Recovery stopped: '+str(exc)[:300]);self._results(operation)
+            guard.bind(live)
+            if chain_key(current_chain, full_mode=True) != chain:
+                raise OSError("Approved purge ancestor changed")
+            # The project directory is outside the purge, so changes can expose an APFS name alias.
+            if self._directory_namespace(live) != parent_namespace:
+                raise OSError("Approved child's parent entries changed during purge")
+            prefix = ""
+            for depth, component in enumerate([path.name, *relative.split("/")[:-1]]):
+                guard.remaining()
+                child = os.open(component, FLAGS, dir_fd=live)
+                os.close(live)
+                live = child
+                if depth:
+                    prefix = prefix + "/" + component if prefix else component
+                expected = manifest[prefix]
+                stable = (expected["device"], expected["inode"], expected["mode"] | expected["permissions"], expected["uid"])
+                if directory_identity(os.fstat(live)) != stable:
+                    raise OSError("Approved purge receiver was moved or replaced")
+            if directory_identity(os.fstat(live)) != directory_identity(os.fstat(receiver)):
+                raise OSError("Approved purge receiver no longer matches its path")
         finally:
-            with self.service._lock:self._manifests.pop(ident,None)
+            os.close(live)
+        effect_path = path / relative
+        cleanup_policy.check_directory_path(receiver, effect_path.parent)
+        if directory_fd is not None:
+            cleanup_policy.check_directory_path(directory_fd, effect_path)
+        guard.check()
+
+    def _run(self, ident, deadline=None):
+        operation = self.operations[ident]
+        operation["state"] = "running"
+        selection = operation["_maintenance"] if operation["_kind"] == "scheduled" else None
+        guard = None
+        with ExitStack() as contexts:
+            try:
+                if selection is None:
+                    operation["volumes_before"] = self.service.volumes()["volumes"]
+                else:
+                    operation["volumes_before"] = self.service._maintenance_volumes()
+                self._persist()
+                for target in operation["_targets"]:
+                    if operation["_cancel"]:
+                        for remaining in operation["_targets"]:
+                            if remaining["checkpoint"] == "planned":
+                                remaining["reason"] = "Cancelled before this target; no effect"
+                        break
+                    try:
+                        options = {}
+                        if selection is not None:
+                            guard = contexts.enter_context(self.service._maintenance_guard(
+                                MAINTENANCE_EXECUTE_SECONDS, deadline=deadline, plan_id=operation["_plan"],
+                                cancelled=lambda: operation["_cancel"],
+                            ))
+                            options.update(guard=guard, selection=selection)
+                        manifest = self._manifests.get(ident, {}).get("maps", {}).get(target["object_id"])
+                        if operation["_action"] in ("purge_generated", "purge_receipts") and manifest is None:
+                            raise OSError("Approved manifest unavailable; new review required")
+                        fresh = self._fresh(target["row"], operation["_action"], approved=manifest, **options)
+                        expected = {key: value for key, value in target["evidence"].items() if key != "activity"}
+                        if {key: value for key, value in fresh.items() if key != "activity"} != expected:
+                            raise OSError("Evidence changed since review; create a new plan")
+                        target["execution_activity"] = fresh["activity"]
+                        if operation["_action"] == "trash_generated":
+                            self._trash(operation, target)
+                        elif operation["_action"] in ("purge_receipts", "purge_generated"):
+                            path = Path(target["path"])
+                            parent, current_chain = open_chain(path.parent)
+                            try:
+                                if chain_key(current_chain, full_mode=guard is not None) != fresh["chain"]:
+                                    raise OSError("Approved purge parent chain changed")
+                                if guard is not None:
+                                    guard.probes()
+                                self._checkpoint(operation, target, "purge_intent")
+                                parent_namespace = self._directory_namespace(parent) if guard is not None else None
+                                final = self._fresh(target["row"], operation["_action"], approved=manifest, **options)
+                                if {key: value for key, value in final.items() if key != "activity"} != expected:
+                                    raise OSError("Approved purge evidence changed after durable intent")
+                                target["execution_activity"] = final["activity"]
+                                purge_options = {}
+                                if guard is not None:
+                                    self.service._verify_maintenance_parent(guard, parent, path.parent, final["chain"])
+                                    guard.check()
+                                    def before_effect(receiver, relative, directory_fd=None):
+                                        self._purge_receiver(guard, receiver, path, relative, final["chain"],
+                                                             manifest, parent_namespace, directory_fd)
+
+                                    purge_options.update(budget=[0, guard.deadline], before_effect=before_effect)
+                                purge_entry(parent, path.name, fresh["identity"], fresh["identity"]["device"],
+                                            manifest=manifest, **purge_options)
+                                if guard is not None:
+                                    os.fsync(parent)
+                                self._checkpoint(operation, target, "purge_done")
+                                if guard is None:
+                                    for old in self.operations.values():
+                                        for earlier in old["_targets"]:
+                                            if earlier.get("receipt", {}).get("receipt_id") == target["object_id"]:
+                                                earlier["receipt"]["status"] = "purged"
+                                    self._persist()
+                            finally:
+                                os.close(parent)
+                        else:
+                            self._remove_worktree(operation, target)
+                    except Exception as exc:
+                        uncertain = target["checkpoint"] in ("stage_intent", "staged_verified", "trash_intent",
+                                                             "purge_intent", "git_remove_intent", "unknown")
+                        try:
+                            reason = str(exc)[:500] or "Recovery target failed"
+                            self._checkpoint(operation, target, "unknown" if uncertain else "failed", reason=reason)
+                        except OSError:
+                            target.update(checkpoint="unknown", reason="Outcome checkpoint failed; manual reconciliation required")
+                            self.corrupt = target["reason"]
+                        if uncertain or self.corrupt:
+                            break
+                if selection is None:
+                    operation["volumes_after"] = self.service.volumes()["volumes"]
+                    done = sum(t["checkpoint"] in ("trash_done", "purge_done", "git_remove_done") for t in operation["_targets"])
+                    operation["state"] = "complete" if done == len(operation["_targets"]) else (
+                        "cancelled" if operation["_cancel"] and not done else (
+                            "partial" if done or any(t["checkpoint"] == "unknown" for t in operation["_targets"]) else "failed"))
+                    self._results(operation)
+                    self._persist()
+                else:
+                    operation["volumes_after"] = self.service._maintenance_volumes(operation["volumes_before"])
+                    with self._accept_lock:
+                        self._finish_maintenance(operation)
+                        self._persist()
+                        if self.corrupt:
+                            raise OSError(self.corrupt)
+                        self._maintenance_public[ident] = self._public(operation)
+            except Exception as exc:
+                operation.update(state="partial", error="Recovery stopped: " + str(exc)[:300])
+                self._results(operation)
+                if selection is not None:
+                    with self._accept_lock:
+                        self.corrupt = operation["error"]
+                        self._maintenance_public.pop(ident, None)
+            finally:
+                with self.service._lock:
+                    self._manifests.pop(ident, None)
+
     def _trash(self,operation,target):
         path=Path(target['path']);evidence=target['evidence'];parent,chain=open_chain(path.parent);stage=None
         try:
@@ -1273,14 +2104,46 @@ class Recovery:
             if config!=git['config']:raise OSError('Shared configuration changed during removal')
             self._checkpoint(operation,target,'git_remove_done')
         finally:os.close(main)
-    def operation(self,ident):
+    def _maintenance_operation(self, ident):
+        if ident not in self._maintenance_public:
+            raise StorageError(503, self.corrupt or "Durable maintenance operation unavailable")
+        return copy.deepcopy(self._maintenance_public[ident])
+
+    def operation_by_plan(self, plan_id):
+        with self._accept_lock:
+            for ident, operation in self.operations.items():
+                if operation["_kind"] == "scheduled" and operation["_plan"] == plan_id:
+                    return self._maintenance_operation(ident)
+            if self.corrupt:
+                raise StorageError(503, self.corrupt, reason="invalid_state")
+            raise StorageError(404, "Unknown scheduled operation")
+
+    def operation(self, ident):
         with self.service._lock:
-            if ident not in self.operations:raise StorageError(404,'Unknown operation')
-            return self._public(self.operations[ident])
-    def cancel_operation(self,ident):
+            if ident not in self.operations:
+                raise StorageError(404, "Unknown operation")
+            operation = self.operations[ident]
+            if operation["_kind"] == "manual":
+                return self._public(operation)
+        with self._accept_lock:
+            if ident not in self.operations:
+                raise StorageError(404, "Unknown operation")
+            return self._maintenance_operation(ident)
+
+    def cancel_operation(self, ident):
         with self.service._lock:
-            if ident not in self.operations:raise StorageError(404,'Unknown operation')
-            self.operations[ident]['_cancel']=True;return self._public(self.operations[ident])
+            if ident not in self.operations:
+                raise StorageError(404, "Unknown operation")
+            operation = self.operations[ident]
+            if operation["_kind"] == "manual":
+                operation["_cancel"] = True
+                return self._public(operation)
+        with self._accept_lock, self.service._lock:
+            if ident not in self.operations:
+                raise StorageError(404, "Unknown operation")
+            if operation["state"] in ("queued", "running"):
+                operation["_cancel"] = True
+            return self._maintenance_operation(ident)
     def _receipts(self):
         receipts=[]
         with self.service._lock:targets=[dict(checkpoint=target['checkpoint'],receipt=copy.deepcopy(target['receipt'])) for operation in self.operations.values() for target in operation['_targets'] if target.get('receipt')]
@@ -1371,11 +2234,12 @@ def reconcile_git(target,runner):
         if common is not None:os.close(common)
 
 
-def generated_context(path,runner):
+def generated_context(path,runner, *, deadline=None):
     """Bind the nearest project scope and prove that the exact generated subtree is untracked."""
     parent=Path(path).parent;project=None;repository=None;ancestors=[parent,*parent.parents]
     if len(ancestors)>MAX_DEPTH:raise OSError('Generated project ancestry exceeds inspection bound')
     for ancestor in ancestors:
+        check_deadline(deadline)
         fd,chain=open_chain(ancestor)
         try:
             markers=set()
@@ -1395,7 +2259,11 @@ def generated_context(path,runner):
             relative=str(Path(path).relative_to(repository))
             argv=[sys.executable,'-c','import os,sys;os.fchdir(int(sys.argv[1]));os.execvp(sys.argv[2],sys.argv[2:])',str(fd),'git','--no-optional-locks','--literal-pathspecs','ls-files','--cached','--full-name','-z','--',relative]
             env={k:v for k,v in os.environ.items() if not k.startswith('GIT_')};env.update(GIT_OPTIONAL_LOCKS='0',LC_ALL='C')
-            tracked=runner(argv,timeout=5,env=env,pass_fds=(fd,))
+            check_deadline(deadline)
+            timeout = min(5, deadline - time.monotonic()) if deadline is not None else 5
+            if timeout <= 0:
+                raise OSError("Maintenance deadline reached")
+            tracked=runner(argv,timeout=timeout,env=env,pass_fds=(fd,))
             if not isinstance(tracked,str) or len(tracked.encode())>1048576:raise OSError('Generated tracked-file inspection is unavailable or truncated')
             if tracked:raise OSError('Generated target contains Git-tracked content; it is protected')
             project['git']=dict(path=str(repository),chain=chain_key(chain),tracked_files=0)
