@@ -10,3 +10,5 @@ Fuente canónica real: esta carpeta. El espejo git es una copia en `~/Docs/SaaS/
 - Probar con procesos/estado propios y comandos acotados. No reemplazar la app instalada ni reiniciar su motor para QA. Preparar una compilación de revisión separada y registrar evidencias en `docs/tasks/<tarea>/`.
 
 Tarea vigente: [control por agentes](docs/tasks/agent-control/PRD.md), [progreso y recibo](docs/tasks/agent-control/progress.md).
+
+Almacenamiento: consultar `recursos disco estado --json` y [el mantenimiento de disco](docs/tasks/disk-maintenance-20261117/progress.md). La auditoría periódica es pasiva. No ejecutar el script heredado `worktrees-mantener.sh`: su job quedó deshabilitado por podas genéricas y archivado forzado. Una concesión de acceso de lectura o una lectura crítica de espacio no autoriza eliminar datos; la limpieza conserva su aprobación de rutas y efectos.

@@ -1850,6 +1850,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if Path(sys.argv[0]).name == "test-safe":
         return test_main(argv)
+    if argv[:1] == ["disco"]:
+        from resource_disk_audit import main as disk_main
+        return disk_main(argv[1:], STATE)
     parser = argparse.ArgumentParser(prog="recursos")
     sub = parser.add_subparsers(dest="action", required=True)
     capacity=sub.add_parser("capacidad",help="Lectura breve de capacidad cooperativa, sin inventario de procesos.")
