@@ -1095,11 +1095,14 @@ def stop_group(child, grace=5, expected=None):
     if child is None:
         return None
     deadline=time.monotonic()+max(0,grace)
-    hard_deadline=deadline+2
+    # A loaded host can need >1 s for `ps -axo`; a failed check is retried and
+    # only reported if no later observation succeeds before hard_deadline.
+    hard_deadline=deadline+5
     owned={}
     cleanup_error=None
+    verify_error=None
     def observe(timeout):
-        rows=process_rows(timeout=max(.05,min(.5,timeout)))
+        rows=process_rows(timeout=max(.05,min(5,timeout)))
         live={}
         for row in rows:
             if row.get("pgid")!=child.pid or row.get("state","").startswith("Z"):
@@ -1128,7 +1131,7 @@ def stop_group(child, grace=5, expected=None):
             if expected is not None:
                 return "La identidad de lanzamiento no coincide; no se enviaron señales."
             try:
-                rows=process_rows(timeout=.5)
+                rows=process_rows(timeout=5)
             except (OSError,subprocess.SubprocessError,ValueError) as exc:
                 return f"No se pudo verificar el grupo sin identidad de lanzamiento: {exc}"
             if any(row.get("pgid")==child.pid and not row.get("state","").startswith("Z") for row in rows):
@@ -1162,9 +1165,10 @@ def stop_group(child, grace=5, expected=None):
             try:
                 live=observe(deadline-time.monotonic())
             except (OSError,subprocess.SubprocessError,ValueError,RuntimeError) as exc:
-                cleanup_error=f"No se pudo verificar el grupo propio: {exc}"
+                verify_error=f"No se pudo verificar el grupo propio: {exc}"
                 time.sleep(min(.1,max(0,deadline-time.monotonic())))
                 continue
+            verify_error=None
             for pid,row in live.items():
                 identity=owned.get(pid)
                 remaining=hard_deadline-time.monotonic()
@@ -1178,8 +1182,9 @@ def stop_group(child, grace=5, expected=None):
             time.sleep(min(.1,max(0,deadline-time.monotonic())))
         try:
             live=observe(hard_deadline-time.monotonic())
+            verify_error=None
         except (OSError,subprocess.SubprocessError,ValueError,RuntimeError) as exc:
-            cleanup_error=f"No se pudo verificar la limpieza del grupo propio: {exc}"
+            verify_error=f"No se pudo verificar la limpieza del grupo propio: {exc}"
             live={}
         for pid,row in live.items():
             identity=owned.get(pid)
@@ -1191,11 +1196,15 @@ def stop_group(child, grace=5, expected=None):
         while time.monotonic()<hard_deadline:
             try: live=observe(hard_deadline-time.monotonic())
             except (OSError,subprocess.SubprocessError,ValueError,RuntimeError) as exc:
-                cleanup_error=f"No se pudo comprobar el cierre del grupo propio: {exc}";break
+                verify_error=f"No se pudo comprobar el cierre del grupo propio: {exc}"
+                time.sleep(min(.1,max(0,hard_deadline-time.monotonic())))
+                continue
+            verify_error=None
             if not live: break
             time.sleep(min(.1,max(0,hard_deadline-time.monotonic())))
         if live:
             cleanup_error=cleanup_error or "Quedaron procesos propios tras SIGKILL."
+        cleanup_error=cleanup_error or verify_error
         if child.poll() is None:
             with contextlib.suppress(subprocess.TimeoutExpired): child.wait(timeout=.25)
         if child.poll() is None: cleanup_error=cleanup_error or "El hijo propio no terminó dentro del plazo."

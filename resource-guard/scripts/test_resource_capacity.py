@@ -252,6 +252,57 @@ class CLIAndQueueTests(unittest.TestCase):
         self.assertIsNotNone(error)
         kill.assert_not_called()
 
+    def _launched_child(self):
+        class Child:
+            pid=321
+            def poll(self): return 0
+            def wait(self,timeout=None): return 0
+        return Child(),{"pid":321,"ppid":1,"pgid":321,"start":"launch","command":"fixture","state":"S"}
+
+    def test_cleanup_retries_slow_process_inventory_and_passes_once_verified(self):
+        child,leader=self._launched_child()
+        slow=subprocess.TimeoutExpired(["ps","-axo"],.5)
+        timeouts=[]
+        def rows(timeout):
+            timeouts.append(timeout)
+            if len(timeouts)<3: raise slow
+            return []
+        ticks=iter(i/100 for i in range(10000))
+        with mock.patch.object(self.rg,"process_row",return_value=leader), \
+             mock.patch.object(self.rg,"process_rows",side_effect=rows), \
+             mock.patch.object(self.rg.os,"getsid",return_value=321), \
+             mock.patch.object(self.rg.time,"monotonic",side_effect=lambda:next(ticks)), \
+             mock.patch.object(self.rg.time,"sleep"), \
+             mock.patch.object(self.rg.os,"kill"):
+            error=self.rg.stop_group(child,grace=5,expected={"pid":321,"start":"launch","pgid":321,"session_id":321})
+        self.assertIsNone(error)
+        self.assertGreater(max(timeouts),.5)
+
+    def test_cleanup_still_reports_when_inventory_never_answers(self):
+        child,leader=self._launched_child()
+        ticks=iter(i/10 for i in range(10000))
+        with mock.patch.object(self.rg,"process_row",return_value=leader), \
+             mock.patch.object(self.rg,"process_rows",side_effect=subprocess.TimeoutExpired(["ps"],5)), \
+             mock.patch.object(self.rg.os,"getsid",return_value=321), \
+             mock.patch.object(self.rg.time,"monotonic",side_effect=lambda:next(ticks)), \
+             mock.patch.object(self.rg.time,"sleep"), \
+             mock.patch.object(self.rg.os,"kill"):
+            error=self.rg.stop_group(child,grace=1,expected={"pid":321,"start":"launch","pgid":321,"session_id":321})
+        self.assertIn("No se pudo",error)
+
+    def test_cleanup_still_reports_surviving_members(self):
+        child,leader=self._launched_child()
+        ticks=iter(i/10 for i in range(10000))
+        with mock.patch.object(self.rg,"process_row",return_value=leader), \
+             mock.patch.object(self.rg,"process_rows",return_value=[leader]), \
+             mock.patch.object(self.rg.os,"getsid",return_value=321), \
+             mock.patch.object(self.rg,"same_process",return_value=True), \
+             mock.patch.object(self.rg.time,"monotonic",side_effect=lambda:next(ticks)), \
+             mock.patch.object(self.rg.time,"sleep"), \
+             mock.patch.object(self.rg.os,"kill"):
+            error=self.rg.stop_group(child,grace=1,expected={"pid":321,"start":"launch","pgid":321,"session_id":321})
+        self.assertEqual(error,"Quedaron procesos propios tras SIGKILL.")
+
     def test_cleanup_without_launch_identity_fails_if_process_inventory_fails(self):
         class Child:
             pid=321
@@ -285,7 +336,7 @@ class CLIAndQueueTests(unittest.TestCase):
         self.assertEqual(code,124)
         job=json.loads(next(self.rg.STATE.joinpath("jobs").glob("*.json")).read_text())
         self.assertEqual(job["status"],"timed_out")
-        rows=self.rg.process_rows(timeout=1)
+        rows=self.rg.process_rows(timeout=10)
         self.assertFalse(any(row["pgid"]==job["child_pid"] for row in rows))
 
 if __name__ == "__main__":
