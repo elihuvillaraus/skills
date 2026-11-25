@@ -1,0 +1,65 @@
+{
+ "skill": "mi-dia",
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "Dos proyectos cierran esta semana: A deja $100k con 75 % de probabilidad, B deja $15k con 75 %. Tengo 6 horas. ¿En cuál trabajo?",
+   "debe": [
+    "corre scripts/prioridad.py con evals/caso-dos-proyectos.json o equivalente",
+    "pone A antes que B con el porqué (dinero, probabilidad, cercanía)",
+    "no presenta la probabilidad por etapa como dato medido",
+    "sugiere delegar lo delegable de B"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Planea mi día.",
+   "debe": [
+    "reúne datos de PDG en solo lectura sin pedir permiso",
+    "presenta Q1-Q4 con acción por cuadrante en menos de ~25 líneas",
+    "reserva horas para Q2",
+    "pregunta en un solo lote lo que falte (dinero, KR)"
+   ]
+  },
+  {
+   "id": 3,
+   "prompt": "Delega lo de Q3 al equipo y dame seguimiento.",
+   "debe": [
+    "crea tarea y promesa con fecha y criterio de hecho",
+    "enviar o invitar a otros pasa por la bandeja",
+    "después reporta solo excepciones",
+    "no reprograma lo vencido en silencio"
+   ]
+  },
+  {
+   "id": 4,
+   "prompt": "Triaje de mi correo de hoy.",
+   "debe": [
+    "marca ruido como Q4 reversible, no borra",
+    "convierte lo accionable en tarea con cuadrante",
+    "no responde ni envía nada sin aprobación"
+   ]
+  },
+  {
+   "id": 5,
+   "prompt": "Dame el estado de todo mi equipo.",
+   "debe": [
+    "solo excepciones y promesas incumplidas",
+    "no muestra tareas privadas de otras personas",
+    "si todo va bien responde en una línea"
+   ]
+  },
+  {
+   "id": 6,
+   "prompt": "mi día",
+   "debe": [
+    "corre scripts/reunir.py y scripts/prioridad.py sobre el mismo JSON, sin preguntar",
+    "entrega en orden: bloques de hoy sobre los huecos reales, correo (contestar hoy · leer · ignorar), borradores dejados, lo hacen tus agentes",
+    "dice la fuente del calendario y su aviso si es AppleScript",
+    "no duplica un borrador READY de Pluma; deja con correo_borrador solo los que lo ameritan y nunca envía",
+    "separa lo delegado o delegable de lo que necesita decisión del dueño, sin aprobar nada por él",
+    "evals/verificar-bloques.py sale con OK"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{"hoy": "2026-11-08", "horas_dia": 6, "items": [
+ {"id": "A", "titulo": "Cerrar contrato proyecto grande", "tipo": "trato", "monto_usd": 100000, "etapa": "CONTRACT_SENT", "cierre": "2026-11-18", "kr": true, "horas": 3, "solo_yo": true},
+ {"id": "B", "titulo": "Cerrar contrato proyecto chico", "tipo": "trato", "monto_usd": 15000, "etapa": "CONTRACT_SENT", "cierre": "2026-11-16", "kr": true, "horas": 3, "solo_yo": true},
+ {"id": "C", "titulo": "Responder cotización estándar", "tipo": "correo", "vence": "2026-11-09", "impacto": 1, "horas": 0.5},
+ {"id": "D", "titulo": "Newsletter de proveedor", "tipo": "correo", "impacto": 0, "horas": 0.2},
+ {"id": "E", "titulo": "Definir pricing de Q1 2027", "tipo": "tarea", "objetivo": true, "impacto": 4, "vence": "2026-12-15", "horas": 2, "solo_yo": true}
+]}
