@@ -8,7 +8,7 @@ import ast, json, os, re, stat, subprocess, sys, tempfile
 aqui = os.path.dirname(os.path.abspath(__file__))
 sc = os.path.join(aqui, "../scripts")
 SOLO_LECTURA = {"hoy_resumen", "tareas_listar", "correo_listar", "correo_leer_hilo", "bandeja_listar",
-                "minutas_listar", "minuta_leer", "buscar", "leer_registro", "correo_buzones", "tarea_comentarios"}
+                "minutas_listar", "minuta_leer", "buscar", "leer_registro", "correo_buzones", "tarea_comentarios", "mi_dia_leer"}
 
 # 1. Los argumentos de claude quitan toda herramienta, MCP, settings y skills.
 src = open(f"{sc}/auto.py").read()

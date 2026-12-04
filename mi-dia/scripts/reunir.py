@@ -284,6 +284,10 @@ def main():
         f_min = ex.submit(minutes_cli)
         hoy = {n or "unico": seguro("hoy_resumen", {"negocio": n} if n else {}) for n in negs}
         bandeja = seguro("bandeja_listar", {"limite": 100}).get("items", [])
+        # mi_dia_leer (PDG, 2026-12-04): el plan, las excepciones y el calendario de PDG (bloques que agendó y
+        # rangos ocupados de CalendarLink) con el mismo servicio que la pantalla, más el estado de los trabajos de
+        # los Taskys, que la clave de sesión no ve por trabajos_listar. Sólo lectura.
+        mi_dia = seguro("mi_dia_leer", {"limite": 20})
         minutas = {n or "unico": seguro("minutas_listar", {"limite": 10, **({"negocio": n} if n else {})}).get("rows", [])
                    for n in negs}
         mias, delegadas, tratos = f_tt.result()
@@ -294,6 +298,11 @@ def main():
             "hoy_pdg": {n: {"due": h.get("due"), "goal": h.get("goal"), "dueMore": h.get("dueMore"),
                             "promiseMore": h.get("promiseMore"), **({"_error": h["_error"]} if "_error" in h else {})}
                         for n, h in hoy.items()},
+            "mi_dia_pdg": {**({"_error": mi_dia["_error"]} if "_error" in mi_dia else {}),
+                           "negocios": [{k: n.get(k) for k in ("negocio", "capacidad", "plan", "excepciones",
+                                                                "excepcionesMas", "calendario")}
+                                        for n in mi_dia.get("negocios") or []],
+                           "trabajos": mi_dia.get("trabajos")},
             "items": items_prioridad(mias, tratos, mail),
             "tratos": tratos,
             "delegado_a_personas": delegadas,
