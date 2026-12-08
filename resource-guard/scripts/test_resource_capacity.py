@@ -48,8 +48,13 @@ class CapacityTests(unittest.TestCase):
         system,disk,now=self.metrics(free=10*1024**3)
         self.assertEqual(self.capacity.assess(system,disk,now)["decision"],"allow")
 
+    def test_warning_pressure_alone_allows(self):
+        # 20-nov-2026: «warning» con 40-46 % libre frenaba todo con la Mac casi ociosa; solo frena «critical».
+        system, disk, now = self.metrics(pressure=2)
+        self.assertEqual(self.capacity.assess(system, disk, now)["decision"], "allow")
+
     def test_thresholds_defer_and_denial_dominates_unknown(self):
-        for kwargs in ({"cpu":85}, {"load":8}, {"pressure":2}, {"pressure":4},
+        for kwargs in ({"cpu":85}, {"load":8}, {"pressure":4},
                        {"free":5*1024**3}):
             with self.subTest(kwargs=kwargs):
                 system, disk, now = self.metrics(**kwargs)
@@ -144,6 +149,9 @@ class CLIAndQueueTests(unittest.TestCase):
                 self.assertEqual(json.loads(job.read_text())["status"],"deferred")
 
     def test_existing_runner_lock_prevents_second_capacity_attempt(self):
+        # Single heavy slot: holding runner.lock (plaza 0) leaves nothing free (N slots: test_resource_plazas.py).
+        cfg=self.state.parent/"limites-una-plaza.json";cfg.write_text('{"pruebas": {"plazas": 1}}')
+        patcher=mock.patch.dict(os.environ,{"PROFILAXIS_CONFIG":str(cfg)});patcher.start();self.addCleanup(patcher.stop)
         self.rg.initialize()
         lock=(self.state/"runner.lock").open("a")
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

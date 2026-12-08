@@ -297,7 +297,8 @@ def run_fifo(state, deadline, generation):
     env = dict(os.environ, RESOURCE_GUARD_STATE=str(state),
                **{ENV_CLEANUP_GENERATION: generation, ENV_CLEANUP_DEADLINE: str(work_deadline)})
     interpreter = [str(Path(sys.executable).absolute()), "-B", str(SCRIPT)]
-    cmd = [*interpreter, "ejecutar", "--timeout", str(RUN_SECONDS), "--espera-max", "0",
+    # --exclusivo: with N queue slots (8-dic-2026) the cleanup must still run with no test beside it.
+    cmd = [*interpreter, "ejecutar", "--exclusivo", "--timeout", str(RUN_SECONDS), "--espera-max", "0",
            "--hilos", "1", "--cwd", "/", "--", *interpreter, "disco", "limpieza", "ejecutar", "--json"]
     # The parent sends cancellation to the existing FIFO manager, which owns its child group.
     child = subprocess.Popen(cmd, cwd="/", env=env, stdin=subprocess.DEVNULL,

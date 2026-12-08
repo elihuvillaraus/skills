@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 
@@ -168,12 +169,18 @@ class QueueTests(unittest.TestCase):
             rg.process_action("test", os.getpid(), "not this process")
         self.assertTrue(rg.same_process(os.getpid(), next(r["start"] for r in rg.process_rows() if r["pid"] == os.getpid())))
 
-    def test_vitest_command_uses_local_install_and_forces_single_worker(self):
+    def test_vitest_command_uses_local_install_and_workers_per_slot(self):
+        # 8-dic-2026: workers por plaza (pruebas.workers_por_plaza, 2 por omisión), ya no fijo en 1.
         entry = self.root / "node_modules/.bin/vitest"
         entry.parent.mkdir(parents=True)
         entry.write_text("// fixture")
-        argv = rg.vitest_command(self.root, ["src/unit.test.ts", "-t", "one"])
-        self.assertEqual(argv[-2:], ["--maxWorkers=1", "--no-file-parallelism"])
+        with mock.patch.dict(os.environ, {"PROFILAXIS_CONFIG": str(self.root / "sin-config.json")}):
+            argv = rg.vitest_command(self.root, ["src/unit.test.ts", "-t", "one"])
+        self.assertEqual(argv[-1:], ["--maxWorkers=2"])
+        self.assertNotIn("--no-file-parallelism", argv)
+        (self.root / "una.json").write_text('{"pruebas": {"workers_por_plaza": 1}}')
+        with mock.patch.dict(os.environ, {"PROFILAXIS_CONFIG": str(self.root / "una.json")}):
+            self.assertEqual(rg.vitest_command(self.root, ["a"])[-2:], ["--maxWorkers=1", "--no-file-parallelism"])
         self.assertEqual(argv[1:6], [str(entry), "run", "src/unit.test.ts", "-t", "one"])
         with self.assertRaises(ValueError):
             rg.vitest_command(self.root, ["--watch"])

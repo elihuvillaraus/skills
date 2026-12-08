@@ -432,7 +432,7 @@ class CleanupTests(unittest.TestCase):
             result = self.cleanup.run_fifo(self.state, time.monotonic()+10, "gen")
         self.assertEqual(result, 75)
         command = run.call_args.args[0]
-        self.assertEqual(command[3:13], ["ejecutar", "--timeout", "180", "--espera-max", "0",
+        self.assertEqual(command[3:14], ["ejecutar", "--exclusivo", "--timeout", "180", "--espera-max", "0",
                                          "--hilos", "1", "--cwd", "/", "--"])
         self.assertEqual(command[-4:], ["disco", "limpieza", "ejecutar", "--json"])
         self.assertEqual(run.call_args.kwargs["cwd"], "/")

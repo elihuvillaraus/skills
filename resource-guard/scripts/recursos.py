@@ -1071,14 +1071,61 @@ def snapshot():
     return {"timestamp": time.time(), "system": system, "capacity":capacity, "process_coverage": process_coverage(rows,os.cpu_count() or 1,started,finished), "jobs": all_jobs[:100],
             "agents": agents, "optimization": optimization_candidates(rows, agents, devices, all_jobs),
             "claude": [r for r in agents if r["provider"]=="Claude"], "browsers": browser_sessions(rows,cached_only=True),
-            "tests": external_tests(rows, all_jobs,cached_only=True), "simulators": devices, "processes": top,
+            "tests": external_tests(rows, all_jobs,cached_only=True), "plazas": slot_status(all_jobs), "simulators": devices, "processes": top,
             "diagnostics": diagnostic_services(rows, devices), "projects":projects,"origin_coverage":origin_coverage,"alerts":[],"alert_settings":preferences["settings"],"alert_preferences_warning":preferences["warning"],"docker":docker_inventory_cached(time.time())}
+
+
+# 8-dic-2026: una sola plaza para toda la Mac (18 núcleos, 48 GB) dejó 7 hilos esperando 20-50 min.
+# Plaza 0 sigue siendo runner.lock (compatible con versiones anteriores y con la limpieza de disco).
+PLAZAS_MAX = 16
+
+
+def slot_name(index):
+    return "runner.lock" if index == 0 else f"runner-{index}.lock"
+
+
+def queue_settings():
+    """pruebas.plazas y pruebas.workers_por_plaza de ~/.config/profilaxis/limites.json (o PROFILAXIS_CONFIG)."""
+    cfg = {}
+    try:
+        path = Path(os.environ.get("PROFILAXIS_CONFIG") or Path.home() / ".config/profilaxis/limites.json")
+        cfg = (json.loads(path.read_text()) or {}).get("pruebas") or {}
+    except (OSError, ValueError, AttributeError):
+        cfg = {}
+    def clamp(value, default, high):
+        return max(1, min(high, value)) if type(value) is int else default
+    return {"plazas": clamp(cfg.get("plazas"), 4, PLAZAS_MAX),
+            "workers": clamp(cfg.get("workers_por_plaza"), 2, os.cpu_count() or 1)}
+
+
+def slot_status(all_jobs):
+    """Estado de cada plaza: quién la ocupa (tarea administrada) o si la retiene un proceso ajeno a la cola nueva."""
+    plazas = queue_settings()["plazas"]
+    running = {j.get("plaza", 0): j for j in all_jobs if j.get("status") == "running" and j.get("lane") != "light"}
+    result = []
+    for index in range(plazas):
+        job = running.get(index)
+        busy = job is not None
+        if not busy:
+            try:
+                with (STATE / slot_name(index)).open("a") as probe:
+                    fcntl.flock(probe, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                    fcntl.flock(probe, fcntl.LOCK_UN)
+            except BlockingIOError:
+                busy = True  # versión anterior, limpieza de disco u otro dueño sin plaza registrada
+            except OSError:
+                pass
+        result.append({"plaza": index, "archivo": slot_name(index), "ocupada": busy,
+                       "job": None if job is None else {k: job.get(k) for k in ("id", "project", "display_command", "started", "child_pid")}})
+    return result
 
 
 def vitest_command(cwd, args):
     forbidden = {"--watch", "-w", "--ui", "--api", "--maxWorkers", "--max-workers", "--fileParallelism", "--file-parallelism", "--execArgv"}
     if any(a.split("=", 1)[0] in forbidden for a in args):
-        raise ValueError("test-safe usa ejecución finita y un trabajador. Usar test:watch fuera de la cola solo de forma explícita.")
+        raise ValueError("test-safe usa ejecución finita y fija los trabajadores (pruebas.workers_por_plaza). Usar test:watch fuera de la cola solo de forma explícita.")
+    workers = queue_settings()["workers"]
+    tail = [f"--maxWorkers={workers}"] + (["--no-file-parallelism"] if workers == 1 else [])
     for base in [cwd, *cwd.parents]:
         # pnpm's .bin/vitest is a sh shim; node must run the real entry
         real = base / "node_modules/vitest/vitest.mjs"
@@ -1087,7 +1134,7 @@ def vitest_command(cwd, args):
             node = shutil.which("node")
             if not node:
                 raise ValueError("No se encuentra Node en PATH.")
-            return [node, str(entry), "run", *args, "--maxWorkers=1", "--no-file-parallelism"]
+            return [node, str(entry), "run", *args, *tail]
     raise ValueError("No se encuentra Vitest instalado en este proyecto. No instalar dependencias automáticamente.")
 
 
@@ -1216,9 +1263,18 @@ def stop_group(child, grace=5, expected=None):
         return f"Limpieza acotada con error: {exc}"
 
 
+def is_light_command(argv):
+    """Lista blanca exacta: solo `tsc --noEmit` (con prefijo npx/bunx/pnpm exec/yarn exec). Lo demás es exclusivo salvo --ligero."""
+    a=list(argv)
+    if a[:1] in (["npx"],["bunx"]): a=a[1:]
+    elif a[:2] in (["pnpm","exec"],["yarn","exec"]): a=a[2:]
+    return a[:1]==["tsc"] and "--noEmit" in a[1:]
+
+
 def run_job(argv, cwd, timeout=1800, heap_mb=4096, *, require_capacity=False,
-            wait_max=None, threads=None):
-    """One machine-wide FIFO slot, released on success, failure, signal or timeout."""
+            wait_max=None, threads=None, light=False, exclusive=False):
+    """FIFO queue with `pruebas.plazas` machine-wide slots (plaza 0 = runner.lock), each released on success,
+    failure, signal or timeout. A job enters only among the first N queued and when capacity allows."""
     started_at=time.monotonic()
     if os.environ.get("RESOURCE_GUARD_ACTIVE_JOB_STATE")==str(STATE.resolve()):
         raise ValueError("No se permite anidar test-safe o recursos ejecutar en el mismo turno.")
@@ -1239,13 +1295,15 @@ def run_job(argv, cwd, timeout=1800, heap_mb=4096, *, require_capacity=False,
     job = {"id": job_id, "owner_pid": os.getpid(), "owner_start": owner["start"],
            "owner_command": owner["command"], "cwd": str(cwd), "project": project_name(str(cwd)),
            "command": argv, "display_command": shlex.join(argv), "created": time.time(),
-           "created_ns": time.time_ns(), "status": "queued", "timeout": timeout, "heap_mb": heap_mb}
+           "created_ns": time.time_ns(), "status": "queued", "timeout": timeout, "heap_mb": heap_mb,
+           "lane": "light" if light else "exclusive", "exclusive": bool(exclusive) and not light}
     path = job_path(job_id)
     requested = {"signal": None}
     old_handlers = {}
     for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         old_handlers[sig] = signal.signal(sig, lambda signum, frame: requested.update(signal=signum))
     child, slot, acquired, code, status = None, None, False, 1, "failed"
+    extra_slots = []  # an --exclusivo job also holds plazas 1..PLAZAS_MAX-1
     launch_identity=None
     capacity_result=None
     try:
@@ -1253,61 +1311,104 @@ def run_job(argv, cwd, timeout=1800, heap_mb=4096, *, require_capacity=False,
                          cancelled=lambda:bool(requested["signal"])):
             write_json(path, job)
         print(f"Tarea {job_id}: en cola · {job['project']}", flush=True)
-        slot = (STATE / "runner.lock").open("a")
         waiting_message = None
+        capacity_message = None
+        def release():
+            nonlocal slot, acquired
+            for handle in [slot, *extra_slots]:
+                with contextlib.suppress(OSError, AttributeError):
+                    fcntl.flock(handle, fcntl.LOCK_UN)
+                    handle.close()
+            extra_slots.clear()
+            slot, acquired = None, False
         while not requested["signal"]:
             if require_capacity and wait_max>0 and time.monotonic()>wait_deadline:
                 code,status=75,"deferred"
                 break
             rows = process_rows()
+            plazas = queue_settings()["plazas"]
             with queue_guard(timeout=max(.01,wait_deadline-time.monotonic()) if require_capacity else None,
                              cancelled=lambda:bool(requested["signal"])):
                 reap_jobs(rows)
                 if (read_json(path) or {}).get("status") not in ACTIVE:
                     write_json(path, job)  # this owner is alive; undo a mistaken reap.
-                pending = sorted((j for j in jobs() if j["status"] in ACTIVE), key=lambda j: j["created_ns"])
+                active = [j for j in jobs() if j["status"] in ACTIVE]
+                pending = sorted((j for j in active if j.get("lane")!="light"), key=lambda j: j["created_ns"])
                 # Cooperate with already-running unwrapped suites; never terminate them automatically.
-                outside = [r for r in rows if is_test(r)]
-                if pending and pending[0]["id"] == job_id and not outside:
+                # Children of heavy-lane jobs are managed, not outside suites (light-lane processes still block).
+                managed = set()
+                for j in pending:
+                    if j.get("child_pid") and same_row(rows, j["child_pid"], j.get("child_start")):
+                        managed.add(j["child_pid"])
+                        managed.update(r["pid"] for r in children(rows, j["child_pid"]))
+                outside = [r for r in rows if is_test(r) and r["pid"] not in managed]
+                position = next((i for i, j in enumerate(pending) if j["id"] == job_id), None)
+                # FIFO: only the first `plazas` jobs may take a free slot, never past a waiting exclusive job.
+                eligible = (position is not None and position < (1 if exclusive else plazas) and not outside
+                            and not any(j.get("exclusive") for j in pending[:position or 0]))
+                if exclusive and eligible:
+                    # Exclusive (disk cleanup): every slot, so nothing else runs beside it.
+                    handles = []
+                    for index in range(PLAZAS_MAX):
+                        handle = (STATE / slot_name(index)).open("a")
+                        handles.append(handle)
+                        try:
+                            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        except BlockingIOError:
+                            for h in handles:
+                                with contextlib.suppress(OSError): fcntl.flock(h, fcntl.LOCK_UN)
+                                h.close()
+                            handles = []
+                            break
+                    if handles:
+                        slot, acquired = handles[0], True
+                        extra_slots.extend(handles[1:])
+                        job["plaza"] = 0
+                candidates = ["light.lock"] if light else ([slot_name(i) for i in range(plazas)] if eligible and not exclusive else [])
+                for index, name in enumerate(candidates):
+                    handle = (STATE / name).open("a")
                     try:
-                        fcntl.flock(slot, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                        acquired = True
+                        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
                     except BlockingIOError:
-                        pass
-                if acquired:
-                    if not require_capacity:
-                        job.update(status="running", started=time.time())
-                        write_json(path, job)
+                        handle.close()
+                        continue
+                    slot, acquired = handle, True
+                    job["plaza"] = None if light else index
+                    break
             if acquired:
-                if require_capacity:
-                    capacity_result=capacity_assessment()
-                    job["capacity"]=capacity_result
-                    if requested["signal"]:
-                        fcntl.flock(slot,fcntl.LOCK_UN);acquired=False
-                        code,status=128+requested["signal"],"cancelled"
-                        break
-                    if wait_max>0 and time.monotonic()>=wait_deadline:
-                        fcntl.flock(slot,fcntl.LOCK_UN);acquired=False
-                        print("Capacidad: venció espera-max durante la lectura.",flush=True)
+                # Capacity is read with the slot held: a saturated machine admits nobody, even with free slots.
+                capacity_result=capacity_assessment()
+                job["capacity"]=capacity_result
+                if requested["signal"]:
+                    release()
+                    code,status=128+requested["signal"],"cancelled"
+                    break
+                if require_capacity and wait_max>0 and time.monotonic()>=wait_deadline:
+                    release()
+                    print("Capacidad: venció espera-max durante la lectura.",flush=True)
+                    code,status=75,"deferred"
+                    break
+                if capacity_result.get("decision")!="allow" or capacity_result.get("can_start") is not True:
+                    release()
+                    message="Capacidad: "+" ".join(capacity_result.get("reasons",[]))
+                    if require_capacity or message!=capacity_message:
+                        print(message,flush=True)
+                    capacity_message=message
+                    if require_capacity and (wait_max==0 or time.monotonic()>=wait_deadline):
                         code,status=75,"deferred"
                         break
-                    if capacity_result.get("decision")!="allow" or capacity_result.get("can_start") is not True:
-                        fcntl.flock(slot,fcntl.LOCK_UN);acquired=False
-                        print("Capacidad: "+" ".join(capacity_result.get("reasons",[])),flush=True)
-                        if wait_max==0 or time.monotonic()>=wait_deadline:
-                            code,status=75,"deferred"
-                            break
-                        time.sleep(min(3,max(0,wait_deadline-time.monotonic())))
-                        continue
-                    job.update(status="running",started=time.time(),capacity=capacity_result)
-                    with queue_guard(timeout=max(.01,wait_deadline-time.monotonic()),
-                                     cancelled=lambda:bool(requested["signal"])):
-                        write_json(path,job)
+                    time.sleep(min(3,max(0,wait_deadline-time.monotonic())) if require_capacity else 3)
+                    continue
+                job.update(status="running",started=time.time(),capacity=capacity_result)
+                with queue_guard(timeout=max(.01,wait_deadline-time.monotonic()) if require_capacity else None,
+                                 cancelled=lambda:bool(requested["signal"])):
+                    write_json(path,job)
                 break
             if require_capacity and wait_max==0:
                 code,status=75,"deferred"
                 break
-            message = "Esperando pruebas externas: " + ", ".join(str(r["pid"]) for r in outside) if outside else "Esperando turno en la cola."
+            message = ("Esperando pruebas externas: " + ", ".join(str(r["pid"]) for r in outside) if outside
+                       else f"Esperando turno en la cola (puesto {position + 1 if position is not None else '?'}, {plazas} plazas).")
             if message != waiting_message:
                 print(message, flush=True)
                 waiting_message = message
@@ -1332,7 +1433,7 @@ def run_job(argv, cwd, timeout=1800, heap_mb=4096, *, require_capacity=False,
                     code,status=75,"deferred"
                 else:
                     child = subprocess.Popen(argv, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT,
-                                             start_new_session=True, pass_fds=(slot.fileno(),))
+                                             start_new_session=True, pass_fds=(slot.fileno(), *(h.fileno() for h in extra_slots)))
                     # Preserve an already-lower inherited priority; this is not a CPU cap.
                     with contextlib.suppress(OSError):
                         current_nice=os.getpriority(os.PRIO_PROCESS,child.pid)
@@ -1345,7 +1446,7 @@ def run_job(argv, cwd, timeout=1800, heap_mb=4096, *, require_capacity=False,
                             launch_identity=dict(pid=child.pid,start=child_row["start"],pgid=child_row["pgid"],session_id=session_id)
                     job.update(child_pid=child.pid, child_start=child_row["start"] if child_row else None, log=str(log_path))
                     write_json(path, job)
-                    print(f"Tarea {job_id}: ejecutando · PID {child.pid} · log {log_path}", flush=True)
+                    print(f"Tarea {job_id}: ejecutando · plaza {job.get('plaza')} · PID {child.pid} · log {log_path}", flush=True)
                     deadline = time.monotonic() + timeout
                     with log_path.open("rb") as reader:
                         while True:
@@ -1381,15 +1482,15 @@ def run_job(argv, cwd, timeout=1800, heap_mb=4096, *, require_capacity=False,
             print(f"Limpieza incompleta de {job_id}: {cleanup_error}",file=sys.stderr,flush=True)
         job.update(status=status, exit_code=code, finished=time.time())
         try:
-            with queue_guard(timeout=5 if require_capacity else None):
+            with queue_guard(timeout=120 if require_capacity else None):  # 2-dic-2026: con 5 s una tarea terminada quedaba metadata_failed cuando la cola estaba concurrida
                 write_json(path, job)
         except Exception as exc:
             code=1;status="metadata_failed"
             print(f"No se pudo persistir el resultado de {job_id}: {exc}",file=sys.stderr,flush=True)
         try:
-            if slot:
-                if acquired: fcntl.flock(slot, fcntl.LOCK_UN)
-                slot.close()
+            for handle in [h for h in [slot, *extra_slots] if h]:
+                if acquired: fcntl.flock(handle, fcntl.LOCK_UN)  # igual que el instalado: la tarea terminada siempre libera su turno
+                handle.close()
         except OSError as exc:
             code=1;status="lock_release_failed"
             print(f"No se pudo liberar la cola de {job_id}: {exc}",file=sys.stderr,flush=True)
@@ -1898,6 +1999,15 @@ def print_state(data, section=None):
             print("  " + r["cwd"] + (" · " + r["session_id"] if r["session_id"] else ""))
         return
     if section == "pruebas":
+        plazas = data.get("plazas") or []
+        print(f"Plazas pesadas: {sum(p['ocupada'] for p in plazas)}/{len(plazas)} ocupadas · {queue_settings()['workers']} workers por plaza")
+        for p in plazas:
+            j = p["job"]
+            who = (f"{j['id']} · {j['project']} · PID {j.get('child_pid')} · {j['display_command']}" if j
+                   else ("ocupada fuera de la cola nueva (versión anterior o limpieza)" if p["ocupada"] else "libre"))
+            print(f"  plaza {p['plaza']} ({p['archivo']}): {who}")
+        queued = [j for j in data["jobs"] if j["status"] == "queued"]
+        if queued: print(f"En espera: {len(queued)}")
         for j in reversed(data["jobs"][:30]):
             print(f"{j['id']}  {j['status']:12} {j['project']}  {j['display_command']}")
         for r in data["tests"]:
@@ -1916,7 +2026,7 @@ def print_state(data, section=None):
 
 
 def test_main(argv):
-    parser = argparse.ArgumentParser(prog="test-safe", description="Vitest con cola global, un trabajador y límite de heap por proceso.")
+    parser = argparse.ArgumentParser(prog="test-safe", description="Vitest con cola global de N plazas (pruebas.plazas), workers por plaza fijos y límite de heap por proceso.")
     parser.add_argument("--cwd", type=Path, default=Path.cwd())
     parser.add_argument("--timeout", type=int, default=1800, help="Máximo de segundos ejecutando, sin contar espera (1800).")
     parser.add_argument("--heap-mb", type=int, default=4096, help="Heap de V8 por proceso; no es un límite de RAM total.")
@@ -1935,6 +2045,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if Path(sys.argv[0]).name == "test-safe":
         return test_main(argv)
+    if argv[:1] in (["docker"], ["profilaxis"]):  # profilaxis de recursos: resource_profilaxis.py
+        import resource_profilaxis
+        return resource_profilaxis.main(argv if argv[0] == "docker" else argv[1:])
     if argv[:1] == ["disco"]:
         if argv[1:2] == ["limpieza"]:
             from resource_disk_cleanup import main as cleanup_main
@@ -1951,7 +2064,9 @@ def main(argv=None):
     inspect.add_argument("--json",action="store_true")
     execute=sub.add_parser("ejecutar",help="Ejecutar un comando mediante la cola FIFO compartida.")
     execute.add_argument("--timeout",type=float,default=900)
-    execute.add_argument("--espera-max",type=float,default=120)
+    execute.add_argument("--espera-max",type=float,default=3600)  # 2-dic-2026: con 120 s los gates se rendían sin correr cuando la cola estaba llena (18 veces en 2 h)
+    execute.add_argument("--exclusivo",action="store_true",help="Toma todas las plazas: no corre junto a ninguna otra tarea pesada (limpieza de disco).")
+    execute.add_argument("--ligero",action="store_true",help="Carril ligero (light.lock): corre junto a un exclusivo; un solo ligero a la vez.")
     execute.add_argument("--hilos",type=int,default=min(2,os.cpu_count() or 1))
     execute.add_argument("--cwd",type=Path,default=Path.cwd())
     execute.add_argument("comando",nargs=argparse.REMAINDER)
@@ -2009,6 +2124,9 @@ def main(argv=None):
         argv=args.comando[1:] if args.comando[:1]==["--"] else args.comando
         if not argv or not all(isinstance(part,str) and part for part in argv):
             parser.error("ejecutar requiere un comando y sus argumentos después de --")
+        if math.isfinite(args.espera_max) and args.espera_max>3600:
+            print("Aviso: --espera-max recortado a 3600 s.",file=sys.stderr)
+            args.espera_max=3600
         if (isinstance(args.timeout,bool) or not math.isfinite(args.timeout) or not 0<args.timeout<=7200
                 or isinstance(args.espera_max,bool) or not math.isfinite(args.espera_max)
                 or not 0<=args.espera_max<=3600):
@@ -2018,7 +2136,8 @@ def main(argv=None):
         try: cwd=args.cwd.expanduser().resolve(strict=True)
         except OSError as exc: parser.error("cwd no está disponible: "+str(exc))
         if not cwd.is_dir(): parser.error("cwd debe ser un directorio")
-        return run_job(argv,cwd,args.timeout,require_capacity=True,wait_max=args.espera_max,threads=args.hilos)
+        return run_job(argv,cwd,args.timeout,require_capacity=True,wait_max=args.espera_max,threads=args.hilos,
+                       light=args.ligero or is_light_command(argv), exclusive=args.exclusivo)
     elif args.action == "app":
         app = Path.home() / "Applications/Recursos.app"
         if not app.is_dir():
@@ -2133,7 +2252,7 @@ def main(argv=None):
         data = snapshot()
         section = {"sesiones": "claude", "navegadores": "browsers", "simuladores": "simulators", "diagnosticos": "diagnostics"}.get(args.action, args.action)
         if args.json:
-            value = data if args.action == "estado" else ({"jobs": data["jobs"], "external": data["tests"]} if args.action == "pruebas" else data[section])
+            value = data if args.action == "estado" else ({"plazas": data["plazas"], "jobs": data["jobs"], "external": data["tests"]} if args.action == "pruebas" else data[section])
             print(json.dumps(value, ensure_ascii=False, indent=2))
         else:
             print_state(data, section)

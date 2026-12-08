@@ -19,6 +19,6 @@ No deduplicar resultados solo por proyecto y argumentos: dos worktrees pueden co
 
 ## Recuperación
 
-Un wrapper interrumpido normalmente termina su grupo y libera el turno. SIGKILL no permite limpieza: el panel marca la tarea interrumpida y muestra los Vitest supervivientes como externos. Revisarlos y cancelarlos explícitamente si corresponde. El bloqueo no depende de borrar un archivo; no borrar `runner.lock`, porque crearía una segunda cola independiente.
+Un wrapper interrumpido normalmente termina su grupo y libera el turno. SIGKILL no permite limpieza: el panel marca la tarea interrumpida y muestra los Vitest supervivientes como externos. Revisarlos y cancelarlos explícitamente si corresponde. El bloqueo no depende de borrar un archivo; no borrar `runner.lock` ni `runner-N.lock` (las plazas de la cola, `pruebas.plazas`), porque crearía plazas fuera de control.
 
 Los jobs conservan argumentos, resultado y log local, sin reutilizar resultados para otros cambios de código. El máximo predeterminado es 30 minutos de ejecución; la espera en cola no cuenta. Cambiarlo con `--timeout` si la duración de la suite lo justifica; no confundirlo con el timeout de cada test.
